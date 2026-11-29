@@ -2,9 +2,11 @@ import { readFileSync, statSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { HttpError } from './security.mjs';
 import { cleanQuestionPrompt } from '../src/lib/questionText.js';
-import { massAttemptId } from './massTestStore.mjs';
+import { massAttemptId, testAttemptScore } from './massTestStore.mjs';
 import { canAccessFeature } from '../src/data/planAccess.js';
+import { testFormat, testMaximumScore, testQuestionCount } from '../src/data/testFormats.js';
 import { subscriptionDetails } from './subscriptions.mjs';
+import { HOME_PROMOTION } from './promotions.mjs';
 
 let cachedDefinitions, definitionsMtime;
 export function readFmgeTests() {
@@ -16,6 +18,29 @@ export function readFmgeTests() {
   }
   return cachedDefinitions;
 }
+
+let neetPgDefinitions;
+export function readNeetPgTests() {
+  if (!neetPgDefinitions) {
+    let paper;
+    try {
+      paper = JSON.parse(readFileSync(new URL('../data/neetpg-grand-test.json', import.meta.url), 'utf8'));
+    } catch (error) {
+      if (error.code === 'ENOENT') throw new HttpError(503, 'The NEET-PG paper has not been installed on this server.');
+      throw error;
+    }
+    const { version, blueprint, questions } = paper;
+    const { id: eventId, testId: id, title, startsAt, waitingRoomOpensAt, latestStartAt, rankReleaseAt } = HOME_PROMOTION;
+    const format = testFormat('neetpg');
+    if (questions.length !== testQuestionCount(format) || new Set(questions.map(question => question.id)).size !== questions.length ||
+        Date.parse(latestStartAt) + format.parts * format.minutesPerPart * 60000 > Date.parse(rankReleaseAt)) {
+      throw new HttpError(503, 'The NEET-PG question paper or schedule is unavailable.');
+    }
+    neetPgDefinitions = { version, blueprint, tests: [{ id, eventId, title, startsAt, waitingRoomOpensAt, latestStartAt, rankReleaseAt,
+      category: 'grand', access: 'free', questions }] };
+  }
+  return neetPgDefinitions;
+}
 export const PART_MS = 150 * 60 * 1000;
 
 export function massTestSchedule(test, clock) {
@@ -24,15 +49,22 @@ export function massTestSchedule(test, clock) {
   const opens = Date.parse(test.waitingRoomOpensAt), starts = Date.parse(test.startsAt), ranks = Date.parse(test.rankReleaseAt);
   if (!Number.isFinite(opens) || !Number.isFinite(starts) || opens >= starts || !Number.isFinite(ranks) || ranks <= starts) throw new HttpError(503, 'The test schedule is unavailable.');
   return { waitingRoomOpensAt: test.waitingRoomOpensAt, startsAt: test.startsAt,
+    ...(test.latestStartAt ? { latestStartAt: test.latestStartAt } : {}),
     rankReleaseAt: test.rankReleaseAt,
     stage: clock < opens ? 'locked' : clock < starts ? 'waiting' : 'open', singleAttempt: true };
 }
 
 function requireTestOpen(test, clock) {
-  if (massTestSchedule(test, clock).stage !== 'open') throw new HttpError(403, 'This test opens on 27 October 2026 at 2:00 pm IST. Questions are locked until then.');
+  if (massTestSchedule(test, clock).stage !== 'open') {
+    const opens = new Date(test.startsAt).toLocaleString('en-GB', {
+      timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true,
+    }).replace(' at ', ' ').replace(', ', ' ');
+    throw new HttpError(403, `This test opens on ${opens} IST. Questions are locked until then.`);
+  }
 }
 
 export function changeFmgeAttempt(attempt, method, action, body, clock) {
+  const { questionsPerPart } = testFormat(attempt.exam);
   const expired = advanceFmgeAttempt(attempt, clock);
   let changed = expired;
   if (method !== 'GET' && !expired) {
@@ -44,13 +76,14 @@ export function changeFmgeAttempt(attempt, method, action, body, clock) {
       if (body.revision !== attempt.revision) throw new HttpError(409, 'This attempt changed in another tab. Reload to continue.');
       if (body.mutationId !== undefined && (typeof body.mutationId !== 'string' || !/^[a-zA-Z0-9-]{8,80}$/.test(body.mutationId))) throw new HttpError(400, 'Invalid save identifier.');
       const changes = body.changes === undefined ? [body] : body.changes;
-      if (!Array.isArray(changes) || changes.length < 1 || changes.length > 150) throw new HttpError(400, 'Invalid answer batch.');
+      if (!Array.isArray(changes) || changes.length < 1 || changes.length > questionsPerPart) throw new HttpError(400, 'Invalid answer batch.');
+      const activeQuestionIds = new Set(attempt.questions.slice((attempt.part - 1) * questionsPerPart, attempt.part * questionsPerPart).map(question => question.id));
       // Validate the entire batch before mutating, including local in-memory adapters.
       for (const change of changes) {
         if (!change || typeof change !== 'object' || Array.isArray(change)) throw new HttpError(400, 'Invalid answer change.');
-        if (Object.hasOwn(change, 'currentIndex') && (!Number.isInteger(change.currentIndex) || change.currentIndex < 0 || change.currentIndex >= 150)) throw new HttpError(400, 'Invalid question position.');
+        if (Object.hasOwn(change, 'currentIndex') && (!Number.isInteger(change.currentIndex) || change.currentIndex < 0 || change.currentIndex >= questionsPerPart)) throw new HttpError(400, 'Invalid question position.');
         if (Object.hasOwn(change, 'questionId')) {
-          if (!attempt.questions.slice((attempt.part - 1) * 150, attempt.part * 150).some(q => q.id === change.questionId)) throw new HttpError(400, 'Question is not in the active part.');
+          if (!activeQuestionIds.has(change.questionId)) throw new HttpError(400, 'Question is not in the active part.');
           if (Object.hasOwn(change, 'optionIndex') && change.optionIndex !== null && (!Number.isInteger(change.optionIndex) || change.optionIndex < 0 || change.optionIndex > 3)) throw new HttpError(400, 'Choose a valid option.');
           if (Object.hasOwn(change, 'marked') && typeof change.marked !== 'boolean') throw new HttpError(400, 'Invalid review flag.');
         } else if (Object.hasOwn(change, 'optionIndex') || Object.hasOwn(change, 'marked')) throw new HttpError(400, 'Specify a question.');
@@ -73,9 +106,11 @@ export function changeFmgeAttempt(attempt, method, action, body, clock) {
       attempt.revision++;
       changed = true;
     } else if (action === 'finish-part') {
+      if (attempt.exam === 'neetpg') throw new HttpError(409, 'This section locks automatically when its timer ends.');
       if (![1, 2].includes(body.part)) throw new HttpError(400, 'Specify the part to submit.');
       if (attempt.status === 'active' && body.part === attempt.part) { finishPart(attempt, clock); changed = true; }
     } else if (action === 'next-part') {
+      if (attempt.exam === 'neetpg') throw new HttpError(409, 'The next section opens automatically when its timer starts.');
       if (attempt.status === 'break') {
         attempt.part = 2; attempt.status = 'active'; attempt.currentIndex = 0;
         attempt.deadline = clock + PART_MS; attempt.revision++; changed = true;
@@ -83,11 +118,29 @@ export function changeFmgeAttempt(attempt, method, action, body, clock) {
     }
   }
   return { changed, value: { attempt: fmgeAttemptView(attempt, clock), ...(expired && method !== 'GET'
-    ? { message: 'Time expired. The last change was not saved; your previously saved answers were submitted.' } : {}) } };
+    ? { message: 'Time expired. Your previously saved answers were submitted.' } : {}) } };
 }
 
 export function advanceFmgeAttempt(attempt, now) {
   if (attempt.status !== 'active' || now < attempt.deadline) return false;
+  if (attempt.exam === 'neetpg') {
+    const { parts, minutesPerPart } = testFormat(attempt.exam);
+    const sectionMs = minutesPerPart * 60000;
+    attempt.partFinishedAt ??= {};
+    while (attempt.status === 'active' && now >= attempt.deadline) {
+      attempt.partFinishedAt[attempt.part] = attempt.deadline;
+      attempt.revision++;
+      if (attempt.part === parts) {
+        attempt.status = 'completed';
+        attempt.completedAt = attempt.deadline;
+      } else {
+        attempt.part++;
+        attempt.currentIndex = 0;
+        attempt.deadline += sectionMs;
+      }
+    }
+    return true;
+  }
   finishPart(attempt, now);
   return true;
 }
@@ -104,17 +157,22 @@ function summary(attempt) {
   return { id: attempt.id, testId: attempt.testId, status: attempt.status, part: attempt.part,
     startedAt: attempt.startedAt, completedAt: attempt.completedAt ?? null,
     answered: Object.keys(attempt.answers).length,
-    score: attempt.status === 'completed' ? attempt.questions.filter(q => attempt.answers[q.id] === q.answerIndex).length : null };
+    score: attempt.status === 'completed' ? testAttemptScore(attempt) : null };
 }
 
 export function fmgeAttemptView(attempt, now) {
+  const format = testFormat(attempt.exam);
+  const { questionsPerPart } = format;
   const complete = attempt.status === 'completed';
-  const questions = complete ? attempt.questions : attempt.status === 'break' ? [] : attempt.questions.slice((attempt.part - 1) * 150, attempt.part * 150);
+  const canReview = complete && (attempt.exam !== 'neetpg' || now >= Date.parse(attempt.rankReleaseAt));
+  const questions = complete ? (canReview ? attempt.questions : []) : attempt.status === 'break' ? [] : attempt.questions.slice((attempt.part - 1) * questionsPerPart, attempt.part * questionsPerPart);
+  const answered = Object.keys(attempt.answers).length;
+  const correct = complete ? attempt.questions.filter(q => attempt.answers[q.id] === q.answerIndex).length : 0;
   const result = complete ? {
-    score: summary(attempt).score, total: 300, passMark: 150,
-    correct: summary(attempt).score,
-    incorrect: Object.keys(attempt.answers).length - summary(attempt).score,
-    unanswered: 300 - Object.keys(attempt.answers).length,
+    score: testAttemptScore(attempt), total: testMaximumScore(format), passMark: format.passMark,
+    correct,
+    incorrect: answered - correct,
+    unanswered: testQuestionCount(format) - answered,
     subjects: [...new Set(attempt.questions.map(q => q.subjectId))].map(id => {
       const qs = attempt.questions.filter(q => q.subjectId === id);
       return { id, title: qs[0].subjectTitle, total: qs.length,
@@ -126,14 +184,16 @@ export function fmgeAttemptView(attempt, now) {
     ...(attempt.rankReleaseAt ? { rankReleaseAt: attempt.rankReleaseAt } : {}),
     deadline: attempt.status === 'active' ? attempt.deadline : null, serverNow: now,
     currentIndex: attempt.currentIndex, answers: attempt.answers, marked: attempt.marked,
-    questions: questions.map((q, index) => ({ id: q.id, number: complete ? index + 1 : (attempt.part - 1) * 150 + index + 1,
+    questions: questions.map((q, index) => ({ id: q.id, number: complete ? index + 1 : (attempt.part - 1) * questionsPerPart + index + 1,
       prompt: cleanQuestionPrompt(q.prompt), options: q.options, imageUrls: q.imageUrls ?? [],
       ...(complete ? { subjectId: q.subjectId, subjectTitle: q.subjectTitle, answerIndex: q.answerIndex,
         explanation: q.explanation, sourceExam: q.sourceExam, sourceBank: q.sourceBank } : {}) })), result };
 }
 
 export function createFmgeTestsHandler({ readDatabase, writeDatabase, getSessionUser,
-  parseRequestBody, sendJson, getDefinitions = readFmgeTests, now = Date.now, massStore, readAccess }) {
+  parseRequestBody, sendJson, exam = 'fmge', getDefinitions = exam === 'neetpg' ? readNeetPgTests : readFmgeTests, now = Date.now, massStore, readAccess }) {
+  const format = testFormat(exam);
+  const endpoint = `/api/practice/${exam}-tests`;
   const leaderboardCache = new Map();
   async function leaderboard(test) {
     const key = JSON.stringify([test.id, test.eventId]);
@@ -153,7 +213,7 @@ export function createFmgeTestsHandler({ readDatabase, writeDatabase, getSession
     return entry.promise;
   }
   return async function handle(request, response, url) {
-    const suffix = url.pathname.slice('/api/practice/fmge-tests'.length);
+    const suffix = url.pathname.slice(endpoint.length);
     const start = suffix.match(/^\/([a-zA-Z0-9_-]+)\/start$/);
     const waiting = suffix.match(/^\/([a-zA-Z0-9_-]+)\/waiting-room$/);
     const ranks = suffix.match(/^\/([a-zA-Z0-9_-]+)\/leaderboard$/);
@@ -192,7 +252,7 @@ export function createFmgeTestsHandler({ readDatabase, writeDatabase, getSession
           const limit = Number(url.searchParams.get('limit') ?? 50);
           if (!Number.isSafeInteger(offset) || offset < 0 || offset > 1000000 || !Number.isSafeInteger(limit) || limit < 1 || limit > 100) throw new HttpError(400, 'Invalid leaderboard page.');
           const snapshot = await leaderboard(massTest);
-          const view = row => ({ rank: row.rank, name: row.name, score: row.score, total: 300, isYou: row.userId === user.id });
+          const view = row => ({ rank: row.rank, name: row.name, score: row.score, total: testMaximumScore(format), isYou: row.userId === user.id });
           const own = snapshot.rows.find(row => row.userId === user.id);
           return sendJson(response, 200, { leaderboard: { ...metadata, released: true, asOf: snapshot.asOf,
             rankingRule: 'Equal scores share a rank (1, 1, 3). Only completed attempts are included.',
@@ -206,7 +266,7 @@ export function createFmgeTestsHandler({ readDatabase, writeDatabase, getSession
           return sendJson(response, 200, { attempt: fmgeAttemptView(record.attempt, clock) }, { 'Cache-Control': 'private, no-store' });
         }
         if (waiting) {
-          if (schedule.stage === 'locked') throw new HttpError(403, 'The waiting room opens on 27 October 2026 at 1:00 pm IST.');
+          if (schedule.stage === 'locked') throw new HttpError(403, 'The waiting room is not open yet.');
           const view = record => ({ waitingRoom: { testId: massTest.id, title: massTest.title, ...schedule,
             serverNow: clock, joinedAt: record.waitingJoinedAt, attemptId: record.attempt?.id ?? null } });
           const payload = request.method === 'POST' ? await massStore.transact(massTest, user.id, record => {
@@ -232,11 +292,13 @@ export function createFmgeTestsHandler({ readDatabase, writeDatabase, getSession
           requireTestOpen(massTest, transactionClock);
           let created = false;
           if (!record.attempt && start) {
+            if (massTest.latestStartAt && transactionClock >= Date.parse(massTest.latestStartAt)) throw new HttpError(403, 'The window for starting the test has closed.');
             record.participantName = user.username || user.name || 'Participant';
             record.attempt = { id: massAttemptId(massTest, user.id), userId: user.id, testId: massTest.id,
+              ...(exam === 'neetpg' ? { exam } : {}),
               eventId: massTest.eventId, rankReleaseAt: massTest.rankReleaseAt, title: massTest.title, version: definitions.version, startKey: body.startKey,
               questions: massTest.questions, answers: {}, marked: {}, currentIndex: 0,
-              startedAt: transactionClock, deadline: transactionClock + PART_MS, part: 1, status: 'active', revision: 0 };
+              startedAt: transactionClock, deadline: transactionClock + format.minutesPerPart * 60000, part: 1, status: 'active', revision: 0 };
             created = true;
           }
           if (!record.attempt) throw new HttpError(404, 'Attempt not found.');
@@ -256,7 +318,7 @@ export function createFmgeTestsHandler({ readDatabase, writeDatabase, getSession
       let changed = false;
       let payload;
       if (isCatalog) {
-        const own = canTakePractice ? database.fmgeTestAttempts.filter(a => a.userId === user.id && !massTests.some(t => t.id === a.testId)) : [];
+        const own = exam === 'fmge' && canTakePractice ? database.fmgeTestAttempts.filter(a => a.userId === user.id && !massTests.some(t => t.id === a.testId)) : [];
         for (const a of own) changed = advanceFmgeAttempt(a, clock) || changed;
         if (massStore) for (const test of massTests) {
           // Do not expose an old attempt's metadata before the scheduled opening.
@@ -267,12 +329,14 @@ export function createFmgeTestsHandler({ readDatabase, writeDatabase, getSession
           }
         }
         const defs = definitions;
-        payload = { serverNow: clock, blueprint: defs.blueprint, questionsPerPart: 150, minutesPerPart: 150, passMark: 150,
+        payload = { serverNow: clock, blueprint: defs.blueprint, questionsPerPart: format.questionsPerPart, minutesPerPart: format.minutesPerPart, passMark: format.passMark,
           tests: defs.tests.map(test => ({ id: test.id, title: test.title, category: test.category ?? 'practice',
             status: test.status ?? null,
             access: test.access === 'free' ? 'free' : 'premium', locked: !(test.access === 'free' || canTakePractice),
-            startsAt: test.startsAt ?? null, ...massTestSchedule(test, clock), questionCount: 300,
+            startsAt: test.startsAt ?? null, ...massTestSchedule(test, clock), questionCount: testQuestionCount(format),
             attempts: own.filter(a => a.testId === test.id).sort((a,b) => b.startedAt - a.startedAt).map(summary) })) };
+      } else if (exam === 'neetpg') {
+        throw new HttpError(404, 'Test or attempt not found.');
       } else if (start) {
         const test = getDefinitions().tests.find(t => t.id === start[1]);
         if (!test) throw new HttpError(404, 'Test not found.');

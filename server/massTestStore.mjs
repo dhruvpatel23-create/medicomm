@@ -3,6 +3,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { HttpError } from './security.mjs';
 import { createFirebaseBlobs } from './firebaseStore.mjs';
+import { testFormat } from '../src/data/testFormats.js';
 
 const hash = value => createHash('sha256').update(value).digest('hex');
 const participantKey = (test, userId) => hash(JSON.stringify([test.id, test.eventId, userId]));
@@ -10,6 +11,14 @@ const eventKey = test => hash(JSON.stringify([test.id, test.eventId]));
 export function massAttemptId(test, userId) {
   const id = participantKey(test, userId).slice(0, 32);
   return `${id.slice(0, 8)}-${id.slice(8, 12)}-${id.slice(12, 16)}-${id.slice(16, 20)}-${id.slice(20)}`;
+}
+
+export function testAttemptScore(attempt) {
+  const format = testFormat(attempt.exam);
+  return attempt.questions.reduce((score, question) => {
+    const answer = attempt.answers[question.id];
+    return answer == null ? score : score + (answer === question.answerIndex ? format.correctPoints : format.incorrectPoints);
+  }, 0);
 }
 
 // Each participant has an independent transaction. Immutable question sets are
@@ -68,7 +77,7 @@ export function createMassTestStore({ directory, db, namespace = 'medicomm' }) {
       next.attempt = attempt;
       if (attempt.status === 'completed') {
         next.ranking = { attemptId: attempt.id, name: String(record.participantName || 'Participant').slice(0, 254),
-          score: value.filter(question => attempt.answers[question.id] === question.answerIndex).length,
+          score: testAttemptScore(record.attempt),
           completedAt: attempt.completedAt };
       }
     }

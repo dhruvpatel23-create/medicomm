@@ -9,6 +9,7 @@ runtime-data/
 *.log
 data/uploads/*
 !data/uploads/.gitkeep
+/data/neetpg-grand-test.json
 vite.out.log
 vite.err.log
 tmp/

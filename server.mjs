@@ -405,6 +405,8 @@ const massTestStore = createMassTestStore({ directory: path.join(runtimeDataDir,
   db: firebase?.db, namespace: firebaseNamespace });
 const handleFmgeTests = createFmgeTestsHandler({ readDatabase, writeDatabase, getSessionUser, parseRequestBody, sendJson,
   massStore: massTestStore, readAccess: readTestAccess });
+const handleNeetPgTests = createFmgeTestsHandler({ exam: 'neetpg', readDatabase, writeDatabase, getSessionUser, parseRequestBody, sendJson,
+  massStore: massTestStore, readAccess: readTestAccess });
 const handlePromotions = createPromotionsHandler({ readDatabase, writeDatabase, getSessionUser, sendJson });
 const mailer = createMailer();
 const firebaseEmailAuth = firebase ? createFirebaseEmailAuth({ auth: firebase.auth, readDatabase, writeDatabase, verifyPassword,
@@ -4150,7 +4152,7 @@ async function handleRequest(request, response) {
     const normalizedPath = path.posix.normalize(decodeURIComponent(url.pathname).replaceAll('\\', '/'));
     const isShortNoteCatalog = normalizedPath.toLowerCase() === '/short-notes.json';
     const isTheoryAnswerAsset = normalizedPath.toLowerCase().startsWith('/theory-answers/');
-    const testRoute = /^\/api\/practice\/fmge-tests(?:\/|$)/.test(url.pathname);
+    const testRoute = url.pathname.match(/^\/api\/practice\/(fmge|neetpg)-tests(?:\/|$)/);
     const accessDatabase = () => readTestAccess(request);
     if (firebaseEmailAuth && (url.pathname.startsWith('/api/') || url.pathname.startsWith('/uploads/user-')) &&
         !url.pathname.startsWith('/api/auth/')) await firebaseEmailAuth.checkSession(request);
@@ -4245,7 +4247,7 @@ async function handleRequest(request, response) {
     return;
   }
 
-    if (url.pathname === '/api/practice/fmge-tests' || url.pathname.startsWith('/api/practice/fmge-tests/')) return await handleFmgeTests(request, response, url);
+    if (testRoute) return await (testRoute[1] === 'neetpg' ? handleNeetPgTests : handleFmgeTests)(request, response, url);
     if (url.pathname.startsWith('/api/promotions/')) return await handlePromotions(request, response, url);
     if (request.method === 'POST' && url.pathname === '/api/auth/forgot-password') {
       limitRequest('password-recovery-global', 100, 60000);

@@ -5,7 +5,7 @@ import { ArrowUpRight, CalendarDays, Check, CheckCircle2, Clock3, LoaderCircle, 
 import { apiRequest } from '../lib/api';
 import './promotion-banner.css';
 
-export default function PromotionBanner({ userId, onSignIn }) {
+export default function PromotionBanner({ userId, onSignIn, onOpenTest }) {
   const queryClient = useQueryClient();
   const queryKey = ['home-promotion', userId];
   const { data, isPending, error: loadError, refetch } = useQuery({ queryKey,
@@ -26,6 +26,9 @@ export default function PromotionBanner({ userId, onSignIn }) {
   const promotion = data.promotion;
   const remaining = Math.max(0, Date.parse(promotion.startsAt) - clock);
   const open = data.registrationOpen && remaining > 0;
+  const canEnter = Boolean(promotion.testId && onOpenTest && clock >= Date.parse(promotion.waitingRoomOpensAt));
+  const live = canEnter && remaining === 0 && clock < Date.parse(promotion.latestStartAt);
+  const enter = () => userId ? onOpenTest() : onSignIn();
   const date = new Date(promotion.startsAt);
   const eventDate = date.toLocaleDateString('en-GB', { timeZone: promotion.timeZone, day: 'numeric', month: 'long', year: 'numeric' });
   const eventTime = date.toLocaleTimeString('en-IN', { timeZone: promotion.timeZone, hour: 'numeric', minute: '2-digit', hour12: true });
@@ -57,7 +60,7 @@ export default function PromotionBanner({ userId, onSignIn }) {
       <div className="promotion-orbit promotion-orbit-one" aria-hidden="true" />
       <div className="promotion-orbit promotion-orbit-two" aria-hidden="true" />
       <div className="promotion-copy">
-        <div className="promotion-topline"><span className="promotion-tag"><Sparkles size={13} aria-hidden="true" /> IN THE SPOTLIGHT</span><span className="promotion-status"><i aria-hidden="true" />{open ? 'Registration open' : 'Registration closed'}</span></div>
+        <div className="promotion-topline"><span className="promotion-tag"><Sparkles size={13} aria-hidden="true" /> IN THE SPOTLIGHT</span><span className="promotion-status"><i aria-hidden="true" />{live ? 'Test is live' : open ? 'Registration open' : 'Registration closed'}</span></div>
         <p className="promotion-eyebrow">{promotion.eyebrow}</p>
         <h2 id="promotion-title">{promotion.title}<span>Your preparation. Your next milestone.</span></h2>
         <p className="promotion-description">{promotion.description}</p>
@@ -68,10 +71,13 @@ export default function PromotionBanner({ userId, onSignIn }) {
         <div className="promotion-countdown" role="timer" aria-label="Time until the grand test" aria-live="off">
           {countdown.map(([value, label]) => <div key={label}><strong>{String(value).padStart(2, '0')}</strong><span>{label}</span></div>)}
         </div>
-        <button className="promotion-register" type="button" onClick={register} disabled={busy || data.registered || !open}>
+        {(open || !canEnter) && <button className="promotion-register" type="button" onClick={register} disabled={busy || data.registered || !open}>
           {busy ? <><LoaderCircle size={18} className="promotion-spinner" aria-hidden="true" /> Registering…</> : data.registered ? <><Check size={18} aria-hidden="true" /> You're registered</> : open ? <>Register for the grand test <ArrowUpRight size={19} aria-hidden="true" /></> : 'Registration closed'}
-        </button>
-        <p className="promotion-action-note">{data.registered ? 'Your registration is confirmed. See you at the test!' : userId ? 'One click. A step closer to exam day.' : 'Sign in to register with your Medulla account.'}</p>
+        </button>}
+        {canEnter && <button className="promotion-register" type="button" onClick={enter}>
+          {remaining ? 'Enter waiting room' : live ? 'Open Grand Test' : 'View Grand Test'} <ArrowUpRight size={19} aria-hidden="true" />
+        </button>}
+        <p className="promotion-action-note">{live ? 'New attempts can start until 2:30 pm IST.' : data.registered ? 'Your registration is confirmed.' : !userId ? 'Sign in with your Medulla account to take the test.' : 'One official attempt per learner.'}</p>
         {error && <p className="promotion-error" role="alert">{error}</p>}
       </div>
     </section>

@@ -11,6 +11,10 @@ export const HOME_PROMOTION = {
   description: 'Put your preparation into perspective. Register for the upcoming grand test and take your next step with confidence.',
   startsAt: '2026-11-29T14:00:00+05:30',
   timeZone: 'Asia/Kolkata',
+  testId: 'neetpg-grand-test-1',
+  waitingRoomOpensAt: '2026-11-29T13:00:00+05:30',
+  latestStartAt: '2026-11-29T14:30:00+05:30',
+  rankReleaseAt: '2026-11-29T18:00:00+05:30',
 };
 
 export function createPromotionsHandler({ readDatabase, writeDatabase, getSessionUser, sendJson, now = Date.now, promotion = HOME_PROMOTION }) {

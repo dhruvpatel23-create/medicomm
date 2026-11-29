@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../lib/api';
 
-export default function MassTestLeaderboard({ testId, releasesAt }) {
+export default function MassTestLeaderboard({ testId, releasesAt, exam = 'fmge' }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [offset, setOffset] = useState(0);
@@ -11,7 +11,7 @@ export default function MassTestLeaderboard({ testId, releasesAt }) {
     let alive = true, timer;
     async function refresh() {
       try {
-        const response = await apiRequest(`/api/practice/fmge-tests/${testId}/leaderboard?offset=${offset}&limit=50`, { timeoutMs: 20000 });
+        const response = await apiRequest(`/api/practice/${exam}-tests/${testId}/leaderboard?offset=${offset}&limit=50`, { timeoutMs: 20000 });
         if (!alive) return;
         const board = response.leaderboard;
         setData(board); setError(''); setLoading(false);
@@ -28,7 +28,7 @@ export default function MassTestLeaderboard({ testId, releasesAt }) {
     setData(null); setLoading(true);
     refresh();
     return () => { alive = false; clearTimeout(timer); };
-  }, [testId, offset, retry]);
+  }, [exam, testId, offset, retry]);
 
   const releaseLabel = new Date(releasesAt).toLocaleString('en-IN', {
     timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true,
@@ -40,7 +40,7 @@ export default function MassTestLeaderboard({ testId, releasesAt }) {
     {error && <p className="ft-error" role="alert">{error} <button className="ft-text-button" onClick={() => setRetry(value => value + 1)}>Retry</button></p>}
     {data?.released && <>
       <div className="ft-rank-summary">
-        <p>{data.yourRank ? <>Your rank: <strong>{data.yourRank.rank}</strong> of {data.completedCount} completed attempts · {data.yourRank.score}/300</> : 'Your rank will appear here after your completed attempt is included in the next update.'}</p>
+        <p>{data.yourRank ? <>Your rank: <strong>{data.yourRank.rank}</strong> of {data.completedCount} completed attempts · {data.yourRank.score}/{data.yourRank.total}</> : 'Your rank will appear here after your completed attempt is included in the next update.'}</p>
         <p className="ft-muted">Equal scores share a rank. Only completed attempts are ranked. Updates automatically as participants finish.</p>
       </div>
       {!data.entries.length ? <p className="ft-muted">No completed attempts yet.</p> : <div className="ft-leaderboard-scroll"><table>

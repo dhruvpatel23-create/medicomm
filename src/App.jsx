@@ -3503,7 +3503,8 @@ async function fetchPracticeLibrary() {
   function renderHome() {
     return (
       <>
-        <PromotionBanner key={user?.id || 'visitor'} userId={authStatus === 'authenticated' ? user?.id : null} onSignIn={handleLogout} />
+        <PromotionBanner key={user?.id || 'visitor'} userId={authStatus === 'authenticated' ? user?.id : null} onSignIn={handleLogout}
+          onOpenTest={() => { setActiveView('Practice'); setPracticePathTitle('NEET-PG Tests'); setPracticeStage('neetpg-tests'); }} />
         <UniversityPrep subscribed={canAccessFeature(user, "practice")} onSelectSubject={subject => {
           setUniversitySubject(subject);
           setActiveView("University Prep");
@@ -3635,7 +3636,7 @@ async function fetchPracticeLibrary() {
     const isPyqOnly = practicePathTitle === "NEET PG / INICET";
     const isTopicWise = practicePathTitle === "TOPIC WISE questions";
     const catalogTitle = isTheory ? "Cases and short notes by subject" : isTopicWise ? "Topic-wise questions by subject" : `${practiceLibrary.exam.title} by year and subject`;
-    const feature = practiceStage === "fmge-tests" ? "fmgeTests" : practiceStage === "neetpg-tests" ? "tests"
+    const feature = practiceStage === "fmge-tests" ? "fmgeTests" : practiceStage === "neetpg-tests" ? "neetpgTests"
       : isTheory || /^(viva-|clinical-|mind-map-)/.test(practiceStage) ? "theory"
       : practicePathTitle.startsWith("USMLE") || (practiceStage !== "catalog" && selectedPracticeMode === "usmle") ? "usmle" : "practice";
     if (practiceStage === "selection" || !canOpenFeature(user, feature)) {
