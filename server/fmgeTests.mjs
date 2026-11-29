@@ -7,6 +7,7 @@ import { canAccessFeature } from '../src/data/planAccess.js';
 import { testFormat, testMaximumScore, testQuestionCount } from '../src/data/testFormats.js';
 import { subscriptionDetails } from './subscriptions.mjs';
 import { HOME_PROMOTION } from './promotions.mjs';
+import { readNeetPgPaper } from './neetPgPaper.mjs';
 
 let cachedDefinitions, definitionsMtime;
 export function readFmgeTests() {
@@ -19,27 +20,19 @@ export function readFmgeTests() {
   return cachedDefinitions;
 }
 
-let neetPgDefinitions;
-export function readNeetPgTests() {
-  if (!neetPgDefinitions) {
-    let paper;
-    try {
-      paper = JSON.parse(readFileSync(new URL('../data/neetpg-grand-test.json', import.meta.url), 'utf8'));
-    } catch (error) {
-      if (error.code === 'ENOENT') throw new HttpError(503, 'The NEET-PG paper has not been installed on this server.');
-      throw error;
-    }
-    const { version, blueprint, questions } = paper;
+const neetPgDefinitions = new Map();
+export function readNeetPgTests(directory) {
+  if (!neetPgDefinitions.has(directory)) {
     const { id: eventId, testId: id, title, startsAt, waitingRoomOpensAt, latestStartAt, rankReleaseAt } = HOME_PROMOTION;
     const format = testFormat('neetpg');
-    if (questions.length !== testQuestionCount(format) || new Set(questions.map(question => question.id)).size !== questions.length ||
-        Date.parse(latestStartAt) + format.parts * format.minutesPerPart * 60000 > Date.parse(rankReleaseAt)) {
-      throw new HttpError(503, 'The NEET-PG question paper or schedule is unavailable.');
+    if (Date.parse(latestStartAt) + format.parts * format.minutesPerPart * 60000 > Date.parse(rankReleaseAt)) {
+      throw new HttpError(503, 'The NEET-PG schedule is unavailable.');
     }
-    neetPgDefinitions = { version, blueprint, tests: [{ id, eventId, title, startsAt, waitingRoomOpensAt, latestStartAt, rankReleaseAt,
-      category: 'grand', access: 'free', questions }] };
+    const { version, blueprint, questions } = readNeetPgPaper({ directory, eventId });
+    neetPgDefinitions.set(directory, { version, blueprint, tests: [{ id, eventId, title, startsAt, waitingRoomOpensAt, latestStartAt, rankReleaseAt,
+      category: 'grand', access: 'free', questions }] });
   }
-  return neetPgDefinitions;
+  return neetPgDefinitions.get(directory);
 }
 export const PART_MS = 150 * 60 * 1000;
 

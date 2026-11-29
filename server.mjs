@@ -34,7 +34,7 @@ import { resolveCollegeState } from "./collegeStateLookup.mjs";
 import { isValidCountry } from "./src/data/countries.js";
 import { VIVA_CHAPTER_FALLBACKS } from "./src/data/vivaChapters.js";
 import { createReviewHandler } from "./server/reviews.mjs";
-import { createFmgeTestsHandler } from "./server/fmgeTests.mjs";
+import { createFmgeTestsHandler, readNeetPgTests } from "./server/fmgeTests.mjs";
 import { createMassTestStore } from './server/massTestStore.mjs';
 import { createPromotionsHandler } from './server/promotions.mjs';
 import { readUsmleModules } from "./server/usmleModules.mjs";
@@ -406,7 +406,7 @@ const massTestStore = createMassTestStore({ directory: path.join(runtimeDataDir,
 const handleFmgeTests = createFmgeTestsHandler({ readDatabase, writeDatabase, getSessionUser, parseRequestBody, sendJson,
   massStore: massTestStore, readAccess: readTestAccess });
 const handleNeetPgTests = createFmgeTestsHandler({ exam: 'neetpg', readDatabase, writeDatabase, getSessionUser, parseRequestBody, sendJson,
-  massStore: massTestStore, readAccess: readTestAccess });
+  massStore: massTestStore, readAccess: readTestAccess, getDefinitions: () => readNeetPgTests(path.join(runtimeDataDir, 'mass-tests')) });
 const handlePromotions = createPromotionsHandler({ readDatabase, writeDatabase, getSessionUser, sendJson });
 const mailer = createMailer();
 const firebaseEmailAuth = firebase ? createFirebaseEmailAuth({ auth: firebase.auth, readDatabase, writeDatabase, verifyPassword,
