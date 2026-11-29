@@ -33,7 +33,10 @@ test('server rejects restricted features and allows subscribed features', () => 
 test('API and static paths require the correct package; directories remain browsable', () => {
   for (const path of ['/api/viva/sessions', '/api/clinical-cases/sessions', '/api/short-notes/reviews', '/short-notes.json']) assert.equal(routeFeature(path, 'GET'), 'theory');
   assert.equal(routeFeature('/api/practice/fmge-tests/attempts/123', 'PATCH'), null);
-  assert.equal(routeFeature('/api/practice/neetpg-tests/attempts/123', 'PATCH'), 'tests');
+  for (const [suffix, method] of [['', 'GET'], ['/neetpg-grand-test-1/waiting-room', 'POST'],
+    ['/neetpg-grand-test-1/start', 'POST'], ['/attempts/123', 'PATCH'], ['/neetpg-grand-test-1/leaderboard', 'GET']]) {
+    assert.equal(routeFeature(`/api/practice/neetpg-tests${suffix}`, method), null);
+  }
   assert.equal(routeFeature('/practice-question-bank.json', 'GET'), 'usmle');
   assert.equal(routeFeature('/api/practice', 'GET', new URLSearchParams('source=usmle')), null);
   assert.equal(routeFeature('/api/communities', 'GET'), null);
