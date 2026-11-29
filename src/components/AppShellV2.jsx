@@ -167,12 +167,13 @@ export function AppShell({
   isDarkMode,
   navItems,
   onNavigate,
+  onSignIn,
   onToggleTheme,
   renderAvatar,
   user,
   userRating,
-  directConversations = [],
-  incomingFriendRequests = [],
+  directConversations,
+  incomingFriendRequests,
   onAcceptNotification,
   onDeclineNotification,
   testMode = false,
@@ -699,58 +700,61 @@ export function AppShell({
                 </DropdownMenu.Content>
               </DropdownMenu.Portal>
             </DropdownMenu.Root>
-            <TokenBalance user={user} />
-            {/* Keep the header menu from locking body scroll and shifting the page. */}
-            <DropdownMenu.Root modal={false}>
-              <DropdownMenu.Trigger asChild>
-                <button
-                  className="user-chip"
-                  type="button"
-                  aria-label="Open account menu"
-                >
-                  <span
-                    className={`avatar${user?.hasPracticeAccess ? " paid-avatar" : ""}`}
-                  >
-                    {renderAvatar()}
-                  </span>
-                  <span className="user-chip-copy">
-                    <strong>{user?.name || "Guest learner"}</strong>
-                    <span>
-                      {user?.email === "guest@medicomm.local"
-                        ? "Guest session"
-                        : `${userRating} XP`}
-                    </span>
-                  </span>
-                  <ChevronDown size={15} />
-                </button>
-              </DropdownMenu.Trigger>
-              <DropdownMenu.Portal>
-                <DropdownMenu.Content
-                  className="account-menu"
-                  align="end"
-                  sideOffset={8}
-                >
-                  <DropdownMenu.Label>
-                    <strong>{user?.name}</strong>
-                    <span>{user?.medicalCollege}</span>
-                  </DropdownMenu.Label>
-                  <DropdownMenu.Separator />
-                  <DropdownMenu.Item onSelect={() => navigate("Profile")}>
-                    <UserRound size={16} /> Profile
-                  </DropdownMenu.Item>
-                  <DropdownMenu.Item onSelect={() => navigate("Settings")}>
-                    <Settings size={16} /> Settings
-                  </DropdownMenu.Item>
-                  <DropdownMenu.Item onSelect={() => navigate("Pricing")}>
-                    <CreditCard size={16} /> Plans & billing
-                  </DropdownMenu.Item>
-                  <DropdownMenu.Separator />
-                  <DropdownMenu.Item onSelect={() => navigate("Home")}>
-                    <CircleHelp size={16} /> Help center
-                  </DropdownMenu.Item>
-                </DropdownMenu.Content>
-              </DropdownMenu.Portal>
-            </DropdownMenu.Root>
+            {onSignIn ? (
+              <button className="button button-primary min-h-11 shrink-0 whitespace-nowrap !px-3 !text-sm" type="button" onClick={onSignIn}>
+                Login / Sign up
+              </button>
+            ) : (
+              <>
+                <TokenBalance user={user} />
+                <DropdownMenu.Root modal={false}>
+                  <DropdownMenu.Trigger asChild>
+                    <button
+                      className="user-chip"
+                      type="button"
+                      aria-label="Open account menu"
+                    >
+                      <span
+                        className={`avatar${user?.hasPracticeAccess ? " paid-avatar" : ""}`}
+                      >
+                        {renderAvatar()}
+                      </span>
+                      <span className="user-chip-copy">
+                        <strong>{user?.name}</strong>
+                        <span>{userRating} XP</span>
+                      </span>
+                      <ChevronDown size={15} />
+                    </button>
+                  </DropdownMenu.Trigger>
+                  <DropdownMenu.Portal>
+                    <DropdownMenu.Content
+                      className="account-menu"
+                      align="end"
+                      sideOffset={8}
+                    >
+                      <DropdownMenu.Label>
+                        <strong>{user?.name}</strong>
+                        <span>{user?.medicalCollege}</span>
+                      </DropdownMenu.Label>
+                      <DropdownMenu.Separator />
+                      <DropdownMenu.Item onSelect={() => navigate("Profile")}>
+                        <UserRound size={16} /> Profile
+                      </DropdownMenu.Item>
+                      <DropdownMenu.Item onSelect={() => navigate("Settings")}>
+                        <Settings size={16} /> Settings
+                      </DropdownMenu.Item>
+                      <DropdownMenu.Item onSelect={() => navigate("Pricing")}>
+                        <CreditCard size={16} /> Plans & billing
+                      </DropdownMenu.Item>
+                      <DropdownMenu.Separator />
+                      <DropdownMenu.Item onSelect={() => navigate("Home")}>
+                        <CircleHelp size={16} /> Help center
+                      </DropdownMenu.Item>
+                    </DropdownMenu.Content>
+                  </DropdownMenu.Portal>
+                </DropdownMenu.Root>
+              </>
+            )}
           </div>
         </header>
         <main id="main-content" tabIndex="-1">

@@ -739,6 +739,7 @@ function App() {
   const [selectedLeaderboardState, setSelectedLeaderboardState] = useState("");
   const [selectedLeaderboardCollege, setSelectedLeaderboardCollege] = useState("");
   const [authStatus, setAuthStatus] = useState("loading");
+  const [authPageOpen, setAuthPageOpen] = useState(false);
   const [authMode, setAuthMode] = useState("login");
   const [authBusy, setAuthBusy] = useState(false);
   const [emailChallenge, setEmailChallenge] = useState(null);
@@ -1228,7 +1229,7 @@ async function fetchPracticeLibrary() {
       .catch(() => {
         if (!isActive) return;
         localStorage.removeItem(SESSION_TOKEN_KEY);
-        setAuthStatus("unauthenticated");
+        startGuestSession();
       });
 
     return () => {
@@ -2645,9 +2646,8 @@ async function fetchPracticeLibrary() {
 
   function openLinkDuelSetup() {
     if (authStatus !== "authenticated") {
+      openAuthPage();
       setAuthMessage("Sign in to create a challenge room. Your friend can join as a guest.");
-      setAuthMode("login");
-      setAuthStatus("unauthenticated");
       return;
     }
     setDuelMessage("");
@@ -3148,6 +3148,7 @@ async function fetchPracticeLibrary() {
     setUserRating(mergedUser.rating ?? 1480);
     setProfileState(createProfileState(mergedUser));
     setAuthStatus("authenticated");
+    setAuthPageOpen(false);
     setActiveView("Home");
     await fetchLeaderboard();
     setAuthForm({
@@ -3215,7 +3216,7 @@ async function fetchPracticeLibrary() {
     }
   }
 
-  function handleGuestLogin() {
+  function startGuestSession() {
     const guestUser = {
       id: "guest",
       name: "Guest learner",
@@ -3230,11 +3231,25 @@ async function fetchPracticeLibrary() {
     };
     guestUser.questionBookmarks = readQuestionBookmarks(guestUser);
     setUser(guestUser);
-    setUserRating(1200);
+    setUserRating(guestUser.rating);
     setProfileState(createProfileState(guestUser));
     setAuthStatus("guest");
-    setActiveView("Home");
+  }
+
+  function openAuthPage() {
+    setAuthMode("login");
+    setEmailChallenge(null);
+    setGoogleSignup(null);
     setAuthMessage("");
+    setPasswordVisible(false);
+    setAuthForm(current => ({ ...current, password: "" }));
+    setAuthPageOpen(true);
+    scrollPageToTop();
+  }
+
+  function returnToGuestHome() {
+    setAuthPageOpen(false);
+    setActiveView("Home");
   }
 
   async function handleLogout() {
@@ -3245,12 +3260,8 @@ async function fetchPracticeLibrary() {
       // Best-effort logout.
     } finally {
       localStorage.removeItem(SESSION_TOKEN_KEY);
-      setAuthStatus("unauthenticated");
-      setUser(null);
-      setUserRating(1480);
-      setProfileState(createProfileState(null));
-      setAuthMode("login");
-      setAuthMessage("");
+      startGuestSession();
+      returnToGuestHome();
     }
   }
 
@@ -3305,7 +3316,7 @@ async function fetchPracticeLibrary() {
           <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Your next chapter<br />starts here.</h1>
           <p className="mt-5 max-w-sm text-sm leading-7 text-slate-600 dark:text-slate-400">One place to practise questions, revisit the essentials, and build a study routine that lasts.</p>
           <div className="mt-6 flex gap-6 border-y border-slate-200 py-5 text-sm dark:border-slate-800"><div><strong className="block text-lg font-semibold">19</strong><span className="text-slate-500">medical subjects</span></div><div><strong className="block text-lg font-semibold">At your pace</strong><span className="text-slate-500">practice & revision</span></div></div>
-          <AuthPracticePreview onExplore={handleGuestLogin} />
+          <AuthPracticePreview onExplore={returnToGuestHome} />
         </section>
 
         <section className="order-1 min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 lg:order-2 dark:border-slate-800 dark:bg-slate-900">
@@ -3491,7 +3502,7 @@ async function fetchPracticeLibrary() {
             </button>
           </form>}
           {!emailChallenge && <><div className="my-5 flex items-center justify-center text-xs text-slate-400"><span>or</span></div>
-          <button className="w-full min-h-12 rounded-lg border border-slate-200 px-4 py-3 text-sm font-medium text-slate-600 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800" type="button" disabled={authBusy} onClick={handleGuestLogin}>
+          <button className="w-full min-h-12 rounded-lg border border-slate-200 px-4 py-3 text-sm font-medium text-slate-600 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800" type="button" disabled={authBusy} onClick={returnToGuestHome}>
             Explore as guest
           </button>
           <p className="mt-4 text-center text-xs leading-5 text-slate-500">Guest progress stays on this device. Create an account anytime to sync it.</p></>}
@@ -3503,7 +3514,7 @@ async function fetchPracticeLibrary() {
   function renderHome() {
     return (
       <>
-        <PromotionBanner key={user?.id || 'visitor'} userId={authStatus === 'authenticated' ? user?.id : null} onSignIn={handleLogout} />
+        <PromotionBanner key={user?.id || 'visitor'} userId={authStatus === 'authenticated' ? user?.id : null} onSignIn={openAuthPage} />
         <UniversityPrep subscribed={canAccessFeature(user, "practice")} onSelectSubject={subject => {
           setUniversitySubject(subject);
           setActiveView("University Prep");
@@ -3589,7 +3600,7 @@ async function fetchPracticeLibrary() {
           </div>
         </section>
 
-        <WebsiteReviews key={user?.id || "guest"} compact canReview={authStatus === "authenticated"} onSignIn={handleLogout} onViewAll={() => setActiveView("Reviews")} />
+        <WebsiteReviews key={user?.id || "guest"} compact canReview={authStatus === "authenticated"} onSignIn={openAuthPage} onViewAll={() => setActiveView("Reviews")} />
 
         <section className="cta-banner">
           <h2>Ready to Level Up Your Medical Knowledge?</h2>
@@ -5382,7 +5393,7 @@ async function fetchPracticeLibrary() {
           previewImage={previewImage} photoBusy={profileBusy || profilePhotoPreparing} pendingPhoto={Boolean(profileState.profileImageDataUrl)}
           onPhoto={handleProfilePhotoChange} onSavePhoto={() => handleProfileSave(null, true)}
           onCancelPhoto={() => { updateProfileField("profileImageDataUrl", ""); setProfileMessage(""); }}
-          onLogout={handleLogout} message={profileMessage} />
+          onLogout={authStatus === "guest" ? openAuthPage : handleLogout} message={profileMessage} />
         {authStatus !== "guest" && (user?.hasPracticeAccess || user?.subscriptionExpiresAt) && <article className="card panel">
           <h3>Your subscription</h3>
           <div className="stack-list">
@@ -5492,7 +5503,7 @@ async function fetchPracticeLibrary() {
           <article className="card panel"><div className="settings-heading"><h3>Study preferences</h3><p>Personalize recommendations and exam planning.</p></div><label className="setting-field"><span>Target exam<small>Used for relevant PYQs and countdowns.</small></span><select defaultValue="neet"><option value="neet">NEET PG</option><option value="ini">INI-CET</option><option value="fmge">FMGE</option></select></label><DailyQuestionGoal notifications={notifications} /></article>
           <NotificationSettings notifications={notifications} />
           <article className="card panel"><div className="settings-heading"><h3>Appearance & accessibility</h3><p>Comfortable in every study environment.</p></div><div className="theme-choice"><button className={!isDarkMode ? "active" : ""} onClick={() => isDarkMode && setTheme("light")}>Light</button><button className={isDarkMode ? "active" : ""} onClick={() => !isDarkMode && setTheme("dark")}>Dark</button><button onClick={() => setTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")}>System</button></div><label className="setting-toggle"><span>Reduce motion<small>Minimize nonessential interface animation.</small></span><input type="checkbox" /></label></article>
-          <article className="card panel danger-zone"><div><h3>Sign out of this device</h3><p className="panel-copy">Your synced progress remains safe in your account.</p></div><button className="button button-secondary" onClick={handleLogout}>Sign out</button></article>
+          {authStatus === "authenticated" && <article className="card panel danger-zone"><div><h3>Sign out of this device</h3><p className="panel-copy">Your synced progress remains safe in your account.</p></div><button className="button button-secondary" onClick={handleLogout}>Sign out</button></article>}
         </div></div>
       </section>
     );
@@ -5514,7 +5525,7 @@ async function fetchPracticeLibrary() {
       case "Dashboard":
         return renderDashboard();
       case "Reviews":
-        return <div className="app-view"><WebsiteReviews key={user?.id || "guest"} canReview={authStatus === "authenticated"} onSignIn={handleLogout} /></div>;
+        return <div className="app-view"><WebsiteReviews key={user?.id || "guest"} canReview={authStatus === "authenticated"} onSignIn={openAuthPage} /></div>;
       case "Practice":
         return <>
           {!["selection", "usmle-modules", "fmge-years", "custom-modules", "neetpg-tests", "fmge-tests"].includes(practiceStage) && !(practiceStage === "catalog" && practicePathTitle === "NEET PG / INICET") && <div className="practice-path-breadcrumb">
@@ -5564,7 +5575,7 @@ async function fetchPracticeLibrary() {
       <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">Medulla / Account recovery</p>
       <h1 className="mb-5 text-2xl font-semibold">Forgot your password?</h1>
       <PasswordRecovery initialEmail={authForm.email}
-        onBack={() => { setRecovery(null); setAuthMode('login'); setEmailChallenge(null); setGoogleSignup(null); setAuthMessage(''); setAuthForm(current => ({ ...current, password: '' })); }} />
+        onBack={() => { setRecovery(null); openAuthPage(); }} />
     </section>
   </div>;
 
@@ -5580,23 +5591,25 @@ async function fetchPracticeLibrary() {
     );
   }
 
-  if (authStatus !== "authenticated" && authStatus !== "guest") {
+  if (authStatus === "guest" && authPageOpen) {
     return renderAuthPage();
   }
 
   return (
     <AppShell
+      key={user?.id}
       testMode={testMode}
       activeView={activeView}
       isDarkMode={isDarkMode}
       navItems={navItems}
       onNavigate={setActiveView}
       onToggleTheme={() => setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"))}
+      onSignIn={authStatus === "guest" ? openAuthPage : undefined}
       renderAvatar={renderAvatar}
       user={user}
       userRating={userRating}
-      directConversations={directConversations}
-      incomingFriendRequests={incomingFriendRequests}
+      directConversations={authStatus === "authenticated" ? directConversations : undefined}
+      incomingFriendRequests={authStatus === "authenticated" ? incomingFriendRequests : undefined}
       onAcceptNotification={handleAcceptNotification}
       onDeclineNotification={handleDeclineNotification}
     >
