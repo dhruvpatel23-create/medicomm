@@ -18,7 +18,7 @@ export function createShortNoteAccess(bank) {
     for (const question of questions) {
       const document = question.answerDocument;
       if (!document) continue;
-      for (const url of [document.pdf, document.managementPdf, ...(document.pages ?? [])].filter(Boolean)) {
+      for (const url of [document.pdf, document.managementPdf, document.onepageNote, ...(document.pages ?? [])].filter(Boolean)) {
         const asset = posix.normalize(decodeURIComponent(url)).toLowerCase();
         listedAssets.add(asset);
         if (!limited || sampleIds.has(question.id)) freeAssets.add(asset);

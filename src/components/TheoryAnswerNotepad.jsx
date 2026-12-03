@@ -3,6 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, BookOpen, Check, Columns3, Eraser, Hand, Highlighter, Minus, PenLine, Plus, Redo2, RotateCcw, Rows3, Undo2, X } from "lucide-react";
 import "./AnswerNotepad.css";
 import { drawSmoothStroke } from "./notepadInk.js";
+import OnepageNote from "./OnepageNote";
 
 const WIDTH = 1200;
 const HEIGHT = 1700;
@@ -558,6 +559,7 @@ export default function TheoryAnswerNotepad({
             </div>
 
             <div className="flex items-center gap-2">
+              <OnepageNote src={doc?.onepageNote} title={question?.prompt || doc?.title} />
               {onPractice && (
                 <button
                   type="button"

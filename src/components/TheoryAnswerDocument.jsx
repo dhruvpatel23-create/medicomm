@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Rows3, Columns3 } from 'lucide-react';
+import OnepageNote from './OnepageNote';
 
 export default function TheoryAnswerDocument({ document }) {
   if (!document?.pages?.length) return null;
@@ -53,6 +54,7 @@ export default function TheoryAnswerDocument({ document }) {
           <p>{document.description || "Methods of gene transfer & conjugation in detail"} · {document.pages.length} pages</p>
         </div>
         <div className="sn-doc-header-actions">
+          <OnepageNote src={document.onepageNote} title={document.title} />
           {/* View mode toggle */}
           <div className="sn-view-toggle" role="radiogroup" aria-label="Page view mode">
             <button
