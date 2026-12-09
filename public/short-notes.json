@@ -13374,7 +13374,18 @@
               "prompt": "Telepathology",
               "sourceText": "Telepathology (Pg. 7)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-introduction-to-pathology-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-introduction-to-pathology-001",
+              "answerDocument": {
+                "title": "Telepathology",
+                "description": "Remote slide interpretation, imaging methods, workflow and quality control",
+                "pdf": "/theory-answers/pathology-telepathology/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-telepathology/page-1.webp",
+                  "/theory-answers/pathology-telepathology/page-2.webp",
+                  "/theory-answers/pathology-telepathology/page-3.webp",
+                  "/theory-answers/pathology-telepathology/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -13392,7 +13403,18 @@
               "prompt": "Calcification - types; Dystrophic Calcification; Dystrophic and Metastatic Calcification - differences",
               "sourceText": "Calcification*** - types*; Dystrophic Calcification; Dystrophic and Metastatic Calcification - differences*",
               "emphasis": 3,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-001",
+              "answerDocument": {
+                "title": "Pathologic Calcification",
+                "description": "Dystrophic deposits, metastatic deposits and their distinguishing features",
+                "pdf": "/theory-answers/pathology-pathologic-calcification/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-pathologic-calcification/page-1.webp",
+                  "/theory-answers/pathology-pathologic-calcification/page-2.webp",
+                  "/theory-answers/pathology-pathologic-calcification/page-3.webp",
+                  "/theory-answers/pathology-pathologic-calcification/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -13402,7 +13424,18 @@
               "prompt": "Apoptosis - define, examples, enumerate morphological changes; mechanisms; physiological and pathological causes",
               "sourceText": "Apoptosis*** - define**, examples, enumerate morphological changes; mechanisms; physiological and pathological causes",
               "emphasis": 3,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-002",
+              "answerDocument": {
+                "title": "Apoptosis",
+                "description": "Definition, morphology, causes and both caspase pathways",
+                "pdf": "/theory-answers/pathology-apoptosis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-apoptosis/page-1.webp",
+                  "/theory-answers/pathology-apoptosis/page-2.webp",
+                  "/theory-answers/pathology-apoptosis/page-3.webp",
+                  "/theory-answers/pathology-apoptosis/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -13412,7 +13445,18 @@
               "prompt": "Endogenous Pigments",
               "sourceText": "Endogenous Pigments*",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-003",
+              "answerDocument": {
+                "title": "Endogenous Pigments",
+                "description": "Major endogenous pigments, distribution, stains and clinical significance",
+                "pdf": "/theory-answers/pathology-endogenous-pigments/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-endogenous-pigments/page-1.webp",
+                  "/theory-answers/pathology-endogenous-pigments/page-2.webp",
+                  "/theory-answers/pathology-endogenous-pigments/page-3.webp",
+                  "/theory-answers/pathology-endogenous-pigments/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -13422,7 +13466,18 @@
               "prompt": "Necrosis - types; examples, mechanisms; Caseous Necrosis - morphology; Coagulation and Liquefactive - write in detail with examples",
               "sourceText": "Necrosis*** - types***; examples, mechanisms; Caseous Necrosis - morphology; Coagulation and Liquefactive - write in detail with examples",
               "emphasis": 3,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-004"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-004",
+              "answerDocument": {
+                "title": "Necrosis: Types, Mechanisms and Morphology",
+                "description": "Caseous, coagulative and liquefactive necrosis with a complete pattern comparison",
+                "pdf": "/theory-answers/pathology-necrosis-patterns-and-mechanisms/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-necrosis-patterns-and-mechanisms/page-1.webp",
+                  "/theory-answers/pathology-necrosis-patterns-and-mechanisms/page-2.webp",
+                  "/theory-answers/pathology-necrosis-patterns-and-mechanisms/page-3.webp",
+                  "/theory-answers/pathology-necrosis-patterns-and-mechanisms/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "5",
@@ -13432,7 +13487,18 @@
               "prompt": "Reperfusion Injury - define, mechanism",
               "sourceText": "Reperfusion Injury - define, mechanism",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-005"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-005",
+              "answerDocument": {
+                "title": "Ischemia-Reperfusion Injury",
+                "description": "Oxidants, calcium, inflammation and the injury that follows restored flow",
+                "pdf": "/theory-answers/pathology-reperfusion-injury/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-reperfusion-injury/page-1.webp",
+                  "/theory-answers/pathology-reperfusion-injury/page-2.webp",
+                  "/theory-answers/pathology-reperfusion-injury/page-3.webp",
+                  "/theory-answers/pathology-reperfusion-injury/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "6",
@@ -13442,7 +13508,18 @@
               "prompt": "Define and give examples - a) Metaplasia b) Hypertrophy and Hyperplasia c) Atrophy",
               "sourceText": "Define and give examples - a) Metaplasia b) Hypertrophy and Hyperplasia c) Atrophy",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-006"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-006",
+              "answerDocument": {
+                "title": "Cellular Adaptations",
+                "description": "Definitions and examples of metaplasia, hypertrophy, hyperplasia and atrophy",
+                "pdf": "/theory-answers/pathology-cellular-adaptations/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-cellular-adaptations/page-1.webp",
+                  "/theory-answers/pathology-cellular-adaptations/page-2.webp",
+                  "/theory-answers/pathology-cellular-adaptations/page-3.webp",
+                  "/theory-answers/pathology-cellular-adaptations/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "7",
@@ -13452,7 +13529,18 @@
               "prompt": "Atrophy - define, Brown Atrophy of Heart - morphology, causes",
               "sourceText": "Atrophy - define, Brown Atrophy of Heart - morphology, causes",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-007"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-007",
+              "answerDocument": {
+                "title": "Atrophy and Brown Atrophy of the Heart",
+                "description": "Causes, cellular aging and the gross and microscopic features of brown atrophy",
+                "pdf": "/theory-answers/pathology-brown-atrophy-heart/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-brown-atrophy-heart/page-1.webp",
+                  "/theory-answers/pathology-brown-atrophy-heart/page-2.webp",
+                  "/theory-answers/pathology-brown-atrophy-heart/page-3.webp",
+                  "/theory-answers/pathology-brown-atrophy-heart/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -13462,7 +13550,19 @@
               "prompt": "Necrosis - define, types with examples",
               "sourceText": "Necrosis* - define*, types* with examples*",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-008"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-008",
+              "answerDocument": {
+                "title": "Necrosis: Types and Examples",
+                "description": "Definition, tissue patterns and classic exam examples",
+                "pdf": "/theory-answers/pathology-necrosis-types-examples/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-necrosis-types-examples/page-1.webp",
+                  "/theory-answers/pathology-necrosis-types-examples/page-2.webp",
+                  "/theory-answers/pathology-necrosis-types-examples/page-3.webp",
+                  "/theory-answers/pathology-necrosis-types-examples/page-4.webp",
+                  "/theory-answers/pathology-necrosis-types-examples/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -13472,7 +13572,19 @@
               "prompt": "Fatty Change - etiopathogenesis, Fatty Liver - morphology",
               "sourceText": "Fatty Change - etiopathogenesis, Fatty Liver - morphology",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-009"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-009",
+              "answerDocument": {
+                "title": "Fatty Change and Fatty Liver – Morphology",
+                "description": "Etiopathogenesis, gross and microscopic appearance of hepatic steatosis",
+                "pdf": "/theory-answers/pathology-fatty-change-and-liver-morphology/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-fatty-change-and-liver-morphology/page-1.webp",
+                  "/theory-answers/pathology-fatty-change-and-liver-morphology/page-2.webp",
+                  "/theory-answers/pathology-fatty-change-and-liver-morphology/page-3.webp",
+                  "/theory-answers/pathology-fatty-change-and-liver-morphology/page-4.webp",
+                  "/theory-answers/pathology-fatty-change-and-liver-morphology/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -13482,7 +13594,19 @@
               "prompt": "What are Free Radicals, Free Radical-Induced Cell Injury - describe",
               "sourceText": "What are Free Radicals, Free Radical-Induced Cell Injury - describe",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-010"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-010",
+              "answerDocument": {
+                "title": "Free Radical-Induced Cell Injury",
+                "description": "Sources, defenses and the three major cellular targets of oxidants",
+                "pdf": "/theory-answers/pathology-free-radical-injury/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-free-radical-injury/page-1.webp",
+                  "/theory-answers/pathology-free-radical-injury/page-2.webp",
+                  "/theory-answers/pathology-free-radical-injury/page-3.webp",
+                  "/theory-answers/pathology-free-radical-injury/page-4.webp",
+                  "/theory-answers/pathology-free-radical-injury/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -13492,7 +13616,19 @@
               "prompt": "Pigments - classify, Disorders associated with Hemoprotein-dervied Pigments - describe",
               "sourceText": "Pigments - classify, Disorders associated with Hemoprotein-dervied Pigments - describe",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-011"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-injury-cellular-adaptations-and-cellular-aging-011",
+              "answerDocument": {
+                "title": "Pigments and Hemoprotein-Derived Disorders",
+                "description": "Pigment classification and disorders of iron and heme breakdown",
+                "pdf": "/theory-answers/pathology-hemoprotein-derived-pigments/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-hemoprotein-derived-pigments/page-1.webp",
+                  "/theory-answers/pathology-hemoprotein-derived-pigments/page-2.webp",
+                  "/theory-answers/pathology-hemoprotein-derived-pigments/page-3.webp",
+                  "/theory-answers/pathology-hemoprotein-derived-pigments/page-4.webp",
+                  "/theory-answers/pathology-hemoprotein-derived-pigments/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -13510,7 +13646,20 @@
               "prompt": "Hypersensitivity Reactions - define; classify, discuss; Type I Hypersensitivity Reactions - discuss",
               "sourceText": "Hypersensitivity* Reactions - define*; classify, discuss; Type I Hypersensitivity Reactions - discuss",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-immunopathology-including-amyloidosis-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-immunopathology-including-amyloidosis-001",
+              "answerDocument": {
+                "title": "Hypersensitivity Reactions: Types I–IV",
+                "description": "Classification and detailed immediate IgE-mediated hypersensitivity",
+                "pdf": "/theory-answers/pathology-hypersensitivity-reactions/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-hypersensitivity-reactions/page-1.webp",
+                  "/theory-answers/pathology-hypersensitivity-reactions/page-2.webp",
+                  "/theory-answers/pathology-hypersensitivity-reactions/page-3.webp",
+                  "/theory-answers/pathology-hypersensitivity-reactions/page-4.webp",
+                  "/theory-answers/pathology-hypersensitivity-reactions/page-5.webp",
+                  "/theory-answers/pathology-hypersensitivity-reactions/page-6.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -13520,7 +13669,18 @@
               "prompt": "Amyloid - define, classify, molecular structure, special stains; physiochemical properties",
               "sourceText": "Amyloid***** - define, classify*, molecular structure, special stains***; physiochemical properties",
               "emphasis": 5,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-immunopathology-including-amyloidosis-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-immunopathology-including-amyloidosis-002",
+              "answerDocument": {
+                "title": "Amyloid: Structure, Classification and Stains",
+                "description": "Fibril structure, physicochemical properties and diagnostic staining",
+                "pdf": "/theory-answers/pathology-amyloid-properties-and-stains/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-amyloid-properties-and-stains/page-1.webp",
+                  "/theory-answers/pathology-amyloid-properties-and-stains/page-2.webp",
+                  "/theory-answers/pathology-amyloid-properties-and-stains/page-3.webp",
+                  "/theory-answers/pathology-amyloid-properties-and-stains/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -13530,7 +13690,18 @@
               "prompt": "Sago Spleen; Amyloidosis of Spleen - gross, microscopic features",
               "sourceText": "Sago Spleen; Amyloidosis of Spleen - gross, microscopic features",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-immunopathology-including-amyloidosis-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-immunopathology-including-amyloidosis-003",
+              "answerDocument": {
+                "title": "Splenic Amyloidosis: Sago and Lardaceous Patterns",
+                "description": "Gross appearance and histology of white-pulp and red-pulp amyloid",
+                "pdf": "/theory-answers/pathology-splenic-amyloidosis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-splenic-amyloidosis/page-1.webp",
+                  "/theory-answers/pathology-splenic-amyloidosis/page-2.webp",
+                  "/theory-answers/pathology-splenic-amyloidosis/page-3.webp",
+                  "/theory-answers/pathology-splenic-amyloidosis/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -13540,7 +13711,18 @@
               "prompt": "Autoimmune Disorders - mechanisms",
               "sourceText": "Autoimmune Disorders - mechanisms",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-immunopathology-including-amyloidosis-004"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-immunopathology-including-amyloidosis-004",
+              "answerDocument": {
+                "title": "Mechanisms of Autoimmune Disorders",
+                "description": "Central and peripheral tolerance, triggers and immune effector injury",
+                "pdf": "/theory-answers/pathology-autoimmune-disorder-mechanisms/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-autoimmune-disorder-mechanisms/page-1.webp",
+                  "/theory-answers/pathology-autoimmune-disorder-mechanisms/page-2.webp",
+                  "/theory-answers/pathology-autoimmune-disorder-mechanisms/page-3.webp",
+                  "/theory-answers/pathology-autoimmune-disorder-mechanisms/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "5",
@@ -13550,7 +13732,18 @@
               "prompt": "Neoplasms found in patients with HIV infection",
               "sourceText": "Neoplasms found in patients with HIV infection",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-immunopathology-including-amyloidosis-005"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-immunopathology-including-amyloidosis-005",
+              "answerDocument": {
+                "title": "Neoplasms in HIV Infection",
+                "description": "AIDS-defining tumors, other associations and characteristic pathology",
+                "pdf": "/theory-answers/pathology-hiv-associated-neoplasms/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-hiv-associated-neoplasms/page-1.webp",
+                  "/theory-answers/pathology-hiv-associated-neoplasms/page-2.webp",
+                  "/theory-answers/pathology-hiv-associated-neoplasms/page-3.webp",
+                  "/theory-answers/pathology-hiv-associated-neoplasms/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -13560,7 +13753,19 @@
               "prompt": "Autoimmunity - define, pathogenesis",
               "sourceText": "Autoimmunity - define, pathogenesis",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-immunopathology-including-amyloidosis-006"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-immunopathology-including-amyloidosis-006",
+              "answerDocument": {
+                "title": "Autoimmunity: Definition and Pathogenesis",
+                "description": "Tolerance failure, genetic susceptibility, triggers and tissue injury",
+                "pdf": "/theory-answers/pathology-autoimmunity-pathogenesis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-autoimmunity-pathogenesis/page-1.webp",
+                  "/theory-answers/pathology-autoimmunity-pathogenesis/page-2.webp",
+                  "/theory-answers/pathology-autoimmunity-pathogenesis/page-3.webp",
+                  "/theory-answers/pathology-autoimmunity-pathogenesis/page-4.webp",
+                  "/theory-answers/pathology-autoimmunity-pathogenesis/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -13570,7 +13775,19 @@
               "prompt": "AIDS - etiology, routes of transmission, natural history (phases), diagnosis",
               "sourceText": "AIDS - etiology, routes of transmission, natural history (phases), diagnosis",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-immunopathology-including-amyloidosis-007"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-immunopathology-including-amyloidosis-007",
+              "answerDocument": {
+                "title": "AIDS: Etiology, Transmission, Course and Diagnosis",
+                "description": "HIV biology, untreated disease phases and diagnostic principles",
+                "pdf": "/theory-answers/pathology-aids-etiology-natural-history-diagnosis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-aids-etiology-natural-history-diagnosis/page-1.webp",
+                  "/theory-answers/pathology-aids-etiology-natural-history-diagnosis/page-2.webp",
+                  "/theory-answers/pathology-aids-etiology-natural-history-diagnosis/page-3.webp",
+                  "/theory-answers/pathology-aids-etiology-natural-history-diagnosis/page-4.webp",
+                  "/theory-answers/pathology-aids-etiology-natural-history-diagnosis/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -13588,7 +13805,18 @@
               "prompt": "Infarct - define, types",
               "sourceText": "Infarct - define, types",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-001",
+              "answerDocument": {
+                "title": "Infarction and its types",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-infarction-and-its-types/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-infarction-and-its-types/page-1.webp",
+                  "/theory-answers/pathology-infarction-and-its-types/page-2.webp",
+                  "/theory-answers/pathology-infarction-and-its-types/page-3.webp",
+                  "/theory-answers/pathology-infarction-and-its-types/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -13598,7 +13826,19 @@
               "prompt": "Oedema - define, classify, Transudate and Exudate - differences",
               "sourceText": "Oedema* - define*, classify, Transudate and Exudate - differences*",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-002",
+              "answerDocument": {
+                "title": "Oedema, transudate and exudate",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-oedema-transudate-and-exudate/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-oedema-transudate-and-exudate/page-1.webp",
+                  "/theory-answers/pathology-oedema-transudate-and-exudate/page-2.webp",
+                  "/theory-answers/pathology-oedema-transudate-and-exudate/page-3.webp",
+                  "/theory-answers/pathology-oedema-transudate-and-exudate/page-4.webp",
+                  "/theory-answers/pathology-oedema-transudate-and-exudate/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -13608,7 +13848,19 @@
               "prompt": "Virchow's triad - role in thrombus formation; Thrombus - gross, microscopic features",
               "sourceText": "Virchow's triad* - role in thrombus formation; Thrombus - gross, microscopic features",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-003",
+              "answerDocument": {
+                "title": "Virchow’s triad and thrombus morphology",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-virchows-triad-and-thrombus-morphology/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-virchows-triad-and-thrombus-morphology/page-1.webp",
+                  "/theory-answers/pathology-virchows-triad-and-thrombus-morphology/page-2.webp",
+                  "/theory-answers/pathology-virchows-triad-and-thrombus-morphology/page-3.webp",
+                  "/theory-answers/pathology-virchows-triad-and-thrombus-morphology/page-4.webp",
+                  "/theory-answers/pathology-virchows-triad-and-thrombus-morphology/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -13618,7 +13870,18 @@
               "prompt": "Pathways leading to Systemic Oedema from Primary Heart Failure - draw figure",
               "sourceText": "Pathways leading to Systemic Oedema from Primary Heart Failure - draw figure",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-004"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-004",
+              "answerDocument": {
+                "title": "Systemic oedema in primary heart failure",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-systemic-oedema-in-primary-heart-failure/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-systemic-oedema-in-primary-heart-failure/page-1.webp",
+                  "/theory-answers/pathology-systemic-oedema-in-primary-heart-failure/page-2.webp",
+                  "/theory-answers/pathology-systemic-oedema-in-primary-heart-failure/page-3.webp",
+                  "/theory-answers/pathology-systemic-oedema-in-primary-heart-failure/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "5",
@@ -13628,7 +13891,19 @@
               "prompt": "Embolism - define, Pulmonary Thromboembolism",
               "sourceText": "Embolism - define, Pulmonary Thromboembolism",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-005"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-005",
+              "answerDocument": {
+                "title": "Pulmonary thromboembolism",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-pulmonary-thromboembolism/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-pulmonary-thromboembolism/page-1.webp",
+                  "/theory-answers/pathology-pulmonary-thromboembolism/page-2.webp",
+                  "/theory-answers/pathology-pulmonary-thromboembolism/page-3.webp",
+                  "/theory-answers/pathology-pulmonary-thromboembolism/page-4.webp",
+                  "/theory-answers/pathology-pulmonary-thromboembolism/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "6",
@@ -13638,7 +13913,18 @@
               "prompt": "Liver and Spleen in Right Sided Heart Failure - gross, microscopic features",
               "sourceText": "Liver and Spleen in Right Sided Heart Failure - gross, microscopic features",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-006"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-006",
+              "answerDocument": {
+                "title": "Liver and spleen in right-sided heart failure",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-liver-and-spleen-in-right-sided-heart-failure/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-liver-and-spleen-in-right-sided-heart-failure/page-1.webp",
+                  "/theory-answers/pathology-liver-and-spleen-in-right-sided-heart-failure/page-2.webp",
+                  "/theory-answers/pathology-liver-and-spleen-in-right-sided-heart-failure/page-3.webp",
+                  "/theory-answers/pathology-liver-and-spleen-in-right-sided-heart-failure/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -13648,7 +13934,19 @@
               "prompt": "Oedema - define, types, pathogenesis, Pulmonary Oedema - pathophysiologic mechanism, gross, microscopic changes",
               "sourceText": "Oedema* - define*, types, pathogenesis, Pulmonary Oedema - pathophysiologic mechanism, gross, microscopic changes",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-007"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-007",
+              "answerDocument": {
+                "title": "Oedema and pulmonary oedema",
+                "description": "Illustrated long answer",
+                "pdf": "/theory-answers/pathology-oedema-and-pulmonary-oedema/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-oedema-and-pulmonary-oedema/page-1.webp",
+                  "/theory-answers/pathology-oedema-and-pulmonary-oedema/page-2.webp",
+                  "/theory-answers/pathology-oedema-and-pulmonary-oedema/page-3.webp",
+                  "/theory-answers/pathology-oedema-and-pulmonary-oedema/page-4.webp",
+                  "/theory-answers/pathology-oedema-and-pulmonary-oedema/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -13658,7 +13956,20 @@
               "prompt": "Embolism - define, types with examples; pathogenesis, morphological appearance, fate; Embolus - define, types, Air Embolism",
               "sourceText": "Embolism** - define, types* with examples; pathogenesis, morphological appearance, fate; Embolus - define, types, Air Embolism",
               "emphasis": 2,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-008"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-008",
+              "answerDocument": {
+                "title": "Embolism, including air embolism",
+                "description": "Illustrated long answer",
+                "pdf": "/theory-answers/pathology-embolism-including-air-embolism/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-embolism-including-air-embolism/page-1.webp",
+                  "/theory-answers/pathology-embolism-including-air-embolism/page-2.webp",
+                  "/theory-answers/pathology-embolism-including-air-embolism/page-3.webp",
+                  "/theory-answers/pathology-embolism-including-air-embolism/page-4.webp",
+                  "/theory-answers/pathology-embolism-including-air-embolism/page-5.webp",
+                  "/theory-answers/pathology-embolism-including-air-embolism/page-6.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -13668,7 +13979,19 @@
               "prompt": "Thrombus - define, pathogenesis, types, fate, complications; Thrombosis - define",
               "sourceText": "Thrombus - define, pathogenesis*, types, fate*, complications; Thrombosis - define",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-009"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-009",
+              "answerDocument": {
+                "title": "Thrombosis and the fate of thrombi",
+                "description": "Illustrated long answer",
+                "pdf": "/theory-answers/pathology-thrombosis-and-the-fate-of-thrombi/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-thrombosis-and-the-fate-of-thrombi/page-1.webp",
+                  "/theory-answers/pathology-thrombosis-and-the-fate-of-thrombi/page-2.webp",
+                  "/theory-answers/pathology-thrombosis-and-the-fate-of-thrombi/page-3.webp",
+                  "/theory-answers/pathology-thrombosis-and-the-fate-of-thrombi/page-4.webp",
+                  "/theory-answers/pathology-thrombosis-and-the-fate-of-thrombi/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -13678,7 +14001,19 @@
               "prompt": "Normal Hemostasis - discuss, Thrombosis - factors causing",
               "sourceText": "Normal Hemostasis - discuss, Thrombosis - factors causing",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-010"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-derangements-of-homeostasis-and-haemodynamics-010",
+              "answerDocument": {
+                "title": "Normal haemostasis and factors causing thrombosis",
+                "description": "Illustrated long answer",
+                "pdf": "/theory-answers/pathology-normal-haemostasis-and-factors-causing-thrombosis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-normal-haemostasis-and-factors-causing-thrombosis/page-1.webp",
+                  "/theory-answers/pathology-normal-haemostasis-and-factors-causing-thrombosis/page-2.webp",
+                  "/theory-answers/pathology-normal-haemostasis-and-factors-causing-thrombosis/page-3.webp",
+                  "/theory-answers/pathology-normal-haemostasis-and-factors-causing-thrombosis/page-4.webp",
+                  "/theory-answers/pathology-normal-haemostasis-and-factors-causing-thrombosis/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -13696,7 +14031,18 @@
               "prompt": "Factors affecting Wound Healing - enumerate; complications",
               "sourceText": "Factors affecting Wound Healing*** - enumerate*; complications",
               "emphasis": 3,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-001",
+              "answerDocument": {
+                "title": "Factors and complications of wound healing",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-factors-and-complications-of-wound-healing/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-factors-and-complications-of-wound-healing/page-1.webp",
+                  "/theory-answers/pathology-factors-and-complications-of-wound-healing/page-2.webp",
+                  "/theory-answers/pathology-factors-and-complications-of-wound-healing/page-3.webp",
+                  "/theory-answers/pathology-factors-and-complications-of-wound-healing/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -13706,7 +14052,18 @@
               "prompt": "Chemotaxis and Phagocytosis - describe",
               "sourceText": "Chemotaxis and Phagocytosis - describe",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-002",
+              "answerDocument": {
+                "title": "Chemotaxis and phagocytosis",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-chemotaxis-and-phagocytosis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-chemotaxis-and-phagocytosis/page-1.webp",
+                  "/theory-answers/pathology-chemotaxis-and-phagocytosis/page-2.webp",
+                  "/theory-answers/pathology-chemotaxis-and-phagocytosis/page-3.webp",
+                  "/theory-answers/pathology-chemotaxis-and-phagocytosis/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -13716,7 +14073,18 @@
               "prompt": "Lepromatous Leprosy - gross, microscopic findings",
               "sourceText": "Lepromatous Leprosy* - gross, microscopic findings",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-003",
+              "answerDocument": {
+                "title": "Lepromatous leprosy",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-lepromatous-leprosy/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-lepromatous-leprosy/page-1.webp",
+                  "/theory-answers/pathology-lepromatous-leprosy/page-2.webp",
+                  "/theory-answers/pathology-lepromatous-leprosy/page-3.webp",
+                  "/theory-answers/pathology-lepromatous-leprosy/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -13726,7 +14094,18 @@
               "prompt": "Primary Tuberculosis - pathogenesis",
               "sourceText": "Primary Tuberculosis - pathogenesis",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-004"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-004",
+              "answerDocument": {
+                "title": "Pathogenesis of primary tuberculosis",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-pathogenesis-of-primary-tuberculosis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-pathogenesis-of-primary-tuberculosis/page-1.webp",
+                  "/theory-answers/pathology-pathogenesis-of-primary-tuberculosis/page-2.webp",
+                  "/theory-answers/pathology-pathogenesis-of-primary-tuberculosis/page-3.webp",
+                  "/theory-answers/pathology-pathogenesis-of-primary-tuberculosis/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "5",
@@ -13736,7 +14115,19 @@
               "prompt": "Inflammation - chemical mediators",
               "sourceText": "Inflammation* - chemical mediators*",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-005"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-005",
+              "answerDocument": {
+                "title": "Chemical mediators of inflammation",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-chemical-mediators-of-inflammation/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-chemical-mediators-of-inflammation/page-1.webp",
+                  "/theory-answers/pathology-chemical-mediators-of-inflammation/page-2.webp",
+                  "/theory-answers/pathology-chemical-mediators-of-inflammation/page-3.webp",
+                  "/theory-answers/pathology-chemical-mediators-of-inflammation/page-4.webp",
+                  "/theory-answers/pathology-chemical-mediators-of-inflammation/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "6",
@@ -13746,7 +14137,18 @@
               "prompt": "Ridley and Jopling Classification of Leprosy",
               "sourceText": "Ridley and Jopling Classification of Leprosy",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-006"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-006",
+              "answerDocument": {
+                "title": "Ridley–Jopling classification of leprosy",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-ridleyjopling-classification-of-leprosy/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-ridleyjopling-classification-of-leprosy/page-1.webp",
+                  "/theory-answers/pathology-ridleyjopling-classification-of-leprosy/page-2.webp",
+                  "/theory-answers/pathology-ridleyjopling-classification-of-leprosy/page-3.webp",
+                  "/theory-answers/pathology-ridleyjopling-classification-of-leprosy/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "7",
@@ -13756,7 +14158,19 @@
               "prompt": "Acute Inflammation - cellular events; define, vascular events; types",
               "sourceText": "Acute Inflammation*** - cellular events*; define, vascular events; types",
               "emphasis": 3,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-007"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-007",
+              "answerDocument": {
+                "title": "Acute inflammation and its vascular and cellular events",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-acute-inflammation-and-its-vascular-and-cellular-events/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-acute-inflammation-and-its-vascular-and-cellular-events/page-1.webp",
+                  "/theory-answers/pathology-acute-inflammation-and-its-vascular-and-cellular-events/page-2.webp",
+                  "/theory-answers/pathology-acute-inflammation-and-its-vascular-and-cellular-events/page-3.webp",
+                  "/theory-answers/pathology-acute-inflammation-and-its-vascular-and-cellular-events/page-4.webp",
+                  "/theory-answers/pathology-acute-inflammation-and-its-vascular-and-cellular-events/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "8",
@@ -13766,7 +14180,18 @@
               "prompt": "Granulation Tissue - gross, microscopy, Delayed Wound Healing - enumerate causes",
               "sourceText": "Granulation Tissue - gross, microscopy, Delayed Wound Healing - enumerate causes",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-008"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-008",
+              "answerDocument": {
+                "title": "Granulation tissue and delayed wound healing",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-granulation-tissue-and-delayed-wound-healing/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-granulation-tissue-and-delayed-wound-healing/page-1.webp",
+                  "/theory-answers/pathology-granulation-tissue-and-delayed-wound-healing/page-2.webp",
+                  "/theory-answers/pathology-granulation-tissue-and-delayed-wound-healing/page-3.webp",
+                  "/theory-answers/pathology-granulation-tissue-and-delayed-wound-healing/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "9",
@@ -13776,7 +14201,18 @@
               "prompt": "Wound Healing by Primary Intention [sub-question]; Wound Healing by Secondary Intention",
               "sourceText": "Wound Healing by Primary Intention [sub-question]; Wound Healing by Secondary Intention",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-009"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-009",
+              "answerDocument": {
+                "title": "Primary and secondary intention wound healing",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-primary-and-secondary-intention-wound-healing/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-primary-and-secondary-intention-wound-healing/page-1.webp",
+                  "/theory-answers/pathology-primary-and-secondary-intention-wound-healing/page-2.webp",
+                  "/theory-answers/pathology-primary-and-secondary-intention-wound-healing/page-3.webp",
+                  "/theory-answers/pathology-primary-and-secondary-intention-wound-healing/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "10",
@@ -13786,7 +14222,19 @@
               "prompt": "Primary Tuberculosis - common sites, Primary Complex - components, Evolution of Tubercle - draw schematic diagram",
               "sourceText": "Primary Tuberculosis - common sites, Primary Complex - components, Evolution of Tubercle - draw schematic diagram",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-010"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-010",
+              "answerDocument": {
+                "title": "Primary tuberculosis and evolution of the tubercle",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-primary-tuberculosis-and-evolution-of-the-tubercle/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-primary-tuberculosis-and-evolution-of-the-tubercle/page-1.webp",
+                  "/theory-answers/pathology-primary-tuberculosis-and-evolution-of-the-tubercle/page-2.webp",
+                  "/theory-answers/pathology-primary-tuberculosis-and-evolution-of-the-tubercle/page-3.webp",
+                  "/theory-answers/pathology-primary-tuberculosis-and-evolution-of-the-tubercle/page-4.webp",
+                  "/theory-answers/pathology-primary-tuberculosis-and-evolution-of-the-tubercle/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "11",
@@ -13796,7 +14244,18 @@
               "prompt": "Ghon's Complex - gross, microscopic features, fate",
               "sourceText": "Ghon's Complex - gross, microscopic features, fate",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-011"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-011",
+              "answerDocument": {
+                "title": "Ghon complex and its fate",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-ghon-complex-and-its-fate/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-ghon-complex-and-its-fate/page-1.webp",
+                  "/theory-answers/pathology-ghon-complex-and-its-fate/page-2.webp",
+                  "/theory-answers/pathology-ghon-complex-and-its-fate/page-3.webp",
+                  "/theory-answers/pathology-ghon-complex-and-its-fate/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -13806,7 +14265,19 @@
               "prompt": "Inflammation - define, enumerate cardinal signs, Acute Inflammation - describe vascular events; cellular events",
               "sourceText": "Inflammation* - define*, enumerate cardinal signs, Acute Inflammation - describe vascular events; cellular events",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-012"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-012",
+              "answerDocument": {
+                "title": "Cardinal signs and events of acute inflammation",
+                "description": "Illustrated long answer",
+                "pdf": "/theory-answers/pathology-cardinal-signs-and-events-of-acute-inflammation/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-cardinal-signs-and-events-of-acute-inflammation/page-1.webp",
+                  "/theory-answers/pathology-cardinal-signs-and-events-of-acute-inflammation/page-2.webp",
+                  "/theory-answers/pathology-cardinal-signs-and-events-of-acute-inflammation/page-3.webp",
+                  "/theory-answers/pathology-cardinal-signs-and-events-of-acute-inflammation/page-4.webp",
+                  "/theory-answers/pathology-cardinal-signs-and-events-of-acute-inflammation/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -13816,7 +14287,19 @@
               "prompt": "Healing of Simple Fracture of Bone - describe, enumerate complications",
               "sourceText": "Healing of Simple Fracture of Bone - describe, enumerate complications",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-013"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-013",
+              "answerDocument": {
+                "title": "Healing of a simple fracture",
+                "description": "Illustrated long answer",
+                "pdf": "/theory-answers/pathology-healing-of-a-simple-fracture/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-healing-of-a-simple-fracture/page-1.webp",
+                  "/theory-answers/pathology-healing-of-a-simple-fracture/page-2.webp",
+                  "/theory-answers/pathology-healing-of-a-simple-fracture/page-3.webp",
+                  "/theory-answers/pathology-healing-of-a-simple-fracture/page-4.webp",
+                  "/theory-answers/pathology-healing-of-a-simple-fracture/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -13826,7 +14309,21 @@
               "prompt": "Regeneration and Repair - explain, Factors affecting Wound Healing, Healing of Fracture - write in detail",
               "sourceText": "Regeneration and Repair - explain, Factors affecting Wound Healing, Healing of Fracture - write in detail",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-014"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-inflammation-and-healing-014",
+              "answerDocument": {
+                "title": "Regeneration, wound repair and fracture healing",
+                "description": "Illustrated long answer",
+                "pdf": "/theory-answers/pathology-regeneration-wound-repair-and-fracture-healing/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-regeneration-wound-repair-and-fracture-healing/page-1.webp",
+                  "/theory-answers/pathology-regeneration-wound-repair-and-fracture-healing/page-2.webp",
+                  "/theory-answers/pathology-regeneration-wound-repair-and-fracture-healing/page-3.webp",
+                  "/theory-answers/pathology-regeneration-wound-repair-and-fracture-healing/page-4.webp",
+                  "/theory-answers/pathology-regeneration-wound-repair-and-fracture-healing/page-5.webp",
+                  "/theory-answers/pathology-regeneration-wound-repair-and-fracture-healing/page-6.webp",
+                  "/theory-answers/pathology-regeneration-wound-repair-and-fracture-healing/page-7.webp"
+                ]
+              }
             }
           ]
         },
@@ -13844,7 +14341,18 @@
               "prompt": "Precancerous Lesions",
               "sourceText": "Precancerous Lesions",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-001",
+              "answerDocument": {
+                "title": "Precancerous lesions",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-precancerous-lesions/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-precancerous-lesions/page-1.webp",
+                  "/theory-answers/pathology-precancerous-lesions/page-2.webp",
+                  "/theory-answers/pathology-precancerous-lesions/page-3.webp",
+                  "/theory-answers/pathology-precancerous-lesions/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -13854,7 +14362,18 @@
               "prompt": "Tumour Markers - role in diagnosis",
               "sourceText": "Tumour Markers - role in diagnosis",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-002",
+              "answerDocument": {
+                "title": "Tumour markers in diagnosis",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-tumour-markers-in-diagnosis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-tumour-markers-in-diagnosis/page-1.webp",
+                  "/theory-answers/pathology-tumour-markers-in-diagnosis/page-2.webp",
+                  "/theory-answers/pathology-tumour-markers-in-diagnosis/page-3.webp",
+                  "/theory-answers/pathology-tumour-markers-in-diagnosis/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -13864,7 +14383,18 @@
               "prompt": "Anaplastic Tumor Cells - morphology",
               "sourceText": "Anaplastic Tumor Cells - morphology",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-003",
+              "answerDocument": {
+                "title": "Morphology of anaplastic tumour cells",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-morphology-of-anaplastic-tumour-cells/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-morphology-of-anaplastic-tumour-cells/page-1.webp",
+                  "/theory-answers/pathology-morphology-of-anaplastic-tumour-cells/page-2.webp",
+                  "/theory-answers/pathology-morphology-of-anaplastic-tumour-cells/page-3.webp",
+                  "/theory-answers/pathology-morphology-of-anaplastic-tumour-cells/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -13874,7 +14404,18 @@
               "prompt": "Oncogenic Viruses - enumerate, example of cancer caused by each",
               "sourceText": "Oncogenic Viruses - enumerate, example of cancer caused by each",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-004"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-004",
+              "answerDocument": {
+                "title": "Oncogenic viruses and associated cancers",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-oncogenic-viruses-and-associated-cancers/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-oncogenic-viruses-and-associated-cancers/page-1.webp",
+                  "/theory-answers/pathology-oncogenic-viruses-and-associated-cancers/page-2.webp",
+                  "/theory-answers/pathology-oncogenic-viruses-and-associated-cancers/page-3.webp",
+                  "/theory-answers/pathology-oncogenic-viruses-and-associated-cancers/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "5",
@@ -13884,7 +14425,18 @@
               "prompt": "Laboratory Diagnosis of Cancer - describe in brief",
               "sourceText": "Laboratory Diagnosis of Cancer - describe in brief",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-005"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-005",
+              "answerDocument": {
+                "title": "Laboratory diagnosis of cancer",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-laboratory-diagnosis-of-cancer/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-laboratory-diagnosis-of-cancer/page-1.webp",
+                  "/theory-answers/pathology-laboratory-diagnosis-of-cancer/page-2.webp",
+                  "/theory-answers/pathology-laboratory-diagnosis-of-cancer/page-3.webp",
+                  "/theory-answers/pathology-laboratory-diagnosis-of-cancer/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "6",
@@ -13894,7 +14446,18 @@
               "prompt": "Paraneoplastic Syndromes; examples",
               "sourceText": "Paraneoplastic Syndromes*; examples",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-006"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-006",
+              "answerDocument": {
+                "title": "Paraneoplastic syndromes",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-paraneoplastic-syndromes/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-paraneoplastic-syndromes/page-1.webp",
+                  "/theory-answers/pathology-paraneoplastic-syndromes/page-2.webp",
+                  "/theory-answers/pathology-paraneoplastic-syndromes/page-3.webp",
+                  "/theory-answers/pathology-paraneoplastic-syndromes/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "7",
@@ -13904,7 +14467,18 @@
               "prompt": "Chemical Carcinogenesis - explain process with examples",
               "sourceText": "Chemical Carcinogenesis - explain process with examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-007"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-007",
+              "answerDocument": {
+                "title": "Chemical carcinogenesis",
+                "description": "Illustrated short note",
+                "pdf": "/theory-answers/pathology-chemical-carcinogenesis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-chemical-carcinogenesis/page-1.webp",
+                  "/theory-answers/pathology-chemical-carcinogenesis/page-2.webp",
+                  "/theory-answers/pathology-chemical-carcinogenesis/page-3.webp",
+                  "/theory-answers/pathology-chemical-carcinogenesis/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -13914,7 +14488,19 @@
               "prompt": "Cancer - laboratory diagnosis",
               "sourceText": "Cancer - laboratory diagnosis",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-008"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-008",
+              "answerDocument": {
+                "title": "Cancer laboratory diagnosis",
+                "description": "Illustrated long answer",
+                "pdf": "/theory-answers/pathology-cancer-laboratory-diagnosis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-cancer-laboratory-diagnosis/page-1.webp",
+                  "/theory-answers/pathology-cancer-laboratory-diagnosis/page-2.webp",
+                  "/theory-answers/pathology-cancer-laboratory-diagnosis/page-3.webp",
+                  "/theory-answers/pathology-cancer-laboratory-diagnosis/page-4.webp",
+                  "/theory-answers/pathology-cancer-laboratory-diagnosis/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -13924,7 +14510,24 @@
               "prompt": "Benign and Malignant Neoplasms - differences, Malignant Neoplasms - routes of spread with examples; Neoplasia - define, classification, laboratory diagnosis; Modes of Metastasis; Teratoma; Chemical Carcinogenesis -describe, steps with examples; Pathways of spread of Malignant Neoplasms - discuss",
               "sourceText": "Benign and Malignant Neoplasms - differences****, Malignant Neoplasms - routes of spread* with examples; Neoplasia******* - define*******, classification, laboratory diagnosis*; Modes of Metastasis; Teratoma*; Chemical Carcinogenesis* -describe, steps with examples; Pathways of spread of Malignant Neoplasms* - discuss",
               "emphasis": 7,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-009"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-009",
+              "answerDocument": {
+                "title": "Neoplasia, diagnosis and routes of spread",
+                "description": "Illustrated long answer",
+                "pdf": "/theory-answers/pathology-neoplasia-diagnosis-and-routes-of-spread/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-neoplasia-diagnosis-and-routes-of-spread/page-1.webp",
+                  "/theory-answers/pathology-neoplasia-diagnosis-and-routes-of-spread/page-2.webp",
+                  "/theory-answers/pathology-neoplasia-diagnosis-and-routes-of-spread/page-3.webp",
+                  "/theory-answers/pathology-neoplasia-diagnosis-and-routes-of-spread/page-4.webp",
+                  "/theory-answers/pathology-neoplasia-diagnosis-and-routes-of-spread/page-5.webp",
+                  "/theory-answers/pathology-neoplasia-diagnosis-and-routes-of-spread/page-6.webp",
+                  "/theory-answers/pathology-neoplasia-diagnosis-and-routes-of-spread/page-7.webp",
+                  "/theory-answers/pathology-neoplasia-diagnosis-and-routes-of-spread/page-8.webp",
+                  "/theory-answers/pathology-neoplasia-diagnosis-and-routes-of-spread/page-9.webp",
+                  "/theory-answers/pathology-neoplasia-diagnosis-and-routes-of-spread/page-10.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -13934,7 +14537,19 @@
               "prompt": "Major Chemical Carcinogens - enumerate, MOA; classify",
               "sourceText": "Major Chemical Carcinogens* - enumerate*, MOA; classify",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-010"
+              "id": "bhalani-ii-year-pathology-pathology-paper-i-neoplasia-010",
+              "answerDocument": {
+                "title": "Major chemical carcinogens",
+                "description": "Illustrated long answer",
+                "pdf": "/theory-answers/pathology-major-chemical-carcinogens/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-major-chemical-carcinogens/page-1.webp",
+                  "/theory-answers/pathology-major-chemical-carcinogens/page-2.webp",
+                  "/theory-answers/pathology-major-chemical-carcinogens/page-3.webp",
+                  "/theory-answers/pathology-major-chemical-carcinogens/page-4.webp",
+                  "/theory-answers/pathology-major-chemical-carcinogens/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
