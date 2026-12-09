@@ -10867,7 +10867,18 @@
               "prompt": "Factors governing choice of Routes of Drug Administration - state, Transdermal Therapeutic Systems",
               "sourceText": "Factors governing choice of Routes of Drug Administration - state, Transdermal Therapeutic Systems",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-introduction-routes-of-drug-administration-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-introduction-routes-of-drug-administration-001",
+              "answerDocument": {
+                "title": "Choice of route and transdermal therapeutic systems",
+                "description": "Choice of route and transdermal therapeutic systems. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-1-01-choice-of-route-and-transdermal-therapeutic-systems/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-1-01-choice-of-route-and-transdermal-therapeutic-systems/page-1.webp",
+                  "/theory-answers/pharmacology-topic-1-01-choice-of-route-and-transdermal-therapeutic-systems/page-2.webp",
+                  "/theory-answers/pharmacology-topic-1-01-choice-of-route-and-transdermal-therapeutic-systems/page-3.webp",
+                  "/theory-answers/pharmacology-topic-1-01-choice-of-route-and-transdermal-therapeutic-systems/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -10877,7 +10888,18 @@
               "prompt": "Routes of Drug Administration - mention with one example for each route",
               "sourceText": "Routes of Drug Administration - mention with one example for each route",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-introduction-routes-of-drug-administration-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-introduction-routes-of-drug-administration-002",
+              "answerDocument": {
+                "title": "Routes of drug administration and examples",
+                "description": "Routes of drug administration and examples. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-1-02-routes-of-drug-administration-and-examples/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-1-02-routes-of-drug-administration-and-examples/page-1.webp",
+                  "/theory-answers/pharmacology-topic-1-02-routes-of-drug-administration-and-examples/page-2.webp",
+                  "/theory-answers/pharmacology-topic-1-02-routes-of-drug-administration-and-examples/page-3.webp",
+                  "/theory-answers/pharmacology-topic-1-02-routes-of-drug-administration-and-examples/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -10887,7 +10909,18 @@
               "prompt": "Subcutaneous Route of Drug Administration - advantages and disadvantages, examples",
               "sourceText": "Subcutaneous Route of Drug Administration - advantages and disadvantages, examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-introduction-routes-of-drug-administration-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-introduction-routes-of-drug-administration-003",
+              "answerDocument": {
+                "title": "Subcutaneous administration",
+                "description": "Subcutaneous administration. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-1-03-subcutaneous-administration/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-1-03-subcutaneous-administration/page-1.webp",
+                  "/theory-answers/pharmacology-topic-1-03-subcutaneous-administration/page-2.webp",
+                  "/theory-answers/pharmacology-topic-1-03-subcutaneous-administration/page-3.webp",
+                  "/theory-answers/pharmacology-topic-1-03-subcutaneous-administration/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -10897,7 +10930,18 @@
               "prompt": "Kinetics of Drug Administration",
               "sourceText": "Kinetics of Drug Administration",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-introduction-routes-of-drug-administration-004"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-introduction-routes-of-drug-administration-004",
+              "answerDocument": {
+                "title": "Kinetics of drug administration",
+                "description": "Kinetics of drug administration. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-1-04-kinetics-of-drug-administration/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-1-04-kinetics-of-drug-administration/page-1.webp",
+                  "/theory-answers/pharmacology-topic-1-04-kinetics-of-drug-administration/page-2.webp",
+                  "/theory-answers/pharmacology-topic-1-04-kinetics-of-drug-administration/page-3.webp",
+                  "/theory-answers/pharmacology-topic-1-04-kinetics-of-drug-administration/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "5",
@@ -10907,7 +10951,18 @@
               "prompt": "Intravenous Route - four drugs, advantages and disadvantages",
               "sourceText": "Intravenous Route - four drugs, advantages and disadvantages",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-introduction-routes-of-drug-administration-005"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-introduction-routes-of-drug-administration-005",
+              "answerDocument": {
+                "title": "Intravenous administration",
+                "description": "Intravenous administration. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-1-05-intravenous-administration/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-1-05-intravenous-administration/page-1.webp",
+                  "/theory-answers/pharmacology-topic-1-05-intravenous-administration/page-2.webp",
+                  "/theory-answers/pharmacology-topic-1-05-intravenous-administration/page-3.webp",
+                  "/theory-answers/pharmacology-topic-1-05-intravenous-administration/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -10925,7 +10980,19 @@
               "prompt": "Bioavailability - define, factors affecting with examples; Bioequivalence",
               "sourceText": "Bioavailability* - define*, factors* affecting with examples; Bioequivalence",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacokinetics-chapter-2-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacokinetics-chapter-2-001",
+              "answerDocument": {
+                "title": "Bioavailability and bioequivalence",
+                "description": "Bioavailability and bioequivalence. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-2-01-bioavailability-and-bioequivalence/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-2-01-bioavailability-and-bioequivalence/page-1.webp",
+                  "/theory-answers/pharmacology-topic-2-01-bioavailability-and-bioequivalence/page-2.webp",
+                  "/theory-answers/pharmacology-topic-2-01-bioavailability-and-bioequivalence/page-3.webp",
+                  "/theory-answers/pharmacology-topic-2-01-bioavailability-and-bioequivalence/page-4.webp",
+                  "/theory-answers/pharmacology-topic-2-01-bioavailability-and-bioequivalence/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -10943,7 +11010,18 @@
               "prompt": "Prodrug - define, explain advantages with examples",
               "sourceText": "Prodrug - define, explain advantages with examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacokinetics-chapter-3-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacokinetics-chapter-3-001",
+              "answerDocument": {
+                "title": "Prodrugs and their advantages",
+                "description": "Prodrugs and their advantages. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-3-01-prodrugs-and-their-advantages/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-3-01-prodrugs-and-their-advantages/page-1.webp",
+                  "/theory-answers/pharmacology-topic-3-01-prodrugs-and-their-advantages/page-2.webp",
+                  "/theory-answers/pharmacology-topic-3-01-prodrugs-and-their-advantages/page-3.webp",
+                  "/theory-answers/pharmacology-topic-3-01-prodrugs-and-their-advantages/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -10953,7 +11031,18 @@
               "prompt": "Microsomal Enzyme Induction, clinical consequences with two examples; implications with examples",
               "sourceText": "Microsomal Enzyme Induction**, clinical consequences with two examples*; implications with examples",
               "emphasis": 2,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacokinetics-chapter-3-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacokinetics-chapter-3-002",
+              "answerDocument": {
+                "title": "Microsomal enzyme induction",
+                "description": "Microsomal enzyme induction. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-3-02-microsomal-enzyme-induction/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-3-02-microsomal-enzyme-induction/page-1.webp",
+                  "/theory-answers/pharmacology-topic-3-02-microsomal-enzyme-induction/page-2.webp",
+                  "/theory-answers/pharmacology-topic-3-02-microsomal-enzyme-induction/page-3.webp",
+                  "/theory-answers/pharmacology-topic-3-02-microsomal-enzyme-induction/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -10963,7 +11052,18 @@
               "prompt": "Therapeutic Drug Monitoring - define, significance, Four Drugs having Narrow Therapeutic Index - list",
               "sourceText": "Therapeutic Drug Monitoring - define, significance, Four Drugs having Narrow Therapeutic Index - list",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacokinetics-chapter-3-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacokinetics-chapter-3-003",
+              "answerDocument": {
+                "title": "Therapeutic drug monitoring and narrow therapeutic index",
+                "description": "Therapeutic drug monitoring and narrow therapeutic index. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-3-03-therapeutic-drug-monitoring-and-narrow-therapeutic-index/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-3-03-therapeutic-drug-monitoring-and-narrow-therapeutic-index/page-1.webp",
+                  "/theory-answers/pharmacology-topic-3-03-therapeutic-drug-monitoring-and-narrow-therapeutic-index/page-2.webp",
+                  "/theory-answers/pharmacology-topic-3-03-therapeutic-drug-monitoring-and-narrow-therapeutic-index/page-3.webp",
+                  "/theory-answers/pharmacology-topic-3-03-therapeutic-drug-monitoring-and-narrow-therapeutic-index/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -10973,7 +11073,18 @@
               "prompt": "Plasma Half-Life - define, clinical significance, examples",
               "sourceText": "Plasma Half-Life - define, clinical significance, examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacokinetics-chapter-3-004"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacokinetics-chapter-3-004",
+              "answerDocument": {
+                "title": "Plasma half-life and its clinical significance",
+                "description": "Plasma half-life and its clinical significance. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-3-04-plasma-half-life-and-its-clinical-significance/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-3-04-plasma-half-life-and-its-clinical-significance/page-1.webp",
+                  "/theory-answers/pharmacology-topic-3-04-plasma-half-life-and-its-clinical-significance/page-2.webp",
+                  "/theory-answers/pharmacology-topic-3-04-plasma-half-life-and-its-clinical-significance/page-3.webp",
+                  "/theory-answers/pharmacology-topic-3-04-plasma-half-life-and-its-clinical-significance/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "5",
@@ -10983,7 +11094,18 @@
               "prompt": "Prolongation of Drug Action - four methods with examples",
               "sourceText": "Prolongation of Drug Action - four methods with examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacokinetics-chapter-3-005"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacokinetics-chapter-3-005",
+              "answerDocument": {
+                "title": "Four methods of prolonging drug action",
+                "description": "Four methods of prolonging drug action. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-3-05-four-methods-of-prolonging-drug-action/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-3-05-four-methods-of-prolonging-drug-action/page-1.webp",
+                  "/theory-answers/pharmacology-topic-3-05-four-methods-of-prolonging-drug-action/page-2.webp",
+                  "/theory-answers/pharmacology-topic-3-05-four-methods-of-prolonging-drug-action/page-3.webp",
+                  "/theory-answers/pharmacology-topic-3-05-four-methods-of-prolonging-drug-action/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -10993,7 +11115,19 @@
               "prompt": "Biotransformation - define, reactions involved with examples, enumerate factors affecting Biotransformation; Phase 1 and Phase 2 Drug Metabolising Reactions - enumerate with examples, Enzyme Induction and Enzyme Inhibition - clinical significance",
               "sourceText": "Biotransformation* - define*, reactions involved with examples, enumerate factors affecting Biotransformation; Phase 1 and Phase 2 Drug Metabolising Reactions - enumerate with examples, Enzyme Induction and Enzyme Inhibition - clinical significance",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacokinetics-chapter-3-006"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacokinetics-chapter-3-006",
+              "answerDocument": {
+                "title": "Biotransformation, phase I and II reactions and enzyme interactions",
+                "description": "Biotransformation, phase I and II reactions and enzyme interactions. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-3-06-biotransformation-phase-i-and-ii-reactions-and-enzyme-interactions/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-3-06-biotransformation-phase-i-and-ii-reactions-and-enzyme-interactions/page-1.webp",
+                  "/theory-answers/pharmacology-topic-3-06-biotransformation-phase-i-and-ii-reactions-and-enzyme-interactions/page-2.webp",
+                  "/theory-answers/pharmacology-topic-3-06-biotransformation-phase-i-and-ii-reactions-and-enzyme-interactions/page-3.webp",
+                  "/theory-answers/pharmacology-topic-3-06-biotransformation-phase-i-and-ii-reactions-and-enzyme-interactions/page-4.webp",
+                  "/theory-answers/pharmacology-topic-3-06-biotransformation-phase-i-and-ii-reactions-and-enzyme-interactions/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -11011,7 +11145,18 @@
               "prompt": "Drug Antagonism - with examples",
               "sourceText": "Drug Antagonism - with examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacodynamics-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacodynamics-001",
+              "answerDocument": {
+                "title": "Drug antagonism with examples",
+                "description": "Drug antagonism with examples. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-4-01-drug-antagonism-with-examples/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-4-01-drug-antagonism-with-examples/page-1.webp",
+                  "/theory-answers/pharmacology-topic-4-01-drug-antagonism-with-examples/page-2.webp",
+                  "/theory-answers/pharmacology-topic-4-01-drug-antagonism-with-examples/page-3.webp",
+                  "/theory-answers/pharmacology-topic-4-01-drug-antagonism-with-examples/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -11021,7 +11166,18 @@
               "prompt": "Competitive Antagonism - describe features with examples",
               "sourceText": "Competitive Antagonism - describe features with examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacodynamics-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacodynamics-002",
+              "answerDocument": {
+                "title": "Competitive antagonism",
+                "description": "Competitive antagonism. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-4-02-competitive-antagonism/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-4-02-competitive-antagonism/page-1.webp",
+                  "/theory-answers/pharmacology-topic-4-02-competitive-antagonism/page-2.webp",
+                  "/theory-answers/pharmacology-topic-4-02-competitive-antagonism/page-3.webp",
+                  "/theory-answers/pharmacology-topic-4-02-competitive-antagonism/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -11031,7 +11187,18 @@
               "prompt": "Four mechanisms by which a drug may alter the absorption of another drug - with examples",
               "sourceText": "Four mechanisms by which a drug may alter the absorption of another drug - with examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacodynamics-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacodynamics-003",
+              "answerDocument": {
+                "title": "Drug interactions that alter absorption",
+                "description": "Drug interactions that alter absorption. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-4-03-drug-interactions-that-alter-absorption/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-4-03-drug-interactions-that-alter-absorption/page-1.webp",
+                  "/theory-answers/pharmacology-topic-4-03-drug-interactions-that-alter-absorption/page-2.webp",
+                  "/theory-answers/pharmacology-topic-4-03-drug-interactions-that-alter-absorption/page-3.webp",
+                  "/theory-answers/pharmacology-topic-4-03-drug-interactions-that-alter-absorption/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -11041,7 +11208,19 @@
               "prompt": "Drug Interactions - classify, Beneficial Drug Interaction - note with examples",
               "sourceText": "Drug Interactions - classify, Beneficial Drug Interaction - note with examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacodynamics-004"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacodynamics-004",
+              "answerDocument": {
+                "title": "Drug interactions and beneficial combinations",
+                "description": "Drug interactions and beneficial combinations. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-4-04-drug-interactions-and-beneficial-combinations/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-4-04-drug-interactions-and-beneficial-combinations/page-1.webp",
+                  "/theory-answers/pharmacology-topic-4-04-drug-interactions-and-beneficial-combinations/page-2.webp",
+                  "/theory-answers/pharmacology-topic-4-04-drug-interactions-and-beneficial-combinations/page-3.webp",
+                  "/theory-answers/pharmacology-topic-4-04-drug-interactions-and-beneficial-combinations/page-4.webp",
+                  "/theory-answers/pharmacology-topic-4-04-drug-interactions-and-beneficial-combinations/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -11051,7 +11230,19 @@
               "prompt": "Mechanisms by which Drugs produce their Actions in Body - with examples",
               "sourceText": "Mechanisms by which Drugs produce their Actions in Body - with examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacodynamics-005"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacodynamics-005",
+              "answerDocument": {
+                "title": "Mechanisms of drug action",
+                "description": "Mechanisms of drug action. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-4-05-mechanisms-of-drug-action/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-4-05-mechanisms-of-drug-action/page-1.webp",
+                  "/theory-answers/pharmacology-topic-4-05-mechanisms-of-drug-action/page-2.webp",
+                  "/theory-answers/pharmacology-topic-4-05-mechanisms-of-drug-action/page-3.webp",
+                  "/theory-answers/pharmacology-topic-4-05-mechanisms-of-drug-action/page-4.webp",
+                  "/theory-answers/pharmacology-topic-4-05-mechanisms-of-drug-action/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -11061,7 +11252,19 @@
               "prompt": "Drug Antagonism - various types with examples",
               "sourceText": "Drug Antagonism - various types with examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacodynamics-006"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacodynamics-006",
+              "answerDocument": {
+                "title": "Types of drug antagonism",
+                "description": "Types of drug antagonism. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-4-06-types-of-drug-antagonism/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-4-06-types-of-drug-antagonism/page-1.webp",
+                  "/theory-answers/pharmacology-topic-4-06-types-of-drug-antagonism/page-2.webp",
+                  "/theory-answers/pharmacology-topic-4-06-types-of-drug-antagonism/page-3.webp",
+                  "/theory-answers/pharmacology-topic-4-06-types-of-drug-antagonism/page-4.webp",
+                  "/theory-answers/pharmacology-topic-4-06-types-of-drug-antagonism/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -11079,7 +11282,18 @@
               "prompt": "Define: i) Tachyphylaxis or Acute Tolerance ii) Reason for development iii) Tachyphylaxis and Tolerance - three differences",
               "sourceText": "Define: i) Tachyphylaxis or Acute Tolerance ii) Reason for development iii) Tachyphylaxis and Tolerance - three differences",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacotherapy-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacotherapy-001",
+              "answerDocument": {
+                "title": "Tachyphylaxis and tolerance",
+                "description": "Tachyphylaxis and tolerance. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-5-01-tachyphylaxis-and-tolerance/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-5-01-tachyphylaxis-and-tolerance/page-1.webp",
+                  "/theory-answers/pharmacology-topic-5-01-tachyphylaxis-and-tolerance/page-2.webp",
+                  "/theory-answers/pharmacology-topic-5-01-tachyphylaxis-and-tolerance/page-3.webp",
+                  "/theory-answers/pharmacology-topic-5-01-tachyphylaxis-and-tolerance/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -11089,7 +11303,18 @@
               "prompt": "Drug Tolerance - define, types, underlying mechanism, examples",
               "sourceText": "Drug Tolerance - define, types, underlying mechanism, examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacotherapy-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacotherapy-002",
+              "answerDocument": {
+                "title": "Drug tolerance",
+                "description": "Drug tolerance. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-5-02-drug-tolerance/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-5-02-drug-tolerance/page-1.webp",
+                  "/theory-answers/pharmacology-topic-5-02-drug-tolerance/page-2.webp",
+                  "/theory-answers/pharmacology-topic-5-02-drug-tolerance/page-3.webp",
+                  "/theory-answers/pharmacology-topic-5-02-drug-tolerance/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -11099,7 +11324,19 @@
               "prompt": "Factors affecting Drug Action - describe with clinical relevance; enumerate, describe with examples",
               "sourceText": "Factors affecting Drug Action** - describe with clinical relevance; enumerate, describe with examples*",
               "emphasis": 2,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacotherapy-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacotherapy-003",
+              "answerDocument": {
+                "title": "Factors that modify drug action",
+                "description": "Factors that modify drug action. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-5-03-factors-that-modify-drug-action/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-5-03-factors-that-modify-drug-action/page-1.webp",
+                  "/theory-answers/pharmacology-topic-5-03-factors-that-modify-drug-action/page-2.webp",
+                  "/theory-answers/pharmacology-topic-5-03-factors-that-modify-drug-action/page-3.webp",
+                  "/theory-answers/pharmacology-topic-5-03-factors-that-modify-drug-action/page-4.webp",
+                  "/theory-answers/pharmacology-topic-5-03-factors-that-modify-drug-action/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -11109,7 +11346,19 @@
               "prompt": "Fixed Dose Combinations - pros and cons with examples",
               "sourceText": "Fixed Dose Combinations - pros and cons with examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacotherapy-004"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-pharmacotherapy-004",
+              "answerDocument": {
+                "title": "Fixed-dose combinations",
+                "description": "Fixed-dose combinations. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-5-04-fixed-dose-combinations/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-5-04-fixed-dose-combinations/page-1.webp",
+                  "/theory-answers/pharmacology-topic-5-04-fixed-dose-combinations/page-2.webp",
+                  "/theory-answers/pharmacology-topic-5-04-fixed-dose-combinations/page-3.webp",
+                  "/theory-answers/pharmacology-topic-5-04-fixed-dose-combinations/page-4.webp",
+                  "/theory-answers/pharmacology-topic-5-04-fixed-dose-combinations/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -11127,7 +11376,18 @@
               "prompt": "Adverse Drug Reactions - classify with examples",
               "sourceText": "Adverse Drug Reactions - classify with examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-adverse-drug-effects-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-adverse-drug-effects-001",
+              "answerDocument": {
+                "title": "Classification of adverse drug reactions",
+                "description": "Classification of adverse drug reactions. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-6-01-classification-of-adverse-drug-reactions/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-6-01-classification-of-adverse-drug-reactions/page-1.webp",
+                  "/theory-answers/pharmacology-topic-6-01-classification-of-adverse-drug-reactions/page-2.webp",
+                  "/theory-answers/pharmacology-topic-6-01-classification-of-adverse-drug-reactions/page-3.webp",
+                  "/theory-answers/pharmacology-topic-6-01-classification-of-adverse-drug-reactions/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -11137,7 +11397,19 @@
               "prompt": "Pharmacovigilance - define, Adverse Drug effects - discuss various types with examples",
               "sourceText": "Pharmacovigilance - define, Adverse Drug effects - discuss various types with examples",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-adverse-drug-effects-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-adverse-drug-effects-002",
+              "answerDocument": {
+                "title": "Pharmacovigilance and adverse drug effects",
+                "description": "Pharmacovigilance and adverse drug effects. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-6-02-pharmacovigilance-and-adverse-drug-effects/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-6-02-pharmacovigilance-and-adverse-drug-effects/page-1.webp",
+                  "/theory-answers/pharmacology-topic-6-02-pharmacovigilance-and-adverse-drug-effects/page-2.webp",
+                  "/theory-answers/pharmacology-topic-6-02-pharmacovigilance-and-adverse-drug-effects/page-3.webp",
+                  "/theory-answers/pharmacology-topic-6-02-pharmacovigilance-and-adverse-drug-effects/page-4.webp",
+                  "/theory-answers/pharmacology-topic-6-02-pharmacovigilance-and-adverse-drug-effects/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -11155,7 +11427,18 @@
               "prompt": "Rationale behind use of atropine with neostigmine",
               "sourceText": "Rationale behind use of atropine with neostigmine",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-001",
+              "answerDocument": {
+                "title": "Why atropine accompanies neostigmine",
+                "description": "Why atropine accompanies neostigmine. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-7-01-why-atropine-accompanies-neostigmine/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-7-01-why-atropine-accompanies-neostigmine/page-1.webp",
+                  "/theory-answers/pharmacology-topic-7-01-why-atropine-accompanies-neostigmine/page-2.webp",
+                  "/theory-answers/pharmacology-topic-7-01-why-atropine-accompanies-neostigmine/page-3.webp",
+                  "/theory-answers/pharmacology-topic-7-01-why-atropine-accompanies-neostigmine/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -11165,7 +11448,18 @@
               "prompt": "Cholinergic Drugs - classify, Myasthenia Gravis - treatment",
               "sourceText": "Cholinergic Drugs - classify, Myasthenia Gravis - treatment",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-002",
+              "answerDocument": {
+                "title": "Cholinergic drugs and treatment of myasthenia gravis",
+                "description": "Cholinergic drugs and treatment of myasthenia gravis. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-7-02-cholinergic-drugs-and-treatment-of-myasthenia-gravis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-7-02-cholinergic-drugs-and-treatment-of-myasthenia-gravis/page-1.webp",
+                  "/theory-answers/pharmacology-topic-7-02-cholinergic-drugs-and-treatment-of-myasthenia-gravis/page-2.webp",
+                  "/theory-answers/pharmacology-topic-7-02-cholinergic-drugs-and-treatment-of-myasthenia-gravis/page-3.webp",
+                  "/theory-answers/pharmacology-topic-7-02-cholinergic-drugs-and-treatment-of-myasthenia-gravis/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -11175,7 +11469,18 @@
               "prompt": "Anticholinesterases - classify, therapeutic indications with examples; three therapeutic uses",
               "sourceText": "Anticholinesterases* - classify*, therapeutic indications with examples; three therapeutic uses",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-003",
+              "answerDocument": {
+                "title": "Classification and therapeutic uses of anticholinesterases",
+                "description": "Classification and therapeutic uses of anticholinesterases. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-7-03-classification-and-therapeutic-uses-of-anticholinesterases/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-7-03-classification-and-therapeutic-uses-of-anticholinesterases/page-1.webp",
+                  "/theory-answers/pharmacology-topic-7-03-classification-and-therapeutic-uses-of-anticholinesterases/page-2.webp",
+                  "/theory-answers/pharmacology-topic-7-03-classification-and-therapeutic-uses-of-anticholinesterases/page-3.webp",
+                  "/theory-answers/pharmacology-topic-7-03-classification-and-therapeutic-uses-of-anticholinesterases/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -11185,7 +11490,18 @@
               "prompt": "Reversible and Irreversible Anticholinesterase, Explain Why they are Classified as Reversible and Irreversible, State Conditions in which this Property is Exploited",
               "sourceText": "Reversible and Irreversible Anticholinesterase, Explain Why they are Classified as Reversible and Irreversible, State Conditions in which this Property is Exploited",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-004"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-004",
+              "answerDocument": {
+                "title": "Reversible and irreversible anticholinesterases",
+                "description": "Reversible and irreversible anticholinesterases. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-7-04-reversible-and-irreversible-anticholinesterases/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-7-04-reversible-and-irreversible-anticholinesterases/page-1.webp",
+                  "/theory-answers/pharmacology-topic-7-04-reversible-and-irreversible-anticholinesterases/page-2.webp",
+                  "/theory-answers/pharmacology-topic-7-04-reversible-and-irreversible-anticholinesterases/page-3.webp",
+                  "/theory-answers/pharmacology-topic-7-04-reversible-and-irreversible-anticholinesterases/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -11195,7 +11511,19 @@
               "prompt": "Organophosphate Compound Poisoning - management; drug treatment; General Principles of Acute Poisoning Treatment",
               "sourceText": "Organophosphate Compound Poisoning*** - management; drug treatment*; General Principles of Acute Poisoning Treatment",
               "emphasis": 3,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-005"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-005",
+              "answerDocument": {
+                "title": "Organophosphate poisoning and general poisoning care",
+                "description": "Organophosphate poisoning and general poisoning care. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-7-05-organophosphate-poisoning-and-general-poisoning-care/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-7-05-organophosphate-poisoning-and-general-poisoning-care/page-1.webp",
+                  "/theory-answers/pharmacology-topic-7-05-organophosphate-poisoning-and-general-poisoning-care/page-2.webp",
+                  "/theory-answers/pharmacology-topic-7-05-organophosphate-poisoning-and-general-poisoning-care/page-3.webp",
+                  "/theory-answers/pharmacology-topic-7-05-organophosphate-poisoning-and-general-poisoning-care/page-4.webp",
+                  "/theory-answers/pharmacology-topic-7-05-organophosphate-poisoning-and-general-poisoning-care/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -11205,7 +11533,19 @@
               "prompt": "Anticholinesterases - classify [sub-question]",
               "sourceText": "Anticholinesterases* - classify* [sub-question]",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-006"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-006",
+              "answerDocument": {
+                "title": "Classification of anticholinesterases",
+                "description": "Classification of anticholinesterases. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-7-06-classification-of-anticholinesterases/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-7-06-classification-of-anticholinesterases/page-1.webp",
+                  "/theory-answers/pharmacology-topic-7-06-classification-of-anticholinesterases/page-2.webp",
+                  "/theory-answers/pharmacology-topic-7-06-classification-of-anticholinesterases/page-3.webp",
+                  "/theory-answers/pharmacology-topic-7-06-classification-of-anticholinesterases/page-4.webp",
+                  "/theory-answers/pharmacology-topic-7-06-classification-of-anticholinesterases/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -11215,7 +11555,19 @@
               "prompt": "Cholinergic Drugs - classify, Neostigmine - pharmacological actions, clinical uses; MOA",
               "sourceText": "Cholinergic Drugs - classify, Neostigmine* - pharmacological actions, clinical uses*; MOA",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-007"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-007",
+              "answerDocument": {
+                "title": "Cholinergic drugs and neostigmine",
+                "description": "Cholinergic drugs and neostigmine. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-7-07-cholinergic-drugs-and-neostigmine/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-7-07-cholinergic-drugs-and-neostigmine/page-1.webp",
+                  "/theory-answers/pharmacology-topic-7-07-cholinergic-drugs-and-neostigmine/page-2.webp",
+                  "/theory-answers/pharmacology-topic-7-07-cholinergic-drugs-and-neostigmine/page-3.webp",
+                  "/theory-answers/pharmacology-topic-7-07-cholinergic-drugs-and-neostigmine/page-4.webp",
+                  "/theory-answers/pharmacology-topic-7-07-cholinergic-drugs-and-neostigmine/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -11233,7 +11585,18 @@
               "prompt": "Atropine and Tropicamide as mydriatics - compare and contrast therapeutic use",
               "sourceText": "Atropine and Tropicamide as mydriatics - compare and contrast therapeutic use",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-anticholinergic-drugs-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-anticholinergic-drugs-001",
+              "answerDocument": {
+                "title": "Atropine and tropicamide as mydriatics",
+                "description": "Atropine and tropicamide as mydriatics. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-8-01-atropine-and-tropicamide-as-mydriatics/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-8-01-atropine-and-tropicamide-as-mydriatics/page-1.webp",
+                  "/theory-answers/pharmacology-topic-8-01-atropine-and-tropicamide-as-mydriatics/page-2.webp",
+                  "/theory-answers/pharmacology-topic-8-01-atropine-and-tropicamide-as-mydriatics/page-3.webp",
+                  "/theory-answers/pharmacology-topic-8-01-atropine-and-tropicamide-as-mydriatics/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -11243,7 +11606,18 @@
               "prompt": "Atropine substitutes - important uses; therapeutic indications, drug of choice for each",
               "sourceText": "Atropine substitutes** - important uses; therapeutic indications, drug of choice for each",
               "emphasis": 2,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-anticholinergic-drugs-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-anticholinergic-drugs-002",
+              "answerDocument": {
+                "title": "Atropine substitutes and their selected uses",
+                "description": "Atropine substitutes and their selected uses. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-8-02-atropine-substitutes-and-their-selected-uses/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-8-02-atropine-substitutes-and-their-selected-uses/page-1.webp",
+                  "/theory-answers/pharmacology-topic-8-02-atropine-substitutes-and-their-selected-uses/page-2.webp",
+                  "/theory-answers/pharmacology-topic-8-02-atropine-substitutes-and-their-selected-uses/page-3.webp",
+                  "/theory-answers/pharmacology-topic-8-02-atropine-substitutes-and-their-selected-uses/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -11253,7 +11627,18 @@
               "prompt": "Atropine - four clinical uses",
               "sourceText": "Atropine - four clinical uses",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-anticholinergic-drugs-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-anticholinergic-drugs-003",
+              "answerDocument": {
+                "title": "Four clinical uses of atropine",
+                "description": "Four clinical uses of atropine. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-8-03-four-clinical-uses-of-atropine/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-8-03-four-clinical-uses-of-atropine/page-1.webp",
+                  "/theory-answers/pharmacology-topic-8-03-four-clinical-uses-of-atropine/page-2.webp",
+                  "/theory-answers/pharmacology-topic-8-03-four-clinical-uses-of-atropine/page-3.webp",
+                  "/theory-answers/pharmacology-topic-8-03-four-clinical-uses-of-atropine/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -11271,7 +11656,18 @@
               "prompt": "Adrenaline in treatment of Anaphylactic Shock - pharmacological basis",
               "sourceText": "Adrenaline in treatment of Anaphylactic Shock - pharmacological basis",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-adrenergic-system-and-drugs-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-adrenergic-system-and-drugs-001",
+              "answerDocument": {
+                "title": "Adrenaline in anaphylactic shock",
+                "description": "Adrenaline in anaphylactic shock. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-9-01-adrenaline-in-anaphylactic-shock/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-9-01-adrenaline-in-anaphylactic-shock/page-1.webp",
+                  "/theory-answers/pharmacology-topic-9-01-adrenaline-in-anaphylactic-shock/page-2.webp",
+                  "/theory-answers/pharmacology-topic-9-01-adrenaline-in-anaphylactic-shock/page-3.webp",
+                  "/theory-answers/pharmacology-topic-9-01-adrenaline-in-anaphylactic-shock/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -11281,7 +11677,18 @@
               "prompt": "Adrenaline - four therapeutic uses with justification; with pharmacological basis; dose and route of administration",
               "sourceText": "Adrenaline** - four therapeutic uses* with justification*; with pharmacological basis; dose and route of administration",
               "emphasis": 2,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-adrenergic-system-and-drugs-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-adrenergic-system-and-drugs-002",
+              "answerDocument": {
+                "title": "Four therapeutic uses of adrenaline with doses",
+                "description": "Four therapeutic uses of adrenaline with doses. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-9-02-four-therapeutic-uses-of-adrenaline-with-doses/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-9-02-four-therapeutic-uses-of-adrenaline-with-doses/page-1.webp",
+                  "/theory-answers/pharmacology-topic-9-02-four-therapeutic-uses-of-adrenaline-with-doses/page-2.webp",
+                  "/theory-answers/pharmacology-topic-9-02-four-therapeutic-uses-of-adrenaline-with-doses/page-3.webp",
+                  "/theory-answers/pharmacology-topic-9-02-four-therapeutic-uses-of-adrenaline-with-doses/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -11291,7 +11698,18 @@
               "prompt": "Vasopressor Agents - enumerate four, Adrenaline contraindicated in Hypotensive Shock - explain why",
               "sourceText": "Vasopressor Agents - enumerate four, Adrenaline contraindicated in Hypotensive Shock - explain why",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-adrenergic-system-and-drugs-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-adrenergic-system-and-drugs-003",
+              "answerDocument": {
+                "title": "Vasopressors and adrenaline in hypotensive shock",
+                "description": "Vasopressors and adrenaline in hypotensive shock. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-9-03-vasopressors-and-adrenaline-in-hypotensive-shock/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-9-03-vasopressors-and-adrenaline-in-hypotensive-shock/page-1.webp",
+                  "/theory-answers/pharmacology-topic-9-03-vasopressors-and-adrenaline-in-hypotensive-shock/page-2.webp",
+                  "/theory-answers/pharmacology-topic-9-03-vasopressors-and-adrenaline-in-hypotensive-shock/page-3.webp",
+                  "/theory-answers/pharmacology-topic-9-03-vasopressors-and-adrenaline-in-hypotensive-shock/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -11301,7 +11719,19 @@
               "prompt": "Adrenaline - pharmacological actions, therapeutic uses, adverse effects; precautions while administering",
               "sourceText": "Adrenaline** - pharmacological actions*, therapeutic uses**, adverse effects; precautions while administering",
               "emphasis": 2,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-adrenergic-system-and-drugs-004"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-adrenergic-system-and-drugs-004",
+              "answerDocument": {
+                "title": "Adrenaline actions, uses and precautions",
+                "description": "Adrenaline actions, uses and precautions. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-9-04-adrenaline-actions-uses-and-precautions/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-9-04-adrenaline-actions-uses-and-precautions/page-1.webp",
+                  "/theory-answers/pharmacology-topic-9-04-adrenaline-actions-uses-and-precautions/page-2.webp",
+                  "/theory-answers/pharmacology-topic-9-04-adrenaline-actions-uses-and-precautions/page-3.webp",
+                  "/theory-answers/pharmacology-topic-9-04-adrenaline-actions-uses-and-precautions/page-4.webp",
+                  "/theory-answers/pharmacology-topic-9-04-adrenaline-actions-uses-and-precautions/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -11311,7 +11741,19 @@
               "prompt": "Classify Adrenergic Drugs [sub-question]",
               "sourceText": "Classify Adrenergic Drugs [sub-question]",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-adrenergic-system-and-drugs-005"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-adrenergic-system-and-drugs-005",
+              "answerDocument": {
+                "title": "Classification of adrenergic drugs",
+                "description": "Classification of adrenergic drugs. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-9-05-classification-of-adrenergic-drugs/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-9-05-classification-of-adrenergic-drugs/page-1.webp",
+                  "/theory-answers/pharmacology-topic-9-05-classification-of-adrenergic-drugs/page-2.webp",
+                  "/theory-answers/pharmacology-topic-9-05-classification-of-adrenergic-drugs/page-3.webp",
+                  "/theory-answers/pharmacology-topic-9-05-classification-of-adrenergic-drugs/page-4.webp",
+                  "/theory-answers/pharmacology-topic-9-05-classification-of-adrenergic-drugs/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -11329,7 +11771,18 @@
               "prompt": "Drugs used in Glaucoma - mention, MOA",
               "sourceText": "Drugs used in Glaucoma* - mention, MOA",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-001",
+              "answerDocument": {
+                "title": "Drugs used in glaucoma and their mechanisms",
+                "description": "Drugs used in glaucoma and their mechanisms. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-10-01-drugs-used-in-glaucoma-and-their-mechanisms/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-10-01-drugs-used-in-glaucoma-and-their-mechanisms/page-1.webp",
+                  "/theory-answers/pharmacology-topic-10-01-drugs-used-in-glaucoma-and-their-mechanisms/page-2.webp",
+                  "/theory-answers/pharmacology-topic-10-01-drugs-used-in-glaucoma-and-their-mechanisms/page-3.webp",
+                  "/theory-answers/pharmacology-topic-10-01-drugs-used-in-glaucoma-and-their-mechanisms/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -11339,7 +11792,18 @@
               "prompt": "Beta Adrenergic Blockers - classify, Therapeutic Uses - enumerate; Non- Cardiovascular Uses",
               "sourceText": "Beta Adrenergic Blockers* - classify, Therapeutic Uses - enumerate; Non- Cardiovascular Uses",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-002",
+              "answerDocument": {
+                "title": "Beta blockers and their therapeutic uses",
+                "description": "Beta blockers and their therapeutic uses. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-10-02-beta-blockers-and-their-therapeutic-uses/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-10-02-beta-blockers-and-their-therapeutic-uses/page-1.webp",
+                  "/theory-answers/pharmacology-topic-10-02-beta-blockers-and-their-therapeutic-uses/page-2.webp",
+                  "/theory-answers/pharmacology-topic-10-02-beta-blockers-and-their-therapeutic-uses/page-3.webp",
+                  "/theory-answers/pharmacology-topic-10-02-beta-blockers-and-their-therapeutic-uses/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -11349,7 +11813,18 @@
               "prompt": "Propranolol and Atenolol - eight clinically relevant differences",
               "sourceText": "Propranolol and Atenolol - eight clinically relevant differences",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-003",
+              "answerDocument": {
+                "title": "Eight clinical differences between propranolol and atenolol",
+                "description": "Eight clinical differences between propranolol and atenolol. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-10-03-eight-clinical-differences-between-propranolol-and-atenolol/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-10-03-eight-clinical-differences-between-propranolol-and-atenolol/page-1.webp",
+                  "/theory-answers/pharmacology-topic-10-03-eight-clinical-differences-between-propranolol-and-atenolol/page-2.webp",
+                  "/theory-answers/pharmacology-topic-10-03-eight-clinical-differences-between-propranolol-and-atenolol/page-3.webp",
+                  "/theory-answers/pharmacology-topic-10-03-eight-clinical-differences-between-propranolol-and-atenolol/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -11359,7 +11834,18 @@
               "prompt": "Alpha Adrenergic Blocker - uses, adverse effects",
               "sourceText": "Alpha Adrenergic Blocker - uses, adverse effects",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-004"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-004",
+              "answerDocument": {
+                "title": "Alpha adrenergic blockers, uses and adverse effects",
+                "description": "Alpha adrenergic blockers, uses and adverse effects. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-10-04-alpha-adrenergic-blockers-uses-and-adverse-effects/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-10-04-alpha-adrenergic-blockers-uses-and-adverse-effects/page-1.webp",
+                  "/theory-answers/pharmacology-topic-10-04-alpha-adrenergic-blockers-uses-and-adverse-effects/page-2.webp",
+                  "/theory-answers/pharmacology-topic-10-04-alpha-adrenergic-blockers-uses-and-adverse-effects/page-3.webp",
+                  "/theory-answers/pharmacology-topic-10-04-alpha-adrenergic-blockers-uses-and-adverse-effects/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "5",
@@ -11369,7 +11855,18 @@
               "prompt": "Atenolol and Propranolol - compare and contrast",
               "sourceText": "Atenolol and Propranolol - compare and contrast",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-005"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-005",
+              "answerDocument": {
+                "title": "Atenolol versus propranolol in clinical practice",
+                "description": "Atenolol versus propranolol in clinical practice. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-10-05-atenolol-versus-propranolol-in-clinical-practice/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-10-05-atenolol-versus-propranolol-in-clinical-practice/page-1.webp",
+                  "/theory-answers/pharmacology-topic-10-05-atenolol-versus-propranolol-in-clinical-practice/page-2.webp",
+                  "/theory-answers/pharmacology-topic-10-05-atenolol-versus-propranolol-in-clinical-practice/page-3.webp",
+                  "/theory-answers/pharmacology-topic-10-05-atenolol-versus-propranolol-in-clinical-practice/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -11379,7 +11876,19 @@
               "prompt": "Propranolol - therapeutic uses with rationale",
               "sourceText": "Propranolol - therapeutic uses with rationale",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-006"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-006",
+              "answerDocument": {
+                "title": "Therapeutic uses of propranolol with rationale",
+                "description": "Therapeutic uses of propranolol with rationale. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-10-06-therapeutic-uses-of-propranolol-with-rationale/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-10-06-therapeutic-uses-of-propranolol-with-rationale/page-1.webp",
+                  "/theory-answers/pharmacology-topic-10-06-therapeutic-uses-of-propranolol-with-rationale/page-2.webp",
+                  "/theory-answers/pharmacology-topic-10-06-therapeutic-uses-of-propranolol-with-rationale/page-3.webp",
+                  "/theory-answers/pharmacology-topic-10-06-therapeutic-uses-of-propranolol-with-rationale/page-4.webp",
+                  "/theory-answers/pharmacology-topic-10-06-therapeutic-uses-of-propranolol-with-rationale/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -11389,7 +11898,19 @@
               "prompt": "Drugs used in Glaucoma - classify, MOA, adverse effects of any one; pharmacological rationale for each drug",
               "sourceText": "Drugs used in Glaucoma* - classify, MOA, adverse effects of any one; pharmacological rationale for each drug",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-007"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-007",
+              "answerDocument": {
+                "title": "Glaucoma drugs, mechanisms and adverse effects",
+                "description": "Glaucoma drugs, mechanisms and adverse effects. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-10-07-glaucoma-drugs-mechanisms-and-adverse-effects/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-10-07-glaucoma-drugs-mechanisms-and-adverse-effects/page-1.webp",
+                  "/theory-answers/pharmacology-topic-10-07-glaucoma-drugs-mechanisms-and-adverse-effects/page-2.webp",
+                  "/theory-answers/pharmacology-topic-10-07-glaucoma-drugs-mechanisms-and-adverse-effects/page-3.webp",
+                  "/theory-answers/pharmacology-topic-10-07-glaucoma-drugs-mechanisms-and-adverse-effects/page-4.webp",
+                  "/theory-answers/pharmacology-topic-10-07-glaucoma-drugs-mechanisms-and-adverse-effects/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -11399,7 +11920,19 @@
               "prompt": "Beta Blockers - classify, cardiac, non-cardiac uses, examples with rationale; therapeutic uses",
               "sourceText": "Beta Blockers* - classify, cardiac, non-cardiac uses, examples with rationale; therapeutic uses",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-008"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiadrenergic-drugs-and-drugs-for-glaucoma-008",
+              "answerDocument": {
+                "title": "Beta blockers, classification and clinical uses",
+                "description": "Beta blockers, classification and clinical uses. Handwritten MBBS theory answer with a labelled figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-10-08-beta-blockers-classification-and-clinical-uses/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-10-08-beta-blockers-classification-and-clinical-uses/page-1.webp",
+                  "/theory-answers/pharmacology-topic-10-08-beta-blockers-classification-and-clinical-uses/page-2.webp",
+                  "/theory-answers/pharmacology-topic-10-08-beta-blockers-classification-and-clinical-uses/page-3.webp",
+                  "/theory-answers/pharmacology-topic-10-08-beta-blockers-classification-and-clinical-uses/page-4.webp",
+                  "/theory-answers/pharmacology-topic-10-08-beta-blockers-classification-and-clinical-uses/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -11417,7 +11950,19 @@
               "prompt": "Skeletal Muscle Relaxants - classify on basis on MOA, Succinylcholine - MOA, adverse effects, therapeutic uses; Curare Alkaloids - uses",
               "sourceText": "Skeletal Muscle Relaxants* - classify* on basis on MOA, Succinylcholine - MOA, adverse effects, therapeutic uses; Curare Alkaloids - uses",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-skeletal-muscle-relaxant-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-skeletal-muscle-relaxant-001",
+              "answerDocument": {
+                "title": "Skeletal muscle relaxants, succinylcholine and curare",
+                "description": "Handwritten MBBS theory answer on skeletal muscle relaxants, succinylcholine and curare, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-11-01-skeletal-muscle-relaxants-succinylcholine-and-curare/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-11-01-skeletal-muscle-relaxants-succinylcholine-and-curare/page-1.webp",
+                  "/theory-answers/pharmacology-topic-11-01-skeletal-muscle-relaxants-succinylcholine-and-curare/page-2.webp",
+                  "/theory-answers/pharmacology-topic-11-01-skeletal-muscle-relaxants-succinylcholine-and-curare/page-3.webp",
+                  "/theory-answers/pharmacology-topic-11-01-skeletal-muscle-relaxants-succinylcholine-and-curare/page-4.webp",
+                  "/theory-answers/pharmacology-topic-11-01-skeletal-muscle-relaxants-succinylcholine-and-curare/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -11435,7 +11980,18 @@
               "prompt": "ARB with ACE Inhibitors - compare adverse effects",
               "sourceText": "ARB with ACE Inhibitors - compare adverse effects",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-drugs-affecting-ras-and-plasma-kinins-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-drugs-affecting-ras-and-plasma-kinins-001",
+              "answerDocument": {
+                "title": "ARBs and ACE inhibitors: adverse effects compared",
+                "description": "Handwritten MBBS theory answer on arbs and ace inhibitors: adverse effects compared, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-12-01-arbs-and-ace-inhibitors-adverse-effects-compared/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-12-01-arbs-and-ace-inhibitors-adverse-effects-compared/page-1.webp",
+                  "/theory-answers/pharmacology-topic-12-01-arbs-and-ace-inhibitors-adverse-effects-compared/page-2.webp",
+                  "/theory-answers/pharmacology-topic-12-01-arbs-and-ace-inhibitors-adverse-effects-compared/page-3.webp",
+                  "/theory-answers/pharmacology-topic-12-01-arbs-and-ace-inhibitors-adverse-effects-compared/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -11445,7 +12001,18 @@
               "prompt": "Drugs acting on RAAS - enumerate, note on any one",
               "sourceText": "Drugs acting on RAAS - enumerate, note on any one",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-drugs-affecting-ras-and-plasma-kinins-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-drugs-affecting-ras-and-plasma-kinins-002",
+              "answerDocument": {
+                "title": "Drugs acting on RAAS with a note on losartan",
+                "description": "Handwritten MBBS theory answer on drugs acting on raas with a note on losartan, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-12-02-drugs-acting-on-raas-with-a-note-on-losartan/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-12-02-drugs-acting-on-raas-with-a-note-on-losartan/page-1.webp",
+                  "/theory-answers/pharmacology-topic-12-02-drugs-acting-on-raas-with-a-note-on-losartan/page-2.webp",
+                  "/theory-answers/pharmacology-topic-12-02-drugs-acting-on-raas-with-a-note-on-losartan/page-3.webp",
+                  "/theory-answers/pharmacology-topic-12-02-drugs-acting-on-raas-with-a-note-on-losartan/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -11455,7 +12022,18 @@
               "prompt": "Use of ACE Inhibitors in CHF - rationale, four uses",
               "sourceText": "Use of ACE Inhibitors in CHF - rationale, four uses",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-drugs-affecting-ras-and-plasma-kinins-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-drugs-affecting-ras-and-plasma-kinins-003",
+              "answerDocument": {
+                "title": "ACE inhibitors in CHF and four therapeutic uses",
+                "description": "Handwritten MBBS theory answer on ace inhibitors in chf and four therapeutic uses, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-12-03-ace-inhibitors-in-chf-and-four-therapeutic-uses/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-12-03-ace-inhibitors-in-chf-and-four-therapeutic-uses/page-1.webp",
+                  "/theory-answers/pharmacology-topic-12-03-ace-inhibitors-in-chf-and-four-therapeutic-uses/page-2.webp",
+                  "/theory-answers/pharmacology-topic-12-03-ace-inhibitors-in-chf-and-four-therapeutic-uses/page-3.webp",
+                  "/theory-answers/pharmacology-topic-12-03-ace-inhibitors-in-chf-and-four-therapeutic-uses/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -11465,7 +12043,18 @@
               "prompt": "ACE Inhibitors - adverse effects",
               "sourceText": "ACE Inhibitors - adverse effects",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-drugs-affecting-ras-and-plasma-kinins-004"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-drugs-affecting-ras-and-plasma-kinins-004",
+              "answerDocument": {
+                "title": "Adverse effects of ACE inhibitors",
+                "description": "Handwritten MBBS theory answer on adverse effects of ace inhibitors, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-12-04-adverse-effects-of-ace-inhibitors/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-12-04-adverse-effects-of-ace-inhibitors/page-1.webp",
+                  "/theory-answers/pharmacology-topic-12-04-adverse-effects-of-ace-inhibitors/page-2.webp",
+                  "/theory-answers/pharmacology-topic-12-04-adverse-effects-of-ace-inhibitors/page-3.webp",
+                  "/theory-answers/pharmacology-topic-12-04-adverse-effects-of-ace-inhibitors/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "5",
@@ -11475,7 +12064,18 @@
               "prompt": "Enalapril and Losartan - compare and contrast with respect to MOA, therapeutic indications, adverse effects",
               "sourceText": "Enalapril and Losartan - compare and contrast with respect to MOA, therapeutic indications, adverse effects",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-drugs-affecting-ras-and-plasma-kinins-005"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-drugs-affecting-ras-and-plasma-kinins-005",
+              "answerDocument": {
+                "title": "Enalapril compared with losartan",
+                "description": "Handwritten MBBS theory answer on enalapril compared with losartan, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-12-05-enalapril-compared-with-losartan/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-12-05-enalapril-compared-with-losartan/page-1.webp",
+                  "/theory-answers/pharmacology-topic-12-05-enalapril-compared-with-losartan/page-2.webp",
+                  "/theory-answers/pharmacology-topic-12-05-enalapril-compared-with-losartan/page-3.webp",
+                  "/theory-answers/pharmacology-topic-12-05-enalapril-compared-with-losartan/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "6",
@@ -11485,7 +12085,18 @@
               "prompt": "Enalapril - pharmacological basis for use in CHF",
               "sourceText": "Enalapril - pharmacological basis for use in CHF",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-drugs-affecting-ras-and-plasma-kinins-006"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-drugs-affecting-ras-and-plasma-kinins-006",
+              "answerDocument": {
+                "title": "Enalapril in congestive heart failure",
+                "description": "Handwritten MBBS theory answer on enalapril in congestive heart failure, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-12-06-enalapril-in-congestive-heart-failure/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-12-06-enalapril-in-congestive-heart-failure/page-1.webp",
+                  "/theory-answers/pharmacology-topic-12-06-enalapril-in-congestive-heart-failure/page-2.webp",
+                  "/theory-answers/pharmacology-topic-12-06-enalapril-in-congestive-heart-failure/page-3.webp",
+                  "/theory-answers/pharmacology-topic-12-06-enalapril-in-congestive-heart-failure/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -11495,7 +12106,19 @@
               "prompt": "ACE Inhibitors - MOA, therapeutic uses, adverse effects; indications, drug interactions; contraindications",
               "sourceText": "ACE Inhibitors** - MOA , therapeutic uses, adverse effects**; indications*, drug interactions*; contraindications",
               "emphasis": 2,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-drugs-affecting-ras-and-plasma-kinins-007"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-drugs-affecting-ras-and-plasma-kinins-007",
+              "answerDocument": {
+                "title": "ACE inhibitors: mechanisms, uses and prescribing precautions",
+                "description": "Handwritten MBBS theory answer on ace inhibitors: mechanisms, uses and prescribing precautions, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-12-07-ace-inhibitors-mechanisms-uses-and-prescribing-precautions/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-12-07-ace-inhibitors-mechanisms-uses-and-prescribing-precautions/page-1.webp",
+                  "/theory-answers/pharmacology-topic-12-07-ace-inhibitors-mechanisms-uses-and-prescribing-precautions/page-2.webp",
+                  "/theory-answers/pharmacology-topic-12-07-ace-inhibitors-mechanisms-uses-and-prescribing-precautions/page-3.webp",
+                  "/theory-answers/pharmacology-topic-12-07-ace-inhibitors-mechanisms-uses-and-prescribing-precautions/page-4.webp",
+                  "/theory-answers/pharmacology-topic-12-07-ace-inhibitors-mechanisms-uses-and-prescribing-precautions/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -11513,7 +12136,18 @@
               "prompt": "Use of Spironolactone in CHF patient - rationale, Possible Drug Interactions",
               "sourceText": "Use of Spironolactone in CHF patient - rationale, Possible Drug Interactions",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cardiac-glycosides-and-drugs-for-heart-failure-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cardiac-glycosides-and-drugs-for-heart-failure-001",
+              "answerDocument": {
+                "title": "Spironolactone in CHF: rationale and interactions",
+                "description": "Handwritten MBBS theory answer on spironolactone in chf: rationale and interactions, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-13-01-spironolactone-in-chf-rationale-and-interactions/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-13-01-spironolactone-in-chf-rationale-and-interactions/page-1.webp",
+                  "/theory-answers/pharmacology-topic-13-01-spironolactone-in-chf-rationale-and-interactions/page-2.webp",
+                  "/theory-answers/pharmacology-topic-13-01-spironolactone-in-chf-rationale-and-interactions/page-3.webp",
+                  "/theory-answers/pharmacology-topic-13-01-spironolactone-in-chf-rationale-and-interactions/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -11523,7 +12157,18 @@
               "prompt": "Digitalis Toxicity - drug treatment",
               "sourceText": "Digitalis Toxicity - drug treatment",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cardiac-glycosides-and-drugs-for-heart-failure-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cardiac-glycosides-and-drugs-for-heart-failure-002",
+              "answerDocument": {
+                "title": "Drug treatment of digitalis toxicity",
+                "description": "Handwritten MBBS theory answer on drug treatment of digitalis toxicity, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-13-02-drug-treatment-of-digitalis-toxicity/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-13-02-drug-treatment-of-digitalis-toxicity/page-1.webp",
+                  "/theory-answers/pharmacology-topic-13-02-drug-treatment-of-digitalis-toxicity/page-2.webp",
+                  "/theory-answers/pharmacology-topic-13-02-drug-treatment-of-digitalis-toxicity/page-3.webp",
+                  "/theory-answers/pharmacology-topic-13-02-drug-treatment-of-digitalis-toxicity/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -11533,7 +12178,18 @@
               "prompt": "Use of Digoxin in CHF - pharmacological basis",
               "sourceText": "Use of Digoxin in CHF - pharmacological basis",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cardiac-glycosides-and-drugs-for-heart-failure-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cardiac-glycosides-and-drugs-for-heart-failure-003",
+              "answerDocument": {
+                "title": "Digoxin in CHF: pharmacological basis",
+                "description": "Handwritten MBBS theory answer on digoxin in chf: pharmacological basis, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-13-03-digoxin-in-chf-pharmacological-basis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-13-03-digoxin-in-chf-pharmacological-basis/page-1.webp",
+                  "/theory-answers/pharmacology-topic-13-03-digoxin-in-chf-pharmacological-basis/page-2.webp",
+                  "/theory-answers/pharmacology-topic-13-03-digoxin-in-chf-pharmacological-basis/page-3.webp",
+                  "/theory-answers/pharmacology-topic-13-03-digoxin-in-chf-pharmacological-basis/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -11543,7 +12199,18 @@
               "prompt": "Digitalis - MOA",
               "sourceText": "Digitalis - MOA",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cardiac-glycosides-and-drugs-for-heart-failure-004"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cardiac-glycosides-and-drugs-for-heart-failure-004",
+              "answerDocument": {
+                "title": "Digitalis mechanism of action",
+                "description": "Handwritten MBBS theory answer on digitalis mechanism of action, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-13-04-digitalis-mechanism-of-action/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-13-04-digitalis-mechanism-of-action/page-1.webp",
+                  "/theory-answers/pharmacology-topic-13-04-digitalis-mechanism-of-action/page-2.webp",
+                  "/theory-answers/pharmacology-topic-13-04-digitalis-mechanism-of-action/page-3.webp",
+                  "/theory-answers/pharmacology-topic-13-04-digitalis-mechanism-of-action/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "5",
@@ -11553,7 +12220,18 @@
               "prompt": "CHF - enumerate drugs, Any two groups useful in CHF - MOA",
               "sourceText": "CHF - enumerate drugs, Any two groups useful in CHF - MOA",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cardiac-glycosides-and-drugs-for-heart-failure-005"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cardiac-glycosides-and-drugs-for-heart-failure-005",
+              "answerDocument": {
+                "title": "Drugs for CHF with mechanisms of two groups",
+                "description": "Handwritten MBBS theory answer on drugs for chf with mechanisms of two groups, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-13-05-drugs-for-chf-with-mechanisms-of-two-groups/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-13-05-drugs-for-chf-with-mechanisms-of-two-groups/page-1.webp",
+                  "/theory-answers/pharmacology-topic-13-05-drugs-for-chf-with-mechanisms-of-two-groups/page-2.webp",
+                  "/theory-answers/pharmacology-topic-13-05-drugs-for-chf-with-mechanisms-of-two-groups/page-3.webp",
+                  "/theory-answers/pharmacology-topic-13-05-drugs-for-chf-with-mechanisms-of-two-groups/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -11563,7 +12241,19 @@
               "prompt": "Treatment of CHF - therapeutic objectives, drugs used, pharmacological basis of use; Use of ACE Inhibitors and Cardiac Glycosides - pharmacological basis",
               "sourceText": "Treatment of CHF* - therapeutic objectives, drugs used**, pharmacological basis of use; Use of ACE Inhibitors and Cardiac Glycosides - pharmacological basis",
               "emphasis": 2,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cardiac-glycosides-and-drugs-for-heart-failure-006"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-cardiac-glycosides-and-drugs-for-heart-failure-006",
+              "answerDocument": {
+                "title": "CHF treatment and the rationale for ACE inhibitors and glycosides",
+                "description": "Handwritten MBBS theory answer on chf treatment and the rationale for ace inhibitors and glycosides, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-13-06-chf-treatment-and-the-rationale-for-ace-inhibitors-and-glycosides/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-13-06-chf-treatment-and-the-rationale-for-ace-inhibitors-and-glycosides/page-1.webp",
+                  "/theory-answers/pharmacology-topic-13-06-chf-treatment-and-the-rationale-for-ace-inhibitors-and-glycosides/page-2.webp",
+                  "/theory-answers/pharmacology-topic-13-06-chf-treatment-and-the-rationale-for-ace-inhibitors-and-glycosides/page-3.webp",
+                  "/theory-answers/pharmacology-topic-13-06-chf-treatment-and-the-rationale-for-ace-inhibitors-and-glycosides/page-4.webp",
+                  "/theory-answers/pharmacology-topic-13-06-chf-treatment-and-the-rationale-for-ace-inhibitors-and-glycosides/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -11581,7 +12271,19 @@
               "prompt": "Antiarrhythmic Drugs - classify, MOA, Propranolol - antiarrhythmic effects, therapeutic uses",
               "sourceText": "Antiarrhythmic Drugs - classify, MOA, Propranolol - antiarrhythmic effects, therapeutic uses",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiarrhythmic-drugs-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antiarrhythmic-drugs-001",
+              "answerDocument": {
+                "title": "Antiarrhythmic classification and propranolol",
+                "description": "Handwritten MBBS theory answer on antiarrhythmic classification and propranolol, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-14-01-antiarrhythmic-classification-and-propranolol/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-14-01-antiarrhythmic-classification-and-propranolol/page-1.webp",
+                  "/theory-answers/pharmacology-topic-14-01-antiarrhythmic-classification-and-propranolol/page-2.webp",
+                  "/theory-answers/pharmacology-topic-14-01-antiarrhythmic-classification-and-propranolol/page-3.webp",
+                  "/theory-answers/pharmacology-topic-14-01-antiarrhythmic-classification-and-propranolol/page-4.webp",
+                  "/theory-answers/pharmacology-topic-14-01-antiarrhythmic-classification-and-propranolol/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -11599,7 +12301,18 @@
               "prompt": "Calcium Channel Blockers - mechanism of action in Angina Pectoris, adverse effects",
               "sourceText": "Calcium Channel Blockers - mechanism of action in Angina Pectoris, adverse effects",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antianginal-drugs-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antianginal-drugs-001",
+              "answerDocument": {
+                "title": "Calcium channel blockers in angina",
+                "description": "Handwritten MBBS theory answer on calcium channel blockers in angina, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-15-01-calcium-channel-blockers-in-angina/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-15-01-calcium-channel-blockers-in-angina/page-1.webp",
+                  "/theory-answers/pharmacology-topic-15-01-calcium-channel-blockers-in-angina/page-2.webp",
+                  "/theory-answers/pharmacology-topic-15-01-calcium-channel-blockers-in-angina/page-3.webp",
+                  "/theory-answers/pharmacology-topic-15-01-calcium-channel-blockers-in-angina/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -11609,7 +12322,18 @@
               "prompt": "Nitroglycerin - therapeutic uses, routes of administration, adverse effects",
               "sourceText": "Nitroglycerin - therapeutic uses, routes of administration, adverse effects",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antianginal-drugs-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-i-antianginal-drugs-002",
+              "answerDocument": {
+                "title": "Nitroglycerin uses, routes and adverse effects",
+                "description": "Handwritten MBBS theory answer on nitroglycerin uses, routes and adverse effects, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-15-02-nitroglycerin-uses-routes-and-adverse-effects/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-15-02-nitroglycerin-uses-routes-and-adverse-effects/page-1.webp",
+                  "/theory-answers/pharmacology-topic-15-02-nitroglycerin-uses-routes-and-adverse-effects/page-2.webp",
+                  "/theory-answers/pharmacology-topic-15-02-nitroglycerin-uses-routes-and-adverse-effects/page-3.webp",
+                  "/theory-answers/pharmacology-topic-15-02-nitroglycerin-uses-routes-and-adverse-effects/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
