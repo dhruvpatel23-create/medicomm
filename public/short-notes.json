@@ -14188,7 +14188,19 @@
               "prompt": "Oral Contraceptive Pills - classify, MOA, four adverse effects, four non-contraceptive health benefits, dosage schedule; Postcoital Contraception - outline management",
               "sourceText": "Oral Contraceptive Pills* - classify, MOA*, four adverse effects, four non-contraceptive health benefits, dosage schedule; Postcoital Contraception - outline management",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-estrogens-progestins-and-contraceptives-004"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-estrogens-progestins-and-contraceptives-004",
+              "answerDocument": {
+                "title": "Oral contraceptives and postcoital contraception",
+                "description": "Handwritten MBBS theory answer on oral contraceptives and postcoital contraception, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-36-04-oral-contraceptives-and-postcoital-contraception/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-36-04-oral-contraceptives-and-postcoital-contraception/page-1.webp",
+                  "/theory-answers/pharmacology-topic-36-04-oral-contraceptives-and-postcoital-contraception/page-2.webp",
+                  "/theory-answers/pharmacology-topic-36-04-oral-contraceptives-and-postcoital-contraception/page-3.webp",
+                  "/theory-answers/pharmacology-topic-36-04-oral-contraceptives-and-postcoital-contraception/page-4.webp",
+                  "/theory-answers/pharmacology-topic-36-04-oral-contraceptives-and-postcoital-contraception/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -14206,7 +14218,18 @@
               "prompt": "Oxytocics - classify, uses, adverse effects; enumerate, clinical indications of each agent; Oxytocin and Prostaglandin Analogue - compare and contrast as oxytocics",
               "sourceText": "Oxytocics* - classify*, uses, adverse effects; enumerate, clinical indications of each agent; Oxytocin and Prostaglandin Analogue  - compare and contrast as oxytocics",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-oxytocin-and-other-drugs-acting-on-uterus-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-oxytocin-and-other-drugs-acting-on-uterus-001",
+              "answerDocument": {
+                "title": "Oxytocics: classification, uses and safety",
+                "description": "Handwritten MBBS theory answer on oxytocics: classification, uses and safety, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-37-01-oxytocics-classification-uses-and-safety/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-37-01-oxytocics-classification-uses-and-safety/page-1.webp",
+                  "/theory-answers/pharmacology-topic-37-01-oxytocics-classification-uses-and-safety/page-2.webp",
+                  "/theory-answers/pharmacology-topic-37-01-oxytocics-classification-uses-and-safety/page-3.webp",
+                  "/theory-answers/pharmacology-topic-37-01-oxytocics-classification-uses-and-safety/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -14216,7 +14239,18 @@
               "prompt": "Ergometrine in PPH - pharamacological basis, Contraindications to use of Ergometrine",
               "sourceText": "Ergometrine in PPH - pharamacological basis, Contraindications to use of Ergometrine",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-oxytocin-and-other-drugs-acting-on-uterus-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-oxytocin-and-other-drugs-acting-on-uterus-002",
+              "answerDocument": {
+                "title": "Ergometrine in postpartum haemorrhage",
+                "description": "Handwritten MBBS theory answer on ergometrine in postpartum haemorrhage, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-37-02-ergometrine-in-postpartum-haemorrhage/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-37-02-ergometrine-in-postpartum-haemorrhage/page-1.webp",
+                  "/theory-answers/pharmacology-topic-37-02-ergometrine-in-postpartum-haemorrhage/page-2.webp",
+                  "/theory-answers/pharmacology-topic-37-02-ergometrine-in-postpartum-haemorrhage/page-3.webp",
+                  "/theory-answers/pharmacology-topic-37-02-ergometrine-in-postpartum-haemorrhage/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -14226,7 +14260,18 @@
               "prompt": "Oxytocin and Ergometrine - compare and contrast",
               "sourceText": "Oxytocin and Ergometrine - compare and contrast***",
               "emphasis": 3,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-oxytocin-and-other-drugs-acting-on-uterus-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-oxytocin-and-other-drugs-acting-on-uterus-003",
+              "answerDocument": {
+                "title": "Oxytocin compared with ergometrine",
+                "description": "Handwritten MBBS theory answer on oxytocin compared with ergometrine, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-37-03-oxytocin-compared-with-ergometrine/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-37-03-oxytocin-compared-with-ergometrine/page-1.webp",
+                  "/theory-answers/pharmacology-topic-37-03-oxytocin-compared-with-ergometrine/page-2.webp",
+                  "/theory-answers/pharmacology-topic-37-03-oxytocin-compared-with-ergometrine/page-3.webp",
+                  "/theory-answers/pharmacology-topic-37-03-oxytocin-compared-with-ergometrine/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -14236,7 +14281,18 @@
               "prompt": "Why is Oxytocin used for Induction of Labour and not Methylergometrine",
               "sourceText": "Why is Oxytocin used for Induction of Labour and not Methylergometrine",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-oxytocin-and-other-drugs-acting-on-uterus-004"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-oxytocin-and-other-drugs-acting-on-uterus-004",
+              "answerDocument": {
+                "title": "Why oxytocin is used for induction rather than methylergometrine",
+                "description": "Handwritten MBBS theory answer on why oxytocin is used for induction rather than methylergometrine, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-37-04-why-oxytocin-is-used-for-induction-rather-than-methylergometrine/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-37-04-why-oxytocin-is-used-for-induction-rather-than-methylergometrine/page-1.webp",
+                  "/theory-answers/pharmacology-topic-37-04-why-oxytocin-is-used-for-induction-rather-than-methylergometrine/page-2.webp",
+                  "/theory-answers/pharmacology-topic-37-04-why-oxytocin-is-used-for-induction-rather-than-methylergometrine/page-3.webp",
+                  "/theory-answers/pharmacology-topic-37-04-why-oxytocin-is-used-for-induction-rather-than-methylergometrine/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -14254,7 +14310,18 @@
               "prompt": "Pre-anaesthetic Medication - name drugs, pharmacological basis for use of any two agents; Purpose of each drug; Four examples from different classes; MOA of any two agents",
               "sourceText": "Pre-anaesthetic Medication*** - name drugs*, pharmacological basis* for use of any two agents; Purpose of each drug; Four examples from different classes; MOA of any two agents",
               "emphasis": 3,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-general-anaesthetics-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-general-anaesthetics-001",
+              "answerDocument": {
+                "title": "Pre-anaesthetic medication: examples and mechanisms",
+                "description": "Handwritten MBBS theory answer on pre-anaesthetic medication: examples and mechanisms, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-38-01-pre-anaesthetic-medication-examples-and-mechanisms/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-38-01-pre-anaesthetic-medication-examples-and-mechanisms/page-1.webp",
+                  "/theory-answers/pharmacology-topic-38-01-pre-anaesthetic-medication-examples-and-mechanisms/page-2.webp",
+                  "/theory-answers/pharmacology-topic-38-01-pre-anaesthetic-medication-examples-and-mechanisms/page-3.webp",
+                  "/theory-answers/pharmacology-topic-38-01-pre-anaesthetic-medication-examples-and-mechanisms/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -14272,7 +14339,19 @@
               "prompt": "Drug Dependence, Chronic Alcoholism - management",
               "sourceText": "Drug Dependence, Chronic Alcoholism - management",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-ethyl-and-methyl-alcohols-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-ethyl-and-methyl-alcohols-001",
+              "answerDocument": {
+                "title": "Alcohol dependence and management of chronic alcoholism",
+                "description": "Handwritten MBBS theory answer on alcohol dependence and management of chronic alcoholism, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-39-01-alcohol-dependence-and-management-of-chronic-alcoholism/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-39-01-alcohol-dependence-and-management-of-chronic-alcoholism/page-1.webp",
+                  "/theory-answers/pharmacology-topic-39-01-alcohol-dependence-and-management-of-chronic-alcoholism/page-2.webp",
+                  "/theory-answers/pharmacology-topic-39-01-alcohol-dependence-and-management-of-chronic-alcoholism/page-3.webp",
+                  "/theory-answers/pharmacology-topic-39-01-alcohol-dependence-and-management-of-chronic-alcoholism/page-4.webp",
+                  "/theory-answers/pharmacology-topic-39-01-alcohol-dependence-and-management-of-chronic-alcoholism/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -14290,7 +14369,18 @@
               "prompt": "Benzodiazepines - why preferred over Barbiturates as sedative and hypnotic agents, four uses; Barbiturates - classification",
               "sourceText": "Benzodiazepines - why preferred over Barbiturates*** as sedative and hypnotic agents, four uses; Barbiturates - classification",
               "emphasis": 3,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-sedative-hypnotics-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-sedative-hypnotics-001",
+              "answerDocument": {
+                "title": "Benzodiazepine advantages and barbiturate classification",
+                "description": "Handwritten MBBS theory answer on benzodiazepine advantages and barbiturate classification, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-40-01-benzodiazepine-advantages-and-barbiturate-classification/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-40-01-benzodiazepine-advantages-and-barbiturate-classification/page-1.webp",
+                  "/theory-answers/pharmacology-topic-40-01-benzodiazepine-advantages-and-barbiturate-classification/page-2.webp",
+                  "/theory-answers/pharmacology-topic-40-01-benzodiazepine-advantages-and-barbiturate-classification/page-3.webp",
+                  "/theory-answers/pharmacology-topic-40-01-benzodiazepine-advantages-and-barbiturate-classification/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -14300,7 +14390,18 @@
               "prompt": "Benzodiazepines and Barbiturates - compare and contrast",
               "sourceText": "Benzodiazepines and Barbiturates - compare and contrast",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-sedative-hypnotics-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-sedative-hypnotics-002",
+              "answerDocument": {
+                "title": "Benzodiazepines compared with barbiturates",
+                "description": "Handwritten MBBS theory answer on benzodiazepines compared with barbiturates, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-40-02-benzodiazepines-compared-with-barbiturates/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-40-02-benzodiazepines-compared-with-barbiturates/page-1.webp",
+                  "/theory-answers/pharmacology-topic-40-02-benzodiazepines-compared-with-barbiturates/page-2.webp",
+                  "/theory-answers/pharmacology-topic-40-02-benzodiazepines-compared-with-barbiturates/page-3.webp",
+                  "/theory-answers/pharmacology-topic-40-02-benzodiazepines-compared-with-barbiturates/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -14310,7 +14411,19 @@
               "prompt": "Sedative and Hypnotic Drugs - classify, Benzodiazepines over Barbiturates - advantages, Benzodiazepines - MOA, therapeutic uses",
               "sourceText": "Sedative and Hypnotic Drugs - classify, Benzodiazepines over Barbiturates - advantages, Benzodiazepines - MOA, therapeutic uses",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-sedative-hypnotics-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-sedative-hypnotics-003",
+              "answerDocument": {
+                "title": "Sedative-hypnotics and benzodiazepine pharmacology",
+                "description": "Handwritten MBBS theory answer on sedative-hypnotics and benzodiazepine pharmacology, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-40-03-sedative-hypnotics-and-benzodiazepine-pharmacology/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-40-03-sedative-hypnotics-and-benzodiazepine-pharmacology/page-1.webp",
+                  "/theory-answers/pharmacology-topic-40-03-sedative-hypnotics-and-benzodiazepine-pharmacology/page-2.webp",
+                  "/theory-answers/pharmacology-topic-40-03-sedative-hypnotics-and-benzodiazepine-pharmacology/page-3.webp",
+                  "/theory-answers/pharmacology-topic-40-03-sedative-hypnotics-and-benzodiazepine-pharmacology/page-4.webp",
+                  "/theory-answers/pharmacology-topic-40-03-sedative-hypnotics-and-benzodiazepine-pharmacology/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -14328,7 +14441,21 @@
               "prompt": "Antiepileptic Drugs - classify (on basis of clinical utility with examples; on basis of MOA), Phenytoin - MOA, uses, adverse effects, Status Epilepticus - outline management; Sodium Valproate - MOA, adverse effects therapeutic uses; important drug interactions; Principles of Treatment of Epilepsy - enumerate; Grand Mal Epilepsy/GTCS - enlist drugs, Carbamazepine - MOA, adverse effect, therapeutic uses",
               "sourceText": "Antiepileptic Drugs****** - classify***** (on basis of clinical utility with examples; on basis of MOA), Phenytoin*** - MOA**, uses*, adverse effects**, Status Epilepticus - outline management; Sodium Valproate** - MOA**, adverse effects** therapeutic uses*; important drug interactions; Principles of Treatment of Epilepsy - enumerate; Grand Mal Epilepsy/GTCS* - enlist drugs*, Carbamazepine - MOA, adverse effect, therapeutic uses",
               "emphasis": 6,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antiepileptic-drugs-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antiepileptic-drugs-001",
+              "answerDocument": {
+                "title": "Antiseizure drugs, status epilepticus and treatment principles",
+                "description": "Handwritten MBBS theory answer on antiseizure drugs, status epilepticus and treatment principles, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-41-01-antiseizure-drugs-status-epilepticus-and-treatment-principles/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-41-01-antiseizure-drugs-status-epilepticus-and-treatment-principles/page-1.webp",
+                  "/theory-answers/pharmacology-topic-41-01-antiseizure-drugs-status-epilepticus-and-treatment-principles/page-2.webp",
+                  "/theory-answers/pharmacology-topic-41-01-antiseizure-drugs-status-epilepticus-and-treatment-principles/page-3.webp",
+                  "/theory-answers/pharmacology-topic-41-01-antiseizure-drugs-status-epilepticus-and-treatment-principles/page-4.webp",
+                  "/theory-answers/pharmacology-topic-41-01-antiseizure-drugs-status-epilepticus-and-treatment-principles/page-5.webp",
+                  "/theory-answers/pharmacology-topic-41-01-antiseizure-drugs-status-epilepticus-and-treatment-principles/page-6.webp",
+                  "/theory-answers/pharmacology-topic-41-01-antiseizure-drugs-status-epilepticus-and-treatment-principles/page-7.webp"
+                ]
+              }
             }
           ]
         },
@@ -14346,7 +14473,18 @@
               "prompt": "Levodopa and Carbidopa combination in Parkinsonism - two advantages and disadvantages; Parkinsonism - drugs used",
               "sourceText": "Levodopa and Carbidopa combination in Parkinsonism* - two advantages* and disadvantages*; Parkinsonism - drugs used",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antiparkinsonian-drugs-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antiparkinsonian-drugs-001",
+              "answerDocument": {
+                "title": "Levodopa with carbidopa: advantages and disadvantages",
+                "description": "Handwritten MBBS theory answer on levodopa with carbidopa: advantages and disadvantages, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-42-01-levodopa-with-carbidopa-advantages-and-disadvantages/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-42-01-levodopa-with-carbidopa-advantages-and-disadvantages/page-1.webp",
+                  "/theory-answers/pharmacology-topic-42-01-levodopa-with-carbidopa-advantages-and-disadvantages/page-2.webp",
+                  "/theory-answers/pharmacology-topic-42-01-levodopa-with-carbidopa-advantages-and-disadvantages/page-3.webp",
+                  "/theory-answers/pharmacology-topic-42-01-levodopa-with-carbidopa-advantages-and-disadvantages/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -14356,7 +14494,19 @@
               "prompt": "Antiparkinsonian Drugs - classify, Levodopa wirh Carbidopa - rationale of use",
               "sourceText": "Antiparkinsonian Drugs - classify, Levodopa wirh Carbidopa - rationale of use",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antiparkinsonian-drugs-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antiparkinsonian-drugs-002",
+              "answerDocument": {
+                "title": "Antiparkinsonian drugs and the rationale for levodopa with carbidopa",
+                "description": "Handwritten MBBS theory answer on antiparkinsonian drugs and the rationale for levodopa with carbidopa, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-42-02-antiparkinsonian-drugs-and-the-rationale-for-levodopa-with-carbidopa/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-42-02-antiparkinsonian-drugs-and-the-rationale-for-levodopa-with-carbidopa/page-1.webp",
+                  "/theory-answers/pharmacology-topic-42-02-antiparkinsonian-drugs-and-the-rationale-for-levodopa-with-carbidopa/page-2.webp",
+                  "/theory-answers/pharmacology-topic-42-02-antiparkinsonian-drugs-and-the-rationale-for-levodopa-with-carbidopa/page-3.webp",
+                  "/theory-answers/pharmacology-topic-42-02-antiparkinsonian-drugs-and-the-rationale-for-levodopa-with-carbidopa/page-4.webp",
+                  "/theory-answers/pharmacology-topic-42-02-antiparkinsonian-drugs-and-the-rationale-for-levodopa-with-carbidopa/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -14374,7 +14524,18 @@
               "prompt": "Atypical Antipsychotics - enumerate, advantages over older neuroleptics",
               "sourceText": "Atypical Antipsychotics - enumerate, advantages over older neuroleptics",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antipsychotic-and-antimanic-drugs-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antipsychotic-and-antimanic-drugs-001",
+              "answerDocument": {
+                "title": "Atypical antipsychotics and advantages over older neuroleptics",
+                "description": "Handwritten MBBS theory answer on atypical antipsychotics and advantages over older neuroleptics, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-43-01-atypical-antipsychotics-and-advantages-over-older-neuroleptics/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-43-01-atypical-antipsychotics-and-advantages-over-older-neuroleptics/page-1.webp",
+                  "/theory-answers/pharmacology-topic-43-01-atypical-antipsychotics-and-advantages-over-older-neuroleptics/page-2.webp",
+                  "/theory-answers/pharmacology-topic-43-01-atypical-antipsychotics-and-advantages-over-older-neuroleptics/page-3.webp",
+                  "/theory-answers/pharmacology-topic-43-01-atypical-antipsychotics-and-advantages-over-older-neuroleptics/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -14392,7 +14553,18 @@
               "prompt": "Selective Serotonin Reuptake Inhibitors",
               "sourceText": "Selective Serotonin Reuptake Inhibitors",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antidepressant-and-antianxiety-drugs-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antidepressant-and-antianxiety-drugs-001",
+              "answerDocument": {
+                "title": "Selective serotonin reuptake inhibitors",
+                "description": "Handwritten MBBS theory answer on selective serotonin reuptake inhibitors, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-44-01-selective-serotonin-reuptake-inhibitors/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-44-01-selective-serotonin-reuptake-inhibitors/page-1.webp",
+                  "/theory-answers/pharmacology-topic-44-01-selective-serotonin-reuptake-inhibitors/page-2.webp",
+                  "/theory-answers/pharmacology-topic-44-01-selective-serotonin-reuptake-inhibitors/page-3.webp",
+                  "/theory-answers/pharmacology-topic-44-01-selective-serotonin-reuptake-inhibitors/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -14402,7 +14574,18 @@
               "prompt": "Antianxiety Drugs - name, MOA",
               "sourceText": "Antianxiety Drugs - name, MOA",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antidepressant-and-antianxiety-drugs-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antidepressant-and-antianxiety-drugs-002",
+              "answerDocument": {
+                "title": "Antianxiety drugs and their mechanisms",
+                "description": "Handwritten MBBS theory answer on antianxiety drugs and their mechanisms, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-44-02-antianxiety-drugs-and-their-mechanisms/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-44-02-antianxiety-drugs-and-their-mechanisms/page-1.webp",
+                  "/theory-answers/pharmacology-topic-44-02-antianxiety-drugs-and-their-mechanisms/page-2.webp",
+                  "/theory-answers/pharmacology-topic-44-02-antianxiety-drugs-and-their-mechanisms/page-3.webp",
+                  "/theory-answers/pharmacology-topic-44-02-antianxiety-drugs-and-their-mechanisms/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -14412,7 +14595,19 @@
               "prompt": "Antidepressants - classify, SSRI - therapeutic uses, adverse effects",
               "sourceText": "Antidepressants - classify, SSRI - therapeutic uses, adverse effects",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antidepressant-and-antianxiety-drugs-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antidepressant-and-antianxiety-drugs-003",
+              "answerDocument": {
+                "title": "Antidepressant classification and SSRI pharmacology",
+                "description": "Handwritten MBBS theory answer on antidepressant classification and ssri pharmacology, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-44-03-antidepressant-classification-and-ssri-pharmacology/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-44-03-antidepressant-classification-and-ssri-pharmacology/page-1.webp",
+                  "/theory-answers/pharmacology-topic-44-03-antidepressant-classification-and-ssri-pharmacology/page-2.webp",
+                  "/theory-answers/pharmacology-topic-44-03-antidepressant-classification-and-ssri-pharmacology/page-3.webp",
+                  "/theory-answers/pharmacology-topic-44-03-antidepressant-classification-and-ssri-pharmacology/page-4.webp",
+                  "/theory-answers/pharmacology-topic-44-03-antidepressant-classification-and-ssri-pharmacology/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -14430,7 +14625,18 @@
               "prompt": "Pethidine over Morphine - advantages",
               "sourceText": "Pethidine over Morphine - advantages",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-opioid-analgesics-and-antagonists-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-opioid-analgesics-and-antagonists-001",
+              "answerDocument": {
+                "title": "Pethidine compared with morphine",
+                "description": "Handwritten MBBS theory answer on pethidine compared with morphine, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-45-01-pethidine-compared-with-morphine/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-45-01-pethidine-compared-with-morphine/page-1.webp",
+                  "/theory-answers/pharmacology-topic-45-01-pethidine-compared-with-morphine/page-2.webp",
+                  "/theory-answers/pharmacology-topic-45-01-pethidine-compared-with-morphine/page-3.webp",
+                  "/theory-answers/pharmacology-topic-45-01-pethidine-compared-with-morphine/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -14440,7 +14646,18 @@
               "prompt": "Morphine and other Opioids - uses (four), Why is Morphine contraindicated in Head Injury; Acute Morphine Poisoning - treatment",
               "sourceText": "Morphine* and other Opioids - uses* (four), Why is Morphine contraindicated in Head Injury; Acute Morphine Poisoning - treatment",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-opioid-analgesics-and-antagonists-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-opioid-analgesics-and-antagonists-002",
+              "answerDocument": {
+                "title": "Morphine uses, head injury and acute poisoning treatment",
+                "description": "Handwritten MBBS theory answer on morphine uses, head injury and acute poisoning treatment, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-45-02-morphine-uses-head-injury-and-acute-poisoning-treatment/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-45-02-morphine-uses-head-injury-and-acute-poisoning-treatment/page-1.webp",
+                  "/theory-answers/pharmacology-topic-45-02-morphine-uses-head-injury-and-acute-poisoning-treatment/page-2.webp",
+                  "/theory-answers/pharmacology-topic-45-02-morphine-uses-head-injury-and-acute-poisoning-treatment/page-3.webp",
+                  "/theory-answers/pharmacology-topic-45-02-morphine-uses-head-injury-and-acute-poisoning-treatment/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -14450,7 +14667,18 @@
               "prompt": "Opioids and NSAIDS - major differences depending on MOA, uses, adverse drug reactions",
               "sourceText": "Opioids and NSAIDS - major differences depending on MOA, uses, adverse drug reactions",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-opioid-analgesics-and-antagonists-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-opioid-analgesics-and-antagonists-003",
+              "answerDocument": {
+                "title": "Opioids compared with NSAIDs",
+                "description": "Handwritten MBBS theory answer on opioids compared with nsaids, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-45-03-opioids-compared-with-nsaids/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-45-03-opioids-compared-with-nsaids/page-1.webp",
+                  "/theory-answers/pharmacology-topic-45-03-opioids-compared-with-nsaids/page-2.webp",
+                  "/theory-answers/pharmacology-topic-45-03-opioids-compared-with-nsaids/page-3.webp",
+                  "/theory-answers/pharmacology-topic-45-03-opioids-compared-with-nsaids/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -14460,7 +14688,18 @@
               "prompt": "Opioid Antagonists - classify, therapeutic uses",
               "sourceText": "Opioid Antagonists* - classify*, therapeutic uses*",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-opioid-analgesics-and-antagonists-004"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-opioid-analgesics-and-antagonists-004",
+              "answerDocument": {
+                "title": "Opioid antagonists: classification and therapeutic uses",
+                "description": "Handwritten MBBS theory answer on opioid antagonists: classification and therapeutic uses, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-45-04-opioid-antagonists-classification-and-therapeutic-uses/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-45-04-opioid-antagonists-classification-and-therapeutic-uses/page-1.webp",
+                  "/theory-answers/pharmacology-topic-45-04-opioid-antagonists-classification-and-therapeutic-uses/page-2.webp",
+                  "/theory-answers/pharmacology-topic-45-04-opioid-antagonists-classification-and-therapeutic-uses/page-3.webp",
+                  "/theory-answers/pharmacology-topic-45-04-opioid-antagonists-classification-and-therapeutic-uses/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -14470,7 +14709,19 @@
               "prompt": "Opium Alkaloids - enumerate, Morphine - MOA, adverse effects, clinical uses",
               "sourceText": "Opium Alkaloids - enumerate, Morphine - MOA, adverse effects, clinical uses",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-opioid-analgesics-and-antagonists-005"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-opioid-analgesics-and-antagonists-005",
+              "answerDocument": {
+                "title": "Opium alkaloids and morphine pharmacology",
+                "description": "Handwritten MBBS theory answer on opium alkaloids and morphine pharmacology, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-45-05-opium-alkaloids-and-morphine-pharmacology/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-45-05-opium-alkaloids-and-morphine-pharmacology/page-1.webp",
+                  "/theory-answers/pharmacology-topic-45-05-opium-alkaloids-and-morphine-pharmacology/page-2.webp",
+                  "/theory-answers/pharmacology-topic-45-05-opium-alkaloids-and-morphine-pharmacology/page-3.webp",
+                  "/theory-answers/pharmacology-topic-45-05-opium-alkaloids-and-morphine-pharmacology/page-4.webp",
+                  "/theory-answers/pharmacology-topic-45-05-opium-alkaloids-and-morphine-pharmacology/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -14488,7 +14739,18 @@
               "prompt": "Antimicrobial Prophylaxis",
               "sourceText": "Antimicrobial Prophylaxis",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimicrobial-drugs-general-considerations-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimicrobial-drugs-general-considerations-001",
+              "answerDocument": {
+                "title": "Antimicrobial prophylaxis",
+                "description": "Handwritten MBBS theory answer on antimicrobial prophylaxis, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-46-01-antimicrobial-prophylaxis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-46-01-antimicrobial-prophylaxis/page-1.webp",
+                  "/theory-answers/pharmacology-topic-46-01-antimicrobial-prophylaxis/page-2.webp",
+                  "/theory-answers/pharmacology-topic-46-01-antimicrobial-prophylaxis/page-3.webp",
+                  "/theory-answers/pharmacology-topic-46-01-antimicrobial-prophylaxis/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -14498,7 +14760,18 @@
               "prompt": "What is Chemoprophylaxis, how is it achieved in Rheumatic Fever",
               "sourceText": "What is Chemoprophylaxis, how is it achieved in Rheumatic Fever",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimicrobial-drugs-general-considerations-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimicrobial-drugs-general-considerations-002",
+              "answerDocument": {
+                "title": "Chemoprophylaxis in rheumatic fever",
+                "description": "Handwritten MBBS theory answer on chemoprophylaxis in rheumatic fever, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-46-02-chemoprophylaxis-in-rheumatic-fever/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-46-02-chemoprophylaxis-in-rheumatic-fever/page-1.webp",
+                  "/theory-answers/pharmacology-topic-46-02-chemoprophylaxis-in-rheumatic-fever/page-2.webp",
+                  "/theory-answers/pharmacology-topic-46-02-chemoprophylaxis-in-rheumatic-fever/page-3.webp",
+                  "/theory-answers/pharmacology-topic-46-02-chemoprophylaxis-in-rheumatic-fever/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -14508,7 +14781,19 @@
               "prompt": "Various Factors involved in Selection of an Antibiotic for a given Infection",
               "sourceText": "Various Factors involved in Selection of an Antibiotic for a given Infection",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimicrobial-drugs-general-considerations-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimicrobial-drugs-general-considerations-003",
+              "answerDocument": {
+                "title": "Selection of an antibiotic",
+                "description": "Handwritten MBBS theory answer on selection of an antibiotic, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-46-03-selection-of-an-antibiotic/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-46-03-selection-of-an-antibiotic/page-1.webp",
+                  "/theory-answers/pharmacology-topic-46-03-selection-of-an-antibiotic/page-2.webp",
+                  "/theory-answers/pharmacology-topic-46-03-selection-of-an-antibiotic/page-3.webp",
+                  "/theory-answers/pharmacology-topic-46-03-selection-of-an-antibiotic/page-4.webp",
+                  "/theory-answers/pharmacology-topic-46-03-selection-of-an-antibiotic/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -14526,7 +14811,18 @@
               "prompt": "Fluoroquinolones - classify, four therapeutic uses, two adverse effects",
               "sourceText": "Fluoroquinolones - classify, four therapeutic uses, two adverse effects",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-sulfonamides-cotrimoxazole-and-quinolones-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-sulfonamides-cotrimoxazole-and-quinolones-001",
+              "answerDocument": {
+                "title": "Fluoroquinolones: classification, uses and adverse effects",
+                "description": "Handwritten MBBS theory answer on fluoroquinolones: classification, uses and adverse effects, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-47-01-fluoroquinolones-classification-uses-and-adverse-effects/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-47-01-fluoroquinolones-classification-uses-and-adverse-effects/page-1.webp",
+                  "/theory-answers/pharmacology-topic-47-01-fluoroquinolones-classification-uses-and-adverse-effects/page-2.webp",
+                  "/theory-answers/pharmacology-topic-47-01-fluoroquinolones-classification-uses-and-adverse-effects/page-3.webp",
+                  "/theory-answers/pharmacology-topic-47-01-fluoroquinolones-classification-uses-and-adverse-effects/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -14536,7 +14832,18 @@
               "prompt": "Cotrimoxazole - MOA, four therapeutic uses",
               "sourceText": "Cotrimoxazole - MOA, four therapeutic uses",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-sulfonamides-cotrimoxazole-and-quinolones-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-sulfonamides-cotrimoxazole-and-quinolones-002",
+              "answerDocument": {
+                "title": "Cotrimoxazole: sequential folate blockade and uses",
+                "description": "Handwritten MBBS theory answer on cotrimoxazole: sequential folate blockade and uses, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-47-02-cotrimoxazole-sequential-folate-blockade-and-uses/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-47-02-cotrimoxazole-sequential-folate-blockade-and-uses/page-1.webp",
+                  "/theory-answers/pharmacology-topic-47-02-cotrimoxazole-sequential-folate-blockade-and-uses/page-2.webp",
+                  "/theory-answers/pharmacology-topic-47-02-cotrimoxazole-sequential-folate-blockade-and-uses/page-3.webp",
+                  "/theory-answers/pharmacology-topic-47-02-cotrimoxazole-sequential-folate-blockade-and-uses/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -14546,7 +14853,18 @@
               "prompt": "Typhoid Fever - four drugs effective, Carriers - treatment",
               "sourceText": "Typhoid Fever - four drugs effective, Carriers - treatment",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-sulfonamides-cotrimoxazole-and-quinolones-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-sulfonamides-cotrimoxazole-and-quinolones-003",
+              "answerDocument": {
+                "title": "Enteric fever drugs and chronic carriage",
+                "description": "Handwritten MBBS theory answer on enteric fever drugs and chronic carriage, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-47-03-enteric-fever-drugs-and-chronic-carriage/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-47-03-enteric-fever-drugs-and-chronic-carriage/page-1.webp",
+                  "/theory-answers/pharmacology-topic-47-03-enteric-fever-drugs-and-chronic-carriage/page-2.webp",
+                  "/theory-answers/pharmacology-topic-47-03-enteric-fever-drugs-and-chronic-carriage/page-3.webp",
+                  "/theory-answers/pharmacology-topic-47-03-enteric-fever-drugs-and-chronic-carriage/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -14556,7 +14874,19 @@
               "prompt": "Fluoroquinolones - classify, compare and contrast First and Second Generation with respect to spectrum of activity, advantages, adverse effects, indications",
               "sourceText": "Fluoroquinolones - classify, compare and contrast First and Second Generation with respect to spectrum of activity, advantages, adverse effects, indications",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-sulfonamides-cotrimoxazole-and-quinolones-004"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-sulfonamides-cotrimoxazole-and-quinolones-004",
+              "answerDocument": {
+                "title": "First- and second-generation fluoroquinolones",
+                "description": "Handwritten MBBS theory answer on first- and second-generation fluoroquinolones, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-47-04-first-and-second-generation-fluoroquinolones/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-47-04-first-and-second-generation-fluoroquinolones/page-1.webp",
+                  "/theory-answers/pharmacology-topic-47-04-first-and-second-generation-fluoroquinolones/page-2.webp",
+                  "/theory-answers/pharmacology-topic-47-04-first-and-second-generation-fluoroquinolones/page-3.webp",
+                  "/theory-answers/pharmacology-topic-47-04-first-and-second-generation-fluoroquinolones/page-4.webp",
+                  "/theory-answers/pharmacology-topic-47-04-first-and-second-generation-fluoroquinolones/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -14574,7 +14904,18 @@
               "prompt": "Bacterial Resistance to Penicillin - mechanisms, Clavulanic Acid with Amoxicillin - basis of use",
               "sourceText": "Bacterial Resistance to Penicillin - mechanisms, Clavulanic Acid with Amoxicillin - basis of use",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-beta-lactam-antibiotics-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-beta-lactam-antibiotics-001",
+              "answerDocument": {
+                "title": "Penicillin resistance and co-amoxiclav",
+                "description": "Handwritten MBBS theory answer on penicillin resistance and co-amoxiclav, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-48-01-penicillin-resistance-and-co-amoxiclav/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-48-01-penicillin-resistance-and-co-amoxiclav/page-1.webp",
+                  "/theory-answers/pharmacology-topic-48-01-penicillin-resistance-and-co-amoxiclav/page-2.webp",
+                  "/theory-answers/pharmacology-topic-48-01-penicillin-resistance-and-co-amoxiclav/page-3.webp",
+                  "/theory-answers/pharmacology-topic-48-01-penicillin-resistance-and-co-amoxiclav/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -14584,7 +14925,19 @@
               "prompt": "Third Generation Cephalosporins - enumerate, Parenterally Used Third Generation Cephalosporins - therapeutic uses, adverse effect; Cephalosporins - classify, MOA, adverse effects, therapeutic uses; enumerate generations with examples",
               "sourceText": "Third Generation Cephalosporins - enumerate, Parenterally Used Third Generation Cephalosporins - therapeutic uses, adverse effect; Cephalosporins** - classify*, MOA*, adverse effects*, therapeutic uses*; enumerate generations with examples",
               "emphasis": 2,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-beta-lactam-antibiotics-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-beta-lactam-antibiotics-002",
+              "answerDocument": {
+                "title": "Cephalosporins: classification with third-generation uses",
+                "description": "Handwritten MBBS theory answer on cephalosporins: classification with third-generation uses, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-48-02-cephalosporins-classification-with-third-generation-uses/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-48-02-cephalosporins-classification-with-third-generation-uses/page-1.webp",
+                  "/theory-answers/pharmacology-topic-48-02-cephalosporins-classification-with-third-generation-uses/page-2.webp",
+                  "/theory-answers/pharmacology-topic-48-02-cephalosporins-classification-with-third-generation-uses/page-3.webp",
+                  "/theory-answers/pharmacology-topic-48-02-cephalosporins-classification-with-third-generation-uses/page-4.webp",
+                  "/theory-answers/pharmacology-topic-48-02-cephalosporins-classification-with-third-generation-uses/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -14594,7 +14947,19 @@
               "prompt": "Penicillins - classify, MOA, adverse effects, therapeutic uses; Ampicillin - MOA, adverse effects, therapeutic uses",
               "sourceText": "Penicillins* - classify*, MOA, adverse effects, therapeutic uses; Ampicillin - MOA, adverse effects, therapeutic uses",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-beta-lactam-antibiotics-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-beta-lactam-antibiotics-003",
+              "answerDocument": {
+                "title": "Penicillins and ampicillin",
+                "description": "Handwritten MBBS theory answer on penicillins and ampicillin, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-48-03-penicillins-and-ampicillin/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-48-03-penicillins-and-ampicillin/page-1.webp",
+                  "/theory-answers/pharmacology-topic-48-03-penicillins-and-ampicillin/page-2.webp",
+                  "/theory-answers/pharmacology-topic-48-03-penicillins-and-ampicillin/page-3.webp",
+                  "/theory-answers/pharmacology-topic-48-03-penicillins-and-ampicillin/page-4.webp",
+                  "/theory-answers/pharmacology-topic-48-03-penicillins-and-ampicillin/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -14612,7 +14977,18 @@
               "prompt": "Macrolide and Tetracycline Antibiotics - compare and contrast depending on spectrum, uses, adverse reactions, precautions to be taken for use",
               "sourceText": "Macrolide and Tetracycline Antibiotics - compare and contrast depending on spectrum, uses, adverse reactions, precautions to be taken for use",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-tetracycline-and-chloramphenicol-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-tetracycline-and-chloramphenicol-001",
+              "answerDocument": {
+                "title": "Macrolides compared with tetracyclines",
+                "description": "Handwritten MBBS theory answer on macrolides compared with tetracyclines, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-49-01-macrolides-compared-with-tetracyclines/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-49-01-macrolides-compared-with-tetracyclines/page-1.webp",
+                  "/theory-answers/pharmacology-topic-49-01-macrolides-compared-with-tetracyclines/page-2.webp",
+                  "/theory-answers/pharmacology-topic-49-01-macrolides-compared-with-tetracyclines/page-3.webp",
+                  "/theory-answers/pharmacology-topic-49-01-macrolides-compared-with-tetracyclines/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -14630,7 +15006,18 @@
               "prompt": "Aminoglycoside Antibiotics - enumerate, common features; Streptomycin - four therapeutic uses",
               "sourceText": "Aminoglycoside Antibiotics* - enumerate, common features*; Streptomycin - four therapeutic uses",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-aminoglycoside-antibiotics-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-aminoglycoside-antibiotics-001",
+              "answerDocument": {
+                "title": "Aminoglycosides: common features and streptomycin uses",
+                "description": "Handwritten MBBS theory answer on aminoglycosides: common features and streptomycin uses, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-50-01-aminoglycosides-common-features-and-streptomycin-uses/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-50-01-aminoglycosides-common-features-and-streptomycin-uses/page-1.webp",
+                  "/theory-answers/pharmacology-topic-50-01-aminoglycosides-common-features-and-streptomycin-uses/page-2.webp",
+                  "/theory-answers/pharmacology-topic-50-01-aminoglycosides-common-features-and-streptomycin-uses/page-3.webp",
+                  "/theory-answers/pharmacology-topic-50-01-aminoglycosides-common-features-and-streptomycin-uses/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -14640,7 +15027,19 @@
               "prompt": "Aminoglycosides - enumerate, MOA, clinical uses, adverse effects; describe common properties, shared toxicities",
               "sourceText": "Aminoglycosides** - enumerate*, MOA, clinical uses*, adverse effects*; describe common properties, shared toxicities",
               "emphasis": 2,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-aminoglycoside-antibiotics-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-aminoglycoside-antibiotics-002",
+              "answerDocument": {
+                "title": "Aminoglycosides: mechanism, uses and common toxicities",
+                "description": "Handwritten MBBS theory answer on aminoglycosides: mechanism, uses and common toxicities, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-50-02-aminoglycosides-mechanism-uses-and-common-toxicities/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-50-02-aminoglycosides-mechanism-uses-and-common-toxicities/page-1.webp",
+                  "/theory-answers/pharmacology-topic-50-02-aminoglycosides-mechanism-uses-and-common-toxicities/page-2.webp",
+                  "/theory-answers/pharmacology-topic-50-02-aminoglycosides-mechanism-uses-and-common-toxicities/page-3.webp",
+                  "/theory-answers/pharmacology-topic-50-02-aminoglycosides-mechanism-uses-and-common-toxicities/page-4.webp",
+                  "/theory-answers/pharmacology-topic-50-02-aminoglycosides-mechanism-uses-and-common-toxicities/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -14650,7 +15049,19 @@
               "prompt": "Streptomycin - MOA, adverse effects, therapeutic uses",
               "sourceText": "Streptomycin - MOA, adverse effects, therapeutic uses",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-aminoglycoside-antibiotics-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-aminoglycoside-antibiotics-003",
+              "answerDocument": {
+                "title": "Streptomycin: mechanism, uses and adverse effects",
+                "description": "Handwritten MBBS theory answer on streptomycin: mechanism, uses and adverse effects, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-50-03-streptomycin-mechanism-uses-and-adverse-effects/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-50-03-streptomycin-mechanism-uses-and-adverse-effects/page-1.webp",
+                  "/theory-answers/pharmacology-topic-50-03-streptomycin-mechanism-uses-and-adverse-effects/page-2.webp",
+                  "/theory-answers/pharmacology-topic-50-03-streptomycin-mechanism-uses-and-adverse-effects/page-3.webp",
+                  "/theory-answers/pharmacology-topic-50-03-streptomycin-mechanism-uses-and-adverse-effects/page-4.webp",
+                  "/theory-answers/pharmacology-topic-50-03-streptomycin-mechanism-uses-and-adverse-effects/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -14668,7 +15079,18 @@
               "prompt": "Macrolide and Tetracycline Antibiotics - compare and contrast depending on spectrum, uses, adverse reactions, precautions to be taken for use",
               "sourceText": "Macrolide and Tetracycline Antibiotics - compare and contrast depending on spectrum, uses, adverse reactions, precautions to be taken for use",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-macrolide-lincosamide-glycopeptide-and-other-antibacterial-antibiotics-urinary-antiseptics-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-macrolide-lincosamide-glycopeptide-and-other-antibacterial-antibiotics-urinary-antiseptics-001",
+              "answerDocument": {
+                "title": "Macrolides compared with tetracyclines",
+                "description": "Handwritten MBBS theory answer on macrolides compared with tetracyclines, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-51-01-macrolides-compared-with-tetracyclines/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-51-01-macrolides-compared-with-tetracyclines/page-1.webp",
+                  "/theory-answers/pharmacology-topic-51-01-macrolides-compared-with-tetracyclines/page-2.webp",
+                  "/theory-answers/pharmacology-topic-51-01-macrolides-compared-with-tetracyclines/page-3.webp",
+                  "/theory-answers/pharmacology-topic-51-01-macrolides-compared-with-tetracyclines/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -14686,7 +15108,19 @@
               "prompt": "Antitubercular Drugs - classify; MOA, Indications for Chemoprophylaxis in Tuberculosis; XDR TB - list drugs",
               "sourceText": "Antitubercular Drugs* - classify*; MOA, Indications for Chemoprophylaxis in Tuberculosis; XDR TB - list drugs",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antitubercular-drugs-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antitubercular-drugs-001",
+              "answerDocument": {
+                "title": "Antitubercular drugs, preventive therapy and XDR-TB",
+                "description": "Handwritten MBBS theory answer on antitubercular drugs, preventive therapy and xdr-tb, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-52-01-antitubercular-drugs-preventive-therapy-and-xdr-tb/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-52-01-antitubercular-drugs-preventive-therapy-and-xdr-tb/page-1.webp",
+                  "/theory-answers/pharmacology-topic-52-01-antitubercular-drugs-preventive-therapy-and-xdr-tb/page-2.webp",
+                  "/theory-answers/pharmacology-topic-52-01-antitubercular-drugs-preventive-therapy-and-xdr-tb/page-3.webp",
+                  "/theory-answers/pharmacology-topic-52-01-antitubercular-drugs-preventive-therapy-and-xdr-tb/page-4.webp",
+                  "/theory-answers/pharmacology-topic-52-01-antitubercular-drugs-preventive-therapy-and-xdr-tb/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -14696,7 +15130,18 @@
               "prompt": "Tuberculosis - enumerate drugs, DOTS - describe in short",
               "sourceText": "Tuberculosis - enumerate drugs, DOTS - describe in short",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antitubercular-drugs-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antitubercular-drugs-002",
+              "answerDocument": {
+                "title": "Antitubercular drugs and the DOTS strategy",
+                "description": "Handwritten MBBS theory answer on antitubercular drugs and the dots strategy, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-52-02-antitubercular-drugs-and-the-dots-strategy/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-52-02-antitubercular-drugs-and-the-dots-strategy/page-1.webp",
+                  "/theory-answers/pharmacology-topic-52-02-antitubercular-drugs-and-the-dots-strategy/page-2.webp",
+                  "/theory-answers/pharmacology-topic-52-02-antitubercular-drugs-and-the-dots-strategy/page-3.webp",
+                  "/theory-answers/pharmacology-topic-52-02-antitubercular-drugs-and-the-dots-strategy/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -14706,7 +15151,19 @@
               "prompt": "Antitubercular Drugs - classify, Rifampicin - antimicrobial actions, pharmacokinetics, adverse effects; Failure of Drug Treatment of TB - causes, MDR TB - treatment",
               "sourceText": "Antitubercular Drugs* - classify*, Rifampicin - antimicrobial actions, pharmacokinetics, adverse effects*; Failure of Drug Treatment of TB - causes, MDR TB - treatment",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antitubercular-drugs-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antitubercular-drugs-003",
+              "answerDocument": {
+                "title": "Rifampicin pharmacology, treatment failure and MDR-TB",
+                "description": "Handwritten MBBS theory answer on rifampicin pharmacology, treatment failure and mdr-tb, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-52-03-rifampicin-pharmacology-treatment-failure-and-mdr-tb/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-52-03-rifampicin-pharmacology-treatment-failure-and-mdr-tb/page-1.webp",
+                  "/theory-answers/pharmacology-topic-52-03-rifampicin-pharmacology-treatment-failure-and-mdr-tb/page-2.webp",
+                  "/theory-answers/pharmacology-topic-52-03-rifampicin-pharmacology-treatment-failure-and-mdr-tb/page-3.webp",
+                  "/theory-answers/pharmacology-topic-52-03-rifampicin-pharmacology-treatment-failure-and-mdr-tb/page-4.webp",
+                  "/theory-answers/pharmacology-topic-52-03-rifampicin-pharmacology-treatment-failure-and-mdr-tb/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -14724,7 +15181,18 @@
               "prompt": "Multibacillary Leprosy - treatment, Rifampicin - adverse drug effect, other therapeutic uses",
               "sourceText": "Multibacillary Leprosy - treatment, Rifampicin - adverse drug effect, other therapeutic uses",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antileprotic-drugs-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antileprotic-drugs-001",
+              "answerDocument": {
+                "title": "Multibacillary leprosy and rifampicin",
+                "description": "Handwritten MBBS theory answer on multibacillary leprosy and rifampicin, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-53-01-multibacillary-leprosy-and-rifampicin/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-53-01-multibacillary-leprosy-and-rifampicin/page-1.webp",
+                  "/theory-answers/pharmacology-topic-53-01-multibacillary-leprosy-and-rifampicin/page-2.webp",
+                  "/theory-answers/pharmacology-topic-53-01-multibacillary-leprosy-and-rifampicin/page-3.webp",
+                  "/theory-answers/pharmacology-topic-53-01-multibacillary-leprosy-and-rifampicin/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -14742,7 +15210,18 @@
               "prompt": "ACT - indication, advantages over other antimalarial drugs, any one ACT regimen",
               "sourceText": "ACT - indication, advantages over other antimalarial drugs, any one ACT regimen",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimalarial-drugs-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimalarial-drugs-001",
+              "answerDocument": {
+                "title": "Artemisinin-based combination therapy: indication and regimen",
+                "description": "Handwritten MBBS theory answer on artemisinin-based combination therapy: indication and regimen, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-54-01-artemisinin-based-combination-therapy-indication-and-regimen/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-54-01-artemisinin-based-combination-therapy-indication-and-regimen/page-1.webp",
+                  "/theory-answers/pharmacology-topic-54-01-artemisinin-based-combination-therapy-indication-and-regimen/page-2.webp",
+                  "/theory-answers/pharmacology-topic-54-01-artemisinin-based-combination-therapy-indication-and-regimen/page-3.webp",
+                  "/theory-answers/pharmacology-topic-54-01-artemisinin-based-combination-therapy-indication-and-regimen/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -14752,7 +15231,18 @@
               "prompt": "Antimalarial Drugs - classify, Chloroquine - four therapeutic uses",
               "sourceText": "Antimalarial Drugs - classify, Chloroquine - four therapeutic uses",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimalarial-drugs-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimalarial-drugs-002",
+              "answerDocument": {
+                "title": "Antimalarial classification and four uses of chloroquine",
+                "description": "Handwritten MBBS theory answer on antimalarial classification and four uses of chloroquine, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-54-02-antimalarial-classification-and-four-uses-of-chloroquine/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-54-02-antimalarial-classification-and-four-uses-of-chloroquine/page-1.webp",
+                  "/theory-answers/pharmacology-topic-54-02-antimalarial-classification-and-four-uses-of-chloroquine/page-2.webp",
+                  "/theory-answers/pharmacology-topic-54-02-antimalarial-classification-and-four-uses-of-chloroquine/page-3.webp",
+                  "/theory-answers/pharmacology-topic-54-02-antimalarial-classification-and-four-uses-of-chloroquine/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -14762,7 +15252,18 @@
               "prompt": "Antimalarial Drugs - enumerate, Artemisinin Derivatives - MOA, uses, adverse effects",
               "sourceText": "Antimalarial Drugs - enumerate, Artemisinin Derivatives - MOA, uses, adverse effects",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimalarial-drugs-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimalarial-drugs-003",
+              "answerDocument": {
+                "title": "Artemisinin derivatives: action, uses and toxicity",
+                "description": "Handwritten MBBS theory answer on artemisinin derivatives: action, uses and toxicity, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-54-03-artemisinin-derivatives-action-uses-and-toxicity/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-54-03-artemisinin-derivatives-action-uses-and-toxicity/page-1.webp",
+                  "/theory-answers/pharmacology-topic-54-03-artemisinin-derivatives-action-uses-and-toxicity/page-2.webp",
+                  "/theory-answers/pharmacology-topic-54-03-artemisinin-derivatives-action-uses-and-toxicity/page-3.webp",
+                  "/theory-answers/pharmacology-topic-54-03-artemisinin-derivatives-action-uses-and-toxicity/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -14772,7 +15273,19 @@
               "prompt": "Antimalarial Drugs - enumerate, Artemisinin Derivatives - MOA, adverse effects, Artemisinin Based Combination Therapy",
               "sourceText": "Antimalarial Drugs - enumerate, Artemisinin Derivatives - MOA, adverse effects, Artemisinin Based Combination Therapy",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimalarial-drugs-004"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimalarial-drugs-004",
+              "answerDocument": {
+                "title": "Artemisinin pharmacology and combination therapy",
+                "description": "Handwritten MBBS theory answer on artemisinin pharmacology and combination therapy, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-54-04-artemisinin-pharmacology-and-combination-therapy/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-54-04-artemisinin-pharmacology-and-combination-therapy/page-1.webp",
+                  "/theory-answers/pharmacology-topic-54-04-artemisinin-pharmacology-and-combination-therapy/page-2.webp",
+                  "/theory-answers/pharmacology-topic-54-04-artemisinin-pharmacology-and-combination-therapy/page-3.webp",
+                  "/theory-answers/pharmacology-topic-54-04-artemisinin-pharmacology-and-combination-therapy/page-4.webp",
+                  "/theory-answers/pharmacology-topic-54-04-artemisinin-pharmacology-and-combination-therapy/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -14782,7 +15295,19 @@
               "prompt": "Terms used to describe Antimalarial action of Drugs in relation to Life Cycle of P. vivax, Uncomplicated P. falciparum malaria - various ACT regimens, Combining two drugs together in ACT regimens - justification",
               "sourceText": "Terms used to describe Antimalarial action of Drugs in relation to Life Cycle of P. vivax, Uncomplicated P. falciparum malaria - various ACT regimens, Combining two drugs together in ACT regimens - justification",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimalarial-drugs-005"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimalarial-drugs-005",
+              "answerDocument": {
+                "title": "Vivax life-cycle drug actions and falciparum ACT",
+                "description": "Handwritten MBBS theory answer on vivax life-cycle drug actions and falciparum act, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-54-05-vivax-life-cycle-drug-actions-and-falciparum-act/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-54-05-vivax-life-cycle-drug-actions-and-falciparum-act/page-1.webp",
+                  "/theory-answers/pharmacology-topic-54-05-vivax-life-cycle-drug-actions-and-falciparum-act/page-2.webp",
+                  "/theory-answers/pharmacology-topic-54-05-vivax-life-cycle-drug-actions-and-falciparum-act/page-3.webp",
+                  "/theory-answers/pharmacology-topic-54-05-vivax-life-cycle-drug-actions-and-falciparum-act/page-4.webp",
+                  "/theory-answers/pharmacology-topic-54-05-vivax-life-cycle-drug-actions-and-falciparum-act/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -14792,7 +15317,19 @@
               "prompt": "ACT in Acute Uncomplicated Falciparum Malaria - rationale, ACT regimens - describe any three",
               "sourceText": "ACT in Acute Uncomplicated Falciparum Malaria - rationale, ACT regimens - describe any three",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimalarial-drugs-006"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimalarial-drugs-006",
+              "answerDocument": {
+                "title": "Three ACT regimens for uncomplicated falciparum malaria",
+                "description": "Handwritten MBBS theory answer on three act regimens for uncomplicated falciparum malaria, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-54-06-three-act-regimens-for-uncomplicated-falciparum-malaria/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-54-06-three-act-regimens-for-uncomplicated-falciparum-malaria/page-1.webp",
+                  "/theory-answers/pharmacology-topic-54-06-three-act-regimens-for-uncomplicated-falciparum-malaria/page-2.webp",
+                  "/theory-answers/pharmacology-topic-54-06-three-act-regimens-for-uncomplicated-falciparum-malaria/page-3.webp",
+                  "/theory-answers/pharmacology-topic-54-06-three-act-regimens-for-uncomplicated-falciparum-malaria/page-4.webp",
+                  "/theory-answers/pharmacology-topic-54-06-three-act-regimens-for-uncomplicated-falciparum-malaria/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -14802,7 +15339,19 @@
               "prompt": "Malaria - name drugs useful, Chloroquine - MOA, therapeutic uses",
               "sourceText": "Malaria - name drugs useful, Chloroquine - MOA, therapeutic uses",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimalarial-drugs-007"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antimalarial-drugs-007",
+              "answerDocument": {
+                "title": "Chloroquine: target and therapeutic applications",
+                "description": "Handwritten MBBS theory answer on chloroquine: target and therapeutic applications, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-54-07-chloroquine-target-and-therapeutic-applications/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-54-07-chloroquine-target-and-therapeutic-applications/page-1.webp",
+                  "/theory-answers/pharmacology-topic-54-07-chloroquine-target-and-therapeutic-applications/page-2.webp",
+                  "/theory-answers/pharmacology-topic-54-07-chloroquine-target-and-therapeutic-applications/page-3.webp",
+                  "/theory-answers/pharmacology-topic-54-07-chloroquine-target-and-therapeutic-applications/page-4.webp",
+                  "/theory-answers/pharmacology-topic-54-07-chloroquine-target-and-therapeutic-applications/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -14820,7 +15369,18 @@
               "prompt": "Metronidazole - four uses and adverse effects; Four therapeutic uses with respect to place in therapy, dose frequency, route of administration, duration of treatment",
               "sourceText": "Metronidazole** - four uses** and adverse effects*; Four therapeutic uses with respect to place in therapy, dose frequency, route of administration, duration of treatment",
               "emphasis": 2,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antiamoebic-and-other-antiprotozoal-drugs-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antiamoebic-and-other-antiprotozoal-drugs-001",
+              "answerDocument": {
+                "title": "Metronidazole: uses, adult textbook regimens and adverse effects",
+                "description": "Handwritten MBBS theory answer on metronidazole: uses, adult textbook regimens and adverse effects, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-55-01-metronidazole-uses-adult-textbook-regimens-and-adverse-effects/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-55-01-metronidazole-uses-adult-textbook-regimens-and-adverse-effects/page-1.webp",
+                  "/theory-answers/pharmacology-topic-55-01-metronidazole-uses-adult-textbook-regimens-and-adverse-effects/page-2.webp",
+                  "/theory-answers/pharmacology-topic-55-01-metronidazole-uses-adult-textbook-regimens-and-adverse-effects/page-3.webp",
+                  "/theory-answers/pharmacology-topic-55-01-metronidazole-uses-adult-textbook-regimens-and-adverse-effects/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -14838,7 +15398,18 @@
               "prompt": "Alkylating Agents used in Cancer Chemotherapy",
               "sourceText": "Alkylating Agents used in Cancer Chemotherapy",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-chemotherapy-of-neoplastic-diseases-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-chemotherapy-of-neoplastic-diseases-001",
+              "answerDocument": {
+                "title": "Alkylating agents in cancer chemotherapy",
+                "description": "Handwritten MBBS theory answer on alkylating agents in cancer chemotherapy, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-56-01-alkylating-agents-in-cancer-chemotherapy/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-56-01-alkylating-agents-in-cancer-chemotherapy/page-1.webp",
+                  "/theory-answers/pharmacology-topic-56-01-alkylating-agents-in-cancer-chemotherapy/page-2.webp",
+                  "/theory-answers/pharmacology-topic-56-01-alkylating-agents-in-cancer-chemotherapy/page-3.webp",
+                  "/theory-answers/pharmacology-topic-56-01-alkylating-agents-in-cancer-chemotherapy/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -14848,7 +15419,18 @@
               "prompt": "Methotrexate - four uses with pharmacological basis of each",
               "sourceText": "Methotrexate - four uses with pharmacological basis of each",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-chemotherapy-of-neoplastic-diseases-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-chemotherapy-of-neoplastic-diseases-002",
+              "answerDocument": {
+                "title": "Methotrexate: four uses and pharmacological basis",
+                "description": "Handwritten MBBS theory answer on methotrexate: four uses and pharmacological basis, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-56-02-methotrexate-four-uses-and-pharmacological-basis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-56-02-methotrexate-four-uses-and-pharmacological-basis/page-1.webp",
+                  "/theory-answers/pharmacology-topic-56-02-methotrexate-four-uses-and-pharmacological-basis/page-2.webp",
+                  "/theory-answers/pharmacology-topic-56-02-methotrexate-four-uses-and-pharmacological-basis/page-3.webp",
+                  "/theory-answers/pharmacology-topic-56-02-methotrexate-four-uses-and-pharmacological-basis/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -14866,7 +15448,18 @@
               "prompt": "Calcineurin Inhibitors - enumerate two, MOA, four indications",
               "sourceText": "Calcineurin Inhibitors - enumerate two, MOA, four indications",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-immunosuppressant-drugs-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-immunosuppressant-drugs-001",
+              "answerDocument": {
+                "title": "Calcineurin inhibitors: mechanism and four indications",
+                "description": "Handwritten MBBS theory answer on calcineurin inhibitors: mechanism and four indications, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-57-01-calcineurin-inhibitors-mechanism-and-four-indications/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-57-01-calcineurin-inhibitors-mechanism-and-four-indications/page-1.webp",
+                  "/theory-answers/pharmacology-topic-57-01-calcineurin-inhibitors-mechanism-and-four-indications/page-2.webp",
+                  "/theory-answers/pharmacology-topic-57-01-calcineurin-inhibitors-mechanism-and-four-indications/page-3.webp",
+                  "/theory-answers/pharmacology-topic-57-01-calcineurin-inhibitors-mechanism-and-four-indications/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -14876,7 +15469,18 @@
               "prompt": "Immunosuppressants - enumerate four classes, MOA, examples, therapeutic uses",
               "sourceText": "Immunosuppressants - enumerate four classes, MOA, examples, therapeutic uses",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-immunosuppressant-drugs-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-immunosuppressant-drugs-002",
+              "answerDocument": {
+                "title": "Immunosuppressants: classes, mechanisms and clinical uses",
+                "description": "Handwritten MBBS theory answer on immunosuppressants: classes, mechanisms and clinical uses, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-57-02-immunosuppressants-classes-mechanisms-and-clinical-uses/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-57-02-immunosuppressants-classes-mechanisms-and-clinical-uses/page-1.webp",
+                  "/theory-answers/pharmacology-topic-57-02-immunosuppressants-classes-mechanisms-and-clinical-uses/page-2.webp",
+                  "/theory-answers/pharmacology-topic-57-02-immunosuppressants-classes-mechanisms-and-clinical-uses/page-3.webp",
+                  "/theory-answers/pharmacology-topic-57-02-immunosuppressants-classes-mechanisms-and-clinical-uses/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -14886,7 +15490,18 @@
               "prompt": "Methotrexate - four uses with pharmacological basis of each",
               "sourceText": "Methotrexate - four uses with pharmacological basis of each",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-immunosuppressant-drugs-003"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-immunosuppressant-drugs-003",
+              "answerDocument": {
+                "title": "Methotrexate: four uses and pharmacological basis",
+                "description": "Handwritten MBBS theory answer on methotrexate: four uses and pharmacological basis, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-57-03-methotrexate-four-uses-and-pharmacological-basis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-57-03-methotrexate-four-uses-and-pharmacological-basis/page-1.webp",
+                  "/theory-answers/pharmacology-topic-57-03-methotrexate-four-uses-and-pharmacological-basis/page-2.webp",
+                  "/theory-answers/pharmacology-topic-57-03-methotrexate-four-uses-and-pharmacological-basis/page-3.webp",
+                  "/theory-answers/pharmacology-topic-57-03-methotrexate-four-uses-and-pharmacological-basis/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -14904,7 +15519,18 @@
               "prompt": "Scabies - four drugs, merits and demerits of each",
               "sourceText": "Scabies - four drugs, merits and demerits of each",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antiseptics-disinfectants-and-ectoparasiticides-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-antiseptics-disinfectants-and-ectoparasiticides-001",
+              "answerDocument": {
+                "title": "Scabies: four drugs, merits and limitations",
+                "description": "Handwritten MBBS theory answer on scabies: four drugs, merits and limitations, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-58-01-scabies-four-drugs-merits-and-limitations/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-58-01-scabies-four-drugs-merits-and-limitations/page-1.webp",
+                  "/theory-answers/pharmacology-topic-58-01-scabies-four-drugs-merits-and-limitations/page-2.webp",
+                  "/theory-answers/pharmacology-topic-58-01-scabies-four-drugs-merits-and-limitations/page-3.webp",
+                  "/theory-answers/pharmacology-topic-58-01-scabies-four-drugs-merits-and-limitations/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -14922,7 +15548,18 @@
               "prompt": "Antisera - define, four different antisera with indications",
               "sourceText": "Antisera - define, four different antisera with indications",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-vaccines-and-sera-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-vaccines-and-sera-001",
+              "answerDocument": {
+                "title": "Antisera and their indications",
+                "description": "Handwritten MBBS theory answer on antisera and their indications, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-59-01-antisera-and-their-indications/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-59-01-antisera-and-their-indications/page-1.webp",
+                  "/theory-answers/pharmacology-topic-59-01-antisera-and-their-indications/page-2.webp",
+                  "/theory-answers/pharmacology-topic-59-01-antisera-and-their-indications/page-3.webp",
+                  "/theory-answers/pharmacology-topic-59-01-antisera-and-their-indications/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -14932,7 +15569,18 @@
               "prompt": "Vaccine - define, BCG Vaccine - write in brief; Viral Vaccines - four examples",
               "sourceText": "Vaccine* - define*, BCG Vaccine - write in brief; Viral Vaccines - four examples",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-vaccines-and-sera-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-vaccines-and-sera-002",
+              "answerDocument": {
+                "title": "Vaccines: definition, BCG and four viral examples",
+                "description": "Handwritten MBBS theory answer on vaccines: definition, bcg and four viral examples, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-59-02-vaccines-definition-bcg-and-four-viral-examples/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-59-02-vaccines-definition-bcg-and-four-viral-examples/page-1.webp",
+                  "/theory-answers/pharmacology-topic-59-02-vaccines-definition-bcg-and-four-viral-examples/page-2.webp",
+                  "/theory-answers/pharmacology-topic-59-02-vaccines-definition-bcg-and-four-viral-examples/page-3.webp",
+                  "/theory-answers/pharmacology-topic-59-02-vaccines-definition-bcg-and-four-viral-examples/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -14950,7 +15598,18 @@
               "prompt": "Skeletal Muscle Depolarizing Blockers - enumerate four, MOA",
               "sourceText": "Skeletal Muscle Depolarizing Blockers - enumerate four, MOA",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-skeletal-muscle-relaxants-001"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-skeletal-muscle-relaxants-001",
+              "answerDocument": {
+                "title": "Depolarizing neuromuscular blockers: names and mechanism",
+                "description": "Handwritten MBBS theory answer on depolarizing neuromuscular blockers: names and mechanism, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-60-01-depolarizing-neuromuscular-blockers-names-and-mechanism/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-60-01-depolarizing-neuromuscular-blockers-names-and-mechanism/page-1.webp",
+                  "/theory-answers/pharmacology-topic-60-01-depolarizing-neuromuscular-blockers-names-and-mechanism/page-2.webp",
+                  "/theory-answers/pharmacology-topic-60-01-depolarizing-neuromuscular-blockers-names-and-mechanism/page-3.webp",
+                  "/theory-answers/pharmacology-topic-60-01-depolarizing-neuromuscular-blockers-names-and-mechanism/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -14960,7 +15619,19 @@
               "prompt": "Neuromuscular Blocking Drugs - classify, Peripherally acting Neuromuscular Blocking Drugs - drug interactions, therapeutic uses",
               "sourceText": "Neuromuscular Blocking Drugs - classify, Peripherally acting Neuromuscular Blocking Drugs - drug interactions, therapeutic uses",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-skeletal-muscle-relaxants-002"
+              "id": "bhalani-ii-year-pharmacology-pharmacology-paper-ii-skeletal-muscle-relaxants-002",
+              "answerDocument": {
+                "title": "Neuromuscular blockers: classification, interactions and uses",
+                "description": "Handwritten MBBS theory answer on neuromuscular blockers: classification, interactions and uses, with an original classification chart, a labelled mechanism figure and a revision table.",
+                "pdf": "/theory-answers/pharmacology-topic-60-02-neuromuscular-blockers-classification-interactions-and-uses/answer.pdf",
+                "pages": [
+                  "/theory-answers/pharmacology-topic-60-02-neuromuscular-blockers-classification-interactions-and-uses/page-1.webp",
+                  "/theory-answers/pharmacology-topic-60-02-neuromuscular-blockers-classification-interactions-and-uses/page-2.webp",
+                  "/theory-answers/pharmacology-topic-60-02-neuromuscular-blockers-classification-interactions-and-uses/page-3.webp",
+                  "/theory-answers/pharmacology-topic-60-02-neuromuscular-blockers-classification-interactions-and-uses/page-4.webp",
+                  "/theory-answers/pharmacology-topic-60-02-neuromuscular-blockers-classification-interactions-and-uses/page-5.webp"
+                ]
+              }
             }
           ]
         }
