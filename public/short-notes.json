@@ -15844,7 +15844,18 @@
               "prompt": "Chronic Peptic Ulcer - enumerate risk factors, pathogenesis",
               "sourceText": "Chronic Peptic Ulcer - enumerate risk factors, pathogenesis (Pg. 533)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-005"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-005",
+              "answerDocument": {
+                "title": "Risk factors and pathogenesis of chronic peptic ulcer",
+                "description": "Risk factors and pathogenesis of chronic peptic ulcer. Handwritten exam answer with numbered findings, labelled diagrams, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-risk-factors-and-pathogenesis-of-chronic-peptic-ulcer/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-risk-factors-and-pathogenesis-of-chronic-peptic-ulcer/page-1.webp",
+                  "/theory-answers/pathology-risk-factors-and-pathogenesis-of-chronic-peptic-ulcer/page-2.webp",
+                  "/theory-answers/pathology-risk-factors-and-pathogenesis-of-chronic-peptic-ulcer/page-3.webp",
+                  "/theory-answers/pathology-risk-factors-and-pathogenesis-of-chronic-peptic-ulcer/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "6",
@@ -15854,7 +15865,21 @@
               "prompt": "Difference between Ulcerative Colitis and Crohn's Disease",
               "sourceText": "Difference between Ulcerative Colitis and Crohn's Disease* (Pg. 552)",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-006"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-006",
+              "answerDocument": {
+                "title": "Ulcerative colitis and Crohn disease compared",
+                "description": "Ulcerative colitis and Crohn disease compared. Handwritten exam answer with numbered findings, labelled diagrams, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-ulcerative-colitis-and-crohn-disease-compared/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-ulcerative-colitis-and-crohn-disease-compared/page-1.webp",
+                  "/theory-answers/pathology-ulcerative-colitis-and-crohn-disease-compared/page-2.webp",
+                  "/theory-answers/pathology-ulcerative-colitis-and-crohn-disease-compared/page-3.webp",
+                  "/theory-answers/pathology-ulcerative-colitis-and-crohn-disease-compared/page-4.webp",
+                  "/theory-answers/pathology-ulcerative-colitis-and-crohn-disease-compared/page-5.webp",
+                  "/theory-answers/pathology-ulcerative-colitis-and-crohn-disease-compared/page-6.webp",
+                  "/theory-answers/pathology-ulcerative-colitis-and-crohn-disease-compared/page-7.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "7",
@@ -15864,7 +15889,18 @@
               "prompt": "Typhoid and Tubercular Ulcers of Intestine - differentiating features",
               "sourceText": "Typhoid and Tubercular Ulcers of Intestine - differentiating features (Pg. 553, 554)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-007"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-007",
+              "answerDocument": {
+                "title": "Typhoid and tubercular ulcers of the intestine compared",
+                "description": "Typhoid and tubercular ulcers of the intestine compared. Handwritten exam answer with numbered findings, labelled diagrams, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-typhoid-and-tubercular-ulcers-of-the-intestine-compared/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-typhoid-and-tubercular-ulcers-of-the-intestine-compared/page-1.webp",
+                  "/theory-answers/pathology-typhoid-and-tubercular-ulcers-of-the-intestine-compared/page-2.webp",
+                  "/theory-answers/pathology-typhoid-and-tubercular-ulcers-of-the-intestine-compared/page-3.webp",
+                  "/theory-answers/pathology-typhoid-and-tubercular-ulcers-of-the-intestine-compared/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "8",
@@ -15874,7 +15910,18 @@
               "prompt": "Benign and Malignant Gastric Ulcer - differentiate",
               "sourceText": "Benign and Malignant Gastric Ulcer - differentiate (Pg. 543)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-008"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-008",
+              "answerDocument": {
+                "title": "Benign and malignant gastric ulcers compared",
+                "description": "Benign and malignant gastric ulcers compared. Handwritten exam answer with numbered findings, labelled diagrams, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-benign-and-malignant-gastric-ulcers-compared/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-benign-and-malignant-gastric-ulcers-compared/page-1.webp",
+                  "/theory-answers/pathology-benign-and-malignant-gastric-ulcers-compared/page-2.webp",
+                  "/theory-answers/pathology-benign-and-malignant-gastric-ulcers-compared/page-3.webp",
+                  "/theory-answers/pathology-benign-and-malignant-gastric-ulcers-compared/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "9",
@@ -15884,7 +15931,18 @@
               "prompt": "Role of H. Pylori in Peptic Ulcer",
               "sourceText": "Role of H. Pylori in Peptic Ulcer (Pg. 533)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-009"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-009",
+              "answerDocument": {
+                "title": "Role of Helicobacter pylori in peptic ulcer",
+                "description": "Role of Helicobacter pylori in peptic ulcer. Handwritten exam answer with numbered findings, labelled diagrams, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-role-of-helicobacter-pylori-in-peptic-ulcer/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-role-of-helicobacter-pylori-in-peptic-ulcer/page-1.webp",
+                  "/theory-answers/pathology-role-of-helicobacter-pylori-in-peptic-ulcer/page-2.webp",
+                  "/theory-answers/pathology-role-of-helicobacter-pylori-in-peptic-ulcer/page-3.webp",
+                  "/theory-answers/pathology-role-of-helicobacter-pylori-in-peptic-ulcer/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -15894,7 +15952,19 @@
               "prompt": "Ulcerative Lesions of Bowel - list, morphology of any one; Ulcerative Colitis - gross, microscopic features",
               "sourceText": "Ulcerative Lesions of Bowel* - list, morphology of any one; Ulcerative Colitis - gross, microscopic features (Pg. 550)",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-010"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-010",
+              "answerDocument": {
+                "title": "Bowel ulcers and morphology of ulcerative colitis",
+                "description": "Bowel ulcers and morphology of ulcerative colitis. Handwritten exam answer with numbered findings, labelled diagrams, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-bowel-ulcers-and-morphology-of-ulcerative-colitis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-bowel-ulcers-and-morphology-of-ulcerative-colitis/page-1.webp",
+                  "/theory-answers/pathology-bowel-ulcers-and-morphology-of-ulcerative-colitis/page-2.webp",
+                  "/theory-answers/pathology-bowel-ulcers-and-morphology-of-ulcerative-colitis/page-3.webp",
+                  "/theory-answers/pathology-bowel-ulcers-and-morphology-of-ulcerative-colitis/page-4.webp",
+                  "/theory-answers/pathology-bowel-ulcers-and-morphology-of-ulcerative-colitis/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -15904,7 +15974,20 @@
               "prompt": "Carcinoma of Rectum",
               "sourceText": "Carcinoma of Rectum (Pg. 570)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-011"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-011",
+              "answerDocument": {
+                "title": "Carcinoma of the rectum",
+                "description": "Carcinoma of the rectum. Handwritten exam answer with numbered findings, labelled diagrams, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-carcinoma-of-the-rectum/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-carcinoma-of-the-rectum/page-1.webp",
+                  "/theory-answers/pathology-carcinoma-of-the-rectum/page-2.webp",
+                  "/theory-answers/pathology-carcinoma-of-the-rectum/page-3.webp",
+                  "/theory-answers/pathology-carcinoma-of-the-rectum/page-4.webp",
+                  "/theory-answers/pathology-carcinoma-of-the-rectum/page-5.webp",
+                  "/theory-answers/pathology-carcinoma-of-the-rectum/page-6.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -15914,7 +15997,19 @@
               "prompt": "Carcinoma Colon - etiology, gross, microscopic findings, spread",
               "sourceText": "Carcinoma Colon - etiology, gross, microscopic findings, spread (Pg. 570)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-012"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-012",
+              "answerDocument": {
+                "title": "Carcinoma of the colon aetiology, morphology and spread",
+                "description": "Carcinoma of the colon aetiology, morphology and spread. Handwritten exam answer with numbered findings, labelled diagrams, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-carcinoma-of-the-colon-aetiology-morphology-and-spread/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-carcinoma-of-the-colon-aetiology-morphology-and-spread/page-1.webp",
+                  "/theory-answers/pathology-carcinoma-of-the-colon-aetiology-morphology-and-spread/page-2.webp",
+                  "/theory-answers/pathology-carcinoma-of-the-colon-aetiology-morphology-and-spread/page-3.webp",
+                  "/theory-answers/pathology-carcinoma-of-the-colon-aetiology-morphology-and-spread/page-4.webp",
+                  "/theory-answers/pathology-carcinoma-of-the-colon-aetiology-morphology-and-spread/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -15924,7 +16019,19 @@
               "prompt": "Gastric Carcinoma - etiopathogenesis, gross, microscopic features",
               "sourceText": "Gastric Carcinoma* - etiopathogenesis, gross, microscopic features (Pg. 538)",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-013"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-gastrointestinal-tract-013",
+              "answerDocument": {
+                "title": "Gastric carcinoma aetiopathogenesis, gross findings and microscopy",
+                "description": "Gastric carcinoma aetiopathogenesis, gross findings and microscopy. Handwritten exam answer with numbered findings, labelled diagrams, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-gastric-carcinoma-aetiopathogenesis-gross-findings-and-microscopy/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-gastric-carcinoma-aetiopathogenesis-gross-findings-and-microscopy/page-1.webp",
+                  "/theory-answers/pathology-gastric-carcinoma-aetiopathogenesis-gross-findings-and-microscopy/page-2.webp",
+                  "/theory-answers/pathology-gastric-carcinoma-aetiopathogenesis-gross-findings-and-microscopy/page-3.webp",
+                  "/theory-answers/pathology-gastric-carcinoma-aetiopathogenesis-gross-findings-and-microscopy/page-4.webp",
+                  "/theory-answers/pathology-gastric-carcinoma-aetiopathogenesis-gross-findings-and-microscopy/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -15942,7 +16049,18 @@
               "prompt": "Alcoholic Liver Disease - morphological lesions",
               "sourceText": "Alcoholic Liver Disease - morphological lesions",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-001",
+              "answerDocument": {
+                "title": "Morphological lesions of alcohol-associated liver disease",
+                "description": "Morphological lesions of alcohol-associated liver disease. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-17-01-morphological-lesions-of-alcohol-associated-liver-disease/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-17-01-morphological-lesions-of-alcohol-associated-liver-disease/page-1.webp",
+                  "/theory-answers/pathology-topic-17-01-morphological-lesions-of-alcohol-associated-liver-disease/page-2.webp",
+                  "/theory-answers/pathology-topic-17-01-morphological-lesions-of-alcohol-associated-liver-disease/page-3.webp",
+                  "/theory-answers/pathology-topic-17-01-morphological-lesions-of-alcohol-associated-liver-disease/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -15952,7 +16070,18 @@
               "prompt": "Acute Viral Hepatitis - morphologic features",
               "sourceText": "Acute Viral Hepatitis - morphologic features (Pg. 595)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-002",
+              "answerDocument": {
+                "title": "Acute viral hepatitis morphology",
+                "description": "Acute viral hepatitis morphology. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-17-02-acute-viral-hepatitis-morphology/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-17-02-acute-viral-hepatitis-morphology/page-1.webp",
+                  "/theory-answers/pathology-topic-17-02-acute-viral-hepatitis-morphology/page-2.webp",
+                  "/theory-answers/pathology-topic-17-02-acute-viral-hepatitis-morphology/page-3.webp",
+                  "/theory-answers/pathology-topic-17-02-acute-viral-hepatitis-morphology/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -15962,7 +16091,18 @@
               "prompt": "Tabulate differences in LFT in Hemolytic, Hepatocellular, Obstructive Jaundice",
               "sourceText": "Tabulate differences in LFT in Hemolytic, Hepatocellular, Obstructive Jaundice",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-003",
+              "answerDocument": {
+                "title": "Laboratory patterns in jaundice",
+                "description": "Laboratory patterns in jaundice. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-17-03-laboratory-patterns-in-jaundice/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-17-03-laboratory-patterns-in-jaundice/page-1.webp",
+                  "/theory-answers/pathology-topic-17-03-laboratory-patterns-in-jaundice/page-2.webp",
+                  "/theory-answers/pathology-topic-17-03-laboratory-patterns-in-jaundice/page-3.webp",
+                  "/theory-answers/pathology-topic-17-03-laboratory-patterns-in-jaundice/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -15972,7 +16112,18 @@
               "prompt": "Primary Carcinoma of Liver - pathogenesis, morphological features",
               "sourceText": "Primary Carcinoma of Liver - pathogenesis, morphological features (Pg. 618)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-004"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-004",
+              "answerDocument": {
+                "title": "Primary hepatocellular carcinoma",
+                "description": "Primary hepatocellular carcinoma. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-17-04-primary-hepatocellular-carcinoma/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-17-04-primary-hepatocellular-carcinoma/page-1.webp",
+                  "/theory-answers/pathology-topic-17-04-primary-hepatocellular-carcinoma/page-2.webp",
+                  "/theory-answers/pathology-topic-17-04-primary-hepatocellular-carcinoma/page-3.webp",
+                  "/theory-answers/pathology-topic-17-04-primary-hepatocellular-carcinoma/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "5",
@@ -15982,7 +16133,18 @@
               "prompt": "Obstructive Jaundice - laboratory findings",
               "sourceText": "Obstructive Jaundice - laboratory findings",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-005"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-005",
+              "answerDocument": {
+                "title": "Laboratory findings in obstructive jaundice",
+                "description": "Laboratory findings in obstructive jaundice. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-17-05-laboratory-findings-in-obstructive-jaundice/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-17-05-laboratory-findings-in-obstructive-jaundice/page-1.webp",
+                  "/theory-answers/pathology-topic-17-05-laboratory-findings-in-obstructive-jaundice/page-2.webp",
+                  "/theory-answers/pathology-topic-17-05-laboratory-findings-in-obstructive-jaundice/page-3.webp",
+                  "/theory-answers/pathology-topic-17-05-laboratory-findings-in-obstructive-jaundice/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "6",
@@ -15992,7 +16154,18 @@
               "prompt": "Fatty Liver - etiopathogenesis",
               "sourceText": "Fatty Liver - etiopathogenesis (Pg. 606)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-006"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-006",
+              "answerDocument": {
+                "title": "Fatty liver aetiopathogenesis",
+                "description": "Fatty liver aetiopathogenesis. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-17-06-fatty-liver-aetiopathogenesis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-17-06-fatty-liver-aetiopathogenesis/page-1.webp",
+                  "/theory-answers/pathology-topic-17-06-fatty-liver-aetiopathogenesis/page-2.webp",
+                  "/theory-answers/pathology-topic-17-06-fatty-liver-aetiopathogenesis/page-3.webp",
+                  "/theory-answers/pathology-topic-17-06-fatty-liver-aetiopathogenesis/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "7",
@@ -16002,7 +16175,18 @@
               "prompt": "Describe sequence of Serologic Markers for Hepatitis B Viral Hepatitis in Acute Infection",
               "sourceText": "Describe sequence of Serologic Markers for Hepatitis B Viral Hepatitis in Acute Infection (Pg. 592)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-007"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-007",
+              "answerDocument": {
+                "title": "Serological markers in acute hepatitis B",
+                "description": "Serological markers in acute hepatitis B. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-17-07-serological-markers-in-acute-hepatitis-b/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-17-07-serological-markers-in-acute-hepatitis-b/page-1.webp",
+                  "/theory-answers/pathology-topic-17-07-serological-markers-in-acute-hepatitis-b/page-2.webp",
+                  "/theory-answers/pathology-topic-17-07-serological-markers-in-acute-hepatitis-b/page-3.webp",
+                  "/theory-answers/pathology-topic-17-07-serological-markers-in-acute-hepatitis-b/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "8",
@@ -16012,7 +16196,18 @@
               "prompt": "Amoebic Liver Abscess - clinical presentation, gross, microscopic features",
               "sourceText": "Amoebic Liver Abscess - clinical presentation, gross, microscopic features (Pg. 600)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-008"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-008",
+              "answerDocument": {
+                "title": "Amoebic liver abscess",
+                "description": "Amoebic liver abscess. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-17-08-amoebic-liver-abscess/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-17-08-amoebic-liver-abscess/page-1.webp",
+                  "/theory-answers/pathology-topic-17-08-amoebic-liver-abscess/page-2.webp",
+                  "/theory-answers/pathology-topic-17-08-amoebic-liver-abscess/page-3.webp",
+                  "/theory-answers/pathology-topic-17-08-amoebic-liver-abscess/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -16022,7 +16217,19 @@
               "prompt": "Define/Classify/Causes of Jaundice, Obstructive Jaundice - laboratory diagnosis; Laboratory Approach in a case of Jaundice",
               "sourceText": "Define/Classify/Causes of Jaundice*, Obstructive Jaundice - laboratory diagnosis; Laboratory Approach* in a case of Jaundice",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-009"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-009",
+              "answerDocument": {
+                "title": "Classification and laboratory diagnosis of jaundice",
+                "description": "Classification and laboratory diagnosis of jaundice. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-17-09-classification-and-laboratory-diagnosis-of-jaundice/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-17-09-classification-and-laboratory-diagnosis-of-jaundice/page-1.webp",
+                  "/theory-answers/pathology-topic-17-09-classification-and-laboratory-diagnosis-of-jaundice/page-2.webp",
+                  "/theory-answers/pathology-topic-17-09-classification-and-laboratory-diagnosis-of-jaundice/page-3.webp",
+                  "/theory-answers/pathology-topic-17-09-classification-and-laboratory-diagnosis-of-jaundice/page-4.webp",
+                  "/theory-answers/pathology-topic-17-09-classification-and-laboratory-diagnosis-of-jaundice/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16032,7 +16239,19 @@
               "prompt": "Alcoholic Liver Disease - pathogenesis, morphology, histology, complications; Cirrhosis - define, classify",
               "sourceText": "Alcoholic Liver Disease**** - pathogenesis*, morphology*, histology, complications; Cirrhosis - define, classify* (Pg. 603)",
               "emphasis": 4,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-010"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-010",
+              "answerDocument": {
+                "title": "Alcohol-associated liver disease and cirrhosis",
+                "description": "Alcohol-associated liver disease and cirrhosis. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-17-10-alcohol-associated-liver-disease-and-cirrhosis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-17-10-alcohol-associated-liver-disease-and-cirrhosis/page-1.webp",
+                  "/theory-answers/pathology-topic-17-10-alcohol-associated-liver-disease-and-cirrhosis/page-2.webp",
+                  "/theory-answers/pathology-topic-17-10-alcohol-associated-liver-disease-and-cirrhosis/page-3.webp",
+                  "/theory-answers/pathology-topic-17-10-alcohol-associated-liver-disease-and-cirrhosis/page-4.webp",
+                  "/theory-answers/pathology-topic-17-10-alcohol-associated-liver-disease-and-cirrhosis/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -16042,7 +16261,19 @@
               "prompt": "Post Necrotic Cirrhosis - etiopathogenesis, morphology",
               "sourceText": "Post Necrotic Cirrhosis - etiopathogenesis, morphology (Pg. 609)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-011"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-liver-biliary-tract-and-exocrine-pancreas-011",
+              "answerDocument": {
+                "title": "Post-necrotic cirrhosis",
+                "description": "Post-necrotic cirrhosis. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-17-11-post-necrotic-cirrhosis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-17-11-post-necrotic-cirrhosis/page-1.webp",
+                  "/theory-answers/pathology-topic-17-11-post-necrotic-cirrhosis/page-2.webp",
+                  "/theory-answers/pathology-topic-17-11-post-necrotic-cirrhosis/page-3.webp",
+                  "/theory-answers/pathology-topic-17-11-post-necrotic-cirrhosis/page-4.webp",
+                  "/theory-answers/pathology-topic-17-11-post-necrotic-cirrhosis/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -16060,7 +16291,18 @@
               "prompt": "Renal Cell Carcinoma - gross and microscopic features",
               "sourceText": "Renal Cell Carcinoma* - gross and microscopic features (Pg. 681)",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-001",
+              "answerDocument": {
+                "title": "Renal cell carcinoma morphology",
+                "description": "Renal cell carcinoma morphology. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-18-01-renal-cell-carcinoma-morphology/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-18-01-renal-cell-carcinoma-morphology/page-1.webp",
+                  "/theory-answers/pathology-topic-18-01-renal-cell-carcinoma-morphology/page-2.webp",
+                  "/theory-answers/pathology-topic-18-01-renal-cell-carcinoma-morphology/page-3.webp",
+                  "/theory-answers/pathology-topic-18-01-renal-cell-carcinoma-morphology/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16070,7 +16312,18 @@
               "prompt": "Classify Glomerular Diseases, describe morphology of Membranous Glomerulopathy",
               "sourceText": "Classify Glomerular Diseases, describe morphology of Membranous Glomerulopathy (Pg. 647, 656)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-002",
+              "answerDocument": {
+                "title": "Glomerular disease classification and membranous nephropathy",
+                "description": "Glomerular disease classification and membranous nephropathy. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-18-02-glomerular-disease-classification-and-membranous-nephropathy/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-18-02-glomerular-disease-classification-and-membranous-nephropathy/page-1.webp",
+                  "/theory-answers/pathology-topic-18-02-glomerular-disease-classification-and-membranous-nephropathy/page-2.webp",
+                  "/theory-answers/pathology-topic-18-02-glomerular-disease-classification-and-membranous-nephropathy/page-3.webp",
+                  "/theory-answers/pathology-topic-18-02-glomerular-disease-classification-and-membranous-nephropathy/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -16080,7 +16333,18 @@
               "prompt": "Chronic Pyelonephritis - gross, microscopic appearance of kidneys",
               "sourceText": "Chronic Pyelonephritis* - gross, microscopic appearance of kidneys (Pg. 669)",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-003",
+              "answerDocument": {
+                "title": "Chronic pyelonephritis morphology",
+                "description": "Chronic pyelonephritis morphology. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-18-03-chronic-pyelonephritis-morphology/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-18-03-chronic-pyelonephritis-morphology/page-1.webp",
+                  "/theory-answers/pathology-topic-18-03-chronic-pyelonephritis-morphology/page-2.webp",
+                  "/theory-answers/pathology-topic-18-03-chronic-pyelonephritis-morphology/page-3.webp",
+                  "/theory-answers/pathology-topic-18-03-chronic-pyelonephritis-morphology/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -16090,7 +16354,18 @@
               "prompt": "Rapidly Progressive Glomerulonephritis - classification, pathogenesis",
               "sourceText": "Rapidly Progressive Glomerulonephritis - classification, pathogenesis (Pg. 654)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-004"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-004",
+              "answerDocument": {
+                "title": "Rapidly progressive glomerulonephritis classification and pathogenesis",
+                "description": "Rapidly progressive glomerulonephritis classification and pathogenesis. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-18-04-rapidly-progressive-glomerulonephritis-classification-and-pathogenesis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-18-04-rapidly-progressive-glomerulonephritis-classification-and-pathogenesis/page-1.webp",
+                  "/theory-answers/pathology-topic-18-04-rapidly-progressive-glomerulonephritis-classification-and-pathogenesis/page-2.webp",
+                  "/theory-answers/pathology-topic-18-04-rapidly-progressive-glomerulonephritis-classification-and-pathogenesis/page-3.webp",
+                  "/theory-answers/pathology-topic-18-04-rapidly-progressive-glomerulonephritis-classification-and-pathogenesis/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "5",
@@ -16100,7 +16375,18 @@
               "prompt": "Nephrotic Syndrome - features",
               "sourceText": "Nephrotic Syndrome - features (Pg. 648)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-005"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-005",
+              "answerDocument": {
+                "title": "Nephrotic syndrome features",
+                "description": "Nephrotic syndrome features. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-18-05-nephrotic-syndrome-features/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-18-05-nephrotic-syndrome-features/page-1.webp",
+                  "/theory-answers/pathology-topic-18-05-nephrotic-syndrome-features/page-2.webp",
+                  "/theory-answers/pathology-topic-18-05-nephrotic-syndrome-features/page-3.webp",
+                  "/theory-answers/pathology-topic-18-05-nephrotic-syndrome-features/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "6",
@@ -16110,7 +16396,18 @@
               "prompt": "Post-Streptococcal Glomerulonephritis - etiology, gross, microscopic features",
               "sourceText": "Post-Streptococcal Glomerulonephritis - etiology, gross, microscopic features (Pg. 652)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-006"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-006",
+              "answerDocument": {
+                "title": "Poststreptococcal glomerulonephritis morphology",
+                "description": "Poststreptococcal glomerulonephritis morphology. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-18-06-poststreptococcal-glomerulonephritis-morphology/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-18-06-poststreptococcal-glomerulonephritis-morphology/page-1.webp",
+                  "/theory-answers/pathology-topic-18-06-poststreptococcal-glomerulonephritis-morphology/page-2.webp",
+                  "/theory-answers/pathology-topic-18-06-poststreptococcal-glomerulonephritis-morphology/page-3.webp",
+                  "/theory-answers/pathology-topic-18-06-poststreptococcal-glomerulonephritis-morphology/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -16120,7 +16417,19 @@
               "prompt": "Glomerulonephritis - classify, Rapidly Progressive Glomerulonephritis - types, gross, microscopic features",
               "sourceText": "Glomerulonephritis - classify, Rapidly Progressive Glomerulonephritis - types, gross, microscopic features (Pg. 652, 663, 654)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-007"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-007",
+              "answerDocument": {
+                "title": "Glomerulonephritis classification and rapidly progressive disease",
+                "description": "Glomerulonephritis classification and rapidly progressive disease. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-18-07-glomerulonephritis-classification-and-rapidly-progressive-disease/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-18-07-glomerulonephritis-classification-and-rapidly-progressive-disease/page-1.webp",
+                  "/theory-answers/pathology-topic-18-07-glomerulonephritis-classification-and-rapidly-progressive-disease/page-2.webp",
+                  "/theory-answers/pathology-topic-18-07-glomerulonephritis-classification-and-rapidly-progressive-disease/page-3.webp",
+                  "/theory-answers/pathology-topic-18-07-glomerulonephritis-classification-and-rapidly-progressive-disease/page-4.webp",
+                  "/theory-answers/pathology-topic-18-07-glomerulonephritis-classification-and-rapidly-progressive-disease/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16130,7 +16439,19 @@
               "prompt": "Glomerular Syndromes - enumerate, Acute Proliferative Glomerulonephritis etiopathogenesis, morphology, clinical course",
               "sourceText": "Glomerular Syndromes - enumerate, Acute Proliferative Glomerulonephritis etiopathogenesis, morphology, clinical course (Pg. 647)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-008"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-008",
+              "answerDocument": {
+                "title": "Glomerular syndromes and acute proliferative GN",
+                "description": "Glomerular syndromes and acute proliferative GN. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-18-08-glomerular-syndromes-and-acute-proliferative-gn/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-18-08-glomerular-syndromes-and-acute-proliferative-gn/page-1.webp",
+                  "/theory-answers/pathology-topic-18-08-glomerular-syndromes-and-acute-proliferative-gn/page-2.webp",
+                  "/theory-answers/pathology-topic-18-08-glomerular-syndromes-and-acute-proliferative-gn/page-3.webp",
+                  "/theory-answers/pathology-topic-18-08-glomerular-syndromes-and-acute-proliferative-gn/page-4.webp",
+                  "/theory-answers/pathology-topic-18-08-glomerular-syndromes-and-acute-proliferative-gn/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -16140,7 +16461,19 @@
               "prompt": "Post-Streptococcal Glomerulonephritis - etiopathogenesis, morphology, clinical course",
               "sourceText": "Post-Streptococcal Glomerulonephritis - etiopathogenesis, morphology, clinical course (Pg. 652)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-009"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-kidney-and-lower-urinary-tract-009",
+              "answerDocument": {
+                "title": "Poststreptococcal glomerulonephritis",
+                "description": "Poststreptococcal glomerulonephritis. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-18-09-poststreptococcal-glomerulonephritis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-18-09-poststreptococcal-glomerulonephritis/page-1.webp",
+                  "/theory-answers/pathology-topic-18-09-poststreptococcal-glomerulonephritis/page-2.webp",
+                  "/theory-answers/pathology-topic-18-09-poststreptococcal-glomerulonephritis/page-3.webp",
+                  "/theory-answers/pathology-topic-18-09-poststreptococcal-glomerulonephritis/page-4.webp",
+                  "/theory-answers/pathology-topic-18-09-poststreptococcal-glomerulonephritis/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -16158,7 +16491,18 @@
               "prompt": "Teratoma of Testis - gross, microscopic features",
               "sourceText": "Teratoma of Testis - gross, microscopic features",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-male-reproductive-system-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-male-reproductive-system-001",
+              "answerDocument": {
+                "title": "Teratoma of the testis morphology",
+                "description": "Teratoma of the testis morphology. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-19-01-teratoma-of-the-testis-morphology/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-19-01-teratoma-of-the-testis-morphology/page-1.webp",
+                  "/theory-answers/pathology-topic-19-01-teratoma-of-the-testis-morphology/page-2.webp",
+                  "/theory-answers/pathology-topic-19-01-teratoma-of-the-testis-morphology/page-3.webp",
+                  "/theory-answers/pathology-topic-19-01-teratoma-of-the-testis-morphology/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16168,7 +16512,18 @@
               "prompt": "Seminoma - gross and microscopic features; Labelled diagram; Classical Seminoma - morphology, modes of spread",
               "sourceText": "Seminoma***** - gross and microscopic features; Labelled diagram; Classical Seminoma - morphology, modes of spread (Pg. 697)",
               "emphasis": 5,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-male-reproductive-system-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-male-reproductive-system-002",
+              "answerDocument": {
+                "title": "Classical seminoma morphology and spread",
+                "description": "Classical seminoma morphology and spread. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-19-02-classical-seminoma-morphology-and-spread/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-19-02-classical-seminoma-morphology-and-spread/page-1.webp",
+                  "/theory-answers/pathology-topic-19-02-classical-seminoma-morphology-and-spread/page-2.webp",
+                  "/theory-answers/pathology-topic-19-02-classical-seminoma-morphology-and-spread/page-3.webp",
+                  "/theory-answers/pathology-topic-19-02-classical-seminoma-morphology-and-spread/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -16178,7 +16533,18 @@
               "prompt": "Classify Testicular Tumors",
               "sourceText": "Classify Testicular Tumors* (Pg. 695)",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-male-reproductive-system-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-male-reproductive-system-003",
+              "answerDocument": {
+                "title": "Classification of testicular tumours",
+                "description": "Classification of testicular tumours. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-19-03-classification-of-testicular-tumours/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-19-03-classification-of-testicular-tumours/page-1.webp",
+                  "/theory-answers/pathology-topic-19-03-classification-of-testicular-tumours/page-2.webp",
+                  "/theory-answers/pathology-topic-19-03-classification-of-testicular-tumours/page-3.webp",
+                  "/theory-answers/pathology-topic-19-03-classification-of-testicular-tumours/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -16188,7 +16554,18 @@
               "prompt": "Teratoma - define, classify, Extragonadal sites of appearance",
               "sourceText": "Teratoma - define, classify, Extragonadal sites of appearance (Pg. 699)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-male-reproductive-system-004"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-male-reproductive-system-004",
+              "answerDocument": {
+                "title": "Teratoma classification and extragonadal sites",
+                "description": "Teratoma classification and extragonadal sites. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-19-04-teratoma-classification-and-extragonadal-sites/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-19-04-teratoma-classification-and-extragonadal-sites/page-1.webp",
+                  "/theory-answers/pathology-topic-19-04-teratoma-classification-and-extragonadal-sites/page-2.webp",
+                  "/theory-answers/pathology-topic-19-04-teratoma-classification-and-extragonadal-sites/page-3.webp",
+                  "/theory-answers/pathology-topic-19-04-teratoma-classification-and-extragonadal-sites/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "5",
@@ -16198,7 +16575,18 @@
               "prompt": "Testicular Germ Cell Tumors - ennumerate, describe any one",
               "sourceText": "Testicular Germ Cell Tumors - ennumerate, describe any one",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-male-reproductive-system-005"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-male-reproductive-system-005",
+              "answerDocument": {
+                "title": "Testicular germ-cell tumours and seminoma",
+                "description": "Testicular germ-cell tumours and seminoma. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-19-05-testicular-germ-cell-tumours-and-seminoma/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-19-05-testicular-germ-cell-tumours-and-seminoma/page-1.webp",
+                  "/theory-answers/pathology-topic-19-05-testicular-germ-cell-tumours-and-seminoma/page-2.webp",
+                  "/theory-answers/pathology-topic-19-05-testicular-germ-cell-tumours-and-seminoma/page-3.webp",
+                  "/theory-answers/pathology-topic-19-05-testicular-germ-cell-tumours-and-seminoma/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -16216,7 +16604,18 @@
               "prompt": "Fibroid Uterus - gross, microscopic, complications",
               "sourceText": "Fibroid Uterus - gross, microscopic, complications",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-female-genital-tract-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-female-genital-tract-001",
+              "answerDocument": {
+                "title": "Uterine leiomyoma morphology and complications",
+                "description": "Uterine leiomyoma morphology and complications. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-20-01-uterine-leiomyoma-morphology-and-complications/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-20-01-uterine-leiomyoma-morphology-and-complications/page-1.webp",
+                  "/theory-answers/pathology-topic-20-01-uterine-leiomyoma-morphology-and-complications/page-2.webp",
+                  "/theory-answers/pathology-topic-20-01-uterine-leiomyoma-morphology-and-complications/page-3.webp",
+                  "/theory-answers/pathology-topic-20-01-uterine-leiomyoma-morphology-and-complications/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16226,7 +16625,18 @@
               "prompt": "Germ Cell Tumors of Ovary - classify, Dysgerminoma - gross, microscopic findings",
               "sourceText": "Germ Cell Tumors of Ovary - classify, Dysgerminoma - gross, microscopic findings (Pg. 735, 737)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-female-genital-tract-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-female-genital-tract-002",
+              "answerDocument": {
+                "title": "Ovarian germ-cell tumours and dysgerminoma",
+                "description": "Ovarian germ-cell tumours and dysgerminoma. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-20-02-ovarian-germ-cell-tumours-and-dysgerminoma/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-20-02-ovarian-germ-cell-tumours-and-dysgerminoma/page-1.webp",
+                  "/theory-answers/pathology-topic-20-02-ovarian-germ-cell-tumours-and-dysgerminoma/page-2.webp",
+                  "/theory-answers/pathology-topic-20-02-ovarian-germ-cell-tumours-and-dysgerminoma/page-3.webp",
+                  "/theory-answers/pathology-topic-20-02-ovarian-germ-cell-tumours-and-dysgerminoma/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -16236,7 +16646,18 @@
               "prompt": "Teratoma - define, classify, Extragonadal sites of appearance",
               "sourceText": "Teratoma - define, classify, Extragonadal sites of appearance (Pg. 735)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-female-genital-tract-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-female-genital-tract-003",
+              "answerDocument": {
+                "title": "Teratoma types and extragonadal locations",
+                "description": "Teratoma types and extragonadal locations. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-20-03-teratoma-types-and-extragonadal-locations/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-20-03-teratoma-types-and-extragonadal-locations/page-1.webp",
+                  "/theory-answers/pathology-topic-20-03-teratoma-types-and-extragonadal-locations/page-2.webp",
+                  "/theory-answers/pathology-topic-20-03-teratoma-types-and-extragonadal-locations/page-3.webp",
+                  "/theory-answers/pathology-topic-20-03-teratoma-types-and-extragonadal-locations/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -16254,7 +16675,18 @@
               "prompt": "Fibroadenoma Breast - gross and microscopic features",
               "sourceText": "Fibroadenoma Breast** - gross and microscopic features (Pg. 748)",
               "emphasis": 2,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-breast-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-breast-001",
+              "answerDocument": {
+                "title": "Fibroadenoma of the breast",
+                "description": "Fibroadenoma of the breast. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-21-01-fibroadenoma-of-the-breast/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-21-01-fibroadenoma-of-the-breast/page-1.webp",
+                  "/theory-answers/pathology-topic-21-01-fibroadenoma-of-the-breast/page-2.webp",
+                  "/theory-answers/pathology-topic-21-01-fibroadenoma-of-the-breast/page-3.webp",
+                  "/theory-answers/pathology-topic-21-01-fibroadenoma-of-the-breast/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16264,7 +16696,18 @@
               "prompt": "Prognostic, Predictive factors in Carcinoma Breast",
               "sourceText": "Prognostic, Predictive factors in Carcinoma Breast (Pg. 757)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-breast-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-breast-002",
+              "answerDocument": {
+                "title": "Prognostic and predictive factors in breast carcinoma",
+                "description": "Prognostic and predictive factors in breast carcinoma. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-21-02-prognostic-and-predictive-factors-in-breast-carcinoma/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-21-02-prognostic-and-predictive-factors-in-breast-carcinoma/page-1.webp",
+                  "/theory-answers/pathology-topic-21-02-prognostic-and-predictive-factors-in-breast-carcinoma/page-2.webp",
+                  "/theory-answers/pathology-topic-21-02-prognostic-and-predictive-factors-in-breast-carcinoma/page-3.webp",
+                  "/theory-answers/pathology-topic-21-02-prognostic-and-predictive-factors-in-breast-carcinoma/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -16274,7 +16717,18 @@
               "prompt": "Classify Breast Tumours",
               "sourceText": "Classify Breast Tumours* (Pg. 751)",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-breast-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-breast-003",
+              "answerDocument": {
+                "title": "Classification of breast tumours",
+                "description": "Classification of breast tumours. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-21-03-classification-of-breast-tumours/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-21-03-classification-of-breast-tumours/page-1.webp",
+                  "/theory-answers/pathology-topic-21-03-classification-of-breast-tumours/page-2.webp",
+                  "/theory-answers/pathology-topic-21-03-classification-of-breast-tumours/page-3.webp",
+                  "/theory-answers/pathology-topic-21-03-classification-of-breast-tumours/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -16284,7 +16738,20 @@
               "prompt": "Breast Carcinoma - classify, Grading, Staging, Prognostic Factors; risk factors, Invasive Ductal Carcinoma",
               "sourceText": "Breast Carcinoma* - classify*, Grading, Staging, Prognostic Factors; risk factors, Invasive Ductal Carcinoma (Pg. 750, 752)",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-breast-004"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-breast-004",
+              "answerDocument": {
+                "title": "Breast carcinoma classification, grading, staging and risk",
+                "description": "Breast carcinoma classification, grading, staging and risk. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-21-04-breast-carcinoma-classification-grading-staging-and-risk/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-21-04-breast-carcinoma-classification-grading-staging-and-risk/page-1.webp",
+                  "/theory-answers/pathology-topic-21-04-breast-carcinoma-classification-grading-staging-and-risk/page-2.webp",
+                  "/theory-answers/pathology-topic-21-04-breast-carcinoma-classification-grading-staging-and-risk/page-3.webp",
+                  "/theory-answers/pathology-topic-21-04-breast-carcinoma-classification-grading-staging-and-risk/page-4.webp",
+                  "/theory-answers/pathology-topic-21-04-breast-carcinoma-classification-grading-staging-and-risk/page-5.webp",
+                  "/theory-answers/pathology-topic-21-04-breast-carcinoma-classification-grading-staging-and-risk/page-6.webp"
+                ]
+              }
             }
           ]
         },
@@ -16302,7 +16769,18 @@
               "prompt": "Squamous Carcinoma Skin - pathogenesis, morphology",
               "sourceText": "Squamous Carcinoma Skin - pathogenesis, morphology (Pg. 774)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-skin-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-skin-001",
+              "answerDocument": {
+                "title": "Cutaneous squamous cell carcinoma",
+                "description": "Cutaneous squamous cell carcinoma. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-22-01-cutaneous-squamous-cell-carcinoma/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-22-01-cutaneous-squamous-cell-carcinoma/page-1.webp",
+                  "/theory-answers/pathology-topic-22-01-cutaneous-squamous-cell-carcinoma/page-2.webp",
+                  "/theory-answers/pathology-topic-22-01-cutaneous-squamous-cell-carcinoma/page-3.webp",
+                  "/theory-answers/pathology-topic-22-01-cutaneous-squamous-cell-carcinoma/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16312,7 +16790,18 @@
               "prompt": "Melanoma of Skin",
               "sourceText": "Melanoma of Skin* (Pg. 777)",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-skin-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-skin-002",
+              "answerDocument": {
+                "title": "Cutaneous melanoma",
+                "description": "Cutaneous melanoma. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-22-02-cutaneous-melanoma/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-22-02-cutaneous-melanoma/page-1.webp",
+                  "/theory-answers/pathology-topic-22-02-cutaneous-melanoma/page-2.webp",
+                  "/theory-answers/pathology-topic-22-02-cutaneous-melanoma/page-3.webp",
+                  "/theory-answers/pathology-topic-22-02-cutaneous-melanoma/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -16330,7 +16819,18 @@
               "prompt": "MEN Syndromes",
               "sourceText": "MEN Syndromes (Pg. 819)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-001",
+              "answerDocument": {
+                "title": "Multiple endocrine neoplasia syndromes",
+                "description": "Multiple endocrine neoplasia syndromes. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-23-01-multiple-endocrine-neoplasia-syndromes/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-23-01-multiple-endocrine-neoplasia-syndromes/page-1.webp",
+                  "/theory-answers/pathology-topic-23-01-multiple-endocrine-neoplasia-syndromes/page-2.webp",
+                  "/theory-answers/pathology-topic-23-01-multiple-endocrine-neoplasia-syndromes/page-3.webp",
+                  "/theory-answers/pathology-topic-23-01-multiple-endocrine-neoplasia-syndromes/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16340,7 +16840,18 @@
               "prompt": "Oral GTT (indications, interpretation of result)",
               "sourceText": "Oral GTT (indications, interpretation of result) (Pg. 817)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-002",
+              "answerDocument": {
+                "title": "Oral glucose tolerance test indications and results",
+                "description": "Oral glucose tolerance test indications and results. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-23-02-oral-glucose-tolerance-test-indications-and-results/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-23-02-oral-glucose-tolerance-test-indications-and-results/page-1.webp",
+                  "/theory-answers/pathology-topic-23-02-oral-glucose-tolerance-test-indications-and-results/page-2.webp",
+                  "/theory-answers/pathology-topic-23-02-oral-glucose-tolerance-test-indications-and-results/page-3.webp",
+                  "/theory-answers/pathology-topic-23-02-oral-glucose-tolerance-test-indications-and-results/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -16350,7 +16861,18 @@
               "prompt": "Tumors of Thyroid - classify, Colloid Goitre",
               "sourceText": "Tumors of Thyroid - classify, Colloid Goitre (Pg. 800, 797)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-003",
+              "answerDocument": {
+                "title": "Thyroid tumour classification and colloid goitre",
+                "description": "Thyroid tumour classification and colloid goitre. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-23-03-thyroid-tumour-classification-and-colloid-goitre/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-23-03-thyroid-tumour-classification-and-colloid-goitre/page-1.webp",
+                  "/theory-answers/pathology-topic-23-03-thyroid-tumour-classification-and-colloid-goitre/page-2.webp",
+                  "/theory-answers/pathology-topic-23-03-thyroid-tumour-classification-and-colloid-goitre/page-3.webp",
+                  "/theory-answers/pathology-topic-23-03-thyroid-tumour-classification-and-colloid-goitre/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "4",
@@ -16360,7 +16882,18 @@
               "prompt": "Glycosylated Hemoglobin",
               "sourceText": "Glycosylated Hemoglobin (Pg. 818)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-004"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-004",
+              "answerDocument": {
+                "title": "Glycated haemoglobin",
+                "description": "Glycated haemoglobin. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-23-04-glycated-haemoglobin/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-23-04-glycated-haemoglobin/page-1.webp",
+                  "/theory-answers/pathology-topic-23-04-glycated-haemoglobin/page-2.webp",
+                  "/theory-answers/pathology-topic-23-04-glycated-haemoglobin/page-3.webp",
+                  "/theory-answers/pathology-topic-23-04-glycated-haemoglobin/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "5",
@@ -16370,7 +16903,18 @@
               "prompt": "Hashimoto's Thyroiditis - gross, morphologic features, complications",
               "sourceText": "Hashimoto's Thyroiditis - gross, morphologic features, complications (Pg. 795)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-005"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-005",
+              "answerDocument": {
+                "title": "Hashimoto thyroiditis morphology and complications",
+                "description": "Hashimoto thyroiditis morphology and complications. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-23-05-hashimoto-thyroiditis-morphology-and-complications/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-23-05-hashimoto-thyroiditis-morphology-and-complications/page-1.webp",
+                  "/theory-answers/pathology-topic-23-05-hashimoto-thyroiditis-morphology-and-complications/page-2.webp",
+                  "/theory-answers/pathology-topic-23-05-hashimoto-thyroiditis-morphology-and-complications/page-3.webp",
+                  "/theory-answers/pathology-topic-23-05-hashimoto-thyroiditis-morphology-and-complications/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -16380,7 +16924,19 @@
               "prompt": "Diabetes Mellitus - diagnostic criteria, Diabetic Glomerulosclerosis - pathogenesis, morphology; Diabetic Nephropathy",
               "sourceText": "Diabetes Mellitus - diagnostic criteria*, Diabetic Glomerulosclerosis - pathogenesis, morphology; Diabetic Nephropathy (Pg. 816, 664)",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-006"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-006",
+              "answerDocument": {
+                "title": "Diabetes diagnosis and diabetic nephropathy",
+                "description": "Diabetes diagnosis and diabetic nephropathy. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-23-06-diabetes-diagnosis-and-diabetic-nephropathy/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-23-06-diabetes-diagnosis-and-diabetic-nephropathy/page-1.webp",
+                  "/theory-answers/pathology-topic-23-06-diabetes-diagnosis-and-diabetic-nephropathy/page-2.webp",
+                  "/theory-answers/pathology-topic-23-06-diabetes-diagnosis-and-diabetic-nephropathy/page-3.webp",
+                  "/theory-answers/pathology-topic-23-06-diabetes-diagnosis-and-diabetic-nephropathy/page-4.webp",
+                  "/theory-answers/pathology-topic-23-06-diabetes-diagnosis-and-diabetic-nephropathy/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16390,7 +16946,19 @@
               "prompt": "Oral GTT - indications, method, interpretation",
               "sourceText": "Oral GTT - indications, method, interpretation (Pg. 817)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-007"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-007",
+              "answerDocument": {
+                "title": "Oral glucose tolerance test indications, method and interpretation",
+                "description": "Oral glucose tolerance test indications, method and interpretation. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-23-07-oral-glucose-tolerance-test-indications-method-and-interpretation/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-23-07-oral-glucose-tolerance-test-indications-method-and-interpretation/page-1.webp",
+                  "/theory-answers/pathology-topic-23-07-oral-glucose-tolerance-test-indications-method-and-interpretation/page-2.webp",
+                  "/theory-answers/pathology-topic-23-07-oral-glucose-tolerance-test-indications-method-and-interpretation/page-3.webp",
+                  "/theory-answers/pathology-topic-23-07-oral-glucose-tolerance-test-indications-method-and-interpretation/page-4.webp",
+                  "/theory-answers/pathology-topic-23-07-oral-glucose-tolerance-test-indications-method-and-interpretation/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -16400,7 +16968,19 @@
               "prompt": "Diabetes Mellitus - laboratory investigations; etiology, classification; Investigations with their significance; Classify",
               "sourceText": "Diabetes Mellitus*** - laboratory investigations**; etiology, classification; Investigations with their significance; Classify* (Pg. 816, 809)",
               "emphasis": 3,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-008"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-endocrine-system-008",
+              "answerDocument": {
+                "title": "Diabetes aetiology, classification and laboratory investigation",
+                "description": "Diabetes aetiology, classification and laboratory investigation. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-23-08-diabetes-aetiology-classification-and-laboratory-investigation/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-23-08-diabetes-aetiology-classification-and-laboratory-investigation/page-1.webp",
+                  "/theory-answers/pathology-topic-23-08-diabetes-aetiology-classification-and-laboratory-investigation/page-2.webp",
+                  "/theory-answers/pathology-topic-23-08-diabetes-aetiology-classification-and-laboratory-investigation/page-3.webp",
+                  "/theory-answers/pathology-topic-23-08-diabetes-aetiology-classification-and-laboratory-investigation/page-4.webp",
+                  "/theory-answers/pathology-topic-23-08-diabetes-aetiology-classification-and-laboratory-investigation/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -16418,7 +16998,18 @@
               "prompt": "Osteogenic Sarcoma - radiologic, gross, microscopic findings",
               "sourceText": "Osteogenic Sarcoma*** - radiologic, gross*, microscopic* findings (Pg. 832)",
               "emphasis": 3,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-musculoskeletal-system-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-musculoskeletal-system-001",
+              "answerDocument": {
+                "title": "Osteosarcoma radiology, gross and microscopy",
+                "description": "Osteosarcoma radiology, gross and microscopy. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-24-01-osteosarcoma-radiology-gross-and-microscopy/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-24-01-osteosarcoma-radiology-gross-and-microscopy/page-1.webp",
+                  "/theory-answers/pathology-topic-24-01-osteosarcoma-radiology-gross-and-microscopy/page-2.webp",
+                  "/theory-answers/pathology-topic-24-01-osteosarcoma-radiology-gross-and-microscopy/page-3.webp",
+                  "/theory-answers/pathology-topic-24-01-osteosarcoma-radiology-gross-and-microscopy/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -16428,7 +17019,19 @@
               "prompt": "Rheumatoid Arthritis",
               "sourceText": "Rheumatoid Arthritis (Pg. 843)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-musculoskeletal-system-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-musculoskeletal-system-002",
+              "answerDocument": {
+                "title": "Rheumatoid arthritis",
+                "description": "Rheumatoid arthritis. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-24-02-rheumatoid-arthritis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-24-02-rheumatoid-arthritis/page-1.webp",
+                  "/theory-answers/pathology-topic-24-02-rheumatoid-arthritis/page-2.webp",
+                  "/theory-answers/pathology-topic-24-02-rheumatoid-arthritis/page-3.webp",
+                  "/theory-answers/pathology-topic-24-02-rheumatoid-arthritis/page-4.webp",
+                  "/theory-answers/pathology-topic-24-02-rheumatoid-arthritis/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16438,7 +17041,19 @@
               "prompt": "Primary Bone Tumours - classify, Osteosarcoma - morphology, clinical course",
               "sourceText": "Primary Bone Tumours - classify*, Osteosarcoma* - morphology, clinical course (Pg. 832)",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-musculoskeletal-system-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-musculoskeletal-system-003",
+              "answerDocument": {
+                "title": "Primary bone tumour classification and osteosarcoma",
+                "description": "Primary bone tumour classification and osteosarcoma. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-24-03-primary-bone-tumour-classification-and-osteosarcoma/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-24-03-primary-bone-tumour-classification-and-osteosarcoma/page-1.webp",
+                  "/theory-answers/pathology-topic-24-03-primary-bone-tumour-classification-and-osteosarcoma/page-2.webp",
+                  "/theory-answers/pathology-topic-24-03-primary-bone-tumour-classification-and-osteosarcoma/page-3.webp",
+                  "/theory-answers/pathology-topic-24-03-primary-bone-tumour-classification-and-osteosarcoma/page-4.webp",
+                  "/theory-answers/pathology-topic-24-03-primary-bone-tumour-classification-and-osteosarcoma/page-5.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -16448,7 +17063,19 @@
               "prompt": "Osteomyelitis - define, Pyogenic Osteomyelitis - gross, microscopic features, clinical course",
               "sourceText": "Osteomyelitis - define, Pyogenic Osteomyelitis - gross, microscopic features, clinical course (Pg. 822)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-musculoskeletal-system-004"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-musculoskeletal-system-004",
+              "answerDocument": {
+                "title": "Pyogenic osteomyelitis",
+                "description": "Pyogenic osteomyelitis. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-24-04-pyogenic-osteomyelitis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-24-04-pyogenic-osteomyelitis/page-1.webp",
+                  "/theory-answers/pathology-topic-24-04-pyogenic-osteomyelitis/page-2.webp",
+                  "/theory-answers/pathology-topic-24-04-pyogenic-osteomyelitis/page-3.webp",
+                  "/theory-answers/pathology-topic-24-04-pyogenic-osteomyelitis/page-4.webp",
+                  "/theory-answers/pathology-topic-24-04-pyogenic-osteomyelitis/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -16466,7 +17093,18 @@
               "prompt": "Tabulate differences in CSF examination in Pyogenic, Tuberculous, Viral Meningitis; CSF findings in Meningitis",
               "sourceText": "Tabulate differences in CSF examination in Pyogenic, Tuberculous*, Viral Meningitis; CSF findings in Meningitis (Pg. 868)",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-nervous-system-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-nervous-system-001",
+              "answerDocument": {
+                "title": "CSF differences in pyogenic, tuberculous and viral meningitis",
+                "description": "CSF differences in pyogenic, tuberculous and viral meningitis. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-25-01-csf-differences-in-pyogenic-tuberculous-and-viral-meningitis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-25-01-csf-differences-in-pyogenic-tuberculous-and-viral-meningitis/page-1.webp",
+                  "/theory-answers/pathology-topic-25-01-csf-differences-in-pyogenic-tuberculous-and-viral-meningitis/page-2.webp",
+                  "/theory-answers/pathology-topic-25-01-csf-differences-in-pyogenic-tuberculous-and-viral-meningitis/page-3.webp",
+                  "/theory-answers/pathology-topic-25-01-csf-differences-in-pyogenic-tuberculous-and-viral-meningitis/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16476,7 +17114,18 @@
               "prompt": "Meningioma - gross, microscopic features",
               "sourceText": "Meningioma** - gross, microscopic features (Pg. 882)",
               "emphasis": 2,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-nervous-system-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-nervous-system-002",
+              "answerDocument": {
+                "title": "Meningioma gross and microscopic features",
+                "description": "Meningioma gross and microscopic features. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-25-02-meningioma-gross-and-microscopic-features/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-25-02-meningioma-gross-and-microscopic-features/page-1.webp",
+                  "/theory-answers/pathology-topic-25-02-meningioma-gross-and-microscopic-features/page-2.webp",
+                  "/theory-answers/pathology-topic-25-02-meningioma-gross-and-microscopic-features/page-3.webp",
+                  "/theory-answers/pathology-topic-25-02-meningioma-gross-and-microscopic-features/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -16486,7 +17135,18 @@
               "prompt": "Acute (purulent) Leptomeningitis - morphology, CSF findings",
               "sourceText": "Acute (purulent) Leptomeningitis - morphology, CSF findings (Pg. 868)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-nervous-system-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-nervous-system-003",
+              "answerDocument": {
+                "title": "Acute purulent leptomeningitis morphology and CSF",
+                "description": "Acute purulent leptomeningitis morphology and CSF. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-25-03-acute-purulent-leptomeningitis-morphology-and-csf/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-25-03-acute-purulent-leptomeningitis-morphology-and-csf/page-1.webp",
+                  "/theory-answers/pathology-topic-25-03-acute-purulent-leptomeningitis-morphology-and-csf/page-2.webp",
+                  "/theory-answers/pathology-topic-25-03-acute-purulent-leptomeningitis-morphology-and-csf/page-3.webp",
+                  "/theory-answers/pathology-topic-25-03-acute-purulent-leptomeningitis-morphology-and-csf/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -16496,7 +17156,20 @@
               "prompt": "Pyogenic Meningitis - aetiology, indication of CSF examination, CSF findings in Pyogenic and Tuberculous Meningitis",
               "sourceText": "Pyogenic Meningitis - aetiology, indication of CSF examination, CSF findings in Pyogenic and Tuberculous Meningitis (Pg. 867, 868)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-nervous-system-004"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-nervous-system-004",
+              "answerDocument": {
+                "title": "Pyogenic meningitis aetiology and CSF examination",
+                "description": "Pyogenic meningitis aetiology and CSF examination. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-25-04-pyogenic-meningitis-aetiology-and-csf-examination/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-25-04-pyogenic-meningitis-aetiology-and-csf-examination/page-1.webp",
+                  "/theory-answers/pathology-topic-25-04-pyogenic-meningitis-aetiology-and-csf-examination/page-2.webp",
+                  "/theory-answers/pathology-topic-25-04-pyogenic-meningitis-aetiology-and-csf-examination/page-3.webp",
+                  "/theory-answers/pathology-topic-25-04-pyogenic-meningitis-aetiology-and-csf-examination/page-4.webp",
+                  "/theory-answers/pathology-topic-25-04-pyogenic-meningitis-aetiology-and-csf-examination/page-5.webp",
+                  "/theory-answers/pathology-topic-25-04-pyogenic-meningitis-aetiology-and-csf-examination/page-6.webp"
+                ]
+              }
             }
           ]
         },
@@ -16514,7 +17187,18 @@
               "prompt": "Fatty Liver - etiopathogenesis",
               "sourceText": "Fatty Liver - etiopathogenesis (Pg. 19)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-cell-injury-cellular-adaptation-and-cellular-aging-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-cell-injury-cellular-adaptation-and-cellular-aging-001",
+              "answerDocument": {
+                "title": "Fatty liver aetiopathogenesis and morphology",
+                "description": "Fatty liver aetiopathogenesis and morphology. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-26-01-fatty-liver-aetiopathogenesis-and-morphology/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-26-01-fatty-liver-aetiopathogenesis-and-morphology/page-1.webp",
+                  "/theory-answers/pathology-topic-26-01-fatty-liver-aetiopathogenesis-and-morphology/page-2.webp",
+                  "/theory-answers/pathology-topic-26-01-fatty-liver-aetiopathogenesis-and-morphology/page-3.webp",
+                  "/theory-answers/pathology-topic-26-01-fatty-liver-aetiopathogenesis-and-morphology/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16524,7 +17208,18 @@
               "prompt": "Classify Pigment, Disorders of Melanin Pigmentation - describe",
               "sourceText": "Classify Pigment, Disorders of Melanin Pigmentation - describe (Pg. 22)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-cell-injury-cellular-adaptation-and-cellular-aging-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-cell-injury-cellular-adaptation-and-cellular-aging-002",
+              "answerDocument": {
+                "title": "Pigment classification and melanin disorders",
+                "description": "Pigment classification and melanin disorders. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-26-02-pigment-classification-and-melanin-disorders/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-26-02-pigment-classification-and-melanin-disorders/page-1.webp",
+                  "/theory-answers/pathology-topic-26-02-pigment-classification-and-melanin-disorders/page-2.webp",
+                  "/theory-answers/pathology-topic-26-02-pigment-classification-and-melanin-disorders/page-3.webp",
+                  "/theory-answers/pathology-topic-26-02-pigment-classification-and-melanin-disorders/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -16542,7 +17237,18 @@
               "prompt": "Classification of Amyloidosis",
               "sourceText": "Classification of Amyloidosis (Pg. 70)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-immunopathology-including-amyloidosis-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-immunopathology-including-amyloidosis-001",
+              "answerDocument": {
+                "title": "Classification of amyloidosis",
+                "description": "Classification of amyloidosis. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-27-01-classification-of-amyloidosis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-27-01-classification-of-amyloidosis/page-1.webp",
+                  "/theory-answers/pathology-topic-27-01-classification-of-amyloidosis/page-2.webp",
+                  "/theory-answers/pathology-topic-27-01-classification-of-amyloidosis/page-3.webp",
+                  "/theory-answers/pathology-topic-27-01-classification-of-amyloidosis/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -16560,7 +17266,18 @@
               "prompt": "Difference between Acute and Chronic Inflammation",
               "sourceText": "Difference between Acute and Chronic Inflammation (Pg. 137)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-inflammation-and-healing-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-inflammation-and-healing-001",
+              "answerDocument": {
+                "title": "Acute and chronic inflammation compared",
+                "description": "Acute and chronic inflammation compared. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-28-01-acute-and-chronic-inflammation-compared/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-28-01-acute-and-chronic-inflammation-compared/page-1.webp",
+                  "/theory-answers/pathology-topic-28-01-acute-and-chronic-inflammation-compared/page-2.webp",
+                  "/theory-answers/pathology-topic-28-01-acute-and-chronic-inflammation-compared/page-3.webp",
+                  "/theory-answers/pathology-topic-28-01-acute-and-chronic-inflammation-compared/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16570,7 +17287,18 @@
               "prompt": "Pulmonary Tuberculosis - morphological features of lesions",
               "sourceText": "Pulmonary Tuberculosis - morphological features of lesions (Pg. 143)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-inflammation-and-healing-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-inflammation-and-healing-002",
+              "answerDocument": {
+                "title": "Morphology of pulmonary tuberculosis",
+                "description": "Morphology of pulmonary tuberculosis. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-28-02-morphology-of-pulmonary-tuberculosis/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-28-02-morphology-of-pulmonary-tuberculosis/page-1.webp",
+                  "/theory-answers/pathology-topic-28-02-morphology-of-pulmonary-tuberculosis/page-2.webp",
+                  "/theory-answers/pathology-topic-28-02-morphology-of-pulmonary-tuberculosis/page-3.webp",
+                  "/theory-answers/pathology-topic-28-02-morphology-of-pulmonary-tuberculosis/page-4.webp"
+                ]
+              }
             }
           ]
         },
@@ -16588,7 +17316,18 @@
               "prompt": "Paraneoplastic Syndromes",
               "sourceText": "Paraneoplastic Syndromes (Pg. 225)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-neoplasia-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-neoplasia-001",
+              "answerDocument": {
+                "title": "Paraneoplastic syndromes",
+                "description": "Paraneoplastic syndromes. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-29-01-paraneoplastic-syndromes/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-29-01-paraneoplastic-syndromes/page-1.webp",
+                  "/theory-answers/pathology-topic-29-01-paraneoplastic-syndromes/page-2.webp",
+                  "/theory-answers/pathology-topic-29-01-paraneoplastic-syndromes/page-3.webp",
+                  "/theory-answers/pathology-topic-29-01-paraneoplastic-syndromes/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16598,7 +17337,18 @@
               "prompt": "Utility of Frozen Sections",
               "sourceText": "Utility of Frozen Sections (Pg. 227)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-neoplasia-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-neoplasia-002",
+              "answerDocument": {
+                "title": "Utility of frozen sections",
+                "description": "Utility of frozen sections. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-29-02-utility-of-frozen-sections/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-29-02-utility-of-frozen-sections/page-1.webp",
+                  "/theory-answers/pathology-topic-29-02-utility-of-frozen-sections/page-2.webp",
+                  "/theory-answers/pathology-topic-29-02-utility-of-frozen-sections/page-3.webp",
+                  "/theory-answers/pathology-topic-29-02-utility-of-frozen-sections/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "1",
@@ -16608,7 +17358,19 @@
               "prompt": "Neoplasia - define, etiopathogenesis of Neoplasms",
               "sourceText": "Neoplasia - define, etiopathogenesis of Neoplasms (Pg. 184)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-neoplasia-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-neoplasia-003",
+              "answerDocument": {
+                "title": "Definition and aetiopathogenesis of neoplasia",
+                "description": "Definition and aetiopathogenesis of neoplasia. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-29-03-definition-and-aetiopathogenesis-of-neoplasia/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-29-03-definition-and-aetiopathogenesis-of-neoplasia/page-1.webp",
+                  "/theory-answers/pathology-topic-29-03-definition-and-aetiopathogenesis-of-neoplasia/page-2.webp",
+                  "/theory-answers/pathology-topic-29-03-definition-and-aetiopathogenesis-of-neoplasia/page-3.webp",
+                  "/theory-answers/pathology-topic-29-03-definition-and-aetiopathogenesis-of-neoplasia/page-4.webp",
+                  "/theory-answers/pathology-topic-29-03-definition-and-aetiopathogenesis-of-neoplasia/page-5.webp"
+                ]
+              }
             }
           ]
         },
@@ -16626,7 +17388,18 @@
               "prompt": "Classify Hodgkin's Lymphoma, Mixed Cellularity type - two important features; Classify Lymphoma, Types of Hodgkin's Lymphoma - describe in short; Describe a Reed Sternberg Cell and its variants; Gross, Microscopic Features",
               "sourceText": "Classify Hodgkin's Lymphoma**, Mixed Cellularity type - two important features; Classify Lymphoma, Types of Hodgkin's Lymphoma - describe in short; Describe a Reed Sternberg Cell and its variants; Gross, Microscopic Features (Pg. 348)",
               "emphasis": 2,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-disorders-of-leucocytes-and-lymphoreticular-tissues-001"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-disorders-of-leucocytes-and-lymphoreticular-tissues-001",
+              "answerDocument": {
+                "title": "Hodgkin lymphoma and Reed–Sternberg cell variants",
+                "description": "Hodgkin lymphoma and Reed–Sternberg cell variants. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-30-01-hodgkin-lymphoma-and-reed-sternberg-cell-variants/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-30-01-hodgkin-lymphoma-and-reed-sternberg-cell-variants/page-1.webp",
+                  "/theory-answers/pathology-topic-30-01-hodgkin-lymphoma-and-reed-sternberg-cell-variants/page-2.webp",
+                  "/theory-answers/pathology-topic-30-01-hodgkin-lymphoma-and-reed-sternberg-cell-variants/page-3.webp",
+                  "/theory-answers/pathology-topic-30-01-hodgkin-lymphoma-and-reed-sternberg-cell-variants/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "2",
@@ -16636,7 +17409,18 @@
               "prompt": "Splenomegaly - list associated diseases; Classification",
               "sourceText": "Splenomegaly* - list associated diseases; Classification (Pg. 367)",
               "emphasis": 1,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-disorders-of-leucocytes-and-lymphoreticular-tissues-002"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-disorders-of-leucocytes-and-lymphoreticular-tissues-002",
+              "answerDocument": {
+                "title": "Splenomegaly causes and classification",
+                "description": "Splenomegaly causes and classification. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-30-02-splenomegaly-causes-and-classification/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-30-02-splenomegaly-causes-and-classification/page-1.webp",
+                  "/theory-answers/pathology-topic-30-02-splenomegaly-causes-and-classification/page-2.webp",
+                  "/theory-answers/pathology-topic-30-02-splenomegaly-causes-and-classification/page-3.webp",
+                  "/theory-answers/pathology-topic-30-02-splenomegaly-causes-and-classification/page-4.webp"
+                ]
+              }
             },
             {
               "sourceNumber": "3",
@@ -16646,7 +17430,18 @@
               "prompt": "Classify Non-Hodgkin's Lymphoma",
               "sourceText": "Classify Non-Hodgkin's Lymphoma (Pg. 348, 352)",
               "emphasis": 0,
-              "id": "bhalani-ii-year-pathology-pathology-paper-ii-disorders-of-leucocytes-and-lymphoreticular-tissues-003"
+              "id": "bhalani-ii-year-pathology-pathology-paper-ii-disorders-of-leucocytes-and-lymphoreticular-tissues-003",
+              "answerDocument": {
+                "title": "Classification of non-Hodgkin lymphomas",
+                "description": "Classification of non-Hodgkin lymphomas. Handwritten pathology answer with labelled figures, vertical flowcharts and a revision table.",
+                "pdf": "/theory-answers/pathology-topic-30-03-classification-of-non-hodgkin-lymphomas/answer.pdf",
+                "pages": [
+                  "/theory-answers/pathology-topic-30-03-classification-of-non-hodgkin-lymphomas/page-1.webp",
+                  "/theory-answers/pathology-topic-30-03-classification-of-non-hodgkin-lymphomas/page-2.webp",
+                  "/theory-answers/pathology-topic-30-03-classification-of-non-hodgkin-lymphomas/page-3.webp",
+                  "/theory-answers/pathology-topic-30-03-classification-of-non-hodgkin-lymphomas/page-4.webp"
+                ]
+              }
             }
           ]
         }
