@@ -17,7 +17,7 @@ import PromotionBanner from './components/PromotionBanner';
 import UniversityPrep from "./components/UniversityPrep";
 import PracticeSelection from "./components/PracticeSelection";
 import FeatureAccessDialog from "./components/FeatureAccessDialog";
-import { LockKeyhole } from "lucide-react";
+import { ArrowRight, LockKeyhole, Sparkles, Stethoscope } from "lucide-react";
 import { canAccessFeature, canOpenFeature, practiceFeature, filterLibraryByPlan } from "./data/planAccess";
 import TestSections from "./components/TestSections";
 import PracticeSubjectDirectory from "./components/PracticeSubjectDirectory";
@@ -4574,11 +4574,97 @@ async function fetchPracticeLibrary() {
       }
 
       const chapter = chapters.find((entry) => entry.title === selectedPracticeChapter);
+      const chapterTopics = Object.values(chapter?.topics ?? {}).sort(comparePracticeDirectoryEntries);
+      const neetPgTopics = isDirectoryPractice ? chapterTopics.filter(({ topic, questions }) =>
+        /\bneet[-\s\u2010-\u2015]*pg\b/i.test(topic) || questions.some(question => question.isNeetPg || question.section === "neet-pg")
+      ) : [];
+      const standardTopics = chapterTopics.filter(topic => !neetPgTopics.includes(topic));
       return (
         <section className="app-view topic-wise-directory">
           <div className="view-header"><div><p className="eyebrow">{isUsmlePractice ? "USMLE Step 1 · Chapter topics" : "Chapter topics"}</p><h2>{chapter?.title ?? "Choose a topic"}</h2><p className="view-subtitle">{isUsmlePractice ? "Each topic contains clinically framed Step 1-style questions." : "Each topic contains a focused five-question competitive exam set."}</p></div><button className="button button-secondary" onClick={() => setPracticeStage("chapters")}>Back to chapters</button></div>
+          {(neetPgTopics.length > 0) && (
+            <section aria-label="For NEET-PG" className="relative isolate mb-6 overflow-hidden rounded-2xl border border-indigo-200/90 bg-gradient-to-br from-indigo-50/70 via-white to-violet-50/40 p-6 shadow-[0_8px_30px_rgb(99,102,241,0.08)] sm:p-8 dark:border-indigo-500/30 dark:from-slate-900/95 dark:via-slate-900 dark:to-indigo-950/40 dark:shadow-[0_12px_36px_-16px_rgba(0,0,0,0.6)]">
+              <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 -z-10 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl dark:bg-indigo-400/10" />
+              <span aria-hidden="true" className="absolute inset-x-6 top-0 h-[2px] bg-gradient-to-r from-transparent via-indigo-500 to-transparent dark:via-indigo-400" />
+
+              <div className="mb-6 flex flex-col gap-3 pb-5 border-b border-indigo-100 dark:border-indigo-950/60 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 bg-indigo-100/80 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:border-indigo-500/40 dark:bg-indigo-500/20 dark:text-indigo-300">
+                      <Sparkles size={12} className="text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                      For NEET-PG / INI-CET
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                      <Stethoscope size={13} className="text-indigo-500" aria-hidden="true" /> Higher-Order Clinical Tier
+                    </span>
+                  </div>
+                  <h3 className="m-0 text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    For NEET-PG
+                  </h3>
+                  <p className="mb-0 mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                    Higher-order clinical vignettes, negative-stem dilemmas ("All EXCEPT"), and multi-tier diagnostic rationales benchmarked to the latest NEET-PG & INI-CET standards.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 shadow-sm">
+                    Case Vignettes
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 shadow-sm">
+                    4-Option Breakdown
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3.5">
+                {neetPgTopics.map(({ topic, questions }, index) => {
+                  const answered = questions.filter((question) => practiceProgress[question.id]).length;
+                  const percent = questions.length ? Math.round((answered / questions.length) * 100) : 0;
+                  return (
+                    <button
+                      key={topic}
+                      type="button"
+                      onClick={() => startTopicPractice(topic)}
+                      className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-xl border border-indigo-200/80 bg-white/90 shadow-sm hover:shadow-md hover:border-indigo-400 hover:-translate-y-0.5 transition-all duration-200 text-left dark:border-indigo-500/30 dark:bg-slate-800/90 dark:hover:border-indigo-400 dark:hover:shadow-indigo-950/50"
+                    >
+                      <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-bold text-sm shadow-md shadow-indigo-600/25">
+                          PG
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                              Clinical Set {index + 1}
+                            </span>
+                            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-full">
+                              High-Yield
+                            </span>
+                          </div>
+                          <h4 className="m-0 text-base font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                            {topic}
+                          </h4>
+                          <p className="mb-0 mt-0.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                            {questions.length} questions • {answered} answered ({percent}%)
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-3 self-end sm:self-center">
+                        <div className="hidden sm:block w-28 h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                          <div className="h-full bg-gradient-to-r from-indigo-600 to-violet-600 rounded-full transition-all" style={{ width: `${percent}%` }} />
+                        </div>
+                        <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-sm shadow-indigo-600/30 transition-all group-hover:translate-x-0.5">
+                          Start Practice <ArrowRight size={14} aria-hidden="true" />
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          )}
           <div className="topic-directory-list">
-            {Object.values(chapter?.topics ?? {}).sort(comparePracticeDirectoryEntries).map(({ topic, questions }, index) => {
+            {standardTopics.map(({ topic, questions }, index) => {
               const answered = questions.filter((question) => practiceProgress[question.id]).length;
               const percent = questions.length ? Math.round((answered / questions.length) * 100) : 0;
               return <button type="button" className="topic-directory-row" key={topic} onClick={() => startTopicPractice(topic)}><span className="directory-index">{String(index + 1).padStart(2, "0")}</span><span className="directory-main"><span className="directory-kicker">Topic {index + 1}</span><strong>{topic}</strong><span className="directory-meta">{questions.length} questions · {answered} answered</span><span className="practice-progress-track"><span style={{ width: `${percent}%` }} /></span></span><span className="directory-arrow" aria-hidden="true">→</span></button>;
