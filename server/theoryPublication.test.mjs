@@ -48,7 +48,7 @@ test('theory routes serve the source library with University Prep access enforce
   });
   const get = (route, token) => fetch(base + route, { headers: token ? { Cookie: `medicomm_session=${token}` } : {} });
   assert.equal((await get('/short-notes.json')).status, 401);
-  assert.equal((await get('/short-notes.json?subjectId=pathology')).status, 401);
+  assert.equal((await get('/short-notes.json?subjectId=forensic-medicine')).status, 401);
   const source = JSON.parse((await readFile(new URL('../public/short-notes.json', import.meta.url), 'utf8')).replace(/^\uFEFF/, ''));
   const fullResponse = await get('/short-notes.json', subscriberToken);
   assert.equal(fullResponse.status, 200);
@@ -73,7 +73,7 @@ test('theory routes serve the source library with University Prep access enforce
     assert.equal(samplePage.status, 200, id);
     await samplePage.body.cancel();
   }
-  assert.deepEqual(freeCatalog.subjects.find(subject => subject.id === 'pathology'), source.subjects.find(subject => subject.id === 'pathology'));
+  assert.deepEqual(freeCatalog.subjects.find(subject => subject.id === 'forensic-medicine'), source.subjects.find(subject => subject.id === 'forensic-medicine'));
 
   const medicineQuestions = source.subjects.find(subject => subject.id === 'general-medicine').topics.flatMap(topic => topic.questions);
   const trialMedicine = freeCatalog.subjects.find(subject => subject.id === 'general-medicine').topics.flatMap(topic => topic.questions);

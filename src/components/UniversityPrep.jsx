@@ -1,6 +1,6 @@
 import {
-  Activity, ArrowUpRight, Baby, Bone, Ear, Eye, FlaskConical,
-  GraduationCap, HeartPulse, PersonStanding, Scissors, Stethoscope,
+  Activity, ArrowUpRight, Baby, Bone, Bug, Ear, Eye, FlaskConical,
+  GraduationCap, HeartPulse, Microscope, PersonStanding, Pill, Scissors, Stethoscope,
 } from "lucide-react";
 import { UNIVERSITY_PREP_SAMPLE_LIMIT, UNIVERSITY_PREP_SUBJECTS } from "../data/universityPrep";
 import "./university-prep.css";
@@ -9,6 +9,9 @@ const subjectIcons = {
   anatomy: PersonStanding,
   physiology: Activity,
   biochemistry: FlaskConical,
+  pathology: Microscope,
+  microbiology: Bug,
+  pharmacology: Pill,
   "general-medicine": Stethoscope,
   "general-surgery": Scissors,
   obgyn: HeartPulse,

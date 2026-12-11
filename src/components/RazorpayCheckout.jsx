@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Check, ChevronDown, TicketPercent } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import './checkout.css';
+
+const featuredCoupon = { code: 'FIRST50', discountPercent: 35 };
 
 let checkoutScript;
 export function loadRazorpayCheckout() {
@@ -28,14 +31,17 @@ export default function RazorpayCheckout({ plan, user, guest, onVerified }) {
   const [couponMessage, setCouponMessage] = useState('');
   const [couponBusy, setCouponBusy] = useState(false);
   const quoteRequest = useRef(0);
+  const couponLocked = busy || Boolean(pending) || Boolean(user?.hasPracticeAccess);
+  const featuredApplied = quote?.coupon === featuredCoupon.code;
   useEffect(() => { quoteRequest.current++; setQuote(null); setCouponMessage(''); setCouponBusy(false); }, [plan.id]);
-  async function applyCoupon(event) {
-    event.preventDefault();
+  async function applyCoupon(code) {
+    if (couponLocked || couponBusy) return;
     const request = ++quoteRequest.current;
+    setCoupon(code);
     setCouponBusy(true); setCouponMessage(''); setQuote(null);
     try {
-      if (!coupon.trim()) throw new Error('Enter your coupon code first.');
-      const result = await apiRequest('/api/payment-quote', { method: 'POST', body: JSON.stringify({ planId: plan.id, coupon }) });
+      if (!code.trim()) throw new Error('Enter your coupon code first.');
+      const result = await apiRequest('/api/payment-quote', { method: 'POST', body: JSON.stringify({ planId: plan.id, coupon: code }) });
       if (request === quoteRequest.current) {
         setQuote(result); setCoupon(result.coupon);
         const total = new Intl.NumberFormat('en-IN', { style: 'currency', currency: result.currency, maximumFractionDigits: 2 }).format(result.amount / 100);
@@ -91,12 +97,29 @@ export default function RazorpayCheckout({ plan, user, guest, onVerified }) {
   return <div className="payment-summary">
     <div><span>Selected plan</span><strong>Medulla {plan.name}</strong></div>
     <div><span>Billing</span><strong>Annual · one-time payment</strong></div>
-    <form className={`checkout-coupon ${quote ? 'checkout-coupon-applied' : ''}`} onSubmit={applyCoupon}>
+    <form className={`checkout-coupon ${quote ? 'checkout-coupon-applied' : ''}`} onSubmit={event => { event.preventDefault(); void applyCoupon(coupon); }}>
       <label htmlFor="checkout-coupon">Have a coupon code?</label>
-      <p>A little head start for your preparation.</p>
-      <div className="checkout-coupon-input"><input id="checkout-coupon" autoComplete="off" maxLength={40} placeholder="Enter code" value={coupon} disabled={busy || Boolean(pending) || user?.hasPracticeAccess} onChange={event => { quoteRequest.current++; setCouponBusy(false); setCoupon(event.target.value); setQuote(null); setCouponMessage(''); }} /><button type="submit" disabled={busy || couponBusy || Boolean(pending) || user?.hasPracticeAccess}>{couponBusy ? 'Checking…' : quote ? 'Applied ✓' : 'Apply'}</button></div>
+      <div className="checkout-coupon-input"><input id="checkout-coupon" autoComplete="off" maxLength={40} placeholder="Enter code" value={coupon} disabled={couponLocked} onChange={event => { quoteRequest.current++; setCouponBusy(false); setCoupon(event.target.value); setQuote(null); setCouponMessage(''); }} /><button type="submit" disabled={couponLocked || couponBusy}>{couponBusy ? 'Checking…' : quote ? 'Applied ✓' : 'Apply'}</button></div>
       {couponMessage && <p role="status" className="checkout-coupon-feedback">{couponMessage}</p>}
     </form>
+    <details className="checkout-offers">
+      <summary className="checkout-offers-trigger">
+        <TicketPercent size={19} aria-hidden="true" />
+        <span>Cupones</span>
+        <ChevronDown className="checkout-offers-chevron" size={18} aria-hidden="true" />
+      </summary>
+      <article className="checkout-offer">
+        <div className="checkout-offer-details">
+          <code>{featuredCoupon.code}</code>
+          <strong>{featuredCoupon.discountPercent}% off your plan</strong>
+        </div>
+        <button type="button" className="checkout-offer-action" disabled={couponLocked || couponBusy || featuredApplied} data-applied={featuredApplied}
+          aria-label={featuredApplied ? `${featuredCoupon.code} applied` : `Apply ${featuredCoupon.code}`}
+          onClick={() => void applyCoupon(featuredCoupon.code)}>
+          {featuredApplied ? <>Applied <Check size={15} aria-hidden="true" /></> : <>Apply offer <ArrowRight size={15} aria-hidden="true" /></>}
+        </button>
+      </article>
+    </details>
     {quote && <div><span>Plan price</span><del>₹{plan.amount / 100}</del></div>}
     {quote && <div className="checkout-savings"><span>{quote.coupon} savings</span><strong>−₹{(plan.amount - amount) / 100}</strong></div>}
     <div className="checkout-total"><span>Total payable</span><strong>{new Intl.NumberFormat('en-IN', { style: 'currency', currency: plan.currency, maximumFractionDigits: 2 }).format(amount / 100)}</strong></div>
