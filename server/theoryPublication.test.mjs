@@ -58,6 +58,16 @@ test('theory routes serve the source library with University Prep access enforce
   const freeCatalog = await (await get('/short-notes.json', freeToken)).json();
   const expiredCatalog = await (await get('/short-notes.json', expiredToken)).json();
   assert.deepEqual(expiredCatalog, freeCatalog);
+  const addedSampleTopics = {
+    microbiology: ['bacteriology', 'bacteriology', 'flagellates', 'sporozoa', 'cestodes-or-tapeworms'],
+    pharmacology: [
+      'cholinergic-system-and-drugs',
+      'cholinergic-system-and-drugs',
+      'beta-lactam-antibiotics',
+      'aminoglycoside-antibiotics',
+      'macrolide-lincosamide-glycopeptide-and-other-antibacterial-antibiotics-urinary-antiseptics',
+    ],
+  };
   for (const { id } of UNIVERSITY_PREP_SUBJECTS) {
     const response = await get(`/short-notes.json?subjectId=${id}`);
     assert.equal(response.status, 200);
@@ -66,12 +76,28 @@ test('theory routes serve the source library with University Prep access enforce
     assert.deepEqual(guest.subjects, [freeCatalog.subjects.find(subject => subject.id === id)]);
     const questions = guest.subjects[0].topics.flatMap(topic => topic.questions);
     const samples = questions.filter(question => question.isSample);
-    assert.equal(samples.length, UNIVERSITY_PREP_SAMPLE_LIMIT, id);
+    const additionalTopics = addedSampleTopics[id] ?? [];
+    assert.equal(samples.length, UNIVERSITY_PREP_SAMPLE_LIMIT + additionalTopics.length, id);
+    const originalSamples = source.subjects.find(subject => subject.id === id).topics.flatMap(topic => topic.questions)
+      .filter(question => question.kind === 'short-note' && question.answerDocument?.pages?.length)
+      .slice(0, UNIVERSITY_PREP_SAMPLE_LIMIT);
+    const originalIds = new Set(originalSamples.map(question => question.id));
+    assert.ok(originalSamples.every(question => samples.some(sample => sample.id === question.id)));
+    const added = samples.filter(question => !originalIds.has(question.id));
+    const topicIds = added.map(question => guest.subjects[0].topics
+      .find(topic => topic.questions.some(item => item.id === question.id)).id
+      .replace(/^[a-z-]+-paper-i{1,2}-/, ''));
+    assert.deepEqual(topicIds.sort(), [...additionalTopics].sort(), id);
     assert.ok(samples.every(question => !question.locked && question.answerDocument?.pages?.length));
     assert.ok(questions.filter(question => !question.isSample).every(question => question.locked && !question.answerDocument));
     const samplePage = await get(samples[0].answerDocument.pages[0]);
     assert.equal(samplePage.status, 200, id);
     await samplePage.body.cancel();
+    for (const sample of added) {
+      const page = await get(sample.answerDocument.pages[0]);
+      assert.equal(page.status, 200, sample.id);
+      await page.body.cancel();
+    }
   }
   assert.deepEqual(freeCatalog.subjects.find(subject => subject.id === 'forensic-medicine'), source.subjects.find(subject => subject.id === 'forensic-medicine'));
 

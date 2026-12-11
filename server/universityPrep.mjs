@@ -3,6 +3,23 @@ import { UNIVERSITY_PREP_SAMPLE_LIMIT, UNIVERSITY_PREP_SUBJECTS } from '../src/d
 
 export const UNIVERSITY_PREP_UPGRADE_MESSAGE = 'Buy a subscription to unlock more short notes.';
 
+const additionalSampleIds = {
+  microbiology: new Set([
+    'bhalani-ii-year-microbiology-microbiology-paper-i-bacteriology-003',
+    'bhalani-ii-year-microbiology-microbiology-paper-i-bacteriology-014',
+    'bhalani-ii-year-microbiology-microbiology-paper-ii-flagellates-002',
+    'bhalani-ii-year-microbiology-microbiology-paper-ii-sporozoa-001',
+    'bhalani-ii-year-microbiology-microbiology-paper-ii-cestodes-or-tapeworms-003',
+  ]),
+  pharmacology: new Set([
+    'bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-001',
+    'bhalani-ii-year-pharmacology-pharmacology-paper-i-cholinergic-system-and-drugs-002',
+    'bhalani-ii-year-pharmacology-pharmacology-paper-ii-beta-lactam-antibiotics-001',
+    'bhalani-ii-year-pharmacology-pharmacology-paper-ii-aminoglycoside-antibiotics-001',
+    'bhalani-ii-year-pharmacology-pharmacology-paper-ii-macrolide-lincosamide-glycopeptide-and-other-antibacterial-antibiotics-urinary-antiseptics-001',
+  ]),
+};
+
 export function createShortNoteAccess(bank) {
   const subjectIds = new Set(UNIVERSITY_PREP_SUBJECTS.map(subject => subject.id));
   const sampleIds = new Set();
@@ -13,7 +30,10 @@ export function createShortNoteAccess(bank) {
     const questions = subject.topics.flatMap(topic => topic.questions);
     if (limited) {
       const samples = questions.filter(question => question.kind === 'short-note' && question.answerDocument?.pages?.length);
-      for (const question of samples.slice(0, UNIVERSITY_PREP_SAMPLE_LIMIT)) sampleIds.add(question.id);
+      const additional = additionalSampleIds[subject.id];
+      for (const [index, question] of samples.entries()) {
+        if (index < UNIVERSITY_PREP_SAMPLE_LIMIT || additional?.has(question.id)) sampleIds.add(question.id);
+      }
     }
     for (const question of questions) {
       const document = question.answerDocument;
