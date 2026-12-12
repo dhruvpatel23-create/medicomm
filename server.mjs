@@ -589,15 +589,14 @@ function buildPracticeLibrary(library, storedQuestions = []) {
   const storedUsmleQuestions = storedQuestions.filter((question) => question.source === "usmle").map((question) => normalizeQuestion(question));
   const aiQuestionsById = new Map();
   for (const question of [...embeddedAiQuestions, ...storedAiQuestions]) {
-    aiQuestionsById.set(question.id, question);
+    const entry = question.subjectId === "anatomy" ? normalizeAnatomyTopicQuestion(question) : question;
+    if (entry) aiQuestionsById.set(entry.id, entry);
   }
   const usmleQuestionsById = new Map();
   for (const question of [...embeddedUsmleQuestions, ...storedUsmleQuestions]) {
     usmleQuestionsById.set(question.id, question);
   }
-  const aiQuestions = [...aiQuestionsById.values()].map(question =>
-    question.subjectId === "anatomy" ? normalizeAnatomyTopicQuestion(question) : question,
-  );
+  const aiQuestions = [...aiQuestionsById.values()];
   const usmleQuestions = [...usmleQuestionsById.values()];
   const questionsBySubjectId = new Map();
   const usmleQuestionsBySubjectId = new Map();

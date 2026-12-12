@@ -15,6 +15,14 @@ test('older Anatomy names join their canonical chapter and keep question IDs', (
   assert.equal(normalizeAnatomyTopicQuestion({ chapterTitle: 'Abdomen & Pelvis' }).chapterTitle, 'Abdomen');
 });
 
+test('unclassified and misfiled records cannot create Anatomy chapters', () => {
+  assert.equal(normalizeAnatomyTopicQuestion({ id: 'missing-chapter' }), null);
+  assert.equal(normalizeAnatomyTopicQuestion({ chapterTitle: ' General Pathology ', chapterOrder: 1 }), null);
+  const recovered = normalizeAnatomyTopicQuestion({ id: 'identified', chapterTitle: ' ', chapterOrder: 7 });
+  assert.equal(recovered.chapterTitle, 'Brain');
+  assert.equal(recovered.id, 'identified');
+});
+
 test('locked Anatomy sets keep the NEET-PG category and redact question content', () => {
   const library = { aiSubjects: [{ id: 'anatomy', questions: [
     { id: 'preview', chapterTitle: 'General Anatomy', chapterOrder: 1 },

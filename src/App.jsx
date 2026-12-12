@@ -251,7 +251,7 @@ function normalizePracticeLibrary(data) {
     years: data?.years ?? [],
     subjects: data?.subjects ?? [],
     aiSubjects: (data?.aiSubjects ?? []).map(subject => subject.id === "anatomy"
-      ? { ...subject, questions: (subject.questions ?? []).map(normalizeAnatomyTopicQuestion) }
+      ? { ...subject, questions: (subject.questions ?? []).map(normalizeAnatomyTopicQuestion).filter(Boolean) }
       : subject),
     usmleSubjects: data?.usmleSubjects ?? [],
     usmleModules: data?.usmleModules ?? [],
