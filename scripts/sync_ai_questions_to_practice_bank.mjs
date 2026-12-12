@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { reviseTopicWiseOptions } from "../server/topicWiseOptionRevisions.mjs";
 
 const SOURCE_DATA = "data/users.json";
+const FIRST_YEAR_MCQ1_DATA = "data/first-year-neet-pg-mcq1.json";
 const DATA_BANK = "data/practice-question-bank.json";
 const PUBLIC_BANK = "public/practice-question-bank.json";
 
@@ -24,9 +25,12 @@ function normalizeAiQuestion(question) {
 }
 
 const data = readJson(SOURCE_DATA);
-const aiQuestions = (data.questions ?? [])
-  .filter((question) => question.source === "ai")
-  .map(normalizeAiQuestion);
+const published = readJson(FIRST_YEAR_MCQ1_DATA);
+const aiQuestionsById = new Map();
+for (const question of [...(data.questions ?? []), ...published.questions]) {
+  if (question.source === "ai") aiQuestionsById.set(question.id, normalizeAiQuestion(question));
+}
+const aiQuestions = [...aiQuestionsById.values()];
 
 function syncBank(path) {
   const bank = readJson(path);
