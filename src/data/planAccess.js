@@ -41,7 +41,7 @@ export function requiredPlans(feature) {
 // Keep catalog metadata visible without delivering paid question content.
 function lockedQuestion(question) {
   const fields = ['id', 'subjectId', 'subjectTitle', 'yearId', 'year', 'examId', 'examTitle',
-    'source', 'chapterTitle', 'chapterOrder', 'topic', 'topicTitle', 'topicOrder', 'questionNumber'];
+    'source', 'chapterTitle', 'chapterOrder', 'topic', 'topicTitle', 'topicOrder', 'questionNumber', 'isNeetPg', 'section'];
   return { ...Object.fromEntries(fields.filter(key => question[key] !== undefined).map(key => [key, question[key]])), locked: true };
 }
 

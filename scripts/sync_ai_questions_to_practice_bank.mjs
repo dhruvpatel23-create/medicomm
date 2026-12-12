@@ -3,6 +3,7 @@ import { reviseTopicWiseOptions } from "../server/topicWiseOptionRevisions.mjs";
 
 const SOURCE_DATA = "data/users.json";
 const FIRST_YEAR_MCQ1_DATA = "data/first-year-neet-pg-mcq1.json";
+const ANATOMY_NEET_PG_DATA = "data/anatomy-neet-pg.json";
 const DATA_BANK = "data/practice-question-bank.json";
 const PUBLIC_BANK = "public/practice-question-bank.json";
 
@@ -25,9 +26,10 @@ function normalizeAiQuestion(question) {
 }
 
 const data = readJson(SOURCE_DATA);
-const published = readJson(FIRST_YEAR_MCQ1_DATA);
+const published = readJson(FIRST_YEAR_MCQ1_DATA).questions;
+const anatomy = readJson(ANATOMY_NEET_PG_DATA).questions;
 const aiQuestionsById = new Map();
-for (const question of [...(data.questions ?? []), ...published.questions]) {
+for (const question of [...(data.questions ?? []), ...published, ...anatomy]) {
   if (question.source === "ai") aiQuestionsById.set(question.id, normalizeAiQuestion(question));
 }
 const aiQuestions = [...aiQuestionsById.values()];

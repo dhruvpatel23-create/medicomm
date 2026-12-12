@@ -31,6 +31,7 @@ import { DashboardSummary, ProfileOverview } from "./components/AccountOverview"
 import DashboardActivity from "./components/DashboardActivity";
 import RazorpayCheckout from "./components/RazorpayCheckout";
 import { PAYMENT_PLANS } from "./data/paymentPlans";
+import { isNeetPgTopicQuestion, normalizeAnatomyTopicQuestion } from "./lib/topicWiseAnatomy";
 import { filterPracticeLibraryForUi } from "./lib/practiceImageVisibility";
 import { getDuelImageUrls } from "./lib/duelImages";
 import { duelGuestHeaders, duelInviteUrl, guestKeyForInvite, readDuelInvite } from "./lib/linkDuel";
@@ -49,7 +50,7 @@ import { SESSION_TOKEN_KEY, THEME_STORAGE_KEY } from "./lib/clientStorage";
 import { shuffleQuestionOptions } from "./lib/shuffleQuestionOptions";
 
 const PRACTICE_LIBRARY_URL = "/api/practice";
-const PRACTICE_LIBRARY_CACHE_KEY = "medicomm-practice-library-cache-v20261115-radiology-medicine";
+const PRACTICE_LIBRARY_CACHE_KEY = "medicomm-practice-library-cache-v20261212-anatomy-neetpg";
 const PRACTICE_PROGRESS_STORAGE_KEY = "medicomm-practice-progress";
 const ANALYTICS_EVENTS_STORAGE_KEY = "medicomm-analytics-events";
 const QUESTION_BOOKMARKS_STORAGE_KEY = "medicomm-question-bookmarks";
@@ -249,7 +250,9 @@ function normalizePracticeLibrary(data) {
     exam: data?.exam ?? emptyPracticeLibrary.exam,
     years: data?.years ?? [],
     subjects: data?.subjects ?? [],
-    aiSubjects: data?.aiSubjects ?? [],
+    aiSubjects: (data?.aiSubjects ?? []).map(subject => subject.id === "anatomy"
+      ? { ...subject, questions: (subject.questions ?? []).map(normalizeAnatomyTopicQuestion) }
+      : subject),
     usmleSubjects: data?.usmleSubjects ?? [],
     usmleModules: data?.usmleModules ?? [],
     fmgeSessions: data?.fmgeSessions ?? [],
@@ -2393,7 +2396,9 @@ async function fetchPracticeLibrary() {
   }
 
   function openPracticeChapter(chapterTitle) {
-    if (!(currentPracticeSubject?.questions ?? []).some(question => !question.locked && (question.chapterTitle || "General Pathology") === chapterTitle)) {
+    const canPreviewAnatomy = selectedPracticeMode === "ai" && currentPracticeSubject?.id === "anatomy";
+    if (!(currentPracticeSubject?.questions ?? []).some(question =>
+      (canPreviewAnatomy || !question.locked) && (question.chapterTitle || "General Pathology") === chapterTitle)) {
       setLockedFeature(selectedPracticeMode === "usmle" ? "usmle" : "practice");
       return;
     }
@@ -4523,6 +4528,7 @@ async function fetchPracticeLibrary() {
 
     if (practiceStage === "chapters" || practiceStage === "topics") {
       const topicQuestions = currentPracticeSubject?.questions ?? [];
+      const isAnatomyTopicWise = isDirectoryPractice && currentPracticeSubject?.id === "anatomy";
       const chapters = Object.values(topicQuestions.reduce((groups, question) => {
         const chapterTitle = question.chapterTitle || "General Pathology";
         const chapterOrder = getPracticeChapterOrder({ ...question, chapterTitle }, currentPracticeSubject?.id);
@@ -4565,8 +4571,9 @@ async function fetchPracticeLibrary() {
             <div className="topic-directory-list">
               {chapters.map((chapter, index) => {
                 const answered = chapter.questions.filter((question) => practiceProgress[question.id]).length;
+                const hasNeetPg = isAnatomyTopicWise && chapter.questions.some(isNeetPgTopicQuestion);
                 const percent = chapter.questions.length ? Math.round((answered / chapter.questions.length) * 100) : 0;
-                return <button type="button" className="topic-directory-row chapter-directory-row" key={chapter.title} onClick={() => openPracticeChapter(chapter.title)}><span className="directory-index">{String(index + 1).padStart(2, "0")}</span><span className="directory-main"><span className="directory-kicker">Chapter {index + 1}</span><strong>{chapter.title}</strong>{chapter.questions.every(question => question.locked) && <span className="directory-meta"><LockKeyhole size={14} aria-hidden="true" /> Locked</span>}<span className="directory-meta">{Object.keys(chapter.topics).length} topics · {chapter.questions.length} questions</span><span className="practice-progress-track"><span style={{ width: `${percent}%` }} /></span><span className="directory-progress-copy">{answered} of {chapter.questions.length} answered · {percent}% complete</span></span><span className="directory-arrow" aria-hidden="true">→</span></button>;
+                return <button type="button" className="topic-directory-row chapter-directory-row" key={chapter.title} onClick={() => openPracticeChapter(chapter.title)}><span className="directory-index">{String(index + 1).padStart(2, "0")}</span><span className="directory-main"><span className="directory-kicker">Chapter {index + 1}</span><strong>{chapter.title}</strong>{hasNeetPg && <span className="directory-meta">Includes For NEET-PG</span>}{chapter.questions.every(question => question.locked) && <span className="directory-meta"><LockKeyhole size={14} aria-hidden="true" /> Locked</span>}<span className="directory-meta">{Object.keys(chapter.topics).length} topics · {chapter.questions.length} questions</span><span className="practice-progress-track"><span style={{ width: `${percent}%` }} /></span><span className="directory-progress-copy">{answered} of {chapter.questions.length} answered · {percent}% complete</span></span><span className="directory-arrow" aria-hidden="true">→</span></button>;
               })}
             </div>
           </section>
@@ -4576,12 +4583,12 @@ async function fetchPracticeLibrary() {
       const chapter = chapters.find((entry) => entry.title === selectedPracticeChapter);
       const chapterTopics = Object.values(chapter?.topics ?? {}).sort(comparePracticeDirectoryEntries);
       const neetPgTopics = isDirectoryPractice ? chapterTopics.filter(({ topic, questions }) =>
-        /\bneet[-\s\u2010-\u2015]*pg\b/i.test(topic) || questions.some(question => question.isNeetPg || question.section === "neet-pg")
+        /\bneet[-\s\u2010-\u2015]*pg\b/i.test(topic) || questions.some(isNeetPgTopicQuestion)
       ) : [];
       const standardTopics = chapterTopics.filter(topic => !neetPgTopics.includes(topic));
       return (
         <section className="app-view topic-wise-directory">
-          <div className="view-header"><div><p className="eyebrow">{isUsmlePractice ? "USMLE Step 1 · Chapter topics" : "Chapter topics"}</p><h2>{chapter?.title ?? "Choose a topic"}</h2><p className="view-subtitle">{isUsmlePractice ? "Each topic contains clinically framed Step 1-style questions." : "Each topic contains a focused five-question competitive exam set."}</p></div><button className="button button-secondary" onClick={() => setPracticeStage("chapters")}>Back to chapters</button></div>
+          <div className="view-header"><div><p className="eyebrow">{isUsmlePractice ? "USMLE Step 1 · Chapter topics" : "Chapter topics"}</p><h2>{chapter?.title ?? "Choose a topic"}</h2><p className="view-subtitle">{isUsmlePractice ? "Each topic contains clinically framed Step 1-style questions." : "Choose a topic or open the chapter’s For NEET-PG set."}</p></div><button className="button button-secondary" onClick={() => setPracticeStage("chapters")}>Back to chapters</button></div>
           {(neetPgTopics.length > 0) && (
             <section aria-label="For NEET-PG" className="relative isolate mb-6 overflow-hidden rounded-2xl border border-indigo-200/90 bg-gradient-to-br from-indigo-50/70 via-white to-violet-50/40 p-6 shadow-[0_8px_30px_rgb(99,102,241,0.08)] sm:p-8 dark:border-indigo-500/30 dark:from-slate-900/95 dark:via-slate-900 dark:to-indigo-950/40 dark:shadow-[0_12px_36px_-16px_rgba(0,0,0,0.6)]">
               <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 -z-10 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl dark:bg-indigo-400/10" />
@@ -4617,7 +4624,8 @@ async function fetchPracticeLibrary() {
               </div>
 
               <div className="grid grid-cols-1 gap-3.5">
-                {neetPgTopics.map(({ topic, questions }, index) => {
+                {neetPgTopics.map(({ topic, questions }) => {
+                  const locked = questions.every(question => question.locked);
                   const answered = questions.filter((question) => practiceProgress[question.id]).length;
                   const percent = questions.length ? Math.round((answered / questions.length) * 100) : 0;
                   return (
@@ -4632,14 +4640,6 @@ async function fetchPracticeLibrary() {
                           PG
                         </div>
                         <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                              Clinical Set {index + 1}
-                            </span>
-                            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-full">
-                              High-Yield
-                            </span>
-                          </div>
                           <h4 className="m-0 text-base font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                             {topic}
                           </h4>
@@ -4654,7 +4654,7 @@ async function fetchPracticeLibrary() {
                           <div className="h-full bg-gradient-to-r from-indigo-600 to-violet-600 rounded-full transition-all" style={{ width: `${percent}%` }} />
                         </div>
                         <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-sm shadow-indigo-600/30 transition-all group-hover:translate-x-0.5">
-                          Start Practice <ArrowRight size={14} aria-hidden="true" />
+                          {locked ? <>Locked <LockKeyhole size={14} aria-hidden="true" /></> : <>Start Practice <ArrowRight size={14} aria-hidden="true" /></>}
                         </span>
                       </div>
                     </button>

@@ -40,6 +40,7 @@ import { createPromotionsHandler } from './server/promotions.mjs';
 import { readUsmleModules } from "./server/usmleModules.mjs";
 import { readFmgeSessions } from "./server/fmgeQuestions.mjs";
 import { loadShortNoteBank, indexShortNoteQuestions, createShortNotesHandler, ownsTheoryAnswerImage } from "./server/shortNotes.mjs";
+import { normalizeAnatomyTopicQuestion } from "./src/lib/topicWiseAnatomy.js";
 import { createShortNoteAccess, UNIVERSITY_PREP_UPGRADE_MESSAGE } from "./server/universityPrep.mjs";
 import { buildShortNoteReviewInstructions } from "./server/shortNotesPrompt.mjs";
 import { buildTheoryTextbookInstructions, textbookSourceSchema, normalizeTextbookSources } from "./server/theoryTextbooks.mjs";
@@ -537,6 +538,8 @@ function normalizeQuestion(question, subject, exam = {}) {
     tags: Array.isArray(question.tags) ? question.tags.map((tag) => String(tag).trim()).filter(Boolean) : [],
     imageUrls,
     images,
+    isNeetPg: question.isNeetPg === true,
+    section: String(question.section ?? ""),
     imageReviewStatus: String(question.imageReviewStatus ?? ""),
     statementAudit: question.statementAudit ?? null,
     createdAt: question.createdAt ?? null,
@@ -592,7 +595,9 @@ function buildPracticeLibrary(library, storedQuestions = []) {
   for (const question of [...embeddedUsmleQuestions, ...storedUsmleQuestions]) {
     usmleQuestionsById.set(question.id, question);
   }
-  const aiQuestions = [...aiQuestionsById.values()];
+  const aiQuestions = [...aiQuestionsById.values()].map(question =>
+    question.subjectId === "anatomy" ? normalizeAnatomyTopicQuestion(question) : question,
+  );
   const usmleQuestions = [...usmleQuestionsById.values()];
   const questionsBySubjectId = new Map();
   const usmleQuestionsBySubjectId = new Map();
