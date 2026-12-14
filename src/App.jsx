@@ -33,6 +33,7 @@ import RazorpayCheckout from "./components/RazorpayCheckout";
 import { PAYMENT_PLANS } from "./data/paymentPlans";
 import { isNeetPgTopicQuestion, normalizeAnatomyTopicQuestion } from "./lib/topicWiseAnatomy";
 import { filterPracticeLibraryForUi } from "./lib/practiceImageVisibility";
+import { arrangePharmacologyPractice, getPharmacologyPracticeSection } from "./lib/pharmacologyPractice";
 import { getDuelImageUrls } from "./lib/duelImages";
 import { duelGuestHeaders, duelInviteUrl, guestKeyForInvite, readDuelInvite } from "./lib/linkDuel";
 import { useAccountOverview, usePracticeRecorder } from "./lib/useAccountOverview";
@@ -879,6 +880,10 @@ function App() {
   const visiblePracticeLibrary = useMemo(() => filterPracticeLibraryForUi(practiceLibrary), [practiceLibrary]);
   const practiceSubjects = visiblePracticeLibrary.subjects;
   const aiPracticeSubjects = practiceLibrary.aiSubjects ?? [];
+  const topicWisePracticeSubjects = useMemo(
+    () => aiPracticeSubjects.map(arrangePharmacologyPractice),
+    [aiPracticeSubjects],
+  );
   const usmlePracticeSubjects = practiceLibrary.usmleSubjects ?? [];
   const usmleModules = practiceLibrary.usmleModules ?? [];
   const fmgeSessions = visiblePracticeLibrary.fmgeSessions;
@@ -893,7 +898,7 @@ function App() {
   const practiceYears = practiceLibrary.years ?? [];
   const activePracticeSubjects =
     selectedPracticeMode === "ai"
-      ? aiPracticeSubjects
+      ? topicWisePracticeSubjects
       : selectedPracticeMode === "usmle"
         ? allUsmlePracticeSets
         : selectedPracticeMode === "fmge"
@@ -4571,9 +4576,12 @@ async function fetchPracticeLibrary() {
             <div className="topic-directory-list">
               {chapters.map((chapter, index) => {
                 const answered = chapter.questions.filter((question) => practiceProgress[question.id]).length;
+                const isPharmacologyTopicWise = selectedPracticeMode === "ai" && currentPracticeSubject?.id === "pharmacology";
+                const section = isPharmacologyTopicWise ? getPharmacologyPracticeSection(chapter.title) : undefined;
+                const displayNumber = isPharmacologyTopicWise ? section ?? chapter.order : index + 1;
                 const hasNeetPg = isAnatomyTopicWise && chapter.questions.some(isNeetPgTopicQuestion);
                 const percent = chapter.questions.length ? Math.round((answered / chapter.questions.length) * 100) : 0;
-                return <button type="button" className="topic-directory-row chapter-directory-row" key={chapter.title} onClick={() => openPracticeChapter(chapter.title)}><span className="directory-index">{String(index + 1).padStart(2, "0")}</span><span className="directory-main"><span className="directory-kicker">Chapter {index + 1}</span><strong>{chapter.title}</strong>{hasNeetPg && <span className="directory-meta">Includes For NEET-PG</span>}{chapter.questions.every(question => question.locked) && <span className="directory-meta"><LockKeyhole size={14} aria-hidden="true" /> Locked</span>}<span className="directory-meta">{Object.keys(chapter.topics).length} topics · {chapter.questions.length} questions</span><span className="practice-progress-track"><span style={{ width: `${percent}%` }} /></span><span className="directory-progress-copy">{answered} of {chapter.questions.length} answered · {percent}% complete</span></span><span className="directory-arrow" aria-hidden="true">→</span></button>;
+                return <button type="button" className="topic-directory-row chapter-directory-row" key={chapter.title} onClick={() => openPracticeChapter(chapter.title)}><span className="directory-index">{String(displayNumber).padStart(2, "0")}</span><span className="directory-main"><span className="directory-kicker">{section === undefined ? "Chapter" : "Section"} {displayNumber}</span><strong>{chapter.title}</strong>{hasNeetPg && <span className="directory-meta">Includes For NEET-PG</span>}{chapter.questions.every(question => question.locked) && <span className="directory-meta"><LockKeyhole size={14} aria-hidden="true" /> Locked</span>}<span className="directory-meta">{Object.keys(chapter.topics).length} topics · {chapter.questions.length} questions</span><span className="practice-progress-track"><span style={{ width: `${percent}%` }} /></span><span className="directory-progress-copy">{answered} of {chapter.questions.length} answered · {percent}% complete</span></span><span className="directory-arrow" aria-hidden="true">→</span></button>;
               })}
             </div>
           </section>
