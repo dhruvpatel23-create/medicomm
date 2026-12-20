@@ -1,7 +1,8 @@
 export async function apiRequest(path, options = {}) {
-  localStorage.removeItem("medicomm-session-token");
+  const method = (options.method ?? "GET").toUpperCase();
+  const hasJsonBody = options.body !== undefined && !(options.body instanceof FormData);
   const headers = {
-    "Content-Type": "application/json",
+    ...(hasJsonBody ? { "Content-Type": "application/json" } : {}),
     ...(options.headers ?? {}),
   };
   const controller = new AbortController();
@@ -9,12 +10,16 @@ export async function apiRequest(path, options = {}) {
     options.timeoutMs ??
     (/^\/api\/auth\/(?:login|signup|google)$/.test(path) ? 30000 : 8000);
   const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
+  const signal =
+    options.signal && typeof AbortSignal.any === "function"
+      ? AbortSignal.any([options.signal, controller.signal])
+      : options.signal ?? controller.signal;
   try {
     const response = await fetch(path, {
       ...options,
       headers,
       credentials: "same-origin",
-      signal: controller.signal,
+      signal,
     });
 
     const data = await response.json().catch(() => ({}));
@@ -26,7 +31,6 @@ export async function apiRequest(path, options = {}) {
       throw error;
     }
 
-    const method = (options.method ?? "GET").toUpperCase();
     if (
       method !== "GET" &&
       method !== "HEAD" &&
