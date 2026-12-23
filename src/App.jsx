@@ -17,7 +17,7 @@ import PromotionBanner from './components/PromotionBanner';
 import UniversityPrep from "./components/UniversityPrep";
 import PracticeSelection from "./components/PracticeSelection";
 import FeatureAccessDialog from "./components/FeatureAccessDialog";
-import { ArrowRight, LockKeyhole, Sparkles, Stethoscope } from "lucide-react";
+import { ArrowRight, LockKeyhole, Sparkles, Stethoscope, BookOpen } from "lucide-react";
 import { canAccessFeature, canOpenFeature, practiceFeature, filterLibraryByPlan } from "./data/planAccess";
 import TestSections from "./components/TestSections";
 import PracticeSubjectDirectory from "./components/PracticeSubjectDirectory";
@@ -25,6 +25,8 @@ import CustomModules from "./components/CustomModules";
 import UsmleModules from "./components/UsmleModules";
 import FmgeYears from "./components/FmgeYears";
 import ShortNotes from "./components/ShortNotes";
+import TheoryNotes from "./components/TheoryNotes";
+import theoryNotesTopics from "./data/theoryNotesTopics.json";
 import AnswerNotepad from "./components/AnswerNotepad";
 import TextbookSources from "./components/TextbookSources";
 import { DashboardSummary, ProfileOverview } from "./components/AccountOverview";
@@ -3645,7 +3647,8 @@ async function fetchPracticeLibrary() {
     const isTheory = practicePathTitle === "THEORY";
     const isPyqOnly = practicePathTitle === "NEET PG / INICET";
     const isTopicWise = practicePathTitle === "TOPIC WISE questions";
-    const catalogTitle = isTheory ? "Cases and short notes by subject" : isTopicWise ? "Topic-wise questions by subject" : `${practiceLibrary.exam.title} by year and subject`;
+    const catalogTitle = isTheory ? "Theory by subject" : isTopicWise ? "Topic-wise questions by subject" : `${practiceLibrary.exam.title} by year and subject`;
+    const choiceTheoryTopics = isTheory ? theoryNotesTopics[practiceChoiceSubject?.id] : null;
     const feature = practiceStage === "fmge-tests" ? "fmgeTests" : practiceStage === "neetpg-tests" ? "neetpgTests"
       : isTheory || /^(viva-|clinical-|mind-map-)/.test(practiceStage) ? "theory"
       : practicePathTitle.startsWith("USMLE") || (practiceStage !== "catalog" && selectedPracticeMode === "usmle") ? "usmle" : "practice";
@@ -3751,6 +3754,20 @@ async function fetchPracticeLibrary() {
           </article>
         </section>
       );
+    }
+
+    if (isTheory && practiceStage === "theory-notes" && theoryNotesTopics[selectedPracticeSubjectId]) {
+      return <TheoryNotes
+        key={selectedPracticeSubjectId}
+        subjectId={selectedPracticeSubjectId}
+        subjectTitle={currentPracticeSubject?.title}
+        topics={theoryNotesTopics[selectedPracticeSubjectId]}
+        onNavigate={scrollPracticeViewToTop}
+        onBack={() => {
+          handleBackToPracticeDirectory();
+          scrollPracticeViewToTop();
+        }}
+      />;
     }
 
     if (isTheory && practiceStage === "short-notes") {
@@ -4954,14 +4971,14 @@ async function fetchPracticeLibrary() {
                     {isTheory ? `${practiceChoiceSubject.title} Theory` : practiceChoicePanel === "pyq" ? `${practiceChoiceSubject.title} PYQs` : `Practice ${practiceChoiceSubject.title}`}
                   </h3>
                   <p>
-                    {isTheory ? "Choose cases or short notes to study this subject." : practiceChoicePanel === "pyq"
+                    {isTheory ? "Choose how to study this subject." : practiceChoicePanel === "pyq"
                       ? "Choose a year to start solving official previous year questions."
                       : "Choose PYQs, topic-wise practice, USMLE Step-1 questions, Mind Maps, an AI viva, or Clinical Cases."}
                   </p>
                 </div>
               </div>
               {isTheory ? (
-                <div className="practice-choice-grid">
+                <div className={`practice-choice-grid${choiceTheoryTopics ? " practice-choice-grid-with-theory-notes" : ""}`}>
                   <button className="practice-choice-card practice-choice-card-clinical" type="button" onClick={() => handleStartClinicalCasesSetup(practiceChoiceSubject.id)}>
                     <span className="practice-choice-icon">CASE</span><strong>Cases</strong>
                     <p>Apply your knowledge with clinical cases and structured theory answers.</p>
@@ -4976,6 +4993,19 @@ async function fetchPracticeLibrary() {
                     <span className="practice-choice-icon">NOTE</span><strong>Short Notes</strong>
                     <p>Choose a topic, write a theory answer, and get AI feedback.</p>
                   </button>
+                  {choiceTheoryTopics && (
+                    <button className="practice-choice-card practice-choice-card-theory-notes" type="button" onClick={() => {
+                      setSelectedPracticeSubjectId(practiceChoiceSubject.id);
+                      setSelectedPracticeMode("pyq");
+                      closePracticeChoice();
+                      setPracticeStage("theory-notes");
+                      scrollPracticeViewToTop();
+                    }}>
+                      <span className="practice-choice-icon"><BookOpen size={16} aria-hidden="true" /></span>
+                      <strong>Theory Notes</strong>
+                      <p>Browse {choiceTheoryTopics.length} study topics and their related questions.</p>
+                    </button>
+                  )}
                 </div>
               ) : isPyqOnly || practiceChoicePanel === "pyq" ? (
                 <div className="practice-year-picker">
@@ -5101,6 +5131,7 @@ async function fetchPracticeLibrary() {
               <div className="practice-subject-grid">
                 {year.subjects.map((subject) => {
                   const aiQuestionCount = aiPracticeQuestionCountsBySubject[subject.id] ?? 0;
+                  const hasTheoryNotes = isTheory && Boolean(theoryNotesTopics[subject.id]);
                   return (
                     <button
                       key={subject.id}
@@ -5111,7 +5142,7 @@ async function fetchPracticeLibrary() {
                       <span className="practice-subject-label">{subject.title}</span>
                       <p className="practice-subject-copy">{isTheory ? "Study this subject through cases and short notes." : isTopicWise ? aiQuestionCount ? "Browse chapters, choose a topic, and practise its questions." : "Topic-wise questions are being prepared." : "Choose PYQs, topic-wise questions, USMLE practice, Mind Maps, an AI viva, or Clinical Cases."}</p>
                       <span className="practice-subject-counts">
-                        {isTheory ? <><strong>Cases</strong><strong>Short Notes</strong></> : isTopicWise ? <strong>{aiQuestionCount ? `${aiQuestionCount} questions` : "Coming soon"}</strong> : <><strong>{subject.questions.length} PYQs</strong><strong>{aiQuestionCount} Topic Wise</strong></>}
+                        {isTheory ? <><strong>Cases</strong><strong>Short Notes</strong>{hasTheoryNotes && <strong>Theory Notes</strong>}</> : isTopicWise ? <strong>{aiQuestionCount ? `${aiQuestionCount} questions` : "Coming soon"}</strong> : <><strong>{subject.questions.length} PYQs</strong><strong>{aiQuestionCount} Topic Wise</strong></>}
                       </span>
                     </button>
                   );

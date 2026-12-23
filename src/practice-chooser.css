@@ -65,3 +65,11 @@
 @media (max-width: 480px) {
   .topbar-stat.topbar-token-balance { padding: 0 6px; gap: 3px; }
 }
+
+@media (min-width: 600px) {
+  .practice-choice-modal .practice-choice-grid-with-theory-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.practice-choice-modal .practice-choice-card-theory-notes { --chooser-accent: #047857; }
+
+[data-theme="dark"] .practice-choice-modal .practice-choice-card-theory-notes { --chooser-accent: #6ee7b7; }

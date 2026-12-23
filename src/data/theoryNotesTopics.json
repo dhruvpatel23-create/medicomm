@@ -1,0 +1,1393 @@
+{
+  "pathology": [
+    {
+      "title": "Cell injury",
+      "points": [
+        "Causes of cell injury",
+        "Types of antioxidants",
+        "Reversible vs irreversible cell injury"
+      ]
+    },
+    {
+      "title": "Cellular adaptations",
+      "points": [
+        "Hypertrophy and hyperplasia: definitions and causes"
+      ]
+    },
+    {
+      "title": "Steatosis and fatty liver",
+      "points": [
+        "Steatosis (fatty change)",
+        "Fatty liver"
+      ]
+    },
+    {
+      "title": "Cellular pigments",
+      "points": [
+        "Melanin, hemosiderin and other pigments"
+      ]
+    },
+    {
+      "title": "Necrosis",
+      "points": [
+        "Necrosis",
+        "Types of necrosis"
+      ]
+    },
+    {
+      "title": "Gangrene",
+      "points": [
+        "Dry vs wet gangrene"
+      ]
+    },
+    {
+      "title": "Apoptosis",
+      "points": [
+        "Mechanism of apoptosis"
+      ]
+    },
+    {
+      "title": "Pathologic calcification",
+      "points": [
+        "Dystrophic vs metastatic calcification",
+        "Psammoma bodies"
+      ]
+    },
+    {
+      "title": "Acute inflammation",
+      "points": [
+        "Definition of inflammation",
+        "Vascular changes",
+        "Acute vs chronic inflammation",
+        "Transudate vs exudate"
+      ]
+    },
+    {
+      "title": "Inflammatory cells and mediators",
+      "points": [
+        "Cellular events (chemotaxis; Bruton disease as written in source)",
+        "Chemical mediators"
+      ]
+    },
+    {
+      "title": "Chronic inflammation and granulomas",
+      "points": [
+        "Chronic inflammation",
+        "Granulomas",
+        "Giant cells"
+      ]
+    },
+    {
+      "title": "Wound healing",
+      "points": [
+        "Wound healing",
+        "Factors affecting wound healing"
+      ]
+    },
+    {
+      "title": "Hyperemia and congestion",
+      "points": [
+        "Hyperemia",
+        "Congestion",
+        "CVC / congestive splenomegaly"
+      ]
+    },
+    {
+      "title": "Edema",
+      "points": [
+        "Definition, mechanism, morphology and consequences"
+      ]
+    },
+    {
+      "title": "Hemostasis and thrombosis",
+      "points": [
+        "Normal hemostasis",
+        "Thrombosis",
+        "Virchow’s triad",
+        "Arterial vs venous thrombus"
+      ]
+    },
+    {
+      "title": "Embolism",
+      "points": [
+        "Pulmonary embolism"
+      ]
+    },
+    {
+      "title": "Infarction",
+      "points": [
+        "Infarction",
+        "Red vs white infarcts"
+      ]
+    },
+    {
+      "title": "Shock",
+      "points": [
+        "Shock",
+        "Septic shock: pathogenesis"
+      ]
+    },
+    {
+      "title": "Hypersensitivity",
+      "points": [
+        "Type I hypersensitivity"
+      ]
+    },
+    {
+      "title": "Systemic lupus erythematosus",
+      "points": [
+        "LE bodies (SLE)"
+      ]
+    },
+    {
+      "title": "Amyloidosis",
+      "points": [
+        "Definition, classification, pathogenesis and morphology"
+      ]
+    },
+    {
+      "title": "Neoplasia",
+      "points": [
+        "Benign vs malignant tumors",
+        "Pathways of spread",
+        "Metastatic cascade",
+        "Paraneoplastic syndromes"
+      ]
+    },
+    {
+      "title": "Tumour suppressor genes",
+      "points": [
+        "RB gene: function",
+        "P53 gene"
+      ]
+    },
+    {
+      "title": "Carcinogenesis",
+      "points": [
+        "Microbial carcinogenesis"
+      ]
+    },
+    {
+      "title": "Genetics and chromosomal disorders",
+      "points": [
+        "Lyon hypothesis",
+        "Barr body",
+        "Karyotyping",
+        "Down syndrome",
+        "Klinefelter syndrome",
+        "Turner syndrome"
+      ]
+    },
+    {
+      "title": "Anemia",
+      "points": [
+        "Morphological classification of anemia",
+        "Iron deficiency anemia: iron metabolism, laboratory diagnosis and clinical features",
+        "Megaloblastic anemia: B12 and folic acid metabolism, laboratory diagnosis",
+        "Aplastic anemia",
+        "Beta-thalassemia",
+        "Sickle cell anemia"
+      ]
+    },
+    {
+      "title": "Hemophilia and coagulation disorders",
+      "points": [
+        "Hemophilia",
+        "Disseminated intravascular coagulation (DIC)"
+      ]
+    },
+    {
+      "title": "Leukemia",
+      "points": [
+        "Leukemia vs leukemoid reaction",
+        "ALL",
+        "AML",
+        "CML",
+        "CLL"
+      ]
+    },
+    {
+      "title": "Lymphoma",
+      "points": [
+        "Burkitt lymphoma",
+        "Hodgkin lymphoma"
+      ]
+    },
+    {
+      "title": "Plasma cell myeloma",
+      "points": [
+        "Multiple myeloma"
+      ]
+    },
+    {
+      "title": "Splenomegaly",
+      "points": [
+        "Causes of splenomegaly"
+      ]
+    },
+    {
+      "title": "Blood groups and transfusion",
+      "points": [
+        "Bombay blood group",
+        "Cross-matching",
+        "Adverse transfusion reactions"
+      ]
+    },
+    {
+      "title": "Atherosclerosis",
+      "points": [
+        "Definition, risk factors, pathogenesis, morphology and complications"
+      ]
+    },
+    {
+      "title": "Aneurysm and aortic dissection",
+      "points": [
+        "Aneurysm",
+        "Dissection",
+        "Aortic dissection"
+      ]
+    },
+    {
+      "title": "Vasculitis",
+      "points": [
+        "Classification and pathogenesis"
+      ]
+    },
+    {
+      "title": "Ischemic heart disease",
+      "points": [
+        "Angina pectoris"
+      ]
+    },
+    {
+      "title": "Myocardial infarction",
+      "points": [
+        "Definition, etiology, pathogenesis, consequences and morphology",
+        "Laboratory findings in MI",
+        "Complications of MI"
+      ]
+    },
+    {
+      "title": "Infective endocarditis",
+      "points": [
+        "Infective endocarditis",
+        "Modified Duke criteria"
+      ]
+    },
+    {
+      "title": "Rheumatic heart disease",
+      "points": [
+        "Pathogenesis, morphology and Jones criteria"
+      ]
+    },
+    {
+      "title": "Congenital heart disease",
+      "points": [
+        "Tetralogy of Fallot"
+      ]
+    },
+    {
+      "title": "Obstructive airway diseases",
+      "points": [
+        "Emphysema: types, pathogenesis and morphology",
+        "Chronic bronchitis: pathogenesis, morphology and clinical features",
+        "Asthma: types, pathogenesis and morphology",
+        "Bronchiectasis: classification and morphology"
+      ]
+    },
+    {
+      "title": "Pneumonia",
+      "points": [
+        "Lobar pneumonia: stages"
+      ]
+    },
+    {
+      "title": "Pulmonary tuberculosis",
+      "points": [
+        "Primary vs secondary tuberculosis",
+        "Pathogenesis"
+      ]
+    },
+    {
+      "title": "Oral cavity and esophageal pathology",
+      "points": [
+        "SCC of oral cavity",
+        "Barrett esophagus"
+      ]
+    },
+    {
+      "title": "Gastritis",
+      "points": [
+        "Chronic gastritis"
+      ]
+    },
+    {
+      "title": "Peptic ulcer disease",
+      "points": [
+        "Definition, pathogenesis, clinical features and complications",
+        "Zollinger–Ellison syndrome"
+      ]
+    },
+    {
+      "title": "Intestinal disorders",
+      "points": [
+        "Meckel’s diverticulum",
+        "Inflammatory bowel disease: etiology and pathogenesis",
+        "Crohn’s disease",
+        "Ulcerative colitis",
+        "Intussusception"
+      ]
+    },
+    {
+      "title": "Hepatitis and jaundice",
+      "points": [
+        "Jaundice",
+        "Hepatitis B",
+        "Chronic hepatitis"
+      ]
+    },
+    {
+      "title": "Alcoholic liver disease and cirrhosis",
+      "points": [
+        "Ethanol metabolism, risk factors and pathogenesis",
+        "Alcoholic cirrhosis",
+        "Cirrhosis",
+        "Portal hypertension"
+      ]
+    },
+    {
+      "title": "Wilson disease",
+      "points": [
+        "Wilson disease"
+      ]
+    },
+    {
+      "title": "Renal glomerular diseases",
+      "points": [
+        "Poststreptococcal GN",
+        "RPGN",
+        "Goodpasture syndrome"
+      ]
+    },
+    {
+      "title": "Nephrotic syndrome and related disorders",
+      "points": [
+        "Nephrotic syndrome",
+        "Membranous nephropathy",
+        "Minimal change disease"
+      ]
+    },
+    {
+      "title": "Diabetic nephropathy",
+      "points": [
+        "Morphology"
+      ]
+    },
+    {
+      "title": "Pyelonephritis",
+      "points": [
+        "Chronic pyelonephritis"
+      ]
+    },
+    {
+      "title": "Renal tumors",
+      "points": [
+        "Renal cell carcinoma",
+        "Wilms tumor"
+      ]
+    },
+    {
+      "title": "Breast lesions and tumors",
+      "points": [
+        "Paget disease of nipple",
+        "Fibroadenoma",
+        "Phyllodes tumor"
+      ]
+    },
+    {
+      "title": "Skin tumors",
+      "points": [
+        "Melanoma",
+        "Basal cell carcinoma"
+      ]
+    },
+    {
+      "title": "Bone tumors",
+      "points": [
+        "Osteosarcoma",
+        "Giant cell tumor"
+      ]
+    },
+    {
+      "title": "Cytology",
+      "points": [
+        "FNAC",
+        "Exfoliative cytology"
+      ]
+    },
+    {
+      "title": "Hematology laboratory investigations",
+      "points": [
+        "Anticoagulants",
+        "ESR",
+        "Bone marrow examination"
+      ]
+    },
+    {
+      "title": "Body fluid and organ function tests",
+      "points": [
+        "CSF examination",
+        "Semen analysis",
+        "LFT",
+        "RFT",
+        "TFT"
+      ]
+    },
+    {
+      "title": "Penis pathology",
+      "points": [
+        "Congenital anomalies and inflammatory lesions",
+        "Condyloma acuminatum and penile intraepithelial neoplasia",
+        "Penile squamous cell carcinoma"
+      ]
+    },
+    {
+      "title": "Scrotum, testis and epididymis",
+      "points": [
+        "Hydrocele, hematocele, spermatocele and varicocele",
+        "Cryptorchidism, testicular atrophy, torsion and infarction",
+        "Epididymitis and orchitis"
+      ]
+    },
+    {
+      "title": "Testicular and paratesticular tumours",
+      "points": [
+        "Germ cell neoplasia in situ and testicular germ cell tumours",
+        "Tumour morphology and serum markers",
+        "Sex cord–stromal tumours, lymphoma and paratesticular lesions"
+      ]
+    },
+    {
+      "title": "Prostatitis and benign prostatic hyperplasia",
+      "points": [
+        "Acute and chronic prostatitis",
+        "DHT-driven nodular hyperplasia, obstruction and complications"
+      ]
+    },
+    {
+      "title": "Prostate carcinoma",
+      "points": [
+        "High-grade prostatic intraepithelial neoplasia and acinar adenocarcinoma",
+        "Pathogenesis, morphology and Gleason Grade Groups",
+        "PSA, diagnosis, staging and definitive treatment"
+      ]
+    },
+    {
+      "title": "Vulval pathology",
+      "points": [
+        "Bartholin disease and inflammatory vulval disorders",
+        "Condyloma, vulval HSIL and differentiated VIN",
+        "Squamous carcinoma, extramammary Paget disease and melanoma"
+      ]
+    },
+    {
+      "title": "Vaginal pathology",
+      "points": [
+        "Developmental anomalies, vaginitis and vaginal adenosis",
+        "Vaginal intraepithelial neoplasia and carcinoma",
+        "Clear cell carcinoma and sarcoma botryoides"
+      ]
+    },
+    {
+      "title": "Cervical pathology",
+      "points": [
+        "Cervicitis, cervical polyps and the transformation zone",
+        "HPV pathogenesis, CIN and cervical carcinoma",
+        "Screening, biopsy and treatment"
+      ]
+    },
+    {
+      "title": "Non-neoplastic endometrial and uterine disorders",
+      "points": [
+        "Normal cycling endometrium and abnormal uterine bleeding",
+        "Endometritis and endometrial polyps",
+        "Endometriosis versus adenomyosis"
+      ]
+    },
+    {
+      "title": "Endometrial hyperplasia and carcinoma",
+      "points": [
+        "Hyperplasia without atypia and atypical hyperplasia/EIN",
+        "Histological and molecular subtypes of endometrial carcinoma",
+        "Lynch syndrome, postmenopausal bleeding and treatment"
+      ]
+    },
+    {
+      "title": "Myometrial and endometrial stromal tumours",
+      "points": [
+        "Leiomyoma, leiomyosarcoma and STUMP",
+        "Endometrial stromal tumours and adenosarcoma",
+        "Morphological comparison and definitive treatment"
+      ]
+    },
+    {
+      "title": "Fallopian tube pathology and pelvic inflammatory disease",
+      "points": [
+        "Salpingitis, PID and tubal sequelae",
+        "Ectopic pregnancy",
+        "Serous tubal intraepithelial carcinoma (STIC)"
+      ]
+    },
+    {
+      "title": "Non-neoplastic ovarian pathology and epithelial tumours",
+      "points": [
+        "Functional cysts, polycystic ovarian morphology and torsion",
+        "Major epithelial ovarian tumour types",
+        "Benign, borderline and malignant morphology and staging"
+      ]
+    },
+    {
+      "title": "Ovarian germ cell, sex cord–stromal and metastatic tumours",
+      "points": [
+        "Ovarian germ cell tumours",
+        "Sex cord–stromal tumours and hormone effects",
+        "Krukenberg tumour and other ovarian metastases"
+      ]
+    },
+    {
+      "title": "Pregnancy and placental pathology",
+      "points": [
+        "Miscarriage and placental implantation disorders",
+        "Chorioamnionitis and maternal vascular malperfusion",
+        "Preeclampsia, placental findings and fetal growth restriction"
+      ]
+    },
+    {
+      "title": "Gestational trophoblastic disease",
+      "points": [
+        "Complete versus partial hydatidiform mole",
+        "Invasive mole, choriocarcinoma, PSTT and ETT",
+        "β-hCG, p57, diagnosis and treatment"
+      ]
+    },
+    {
+      "title": "Lower urinary tract pathology",
+      "points": [
+        "Ureteral anomalies, obstruction and bladder diverticula",
+        "Cystitis and bladder metaplasia",
+        "Papillary and flat urothelial tumours, invasion and staging"
+      ]
+    }
+  ],
+  "pharmacology": [
+    {
+      "title": "Drug administration and absorption",
+      "points": [
+        "Routes of drug administration",
+        "Factors affecting drug absorption",
+        "Bioavailability"
+      ]
+    },
+    {
+      "title": "Pharmacokinetics",
+      "points": [
+        "Plasma protein binding",
+        "Plasma half-life",
+        "First-order kinetics",
+        "Zero-order kinetics"
+      ]
+    },
+    {
+      "title": "Drug receptors and monitoring",
+      "points": [
+        "G-protein-coupled receptors",
+        "Therapeutic drug monitoring (TDM)"
+      ]
+    },
+    {
+      "title": "Pharmacovigilance and clinical trials",
+      "points": [
+        "Pharmacovigilance and ADR reporting",
+        "Clinical trials",
+        "Pharmacogenomics"
+      ]
+    },
+    {
+      "title": "Cholinergic drugs",
+      "points": [
+        "Cholinergic drugs",
+        "Pilocarpine"
+      ]
+    },
+    {
+      "title": "Cholinesterase inhibitors",
+      "points": [
+        "Cholinesterase inhibitors",
+        "Physostigmine vs neostigmine"
+      ]
+    },
+    {
+      "title": "Myasthenia gravis pharmacotherapy",
+      "points": [
+        "Myasthenia gravis"
+      ]
+    },
+    {
+      "title": "Organophosphorus poisoning",
+      "points": [
+        "Organophosphorus poisoning"
+      ]
+    },
+    {
+      "title": "Antimuscarinic drugs",
+      "points": [
+        "Antimuscarinic drugs",
+        "Atropine poisoning"
+      ]
+    },
+    {
+      "title": "Adrenergic drugs",
+      "points": [
+        "Adrenaline: actions and uses"
+      ]
+    },
+    {
+      "title": "Anaphylactic shock treatment",
+      "points": [
+        "Anaphylactic shock"
+      ]
+    },
+    {
+      "title": "Alpha and beta blockers",
+      "points": [
+        "Alpha blockers: actions and uses",
+        "Beta blockers"
+      ]
+    },
+    {
+      "title": "Drugs used in glaucoma",
+      "points": [
+        "Glaucoma treatment"
+      ]
+    },
+    {
+      "title": "H1 antihistamines",
+      "points": [
+        "H1 blockers"
+      ]
+    },
+    {
+      "title": "Migraine drugs",
+      "points": [
+        "Migraine therapy"
+      ]
+    },
+    {
+      "title": "Prostaglandins",
+      "points": [
+        "Prostaglandins"
+      ]
+    },
+    {
+      "title": "NSAIDs and paracetamol",
+      "points": [
+        "NSAIDs: uses",
+        "Acute paracetamol poisoning"
+      ]
+    },
+    {
+      "title": "Gout and DMARD therapy",
+      "points": [
+        "Gout therapy",
+        "DMARDs"
+      ]
+    },
+    {
+      "title": "Drugs for cough",
+      "points": [
+        "Drugs for cough"
+      ]
+    },
+    {
+      "title": "Antiasthmatic drugs",
+      "points": [
+        "Antiasthmatics",
+        "Bronchodilators",
+        "Methylxanthines",
+        "Inhalation devices",
+        "Asthma treatment protocols"
+      ]
+    },
+    {
+      "title": "Radioactive iodine and thyroid storm",
+      "points": [
+        "Radioactive iodine",
+        "Thyroid storm"
+      ]
+    },
+    {
+      "title": "Insulin and oral antidiabetics",
+      "points": [
+        "Insulin preparations",
+        "Oral antidiabetics",
+        "Sulfonylureas"
+      ]
+    },
+    {
+      "title": "Glucocorticoids",
+      "points": [
+        "Glucocorticoid uses"
+      ]
+    },
+    {
+      "title": "Estrogens and SERMs",
+      "points": [
+        "Uses of estrogens",
+        "SERMs"
+      ]
+    },
+    {
+      "title": "Hormonal contraception",
+      "points": [
+        "Hormonal contraceptives"
+      ]
+    },
+    {
+      "title": "Uterine stimulants and tocolytics",
+      "points": [
+        "Uterine stimulants",
+        "Tocolytics"
+      ]
+    },
+    {
+      "title": "Sedatives and hypnotics",
+      "points": [
+        "Benzodiazepines",
+        "Barbiturates"
+      ]
+    },
+    {
+      "title": "Antiepileptic drugs",
+      "points": [
+        "Antiepileptic drugs including phenytoin",
+        "Newer antiepileptics"
+      ]
+    },
+    {
+      "title": "Status epilepticus",
+      "points": [
+        "Status epilepticus"
+      ]
+    },
+    {
+      "title": "Antiparkinson drugs",
+      "points": [
+        "Anti-Parkinson drugs"
+      ]
+    },
+    {
+      "title": "Antipsychotics",
+      "points": [
+        "Antipsychotics"
+      ]
+    },
+    {
+      "title": "Antidepressants",
+      "points": [
+        "Antidepressants and uses"
+      ]
+    },
+    {
+      "title": "Opioid analgesics",
+      "points": [
+        "Opioid analgesics",
+        "Acute morphine poisoning"
+      ]
+    },
+    {
+      "title": "Alcohol and toxic alcohol poisoning",
+      "points": [
+        "Methanol poisoning",
+        "Ethanol poisoning"
+      ]
+    },
+    {
+      "title": "Drugs for heart failure",
+      "points": [
+        "Drugs for CCF",
+        "Digoxin"
+      ]
+    },
+    {
+      "title": "Antianginal drugs",
+      "points": [
+        "Anti-anginal drugs",
+        "Organic nitrates"
+      ]
+    },
+    {
+      "title": "Calcium channel blockers",
+      "points": [
+        "Calcium channel blockers"
+      ]
+    },
+    {
+      "title": "Antihypertensive drugs",
+      "points": [
+        "ACE inhibitors",
+        "ARBs",
+        "Alpha blockers",
+        "Vasodilators"
+      ]
+    },
+    {
+      "title": "Diuretics",
+      "points": [
+        "Carbonic anhydrase inhibitors",
+        "Osmotic diuretics",
+        "Loop diuretics",
+        "Thiazides",
+        "Potassium-sparing diuretics"
+      ]
+    },
+    {
+      "title": "Drugs for anemia and hematopoiesis",
+      "points": [
+        "Iron preparations and uses",
+        "Folic acid: uses",
+        "Hematopoietic growth factors"
+      ]
+    },
+    {
+      "title": "Anticoagulants and antiplatelet drugs",
+      "points": [
+        "Anticoagulants and uses",
+        "LMWH",
+        "Heparin vs warfarin",
+        "Antiplatelet drugs"
+      ]
+    },
+    {
+      "title": "Hypolipidemic drugs",
+      "points": [
+        "HMG-CoA reductase inhibitors"
+      ]
+    },
+    {
+      "title": "Peptic ulcer drugs",
+      "points": [
+        "Peptic ulcer drugs",
+        "PPIs",
+        "H2 blockers",
+        "Cimetidine vs ranitidine"
+      ]
+    },
+    {
+      "title": "Anti-H. pylori therapy",
+      "points": [
+        "Anti-H. pylori agents"
+      ]
+    },
+    {
+      "title": "Antiemetics",
+      "points": [
+        "Antiemetics",
+        "5-HT3 receptor antagonists"
+      ]
+    },
+    {
+      "title": "Prokinetic drugs",
+      "points": [
+        "Prokinetic agents",
+        "Metoclopramide vs domperidone"
+      ]
+    },
+    {
+      "title": "Antidiarrheal drugs and ORS",
+      "points": [
+        "Antidiarrheals",
+        "ORS"
+      ]
+    },
+    {
+      "title": "Drugs for IBD and constipation",
+      "points": [
+        "IBD drugs",
+        "Laxatives: types and uses"
+      ]
+    },
+    {
+      "title": "Antimicrobial resistance and superinfection",
+      "points": [
+        "Superinfection"
+      ]
+    },
+    {
+      "title": "Sulfonamides and cotrimoxazole",
+      "points": [
+        "Sulfonamides",
+        "Cotrimoxazole"
+      ]
+    },
+    {
+      "title": "Beta-lactam antibiotics",
+      "points": [
+        "Beta-lactam antibiotics",
+        "Penicillin: uses",
+        "Cephalosporins"
+      ]
+    },
+    {
+      "title": "Protein synthesis inhibitor antibiotics",
+      "points": [
+        "Aminoglycosides and uses",
+        "Tetracyclines",
+        "Macrolides"
+      ]
+    },
+    {
+      "title": "Antitubercular drugs",
+      "points": [
+        "Anti-TB drugs"
+      ]
+    },
+    {
+      "title": "Antileprosy drugs",
+      "points": [
+        "Anti-leprosy drugs"
+      ]
+    },
+    {
+      "title": "Antifungal drugs",
+      "points": [
+        "Antifungals",
+        "Amphotericin B vs flucytosine",
+        "Azoles"
+      ]
+    },
+    {
+      "title": "Antiviral drugs",
+      "points": [
+        "Acyclovir",
+        "Antiretrovirals (ART)",
+        "HIV ART regimen and prophylaxis"
+      ]
+    },
+    {
+      "title": "Antimalarial drugs",
+      "points": [
+        "Antimalarial drugs",
+        "Malaria treatment regimens"
+      ]
+    },
+    {
+      "title": "Antiprotozoal and anthelmintic drugs",
+      "points": [
+        "Antiamoebic drugs",
+        "Albendazole"
+      ]
+    }
+  ],
+  "microbiology": [
+    {
+      "title": "Bacterial cell wall and growth",
+      "points": [
+        "Bacterial cell wall",
+        "Bacterial growth and nutrition"
+      ]
+    },
+    {
+      "title": "Bacterial gene transfer",
+      "points": [
+        "Gene transfer",
+        "Conjugation"
+      ]
+    },
+    {
+      "title": "Bacterial toxins",
+      "points": [
+        "Endotoxin vs exotoxin"
+      ]
+    },
+    {
+      "title": "Viral pathogenesis and isolation",
+      "points": [
+        "Pathology of viral infection",
+        "Isolation of viruses"
+      ]
+    },
+    {
+      "title": "Laboratory diagnosis of infections",
+      "points": [
+        "Lab diagnosis of viruses",
+        "Lab diagnosis of parasites",
+        "Lab diagnosis of fungi",
+        "Lab diagnosis of bacteria, fungi and helminths"
+      ]
+    },
+    {
+      "title": "Culture media",
+      "points": [
+        "Classification of culture media by consistency, composition and use",
+        "Basal, enriched, enrichment, selective, differential, reduced and transport media",
+        "Common culture media, characteristic reactions and organisms they help identify",
+        "Mueller–Hinton agar and antimicrobial susceptibility testing"
+      ]
+    },
+    {
+      "title": "Classification of fungi",
+      "points": [
+        "Classification of fungi"
+      ]
+    },
+    {
+      "title": "Innate and acquired immunity",
+      "points": [
+        "Innate vs acquired immunity"
+      ]
+    },
+    {
+      "title": "Immune response and immunity types",
+      "points": [
+        "Primary vs secondary immune response",
+        "Active vs passive immunity"
+      ]
+    },
+    {
+      "title": "Antibodies",
+      "points": [
+        "Antibody types and structure",
+        "Individual structure, location and functions of IgG, IgA, IgM, IgD and IgE"
+      ]
+    },
+    {
+      "title": "Antigen-antibody reactions",
+      "points": [
+        "Precipitation reaction",
+        "Agglutination reaction"
+      ]
+    },
+    {
+      "title": "Immunological tests",
+      "points": [
+        "ELISA",
+        "Immunofluorescence assay"
+      ]
+    },
+    {
+      "title": "Complement and MHC",
+      "points": [
+        "Complement pathway",
+        "MHC complex"
+      ]
+    },
+    {
+      "title": "Hypersensitivity",
+      "points": [
+        "Type I hypersensitivity"
+      ]
+    },
+    {
+      "title": "Transplant immunology",
+      "points": [
+        "Transplant immunology",
+        "Allograft rejection: factors"
+      ]
+    },
+    {
+      "title": "Tumor immunology",
+      "points": [
+        "Tumor antigens"
+      ]
+    },
+    {
+      "title": "Antigens",
+      "points": [
+        "Antigenicity, immunogenicity and hapten-carrier effect",
+        "T-dependent, T-independent, superantigens and heterophile antigens",
+        "Self, sequestered self and foreign antigens"
+      ]
+    },
+    {
+      "title": "Immunodeficiency disorders",
+      "points": [
+        "Humoral, cellular and combined immunodeficiencies",
+        "Phagocyte and complement defects",
+        "Hyper-IgE syndromes"
+      ]
+    },
+    {
+      "title": "Autoimmunity and immunological tolerance",
+      "points": [
+        "Central and peripheral tolerance",
+        "Organ-specific and systemic autoimmunity",
+        "Representative target antigens and autoantibodies"
+      ]
+    },
+    {
+      "title": "Hospital-acquired infections",
+      "points": [
+        "Hospital-acquired infections",
+        "CAUTI",
+        "SSI",
+        "VAP"
+      ]
+    },
+    {
+      "title": "Standard precautions and infection control",
+      "points": [
+        "Standard precautions",
+        "Blood spill management",
+        "Needlestick injury"
+      ]
+    },
+    {
+      "title": "Sterilization",
+      "points": [
+        "Sterilization techniques",
+        "Autoclave",
+        "Plasma sterilization"
+      ]
+    },
+    {
+      "title": "Biomedical waste management",
+      "points": [
+        "Biomedical waste handling"
+      ]
+    },
+    {
+      "title": "Antimicrobial stewardship",
+      "points": [
+        "Antimicrobial stewardship program"
+      ]
+    },
+    {
+      "title": "Fever of unknown origin",
+      "points": [
+        "Fever of unknown origin (FUO)"
+      ]
+    },
+    {
+      "title": "Enteric fever",
+      "points": [
+        "Enteric fever",
+        "Widal test"
+      ]
+    },
+    {
+      "title": "Weil–Felix test and rickettsial infections",
+      "points": [
+        "Weil–Felix test",
+        "Rickettsial infections"
+      ]
+    },
+    {
+      "title": "HIV infection and AIDS",
+      "points": [
+        "HIV/AIDS: pathogenesis, clinical features and lab diagnosis",
+        "NACO strategy for HIV"
+      ]
+    },
+    {
+      "title": "Lymphatic filariasis",
+      "points": ["Lymphatic filariasis"]
+    },
+    {
+      "title": "Visceral leishmaniasis (kala-azar)",
+      "points": ["Visceral leishmaniasis (kala-azar)"]
+    },
+    {
+      "title": "Malaria",
+      "points": ["Malaria"]
+    },
+    {
+      "title": "Systemic candidiasis",
+      "points": [
+        "Systemic candidiasis"
+      ]
+    },
+    {
+      "title": "Infective endocarditis",
+      "points": [
+        "Infective endocarditis"
+      ]
+    },
+    {
+      "title": "Leptospirosis",
+      "points": [
+        "Leptospirosis"
+      ]
+    },
+    {
+      "title": "Gas gangrene",
+      "points": [
+        "Clostridium perfringens / gas gangrene"
+      ]
+    },
+    {
+      "title": "Superficial and subcutaneous fungal infections",
+      "points": [
+        "Dermatophytosis",
+        "Mycetoma"
+      ]
+    },
+    {
+      "title": "Leprosy",
+      "points": [
+        "Leprosy classification"
+      ]
+    },
+    {
+      "title": "Anthrax",
+      "points": [
+        "Anthrax"
+      ]
+    },
+    {
+      "title": "Staphylococcal infections",
+      "points": [
+        "Staphylococcus infections",
+        "MRSA"
+      ]
+    },
+    {
+      "title": "Viral skin infection",
+      "points": [
+        "Varicella-zoster virus (VZV)"
+      ]
+    },
+    {
+      "title": "Acute bacterial meningitis",
+      "points": [
+        "Acute bacterial meningitis"
+      ]
+    },
+    {
+      "title": "Rabies",
+      "points": [
+        "Rabies"
+      ]
+    },
+    {
+      "title": "Neurocysticercosis",
+      "points": [
+        "Neurocysticercosis"
+      ]
+    },
+    {
+      "title": "Poliomyelitis",
+      "points": [
+        "Poliomyelitis"
+      ]
+    },
+    {
+      "title": "Cryptococcal meningitis",
+      "points": [
+        "Cryptococcal meningitis"
+      ]
+    },
+    {
+      "title": "Tetanus",
+      "points": [
+        "Tetanus (handwritten on the source page)"
+      ]
+    },
+    {
+      "title": "Pulmonary tuberculosis",
+      "points": [
+        "Tuberculosis: types and molecular diagnosis"
+      ]
+    },
+    {
+      "title": "Aspergillosis",
+      "points": [
+        "Aspergillosis"
+      ]
+    },
+    {
+      "title": "COVID-19",
+      "points": ["COVID-19"]
+    },
+    {
+      "title": "Diphtheria",
+      "points": ["Diphtheria"]
+    },
+    {
+      "title": "Pertussis",
+      "points": ["Pertussis"]
+    },
+    {
+      "title": "Pneumococcal pneumonia",
+      "points": ["Pneumococcal pneumonia"]
+    },
+    {
+      "title": "Influenza",
+      "points": ["Influenza"]
+    },
+    {
+      "title": "Syphilis",
+      "points": [
+        "Syphilis"
+      ]
+    },
+    {
+      "title": "Plague",
+      "points": [
+        "Plague"
+      ]
+    },
+    {
+      "title": "Urinary and genital parasitic infections",
+      "points": [
+        "Parasitic infections (examples on source page are partly handwritten/unclear)"
+      ]
+    },
+    {
+      "title": "Cholera",
+      "points": ["Cholera"]
+    },
+    {
+      "title": "Hepatitis B",
+      "points": ["Hepatitis B"]
+    },
+    {
+      "title": "Ascariasis",
+      "points": ["Ascariasis"]
+    },
+    {
+      "title": "Giardiasis",
+      "points": ["Giardiasis"]
+    },
+    {
+      "title": "Intestinal amoebiasis",
+      "points": ["Entamoeba histolytica", "Intestinal amoebiasis"]
+    },
+    {
+      "title": "Food poisoning",
+      "points": ["Food poisoning"]
+    },
+    {
+      "title": "Escherichia coli infections",
+      "points": ["E. coli", "Diarrheagenic E. coli"]
+    },
+    {
+      "title": "Hydatid disease (human echinococcosis)",
+      "points": ["Hydatid disease", "Human Echinococcus"]
+    },
+    {
+      "title": "Hookworm infection",
+      "points": ["Hookworm infection"]
+    },
+    {
+      "title": "Amoebic liver abscess",
+      "points": ["Amoebic liver abscess"]
+    },
+    {
+      "title": "Post-transplant and opportunistic infections",
+      "points": [
+        "Post-transplant infections",
+        "Opportunistic infections"
+      ]
+    }
+  ]
+}
