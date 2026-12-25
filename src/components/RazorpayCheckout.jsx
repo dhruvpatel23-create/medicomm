@@ -3,7 +3,7 @@ import { ArrowRight, Check, ChevronDown, TicketPercent } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import './checkout.css';
 
-const featuredCoupon = { code: 'FIRST50', discountPercent: 35 };
+const featuredCoupon = { code: 'MEDULLA20', discountPercent: 20 };
 
 let checkoutScript;
 export function loadRazorpayCheckout() {

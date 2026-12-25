@@ -5,6 +5,23 @@ import { HttpError } from './security.mjs';
 import { PAYMENT_PLANS } from '../src/data/paymentPlans.js';
 import { annualExpiry, reconcileSubscriptions, subscriptionDetails } from './subscriptions.mjs';
 
+const couponDiscounts = new Map([
+  ['MEDULLA20', 20],
+  ['LAUNCH25', 25],
+  ['KT1980', 25],
+  ['SHIKHA25', 25],
+  ['DISHVA25', 25],
+  ['NAMANA25', 25],
+  ['SOUME25', 25],
+  ['KEERTHANA25', 25],
+  ['HIYA25', 25],
+  ['MEDHAVI25', 25],
+  ['LEENA25', 25],
+  ['MUSKAN25', 25],
+  ['SANKET25', 25],
+  ['FAHAD25', 25],
+]);
+
 export function hasPracticeAccess(database, userId) {
   return subscriptionDetails(database, userId).hasPracticeAccess;
 }
@@ -13,7 +30,7 @@ export function paymentQuote(payload) {
   const plan = PAYMENT_PLANS.find(item => item.id === payload.planId);
   if (!plan) throw new HttpError(400, 'Choose a valid plan.');
   const coupon = String(payload.coupon ?? '').trim().toUpperCase();
-  const discountPercent = new Map([['FIRST50', 35], ['LAUNCH25', 25], ['KT1980', 25]]).get(coupon);
+  const discountPercent = couponDiscounts.get(coupon);
   if (coupon && !['TEST1', 'TEST2'].includes(coupon) && discountPercent === undefined) throw new HttpError(400, 'That coupon code is not valid.');
   const amount = coupon === 'TEST2' ? 900 : coupon === 'TEST1' ? plan.discountedAmount
     : discountPercent === undefined ? plan.amount : Math.round(plan.amount * (100 - discountPercent) / 100);
