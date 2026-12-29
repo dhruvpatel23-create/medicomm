@@ -696,9 +696,6 @@ function App() {
   const bookmarkPendingKeysRef = useRef(new Set());
   const bookmarkMutationQueueRef = useRef(Promise.resolve());
   const [analyticsEvents, setAnalyticsEvents] = useState([]);
-  useEffect(() => {
-    if (user) writeAnalyticsEvents(user, analyticsEvents);
-  }, [user, analyticsEvents]);
   const [analyticsPeriod, setAnalyticsPeriod] = useState(30);
   const [analyticsShowAll, setAnalyticsShowAll] = useState(false);
   const [analyticsLoading, setAnalyticsLoading] = useState(false);
@@ -761,6 +758,9 @@ function App() {
   const [user, setUser] = useState(null);
   const userRef = useRef(user);
   userRef.current = user;
+  useEffect(() => {
+    if (user) writeAnalyticsEvents(user, analyticsEvents);
+  }, [user, analyticsEvents]);
 
   const syncAnalyticsWithServer = useCallback(async (currentUser = userRef.current) => {
     if (!currentUser?.id || currentUser.id === "guest" || analyticsSyncingRef.current) return;
