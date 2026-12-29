@@ -39,6 +39,12 @@ import { createMobileHomeService } from './server/mobile/services/mobileHomeServ
 import { createMobileHomeController } from './server/mobile/controllers/mobileHomeController.mjs';
 import { createMobilePracticeService } from './server/mobile/services/mobilePracticeService.mjs';
 import { createMobilePracticeController } from './server/mobile/controllers/mobilePracticeController.mjs';
+import { createMobileLearningService } from './server/mobile/services/mobileLearningService.mjs';
+import { createMobileLearningController } from './server/mobile/controllers/mobileLearningController.mjs';
+import { createMobileCompeteService } from './server/mobile/services/mobileCompeteService.mjs';
+import { createMobileCompeteController } from './server/mobile/controllers/mobileCompeteController.mjs';
+import { createMobileSocialAccountService } from './server/mobile/services/mobileSocialAccountService.mjs';
+import { createMobileSocialAccountController } from './server/mobile/controllers/mobileSocialAccountController.mjs';
 import { createMobileRouter } from './server/mobile/routes/mobileRouter.mjs';
 import { createEmailVerification } from './server/emailVerification.mjs';
 import { createFirebaseEmailAuth } from './server/firebaseEmailAuth.mjs';
@@ -2447,10 +2453,56 @@ const mobilePracticeController = createMobilePracticeController({
   parseRequestBody,
   sendJson,
 });
+const mobileLearningService = createMobileLearningService({
+  readDatabase,
+  writeDatabase,
+  readPracticeQuestionBank,
+  buildPracticeLibrary,
+  subscriptionDetails,
+  tokenStatus,
+  practiceProgressData,
+  recordPracticeAttempt,
+  shortNoteBank,
+  readFmgeTests,
+  readNeetPgTests,
+  runtimeDataDir: path.join(runtimeDataDir, 'mass-tests'),
+});
+const mobileLearningController = createMobileLearningController({
+  learningService: mobileLearningService,
+  parseRequestBody,
+  sendJson,
+});
+const mobileCompeteService = createMobileCompeteService({
+  readDatabase,
+  writeDatabase,
+  tokenStatus,
+  getDuelQuestionPool,
+  pickDuelQuestions,
+  analyticsEventsData,
+});
+const mobileCompeteController = createMobileCompeteController({
+  competeService: mobileCompeteService,
+  parseRequestBody,
+  sendJson,
+});
+const mobileSocialAccountService = createMobileSocialAccountService({
+  readDatabase,
+  writeDatabase,
+  subscriptionDetails,
+  tokenStatus,
+});
+const mobileSocialAccountController = createMobileSocialAccountController({
+  socialAccountService: mobileSocialAccountService,
+  parseRequestBody,
+  sendJson,
+});
 const handleMobileApi = createMobileRouter({
   authController: mobileAuthController,
   homeController: mobileHomeController,
   practiceController: mobilePracticeController,
+  learningController: mobileLearningController,
+  competeController: mobileCompeteController,
+  socialAccountController: mobileSocialAccountController,
   sendJson,
 });
 

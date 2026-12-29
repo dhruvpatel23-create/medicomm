@@ -1,0 +1,299 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createStateStore } from "../stateStore.mjs";
+import { subscriptionDetails } from "../subscriptions.mjs";
+import { tokenStatus } from "../tokens.mjs";
+import { analyticsEventsData, practiceProgressData, recordPracticeAttempt } from "../dashboard.mjs";
+import { createMobileAuthService } from "./services/mobileAuthService.mjs";
+import { createMobileAuthController } from "./controllers/mobileAuthController.mjs";
+import { createMobileLearningService } from "./services/mobileLearningService.mjs";
+import { createMobileLearningController } from "./controllers/mobileLearningController.mjs";
+import { createMobileCompeteService } from "./services/mobileCompeteService.mjs";
+import { createMobileCompeteController } from "./controllers/mobileCompeteController.mjs";
+import { createMobileSocialAccountService } from "./services/mobileSocialAccountService.mjs";
+import { createMobileSocialAccountController } from "./controllers/mobileSocialAccountController.mjs";
+import { createMobileRouter } from "./routes/mobileRouter.mjs";
+
+const sampleBank = {
+  years: [{ id: "first-year", subjectIds: ["anatomy"] }],
+  subjects: [
+    {
+      id: "anatomy",
+      title: "Anatomy",
+      yearId: "first-year",
+      questions: [
+        {
+          id: "tw-1",
+          year: 2020,
+          examId: "neet-pg-2020",
+          source: "official",
+          isNeetPg: true,
+          chapterTitle: "Upper Limb",
+          topicTitle: "Brachial Plexus",
+          prompt: "Erb's point involves?",
+          options: ["C5-C6", "C8-T1", "C7", "T1-T2"],
+          answer: "C5-C6",
+          answerIndex: 0,
+          explanation: "C5 and C6 roots.",
+        },
+      ],
+    },
+  ],
+};
+
+const sampleShortNoteBank = {
+  subjects: [
+    {
+      id: "anatomy",
+      topics: [
+        { id: "upper-limb", title: "Upper Limb", questions: [{ id: "sn-1", title: "Brachial plexus", type: "shortNote" }] },
+      ],
+    },
+  ],
+};
+
+const sampleFmgeTests = {
+  blueprint: { Anatomy: 17, Physiology: 17 },
+  tests: [
+    {
+      id: "fmge-1",
+      title: "FMGE Mock 1",
+      category: "practice",
+      access: "free",
+      questions: [
+        { id: "fq1", question: "Q1?", options: ["A", "B"], answerIndex: 0 },
+        { id: "fq2", question: "Q2?", options: ["A", "B"], answerIndex: 1 },
+      ],
+    },
+  ],
+};
+
+function makeFixture() {
+  const store = createStateStore({
+    initial: {
+      users: [],
+      sessions: {},
+      paymentOrders: [],
+      questions: [],
+      practiceResults: [],
+      communities: [],
+      notifications: [],
+      friendRequests: [],
+      directMessages: [],
+      shortNoteReviews: [],
+    },
+    revision: 0,
+    persist: async () => {},
+  });
+  const writeDatabase = Object.assign((db) => store.write(db), {
+    transact: (fn) => store.transact(fn),
+  });
+  const parseRequestBody = async (req) => req.body;
+  const sendJson = (_res, status, body) => ({ status, body });
+
+  const authService = createMobileAuthService({
+    readDatabase: () => store.read(),
+    writeDatabase,
+    subscriptionDetails,
+    tokenStatus,
+    normalizeContactNumber: (v) => String(v ?? "").replace(/\D/g, ""),
+  });
+  const learningService = createMobileLearningService({
+    readDatabase: () => store.read(),
+    writeDatabase,
+    readPracticeQuestionBank: () => sampleBank,
+    buildPracticeLibrary: (raw) => raw,
+    subscriptionDetails,
+    tokenStatus,
+    practiceProgressData,
+    recordPracticeAttempt,
+    shortNoteBank: sampleShortNoteBank,
+    readFmgeTests: () => sampleFmgeTests,
+    readNeetPgTests: () => ({ blueprint: {}, tests: [] }),
+    runtimeDataDir: "",
+  });
+  const competeService = createMobileCompeteService({
+    readDatabase: () => store.read(),
+    writeDatabase,
+    tokenStatus,
+    getDuelQuestionPool: () => sampleBank.subjects[0].questions,
+    pickDuelQuestions: (pool, count) => pool.slice(0, count),
+    analyticsEventsData,
+  });
+  const socialAccountService = createMobileSocialAccountService({
+    readDatabase: () => store.read(),
+    writeDatabase,
+    subscriptionDetails,
+    tokenStatus,
+  });
+
+  const router = createMobileRouter({
+    authController: createMobileAuthController({ authService, parseRequestBody, sendJson }),
+    learningController: createMobileLearningController({ learningService, parseRequestBody, sendJson }),
+    competeController: createMobileCompeteController({ competeService, parseRequestBody, sendJson }),
+    socialAccountController: createMobileSocialAccountController({ socialAccountService, parseRequestBody, sendJson }),
+    sendJson,
+  });
+
+  return { store, router };
+}
+
+test("remaining mobile APIs: learning, tests, compete, analytics, leaderboard, social, account, and openapi", async () => {
+  const { store, router } = makeFixture();
+  const call = (method, path, body, token) =>
+    router(
+      { method, headers: token ? { authorization: `Bearer ${token}` } : {}, body },
+      {},
+      new URL(`http://localhost${path}`),
+    );
+
+  // Signup two users
+  const u1 = await call("POST", "/api/mobile/v1/auth/signup", {
+    username: "DocAlpha",
+    email: "alpha@example.test",
+    medicalCollege: "AIIMS Delhi",
+    mbbsBatch: 2024,
+    medicalState: "Delhi",
+    contactNumber: "9876543211",
+    password: "Password@123",
+  });
+  const u2 = await call("POST", "/api/mobile/v1/auth/signup", {
+    username: "DocBeta",
+    email: "beta@example.test",
+    medicalCollege: "KEM Mumbai",
+    mbbsBatch: 2024,
+    medicalState: "Maharashtra",
+    contactNumber: "9876543212",
+    password: "Password@123",
+  });
+  const t1 = u1.body.token;
+  const t2 = u2.body.token;
+
+  // Topic-wise
+  const ys = await call("GET", "/api/mobile/v1/topic-wise/years-subjects", null, t1);
+  assert.equal(ys.body.years[0].subjects[0].questionCount, 1);
+  const chs = await call("GET", "/api/mobile/v1/topic-wise/chapters?subjectId=anatomy", null, t1);
+  assert.equal(chs.body.chapters.length, 1);
+  const twQs = await call("GET", "/api/mobile/v1/topic-wise/questions?subjectId=anatomy", null, t1);
+  assert.equal(twQs.body.items[0].correctIndex, 0);
+  const twAtt = await call("POST", "/api/mobile/v1/topic-wise/attempts", {
+    subjectId: "anatomy",
+    answers: [{ questionId: "tw-1", selectedIndex: 0 }],
+  }, t1);
+  assert.equal(twAtt.body.score, 1);
+  const twFlag = await call("POST", "/api/mobile/v1/topic-wise/questions/tw-1/flag", {}, t1);
+  assert.equal(twFlag.body.flagged, true);
+
+  // Custom modules
+  const syl = await call("GET", "/api/mobile/v1/custom-modules/syllabus", null, t1);
+  assert.equal(syl.body.subjects[0].totalQuestions, 1);
+  const cmTest = await call("POST", "/api/mobile/v1/custom-modules/tests", { subjectIds: ["anatomy"], questionCount: 1 }, t1);
+  assert.equal(cmTest.status, 201);
+  const cmSub = await call("POST", `/api/mobile/v1/custom-modules/tests/${cmTest.body.testId}/submit`, {
+    answers: [{ questionId: "tw-1", selectedIndex: 0 }],
+    elapsedSeconds: 45,
+  }, t1);
+  assert.equal(cmSub.body.correctCount, 1);
+
+  // Theory
+  const thSubj = await call("GET", "/api/mobile/v1/theory/subjects", null, t1);
+  assert.ok(thSubj.body.years.length >= 1);
+  const ccCh = await call("GET", "/api/mobile/v1/theory/clinical-cases/chapters?subjectId=anatomy", null, t1);
+  assert.equal(ccCh.body.chapters[0].questionCount, 1);
+  const ccGen = await call("POST", "/api/mobile/v1/theory/clinical-cases/generate", { subjectId: "anatomy", privacyAccepted: true }, t1);
+  assert.equal(ccGen.body.cases.length, 1);
+  const snTopics = await call("GET", "/api/mobile/v1/theory/short-notes/topics?subjectId=anatomy", null, t1);
+  assert.equal(snTopics.body.totalQuestions, 1);
+  const snCreate = await call("POST", "/api/mobile/v1/theory/short-notes", { subjectId: "anatomy", questionText: "Describe axillary nerve", format: "SAQ" }, t1);
+  assert.equal(snCreate.status, 201);
+  const snSub = await call("POST", "/api/mobile/v1/theory/short-notes/questions/sn-1/submit", { answerText: "My answer", consentAccepted: true }, t1);
+  assert.equal(snSub.body.isReviewed, true);
+  const np = await call("POST", "/api/mobile/v1/theory/notepad/save", { promptId: "sn-1", strokes: [{ points: [] }] }, t1);
+  assert.equal(np.body.strokeCount, 1);
+
+  // Tests (FMGE)
+  const tests = await call("GET", "/api/mobile/v1/tests?exam=fmge&type=practice", null, t1);
+  assert.equal(tests.body.items.length, 1);
+  const bp = await call("GET", "/api/mobile/v1/tests/blueprint?exam=fmge", null, t1);
+  assert.equal(bp.body.subjects.length, 2);
+  const started = await call("POST", "/api/mobile/v1/tests/fmge-1/start?exam=fmge", {}, t1);
+  assert.equal(started.body.questions.length, 2);
+  await call("PUT", "/api/mobile/v1/tests/fmge-1/save-exit", { currentPart: 1, remainingSeconds: 8000, selectedAnswers: [0] }, t1);
+  await call("POST", "/api/mobile/v1/tests/fmge-1/submit-part", { part: 1, selectedAnswers: [0] }, t1);
+  const p2 = await call("POST", "/api/mobile/v1/tests/fmge-1/submit-part", { part: 2, selectedAnswers: [1] }, t1);
+  assert.equal(p2.body.totalScore, 2);
+  assert.equal(p2.body.isPassed, true);
+  const res = await call("GET", "/api/mobile/v1/tests/fmge-1/result?exam=fmge", null, t1);
+  assert.equal(res.body.totalScore, 2);
+
+  // Compete, Analytics, Leaderboard
+  const cStats = await call("GET", "/api/mobile/v1/compete/stats", null, t1);
+  assert.equal(cStats.body.globalRank, 1);
+  const room = await call("POST", "/api/mobile/v1/compete/rooms", { subjects: ["anatomy"], questionCount: 5 }, t1);
+  assert.equal(room.status, 201);
+  const delRoom = await call("DELETE", `/api/mobile/v1/compete/rooms/${room.body.roomId}`, null, t1);
+  assert.equal(delRoom.body.cancelled, true);
+  const duelQs = await call("GET", "/api/mobile/v1/compete/practice-duel/questions?count=5", null, t1);
+  assert.equal(duelQs.body.items.length, 1);
+  const duelSub = await call("POST", "/api/mobile/v1/compete/practice-duel/submit", { answers: [], userScore: 4, botScore: 2 }, t1);
+  assert.equal(duelSub.body.won, true);
+
+  const analytics = await call("GET", "/api/mobile/v1/analytics/overview?period=30d", null, t1);
+  assert.equal(analytics.body.questionsSolved, 1);
+  const lb = await call("GET", "/api/mobile/v1/leaderboard?scope=national", null, t1);
+  assert.equal(lb.body.totalLearners, 2);
+  const lbFilters = await call("GET", "/api/mobile/v1/leaderboard/filters", null, t1);
+  assert.ok(lbFilters.body.stateList.includes("Delhi"));
+
+  // Community, Friends, Chat
+  const comm = await call("POST", "/api/mobile/v1/communities", { title: "Anatomy Club", topic: "Anatomy" }, t1);
+  assert.equal(comm.status, 201);
+  const joined = await call("POST", `/api/mobile/v1/communities/${comm.body.id}/join`, {}, t2);
+  assert.equal(joined.body.joined, true);
+  const cMsg = await call("POST", `/api/mobile/v1/chats/communities/${comm.body.id}/messages`, { type: "text", text: "Hello!" }, t1);
+  assert.equal(cMsg.status, 201);
+
+  const search = await call("GET", "/api/mobile/v1/users/search?q=Beta", null, t1);
+  assert.equal(search.body.items.length, 1);
+  await call("POST", "/api/mobile/v1/friends/add", { userId: u2.body.userId }, t1);
+  const reqs = await call("GET", "/api/mobile/v1/friends/requests", null, t2);
+  assert.equal(reqs.body.count, 1);
+  await call("POST", `/api/mobile/v1/friends/requests/${u1.body.userId}/accept`, {}, t2);
+  const dm = await call("POST", `/api/mobile/v1/chats/friends/${u2.body.userId}/messages`, { type: "text", text: "Hi Beta" }, t1);
+  assert.equal(dm.status, 201);
+  const dmList = await call("GET", `/api/mobile/v1/chats/friends/${u1.body.userId}/messages`, null, t2);
+  assert.equal(dmList.body.items.length, 1);
+
+  // Profile, More Summary, Notifications, Subscriptions
+  await store.transact((db) => {
+    db.notifications.push({ id: "notif-1", userId: u1.body.userId, title: "Welcome", type: "updates" });
+  });
+  const prof = await call("GET", "/api/mobile/v1/user/profile", null, t1);
+  assert.equal(prof.body.userId, u1.body.userId);
+  const profUpd = await call("PUT", "/api/mobile/v1/user/profile", { name: "Dr Alpha Updated" }, t1);
+  assert.equal(profUpd.body.name, "Dr Alpha Updated");
+  const summary = await call("GET", "/api/mobile/v1/user/summary", null, t1);
+  assert.equal(summary.body.nationalRank, 1);
+  const notifs = await call("GET", "/api/mobile/v1/notifications?type=all", null, t1);
+  assert.equal(notifs.body.unreadCount, 1);
+  const readN = await call("PUT", "/api/mobile/v1/notifications/notif-1/read", null, t1);
+  assert.equal(readN.body.isUnread, false);
+
+  const plans = await call("GET", "/api/mobile/v1/subscriptions/plans", null, t1);
+  assert.equal(plans.body.plans.length, 3);
+  const checkout = await call("POST", "/api/mobile/v1/subscriptions/checkout", { planId: "ultra" }, t1);
+  assert.equal(checkout.body.planId, "ultra");
+  assert.equal(checkout.body.status, "created");
+
+  // OpenAPI spec verifies full response schemas exist for all routes
+  const spec = await call("GET", "/api/mobile/v1/openapi.json", null, null);
+  assert.equal(spec.status, 200);
+  const paths = Object.keys(spec.body.paths);
+  assert.ok(paths.length >= 40, `Expected >=40 documented paths, got ${paths.length}`);
+  for (const p of paths) {
+    for (const [method, op] of Object.entries(spec.body.paths[p])) {
+      const okResp = op.responses["200"] || op.responses["201"];
+      assert.ok(okResp?.content?.["application/json"]?.schema, `Missing response schema on ${method.toUpperCase()} ${p}`);
+    }
+  }
+});

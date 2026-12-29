@@ -151,3 +151,9 @@
 - [x] Home screen endpoints (`/api/mobile/v1/home`, `/home/university-subjects`, `/home/grand-test/register`)
 - [x] Swagger / OpenAPI docs (`/api/mobile/v1/openapi.json`, `/api/mobile/v1/docs`)
 - [x] Practice endpoints (`/api/mobile/v1/practice/overview`, `/practice/subjects`, `/practice/questions`, `/practice/attempt`, `/practice/bookmarks`) + OpenAPI docs
+- [x] Topic-Wise & Custom Modules endpoints (`/topic-wise/*`, `/custom-modules/*`)
+- [x] Theory Practice endpoints (`/theory/subjects`, `/theory/clinical-cases/*`, `/theory/short-notes/*`, `/theory/notepad/save`)
+- [x] Mock & Grand Tests endpoints (`/tests`, `/tests/blueprint`, `/tests/attempts`, `/tests/:id/start|save-exit|submit-part|result`)
+- [x] Compete, Analytics & Leaderboard endpoints (`/compete/*`, `/analytics/overview`, `/leaderboard*`)
+- [x] Community, Friends, Chat, Profile, Notifications & Subscriptions endpoints (`/communities*`, `/friends*`, `/users/search`, `/chats/*`, `/user/*`, `/notifications*`, `/subscriptions/*`)
+- [x] Full OpenAPI 3.0.3 response schemas across all `/api/mobile/v1/*` paths (`/api/mobile/v1/openapi.json` & `/api/mobile/v1/docs`)
