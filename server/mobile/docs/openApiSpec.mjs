@@ -285,6 +285,134 @@ export function buildMobileOpenApiSpec({ serverUrl = "" } = {}) {
           },
         },
       },
+      "/api/mobile/v1/practice/overview": {
+        get: {
+          tags: ["Practice"],
+          summary: "Get practice overview stats, continueSubject, and mode counts",
+          security: [{ BearerAuth: [] }],
+          responses: {
+            200: { description: "Practice overview" },
+            401: { description: "Authentication required" },
+          },
+        },
+      },
+      "/api/mobile/v1/practice/subjects": {
+        get: {
+          tags: ["Practice"],
+          summary: "List subjects/sessions for a practice mode (pyq, ai, fmge, usmle)",
+          security: [{ BearerAuth: [] }],
+          parameters: [
+            { name: "mode", in: "query", schema: { type: "string", enum: ["pyq", "ai", "fmge", "usmle"], default: "pyq" } },
+            { name: "search", in: "query", schema: { type: "string" } },
+            { name: "limit", in: "query", schema: { type: "integer", default: 20, minimum: 1, maximum: 100 } },
+            { name: "offset", in: "query", schema: { type: "integer", default: 0, minimum: 0 } },
+          ],
+          responses: {
+            200: { description: "Paginated subjects" },
+            400: { description: "Invalid mode" },
+            401: { description: "Authentication required" },
+          },
+        },
+      },
+      "/api/mobile/v1/practice/questions": {
+        get: {
+          tags: ["Practice"],
+          summary: "List paginated questions for a subject with plan gating and bookmark/attempt flags",
+          security: [{ BearerAuth: [] }],
+          parameters: [
+            { name: "mode", in: "query", schema: { type: "string", enum: ["pyq", "ai", "fmge", "usmle"], default: "pyq" } },
+            { name: "subjectId", in: "query", required: true, schema: { type: "string" } },
+            { name: "year", in: "query", schema: { type: "integer" } },
+            { name: "topic", in: "query", schema: { type: "string" } },
+            { name: "search", in: "query", schema: { type: "string" } },
+            { name: "limit", in: "query", schema: { type: "integer", default: 20, minimum: 1, maximum: 100 } },
+            { name: "offset", in: "query", schema: { type: "integer", default: 0, minimum: 0 } },
+          ],
+          responses: {
+            200: { description: "Paginated questions" },
+            400: { description: "Invalid parameters" },
+            401: { description: "Authentication required" },
+            404: { description: "Subject not found" },
+          },
+        },
+      },
+      "/api/mobile/v1/practice/attempt": {
+        post: {
+          tags: ["Practice"],
+          summary: "Submit an MCQ answer attempt",
+          security: [{ BearerAuth: [] }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["mode", "subjectId", "questionId"],
+                  properties: {
+                    id: { type: "string" },
+                    mode: { type: "string", enum: ["pyq", "ai", "fmge", "usmle"] },
+                    subjectId: { type: "string" },
+                    questionId: { type: "string" },
+                    selectedIndex: { type: "integer", minimum: 0 },
+                    selectedAnswer: { type: "string" },
+                    durationSeconds: { type: "integer", minimum: 0, maximum: 1800 },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            200: { description: "Attempt recorded" },
+            400: { description: "Invalid attempt payload" },
+            401: { description: "Authentication required" },
+            404: { description: "Question not available" },
+          },
+        },
+      },
+      "/api/mobile/v1/practice/bookmarks": {
+        get: {
+          tags: ["Practice"],
+          summary: "List saved question bookmarks",
+          security: [{ BearerAuth: [] }],
+          parameters: [
+            { name: "mode", in: "query", schema: { type: "string", enum: ["pyq", "ai", "fmge", "usmle"] } },
+            { name: "limit", in: "query", schema: { type: "integer", default: 20, minimum: 1, maximum: 100 } },
+            { name: "offset", in: "query", schema: { type: "integer", default: 0, minimum: 0 } },
+          ],
+          responses: {
+            200: { description: "Paginated bookmarks" },
+            401: { description: "Authentication required" },
+          },
+        },
+        post: {
+          tags: ["Practice"],
+          summary: "Save or remove a question bookmark",
+          security: [{ BearerAuth: [] }],
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["mode", "subjectId", "questionId", "saved"],
+                  properties: {
+                    mode: { type: "string", enum: ["pyq", "ai", "fmge", "usmle"] },
+                    subjectId: { type: "string" },
+                    questionId: { type: "string" },
+                    saved: { type: "boolean" },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            200: { description: "Bookmark updated" },
+            400: { description: "Invalid payload" },
+            401: { description: "Authentication required" },
+            404: { description: "Question not available" },
+          },
+        },
+      },
     },
   };
 }

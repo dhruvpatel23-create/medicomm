@@ -150,3 +150,4 @@
 - [x] Auth endpoints (`/api/mobile/v1/health`, `/auth/login`, `/auth/signup`, `/auth/session`, `/auth/logout`, `/auth/account`)
 - [x] Home screen endpoints (`/api/mobile/v1/home`, `/home/university-subjects`, `/home/grand-test/register`)
 - [x] Swagger / OpenAPI docs (`/api/mobile/v1/openapi.json`, `/api/mobile/v1/docs`)
+- [x] Practice endpoints (`/api/mobile/v1/practice/overview`, `/practice/subjects`, `/practice/questions`, `/practice/attempt`, `/practice/bookmarks`) + OpenAPI docs

@@ -37,6 +37,8 @@ import { createMobileAuthService } from './server/mobile/services/mobileAuthServ
 import { createMobileAuthController } from './server/mobile/controllers/mobileAuthController.mjs';
 import { createMobileHomeService } from './server/mobile/services/mobileHomeService.mjs';
 import { createMobileHomeController } from './server/mobile/controllers/mobileHomeController.mjs';
+import { createMobilePracticeService } from './server/mobile/services/mobilePracticeService.mjs';
+import { createMobilePracticeController } from './server/mobile/controllers/mobilePracticeController.mjs';
 import { createMobileRouter } from './server/mobile/routes/mobileRouter.mjs';
 import { createEmailVerification } from './server/emailVerification.mjs';
 import { createFirebaseEmailAuth } from './server/firebaseEmailAuth.mjs';
@@ -2430,9 +2432,25 @@ const mobileHomeController = createMobileHomeController({
   homeService: mobileHomeService,
   sendJson,
 });
+const mobilePracticeService = createMobilePracticeService({
+  readDatabase,
+  writeDatabase,
+  readPracticeQuestionBank,
+  buildPracticeLibrary,
+  subscriptionDetails,
+  tokenStatus,
+  practiceProgressData,
+  recordPracticeAttempt,
+});
+const mobilePracticeController = createMobilePracticeController({
+  practiceService: mobilePracticeService,
+  parseRequestBody,
+  sendJson,
+});
 const handleMobileApi = createMobileRouter({
   authController: mobileAuthController,
   homeController: mobileHomeController,
+  practiceController: mobilePracticeController,
   sendJson,
 });
 

@@ -4,7 +4,7 @@ import { buildMobileOpenApiSpec, renderMobileSwaggerHtml } from "../docs/openApi
 /**
  * Mobile App API: Isolated /api/mobile/v1/* router.
  */
-export function createMobileRouter({ authController, homeController, sendJson, sendHtml }) {
+export function createMobileRouter({ authController, homeController, practiceController, sendJson, sendHtml }) {
   const sendDocsHtml = sendHtml ?? ((response, html) => {
     if (typeof response?.writeHead === "function" && typeof response?.end === "function") {
       response.writeHead(200, {
@@ -55,6 +55,27 @@ export function createMobileRouter({ authController, homeController, sendJson, s
       }
       if (method === "POST" && path === "/api/mobile/v1/home/grand-test/register") {
         return await homeController.registerGrandTest(request, response);
+      }
+    }
+
+    if (practiceController) {
+      if (method === "GET" && path === "/api/mobile/v1/practice/overview") {
+        return practiceController.overview(request, response);
+      }
+      if (method === "GET" && path === "/api/mobile/v1/practice/subjects") {
+        return practiceController.subjects(request, response, url);
+      }
+      if (method === "GET" && path === "/api/mobile/v1/practice/questions") {
+        return practiceController.questions(request, response, url);
+      }
+      if (method === "POST" && path === "/api/mobile/v1/practice/attempt") {
+        return await practiceController.submitAttempt(request, response);
+      }
+      if (method === "GET" && path === "/api/mobile/v1/practice/bookmarks") {
+        return practiceController.bookmarks(request, response, url);
+      }
+      if (method === "POST" && path === "/api/mobile/v1/practice/bookmarks") {
+        return await practiceController.updateBookmark(request, response);
       }
     }
 
