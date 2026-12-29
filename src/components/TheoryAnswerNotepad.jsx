@@ -140,6 +140,10 @@ export default function TheoryAnswerNotepad({
 
   const [data, setData] = useState(() => readAnnotations(storageKey, pageCount));
   const [redo, setRedo] = useState([]);
+  useEffect(() => {
+    setData(readAnnotations(storageKey, pageCount));
+    setRedo([]);
+  }, [storageKey, pageCount]);
   const [tool, setTool] = useState("pen"); // "pen" | "highlighter" | "eraser" | "pan"
   const [penColor, setPenColor] = useState(penInks[0][1]);
   const [highlighterColor, setHighlighterColor] = useState(highlighterColors[0][1]);

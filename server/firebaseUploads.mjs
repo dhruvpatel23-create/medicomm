@@ -16,7 +16,10 @@ export function createFirebaseUploads(bucket) {
         const file = bucket.file(name), [meta] = await file.getMetadata();
         if (Number(meta.size) > 5 * 1024 * 1024) throw new HttpError(502, 'Invalid stored image.');
         return (await file.download())[0];
-      } catch (error) { throw new HttpError(error.code === 404 ? 404 : 503, 'Image is unavailable.'); }
+      } catch (error) {
+        if (error instanceof HttpError) throw error;
+        throw new HttpError(error.code === 404 ? 404 : 503, 'Image is unavailable.');
+      }
     },
     async remove(name) {
       if (!/^user-[a-f0-9]{48}\.(png|jpg|gif|webp)$/.test(name)) throw new Error('Invalid upload name.');

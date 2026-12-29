@@ -29,7 +29,7 @@ export async function readJson(request, limit = 256 * 1024) {
   return value;
 }
 
-export function createLimiter({ now = Date.now, maxKeys = 10000 } = {}) {
+export function createLimiter({ now = Date.now, maxKeys = 100000 } = {}) {
   const entries = new Map();
   return (key, limit, windowMs) => {
     const time = now();

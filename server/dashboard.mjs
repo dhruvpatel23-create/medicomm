@@ -150,15 +150,18 @@ export function syncAnalyticsEvents(database, userId, clientEvents = []) {
   );
 
   let addedCount = 0;
-  for (const event of clientEvents) {
+  for (const event of clientEvents.slice(0, 200)) {
     if (!event || typeof event !== 'object' || !event.questionId || !event.answeredAt) continue;
     if (event.activity === 'battle') continue;
+    const parsedTime = Date.parse(event.answeredAt);
+    if (!Number.isFinite(parsedTime)) continue;
+    const answeredAtIso = new Date(parsedTime).toISOString();
     if (event.id && existingAttemptIds.has(event.id)) continue;
-    if (existingQuestionTimestamps.has(`${event.questionId}:${event.answeredAt}`)) continue;
+    if (existingQuestionTimestamps.has(`${event.questionId}:${answeredAtIso}`)) continue;
 
     const id = (typeof event.id === 'string' && event.id.length >= 8 && event.id.length <= 120)
       ? event.id
-      : `migrated-${event.questionId}-${Date.parse(event.answeredAt) || Date.now()}`;
+      : `migrated-${event.questionId}-${parsedTime}`;
     if (existingAttemptIds.has(id)) continue;
 
     const attempt = {
@@ -174,7 +177,7 @@ export function syncAnalyticsEvents(database, userId, clientEvents = []) {
       year: event.year ?? null,
       correct: event.correct === true,
       selectedAnswer: event.selectedAnswer || '',
-      answeredAt: new Date(event.answeredAt).toISOString(),
+      answeredAt: answeredAtIso,
       durationSeconds: Math.max(0, Math.min(1800, Number(event.durationSeconds) || 0)),
     };
 

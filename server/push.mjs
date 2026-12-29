@@ -80,33 +80,49 @@ export function createPushService({ read, write, getUser, parseBody, sendJson, e
     }
   }
   async function handle(request, response) {
-    const data = read(), user = getUser(request, response, data);
-    if (!user) return;
+    const initialData = read(), initialUser = getUser(request, response, initialData);
+    if (!initialUser) return;
     if (request.method === 'GET') return sendJson(response, 200, { configured, publicKey: configured ? publicKey : null,
-      preferences: { ...defaults, ...user.notificationPreferences }, reminderHourIST: hour, dailyQuestionGoal: dailyQuestionGoal(user) });
+      preferences: { ...defaults, ...initialUser.notificationPreferences }, reminderHourIST: hour, dailyQuestionGoal: dailyQuestionGoal(initialUser) });
     const payload = await parseBody(request);
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new HttpError(400, 'Invalid request body.');
     if (request.method === 'POST') {
       if (!configured) throw new HttpError(503, 'Device notifications are not configured yet.');
-      const subscription = validateSubscription(payload.subscription);
-      const id = idFor(subscription.endpoint);
-      data.pushSubscriptions = (data.pushSubscriptions ?? []).filter(device => device.id !== id);
-      if (data.pushSubscriptions.filter(device => device.userId === user.id).length >= 10) throw new HttpError(400, 'Disable notifications on another device first.');
-      data.pushSubscriptions.push({ id, userId: user.id, subscription, createdAt: Date.now() });
+      validateSubscription(payload.subscription);
     } else if (request.method === 'DELETE') {
-      data.pushSubscriptions = (data.pushSubscriptions ?? []).filter(device => device.userId !== user.id || device.id !== idFor(String(payload.endpoint)));
+      if (typeof payload.endpoint !== 'string' || !payload.endpoint.trim()) throw new HttpError(400, 'Push endpoint is required.');
     } else if (request.method === 'PATCH') {
       if (!payload.preferences && payload.dailyQuestionGoal === undefined) throw new HttpError(400, 'Choose a notification preference or daily question goal.');
       if (payload.preferences) {
         if (typeof payload.preferences !== 'object' || Array.isArray(payload.preferences) || Object.keys(payload.preferences).some(key => !Object.hasOwn(defaults, key) || typeof payload.preferences[key] !== 'boolean')) throw new HttpError(400, 'Invalid notification preferences.');
-        user.notificationPreferences = { ...defaults, ...user.notificationPreferences, ...payload.preferences };
       }
       if (payload.dailyQuestionGoal !== undefined) {
         if (!Number.isInteger(payload.dailyQuestionGoal) || payload.dailyQuestionGoal < 1 || payload.dailyQuestionGoal > 5000) throw new HttpError(400, 'Daily question goal must be a whole number from 1 to 5,000.');
-        user.dailyQuestionGoal = payload.dailyQuestionGoal;
       }
     } else throw new HttpError(405, 'Method not allowed.');
-    await write(data);
-    return sendJson(response, 200, { ok: true, preferences: { ...defaults, ...user.notificationPreferences }, dailyQuestionGoal: dailyQuestionGoal(user) });
+
+    const updated = await change(data => {
+      const user = (data.users ?? []).find(u => u.id === initialUser.id);
+      if (!user) throw new HttpError(401, 'Please sign in again.');
+      if (request.method === 'POST') {
+        const subscription = validateSubscription(payload.subscription);
+        const id = idFor(subscription.endpoint);
+        data.pushSubscriptions = (data.pushSubscriptions ?? []).filter(device => device.id !== id);
+        if (data.pushSubscriptions.filter(device => device.userId === user.id).length >= 10) throw new HttpError(400, 'Disable notifications on another device first.');
+        data.pushSubscriptions.push({ id, userId: user.id, subscription, createdAt: Date.now() });
+      } else if (request.method === 'DELETE') {
+        data.pushSubscriptions = (data.pushSubscriptions ?? []).filter(device => device.userId !== user.id || device.id !== idFor(String(payload.endpoint)));
+      } else if (request.method === 'PATCH') {
+        if (payload.preferences) {
+          user.notificationPreferences = { ...defaults, ...user.notificationPreferences, ...payload.preferences };
+        }
+        if (payload.dailyQuestionGoal !== undefined) {
+          user.dailyQuestionGoal = payload.dailyQuestionGoal;
+        }
+      }
+      return { preferences: { ...defaults, ...user.notificationPreferences }, dailyQuestionGoal: dailyQuestionGoal(user) };
+    });
+    return sendJson(response, 200, { ok: true, ...updated });
   }
   let running = false;
   async function tick() {

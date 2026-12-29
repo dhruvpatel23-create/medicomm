@@ -145,13 +145,17 @@ export function createShortNotesHandler({ reviewStore = null, questions, readDat
         };
       } else if (payload.customQuestion && payload.customQuestion.prompt) {
         const cq = payload.customQuestion;
+        const prompt = String(cq.prompt || '').trim();
+        if (prompt.length < 3 || prompt.length > 1000) {
+          return sendJson(response, 400, { message: 'Custom question prompt must be between 3 and 1,000 characters.' });
+        }
         question = {
           id: String(payload.questionId || `custom-${randomUUID()}`),
           userId: user.id,
           subjectId: String(cq.subjectId || '').trim(),
           subjectTitle: String(cq.subjectTitle || '').trim() || 'Theory',
           topicTitle: 'Custom Notes',
-          prompt: String(cq.prompt || '').trim(),
+          prompt,
           kind: cq.kind === 'long-answer' ? 'long-answer' : 'short-note',
           isCustom: true,
           createdAt: new Date().toISOString(),
@@ -186,9 +190,18 @@ export function createShortNotesHandler({ reviewStore = null, questions, readDat
       return sendJson(response, 400, { message: 'Write at least 3 characters or upload an answer photo. Typed answers can contain up to 8,000 characters.' });
     }
     if (pending.has(user.id)) return sendJson(response, 409, { message: 'Your previous answer is still being reviewed. Please wait.' });
-    const recent = reviewStore ? await reviewStore.reviews(user.id, null, 0, new Date(Date.now() - 3600000).toISOString()) : (database.shortNoteReviews ?? []).filter(review => review.userId === user.id && Date.parse(review.submittedAt) > Date.now() - 3600000);
-    if (recent.length >= 60) return sendJson(response, 429, { message: 'You have reached the hourly review limit. Please try again later.' });
     pending.add(user.id);
+    let recent;
+    try {
+      recent = reviewStore ? await reviewStore.reviews(user.id, null, 0, new Date(Date.now() - 3600000).toISOString()) : (database.shortNoteReviews ?? []).filter(review => review.userId === user.id && Date.parse(review.submittedAt) > Date.now() - 3600000);
+    } catch (error) {
+      pending.delete(user.id);
+      throw error;
+    }
+    if (recent.length >= 60) {
+      pending.delete(user.id);
+      return sendJson(response, 429, { message: 'You have reached the hourly review limit. Please try again later.' });
+    }
     const savedPages = [];
     const reviewId = randomUUID();
     const tokenKey = `review:${reviewId}`;

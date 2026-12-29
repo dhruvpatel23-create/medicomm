@@ -96,10 +96,24 @@ export default function CommunityThreads(p) {
     });
   };
 
+  const copyTimerRef = useRef(null);
+  const shareTimerRef = useRef(null);
+  const [removingMemberId, setRemovingMemberId] = useState(null);
+
+  useEffect(() => () => {
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    if (shareTimerRef.current) clearTimeout(shareTimerRef.current);
+  }, []);
+
   const handleCopyInvite = async () => {
-    p.onInvite(room.id);
-    setCopiedLink(true);
-    setTimeout(() => setCopiedLink(false), 2000);
+    try {
+      await p.onInvite(room.id);
+      setCopiedLink(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      setCopiedLink(false);
+    }
   };
 
   const handleShareThread = async (messageId) => {
@@ -107,9 +121,10 @@ export default function CommunityThreads(p) {
     try {
       await navigator.clipboard.writeText(threadUrl);
       setActiveShareId(messageId);
-      setTimeout(() => setActiveShareId(null), 2000);
+      if (shareTimerRef.current) clearTimeout(shareTimerRef.current);
+      shareTimerRef.current = setTimeout(() => setActiveShareId(null), 2000);
     } catch {
-      // fallback
+      setActiveShareId(null);
     }
   };
 
@@ -974,10 +989,16 @@ export default function CommunityThreads(p) {
                           {room.isAdmin && !isAdmin && (
                             <button
                               type="button"
-                              onClick={() => p.onRemoveMember(room.id, member.id)}
-                              className="text-xs text-red-500 hover:underline"
+                              disabled={removingMemberId === member.id}
+                              onClick={async () => {
+                                if (removingMemberId) return;
+                                setRemovingMemberId(member.id);
+                                try { await p.onRemoveMember(room.id, member.id); }
+                                finally { setRemovingMemberId(null); }
+                              }}
+                              className="text-xs text-red-500 hover:underline disabled:opacity-50"
                             >
-                              Remove
+                              {removingMemberId === member.id ? "Removing…" : "Remove"}
                             </button>
                           )}
                         </div>

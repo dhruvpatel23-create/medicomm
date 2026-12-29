@@ -19,7 +19,9 @@ export default function GoogleSignIn({ disabled, onVerified, onProfileRequired, 
         persistence: authSdk.inMemoryPersistence, popupRedirectResolver: authSdk.browserPopupRedirectResolver,
       });
       if (active.current) setClient({ auth, sdk: authSdk });
-    }).catch(() => {});
+    }).catch((err) => {
+      if (active.current) setError(err instanceof Error ? err.message : 'Google sign-in is currently unavailable.');
+    });
     return () => { active.current = false; };
   }, []);
   async function exchange(idToken, linkPassword) {

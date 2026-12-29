@@ -27,7 +27,9 @@ export function ChallengeNotificationLanding({ challengeId, onAccept, onDecline,
   const available = challenge?.status === 'waiting' && challenge.expiresAt > Date.now() && challenge.isRecipient;
   async function respond(callback) {
     setBusy(true);
+    setError('');
     try { await callback({ type: 'challenge', challengeId, otherParticipant: challenge.opponent }); onClose(); }
+    catch (err) { setError(err instanceof Error ? err.message : 'Could not respond to invitation.'); }
     finally { setBusy(false); }
   }
   return <aside role="region" aria-label="1v1 invitation" className="card panel" style={{ position: 'fixed', top: 90, right: 20, zIndex: 1001, width: 'min(380px, calc(100vw - 40px))', boxShadow: '0 12px 50px #0003' }}>

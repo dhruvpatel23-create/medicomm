@@ -21,3 +21,4 @@ serviceAccountKey.json
 dist/
 *.tmp
 storage/
+.scannerwork/

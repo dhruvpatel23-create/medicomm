@@ -20,7 +20,8 @@ const books = {
 };
 
 export function theoryTextbooks(subjectTitle) {
-  return books[String(subjectTitle).trim().toLowerCase()] ?? [];
+  const key = String(subjectTitle ?? "").trim().toLowerCase();
+  return Object.hasOwn(books, key) ? books[key] : [];
 }
 
 export function buildTheoryTextbookInstructions(subjectTitle) {

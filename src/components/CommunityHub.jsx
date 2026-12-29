@@ -409,6 +409,7 @@ export default function CommunityHub(p) {
     setCreating(true);
     try {
       await p.onCreate(event);
+      setCreateOpen(false);
     } finally {
       setCreating(false);
     }

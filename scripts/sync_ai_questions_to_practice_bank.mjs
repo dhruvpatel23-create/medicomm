@@ -35,7 +35,8 @@ for (const question of [...(data.questions ?? []), ...published, ...anatomy]) {
 const aiQuestions = [...aiQuestionsById.values()];
 
 function syncBank(path) {
-  const bank = readJson(path);
+  const currentRaw = readFileSync(path, "utf8");
+  const bank = JSON.parse(currentRaw.replace(/^\uFEFF/, ""));
   const aiIds = new Set(aiQuestions.map((question) => question.id));
   const questionsBySubject = new Map();
 
@@ -76,10 +77,13 @@ function syncBank(path) {
     questionCount: (bank.subjects ?? []).reduce((total, subject) => total + (subject.questions?.length ?? 0), 0),
   };
 
-  writeFileSync(path, `${JSON.stringify(bank, null, 2)}\n`, "utf8");
+  const nextRaw = `${JSON.stringify(bank, null, 2)}\n`;
+  if (nextRaw === currentRaw) return false;
+  writeFileSync(path, nextRaw, "utf8");
+  return true;
 }
 
-syncBank(DATA_BANK);
-syncBank(PUBLIC_BANK);
+const dataUpdated = syncBank(DATA_BANK);
+const publicUpdated = syncBank(PUBLIC_BANK);
 
-console.log(`Synced ${aiQuestions.length} AI questions into ${DATA_BANK} and ${PUBLIC_BANK}. Run npm run build to update dist.`);
+console.log(`Checked ${aiQuestions.length} AI questions (updated: data=${dataUpdated}, public=${publicUpdated}).`);

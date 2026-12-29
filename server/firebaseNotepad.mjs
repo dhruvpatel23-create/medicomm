@@ -43,8 +43,11 @@ export function createFirebaseNotepad({ db, namespace = 'medicomm' }) {
     async putDraft(user, id, draft, revision) {
       validateDraft(draft);
       if (!Number.isSafeInteger(revision) || revision < 0) throw new HttpError(400, 'Invalid draft revision.');
+      const record = ref(user, 'drafts', id);
+      const precheck = await record.get();
+      if ((precheck.exists ? precheck.data().revision : 0) !== revision) throw new HttpError(409, 'This draft changed on another device.');
       const row = { namespace, user_id: user, draft_id: id, draft, revision: revision + 1, updated_at: new Date().toISOString() };
-      const record = ref(user, 'drafts', id), payload = await blobs.put(row);
+      const payload = await blobs.put(row);
       await db.runTransaction(async tx => {
         const old = await tx.get(record);
         const rootState = await tx.get(root);

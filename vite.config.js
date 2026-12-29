@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { posix } from "node:path";
+import { posix, resolve } from "node:path";
+import { rmSync } from "node:fs";
 
 const privateTheoryAssets = {
   name: "private-theory-assets",
@@ -21,10 +22,40 @@ const privateTheoryAssets = {
       next();
     });
   },
+  closeBundle() {
+    const distDir = resolve(process.cwd(), "dist");
+    for (const rel of [
+      "short-notes.json",
+      "theory-answers",
+      "practice-question-bank.json",
+      "Medulla_TechStack_APIs_Documentation.pdf",
+      "probe.tmp",
+      "write-probe.tmp",
+    ]) {
+      rmSync(resolve(distDir, rel), { recursive: true, force: true });
+    }
+  },
 };
 
 export default defineConfig({
   plugins: [react(), privateTheoryAssets],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ["react", "react-dom"],
+          radix: [
+            "@radix-ui/react-dialog",
+            "@radix-ui/react-dropdown-menu",
+            "@radix-ui/react-tabs",
+            "@radix-ui/react-tooltip",
+          ],
+          motion: ["framer-motion"],
+          icons: ["lucide-react"],
+        },
+      },
+    },
+  },
   optimizeDeps: {
     entries: ["index.html"],
   },

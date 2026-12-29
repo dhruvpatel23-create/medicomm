@@ -61,24 +61,41 @@ export function createReviewHandler({ readDatabase, writeDatabase, getSessionUse
         return sendJson(response, 400, { message: "Keep your review within 1,000 characters." });
       }
     }
-    const database = readDatabase();
-    const user = getSessionUser(request, database);
-    if (!user) return sendJson(response, 401, { message: "Please sign in to rate Medulla." });
-    database.websiteReviews ??= [];
-    const existing = database.websiteReviews.find(review => review.userId === user.id);
-    database.websiteReviews = database.websiteReviews.filter(review => review.userId !== user.id);
-    if (request.method === "PUT") {
-      const now = new Date().toISOString();
-      database.websiteReviews.push({
-        id: existing?.id ?? randomUUID(),
-        userId: user.id,
-        rating: payload.rating,
-        comment: (payload.comment ?? "").trim(),
-        createdAt: existing?.createdAt ?? now,
-        updatedAt: now,
+    const applyReviewMutation = (db, sessionUser) => {
+      db.websiteReviews ??= [];
+      const existing = db.websiteReviews.find(review => review.userId === sessionUser.id);
+      db.websiteReviews = db.websiteReviews.filter(review => review.userId !== sessionUser.id);
+      if (request.method === "PUT") {
+        const now = new Date().toISOString();
+        db.websiteReviews.push({
+          id: existing?.id ?? randomUUID(),
+          userId: sessionUser.id,
+          rating: payload.rating,
+          comment: (payload.comment ?? "").trim(),
+          createdAt: existing?.createdAt ?? now,
+          updatedAt: now,
+        });
+      }
+      return reviewSummary(db, sessionUser);
+    };
+    const initialDb = readDatabase();
+    const initialUser = getSessionUser(request, initialDb);
+    if (!initialUser) return sendJson(response, 401, { message: "Please sign in to rate Medulla." });
+    let summary;
+    if (typeof writeDatabase.transact === "function") {
+      summary = await writeDatabase.transact(latest => {
+        const currentUser = getSessionUser(request, latest);
+        if (!currentUser) {
+          const err = new Error("Please sign in to rate Medulla.");
+          err.status = 401;
+          throw err;
+        }
+        return applyReviewMutation(latest, currentUser);
       });
+    } else {
+      summary = applyReviewMutation(initialDb, initialUser);
+      await writeDatabase(initialDb);
     }
-    await writeDatabase(database);
-    return sendJson(response, 200, reviewSummary(database, user), { 'Cache-Control': 'private, no-store' });
+    return sendJson(response, 200, summary, { 'Cache-Control': 'private, no-store' });
   };
 }

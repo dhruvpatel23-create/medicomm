@@ -1,4 +1,7 @@
 import { HttpError } from './security.mjs';
+import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
+import { randomBytes } from 'node:crypto';
+import path from 'node:path';
 
 export function validateDraft(value) {
   if (!value || value.version !== 2 || !Array.isArray(value.pages) || !value.pages.length || value.pages.length > 8
@@ -15,8 +18,23 @@ export function validateDraft(value) {
   return value;
 }
 
-export function createNotepadStore({ url, key, namespace = 'medicomm', fetchImpl = fetch }) {
+export function createNotepadStore({ url, key, namespace = 'medicomm', fetchImpl = fetch, localDir = '' }) {
   const filter = value => encodeURIComponent(value);
+  const useLocal = !url && !key && Boolean(localDir);
+  const localChains = new Map();
+  const withLocalLock = (lockKey, fn) => {
+    const prev = localChains.get(lockKey) ?? Promise.resolve();
+    const next = prev.then(fn, fn);
+    const tail = next.catch(() => {});
+    localChains.set(lockKey, tail);
+    tail.finally(() => { if (localChains.get(lockKey) === tail) localChains.delete(lockKey); });
+    return next;
+  };
+  const localDraftPath = (user, id) => {
+    const safeUser = Buffer.from(String(user)).toString('hex');
+    const safeId = Buffer.from(String(id)).toString('hex');
+    return path.join(localDir, 'drafts', `${safeUser}_${safeId}.json`);
+  };
   async function request(path, method = 'GET', body) {
     if (!url || !key) throw new HttpError(503, 'Cloud notepad storage is not configured. Your draft remains on this device.');
     const response = await fetchImpl(`${url}/rest/v1/${path}`, { method,
@@ -29,6 +47,10 @@ export function createNotepadStore({ url, key, namespace = 'medicomm', fetchImpl
   const scope = user => `namespace=eq.${filter(namespace)}&user_id=eq.${filter(user)}`;
   return {
     async getDraft(user, id) {
+      if (useLocal) {
+        try { return JSON.parse(await readFile(localDraftPath(user, id), 'utf8')); }
+        catch (err) { if (err?.code === 'ENOENT') return null; throw err; }
+      }
       const rows = await request(`notepad_drafts?${scope(user)}&draft_id=eq.${filter(id)}&limit=1`);
       return rows[0] ?? null;
     },
@@ -36,6 +58,20 @@ export function createNotepadStore({ url, key, namespace = 'medicomm', fetchImpl
       validateDraft(draft);
       if (!Number.isSafeInteger(revision) || revision < 0) throw new HttpError(400, 'Invalid draft revision.');
       const data = { namespace, user_id: user, draft_id: id, draft, revision: revision + 1, updated_at: new Date().toISOString() };
+      if (useLocal) {
+        const filePath = localDraftPath(user, id);
+        return withLocalLock(filePath, async () => {
+          await mkdir(path.dirname(filePath), { recursive: true });
+          let existing = null;
+          try { existing = JSON.parse(await readFile(filePath, 'utf8')); }
+          catch (err) { if (err?.code !== 'ENOENT') throw err; }
+          if ((existing?.revision ?? 0) !== revision) throw new HttpError(409, 'This draft changed on another device.');
+          const tmp = `${filePath}.${randomBytes(4).toString('hex')}.tmp`;
+          await writeFile(tmp, JSON.stringify(data), 'utf8');
+          await rename(tmp, filePath);
+          return data;
+        });
+      }
       const rows = revision === 0 ? await request('notepad_drafts', 'POST', data)
         : await request(`notepad_drafts?${scope(user)}&draft_id=eq.${filter(id)}&revision=eq.${revision}`, 'PATCH', data);
       if (!rows?.length) throw new HttpError(409, 'This draft changed on another device.');

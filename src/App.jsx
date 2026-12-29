@@ -1,35 +1,35 @@
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { AppShell } from "./components/AppShellV2";
 import EmailVerification from "./components/EmailVerification";
 import { usePushNotifications, detachPushDevice } from './lib/usePushNotifications';
 import { NotificationSettings, NotificationPrompt, ChallengeNotificationLanding, DailyQuestionGoal } from './components/NotificationSettings';
 import { validateUsername } from "./lib/usernames";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { AppShell } from "./components/AppShellV2";
-import WebsiteReviews from "./components/WebsiteReviews";
-import CompeteArena from "./components/CompeteArena";
-import FriendDuelSetup from "./components/FriendDuelSetup";
-import Leaderboard from "./components/Leaderboard";
-import CommunityHub from "./components/CommunityHub";
-import CommunityThreads from "./components/CommunityThreads";
-import DirectChat from "./components/DirectChat";
+const WebsiteReviews = lazy(() => import("./components/WebsiteReviews"));
+const CompeteArena = lazy(() => import("./components/CompeteArena"));
+const FriendDuelSetup = lazy(() => import("./components/FriendDuelSetup"));
+const Leaderboard = lazy(() => import("./components/Leaderboard"));
+const CommunityHub = lazy(() => import("./components/CommunityHub"));
+const CommunityThreads = lazy(() => import("./components/CommunityThreads"));
+const DirectChat = lazy(() => import("./components/DirectChat"));
 import HomeBattleSection from "./components/HomeBattleSection";
 import PromotionBanner from './components/PromotionBanner';
-import UniversityPrep from "./components/UniversityPrep";
+const UniversityPrep = lazy(() => import("./components/UniversityPrep"));
 import PracticeSelection from "./components/PracticeSelection";
 import FeatureAccessDialog from "./components/FeatureAccessDialog";
 import { ArrowRight, LockKeyhole, Sparkles, Stethoscope } from "lucide-react";
 import { canAccessFeature, canOpenFeature, practiceFeature, filterLibraryByPlan } from "./data/planAccess";
 import TestSections from "./components/TestSections";
 import PracticeSubjectDirectory from "./components/PracticeSubjectDirectory";
-import CustomModules from "./components/CustomModules";
-import UsmleModules from "./components/UsmleModules";
-import FmgeYears from "./components/FmgeYears";
-import ShortNotes from "./components/ShortNotes";
-import AnswerNotepad from "./components/AnswerNotepad";
-import TextbookSources from "./components/TextbookSources";
+const CustomModules = lazy(() => import("./components/CustomModules"));
+const UsmleModules = lazy(() => import("./components/UsmleModules"));
+const FmgeYears = lazy(() => import("./components/FmgeYears"));
+const ShortNotes = lazy(() => import("./components/ShortNotes"));
+const AnswerNotepad = lazy(() => import("./components/AnswerNotepad"));
+const TextbookSources = lazy(() => import("./components/TextbookSources"));
 import { DashboardSummary, ProfileOverview } from "./components/AccountOverview";
-import DashboardActivity from "./components/DashboardActivity";
-import RazorpayCheckout from "./components/RazorpayCheckout";
+const DashboardActivity = lazy(() => import("./components/DashboardActivity"));
+const RazorpayCheckout = lazy(() => import("./components/RazorpayCheckout"));
 import { PAYMENT_PLANS } from "./data/paymentPlans";
 import { isNeetPgTopicQuestion, normalizeAnatomyTopicQuestion } from "./lib/topicWiseAnatomy";
 import { filterPracticeLibraryForUi } from "./lib/practiceImageVisibility";
@@ -47,7 +47,8 @@ import { isValidSignupPhone } from "./lib/phoneNumber";
 import { VIVA_CHAPTER_FALLBACKS } from "./data/vivaChapters";
 import { apiRequest } from "./lib/api";
 import { startVisiblePolling } from "./lib/visiblePolling";
-import { SESSION_TOKEN_KEY, THEME_STORAGE_KEY } from "./lib/clientStorage";
+import { THEME_STORAGE_KEY } from "./lib/clientStorage";
+import { countWords, getInitials } from "./lib/textUtils";
 import { shuffleQuestionOptions } from "./lib/shuffleQuestionOptions";
 
 const PRACTICE_LIBRARY_URL = "/api/practice";
@@ -273,6 +274,8 @@ function readCachedPracticeLibrary(membership) {
 
 function writeCachedPracticeLibrary(library, membership) {
   if (typeof window === "undefined") return;
+  const totalQuestions = (library?.subjects ?? []).reduce((sum, s) => sum + (s.questions?.length ?? 0), 0);
+  if (totalQuestions > 500) return;
   try {
     localStorage.setItem(`${PRACTICE_LIBRARY_CACHE_KEY}:${membership?.id}:${membership?.plan}`, JSON.stringify(library));
   } catch {
@@ -360,15 +363,6 @@ function formatDuration(totalSeconds) {
   return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
-function getInitials(name) {
-  return String(name ?? "")
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("") || "MQ";
-}
-
 function createProfileState(user) {
   return {
     name: user?.name ?? "",
@@ -381,11 +375,6 @@ function createProfileState(user) {
 function calculateAccuracy(correctAnswers, attemptedQuestions) {
   if (!attemptedQuestions) return 0;
   return Math.round((correctAnswers / attemptedQuestions) * 100);
-}
-
-function countWords(value) {
-  const normalized = String(value ?? "").trim();
-  return normalized ? normalized.split(/\s+/).length : 0;
 }
 
 function formatStatValue(value) {
@@ -707,6 +696,9 @@ function App() {
   const bookmarkPendingKeysRef = useRef(new Set());
   const bookmarkMutationQueueRef = useRef(Promise.resolve());
   const [analyticsEvents, setAnalyticsEvents] = useState([]);
+  useEffect(() => {
+    if (user) writeAnalyticsEvents(user, analyticsEvents);
+  }, [user, analyticsEvents]);
   const [analyticsPeriod, setAnalyticsPeriod] = useState(30);
   const [analyticsShowAll, setAnalyticsShowAll] = useState(false);
   const [analyticsLoading, setAnalyticsLoading] = useState(false);
@@ -916,17 +908,34 @@ function App() {
     selectedPracticeMode === "pyq" && selectedPracticeExamYear
       ? currentPracticeYearSets.find((yearSet) => yearSet.id === selectedPracticeExamYear) ?? null
       : null;
-  const basePracticeQuestions =
-    selectedPracticeMode !== "pyq" && selectedPracticeTopic
-      ? (currentPracticeSubject?.questions ?? []).filter((question) => question.topic === selectedPracticeTopic
-          && (selectedPracticeMode !== "ai" || !selectedPracticeChapter || (question.chapterTitle || "General Pathology") === selectedPracticeChapter))
-      : currentPracticeQuestionSet?.questions ?? currentPracticeSubject?.questions ?? [];
-  const currentPracticeQuestions =
-    selectedPracticeMode === "usmle" && usmlePracticeQuestionIds.length
-      ? usmlePracticeQuestionIds
-          .map((questionId) => basePracticeQuestions.find((question) => question.id === questionId))
-          .filter(question => question && !question.locked)
-      : basePracticeQuestions.filter(question => !question.locked);
+  const basePracticeQuestions = useMemo(
+    () =>
+      selectedPracticeMode !== "pyq" && selectedPracticeTopic
+        ? (currentPracticeSubject?.questions ?? []).filter(
+            (question) =>
+              question.topic === selectedPracticeTopic &&
+              (selectedPracticeMode !== "ai" ||
+                !selectedPracticeChapter ||
+                (question.chapterTitle || "General Pathology") === selectedPracticeChapter),
+          )
+        : currentPracticeQuestionSet?.questions ?? currentPracticeSubject?.questions ?? [],
+    [
+      selectedPracticeMode,
+      selectedPracticeTopic,
+      selectedPracticeChapter,
+      currentPracticeSubject,
+      currentPracticeQuestionSet,
+    ],
+  );
+  const currentPracticeQuestions = useMemo(() => {
+    if (selectedPracticeMode === "usmle" && usmlePracticeQuestionIds.length) {
+      const byId = new Map(basePracticeQuestions.map((q) => [q.id, q]));
+      return usmlePracticeQuestionIds
+        .map((questionId) => byId.get(questionId))
+        .filter((question) => question && !question.locked);
+    }
+    return basePracticeQuestions.filter((question) => !question.locked);
+  }, [selectedPracticeMode, usmlePracticeQuestionIds, basePracticeQuestions]);
   // Cache by source object so navigation, answer submission and rerenders never
   // move options under the learner. This also covers cached/offline libraries.
   const shuffledPracticeQuestions = useMemo(() => new WeakMap(), []);
@@ -1226,7 +1235,6 @@ async function fetchPracticeLibrary() {
     apiRequest("/api/auth/session", { timeoutMs: 3000 })
       .then((data) => {
         if (!isActive) return;
-        localStorage.setItem(SESSION_TOKEN_KEY, "true");
         const mergedUser = mergeUserPerformance(data.user);
         setUser(mergedUser);
         setUserRating(mergedUser.rating ?? 1480);
@@ -1235,7 +1243,6 @@ async function fetchPracticeLibrary() {
       })
       .catch(() => {
         if (!isActive) return;
-        localStorage.removeItem(SESSION_TOKEN_KEY);
         setAuthStatus("unauthenticated");
       });
 
@@ -1628,12 +1635,14 @@ async function fetchPracticeLibrary() {
       }
     };
 
-    const intervalId = window.setInterval(pollQueue, 2500);
+    const intervalId = window.setInterval(() => {
+      if (!document.hidden) void pollQueue();
+    }, 2500);
     return () => {
       cancelled = true;
       window.clearInterval(intervalId);
     };
-  }, [duelQueueInfo?.ticketId, duelQuestions, duelStatus]);
+  }, [duelQueueInfo?.ticketId, duelStatus]);
 
   useEffect(() => {
     if (duelInvite || duelStatus !== "challenge_waiting" || !activeChallenge?.id) return undefined;
@@ -1735,9 +1744,7 @@ async function fetchPracticeLibrary() {
               subjectId: q.subjectId || "mixed-duel", subject: q.subjectTitle || "Mixed battle",
               activity: "battle", answeredAt: data.result.completedAt, seconds: 0,
             })).filter(event => !existing.has(event.id));
-            const next = [...current, ...events];
-            writeAnalyticsEvents(user, next);
-            return next;
+            return events.length ? [...current, ...events] : current;
           });
           void fetchLeaderboard();
           void fetchPlatformSummary();
@@ -1778,26 +1785,23 @@ async function fetchPracticeLibrary() {
         : current,
     );
     setSubmitted(true);
-    setAnalyticsEvents((current) => {
-      const nextEvents = [...current, {
-        id: attemptId,
-        questionId: currentPracticeQuestion.id,
-        answeredAt,
-        correct: wasCorrect,
-        subjectId: currentPracticeQuestion.subjectId || currentPracticeSubject?.id || "unknown",
-        subject: currentPracticeSubject?.title || "Other",
-        topic: currentPracticeQuestion.topic || currentPracticeQuestion.subtopic || "General review",
-        mode: selectedPracticeMode,
-        activity: selectedPracticeMode === "usmle" ? "usmle" : selectedPracticeMode === "ai" ? "revision" : "pyq",
-        durationSeconds,
-      }];
-      writeAnalyticsEvents(user, nextEvents);
-      return nextEvents;
-    });
-    setPracticeProgress((current) => {
-      if (current[currentPracticeQuestion.id]) return current;
+    const nextEvents = [...analyticsEvents, {
+      id: attemptId,
+      questionId: currentPracticeQuestion.id,
+      answeredAt,
+      correct: wasCorrect,
+      subjectId: currentPracticeQuestion.subjectId || currentPracticeSubject?.id || "unknown",
+      subject: currentPracticeSubject?.title || "Other",
+      topic: currentPracticeQuestion.topic || currentPracticeQuestion.subtopic || "General review",
+      mode: selectedPracticeMode,
+      activity: selectedPracticeMode === "usmle" ? "usmle" : selectedPracticeMode === "ai" ? "revision" : "pyq",
+      durationSeconds,
+    }];
+    setAnalyticsEvents(nextEvents);
+    writeAnalyticsEvents(user, nextEvents);
+    if (!practiceProgress[currentPracticeQuestion.id]) {
       const nextProgress = {
-        ...current,
+        ...practiceProgress,
         [currentPracticeQuestion.id]: {
           answeredAt,
           correct: wasCorrect,
@@ -1805,9 +1809,9 @@ async function fetchPracticeLibrary() {
           year: currentPracticeQuestion.year,
         },
       };
+      setPracticeProgress(nextProgress);
       writePracticeProgress(user, nextProgress);
-      return nextProgress;
-    });
+    }
     practiceSync.record({
       id: attemptId,
       questionId: currentPracticeQuestion.id,
@@ -2735,12 +2739,16 @@ async function fetchPracticeLibrary() {
     setDuelStatus(saved?.finished || saved?.result ? "finished" : "live");
   }
 
+  const duelStartBusyRef = useRef(false);
+
   async function startDuel(preferredOpponent = null) {
     if (!user) {
       setAuthMode("login");
       setActiveView("Profile");
       return;
     }
+    if (duelStartBusyRef.current) return;
+    duelStartBusyRef.current = true;
 
     setActiveView("Compete");
     setDuelOpponent(null);
@@ -2777,6 +2785,8 @@ async function fetchPracticeLibrary() {
     } catch (error) {
       setDuelStatus("idle");
       setDuelMessage(error instanceof Error ? error.message : "Could not join the rated duel queue.");
+    } finally {
+      duelStartBusyRef.current = false;
     }
   }
 
@@ -2786,6 +2796,8 @@ async function fetchPracticeLibrary() {
       setActiveView("Profile");
       return;
     }
+    if (duelStartBusyRef.current) return;
+    duelStartBusyRef.current = true;
 
     setActiveView("Compete");
     setDuelMessage("");
@@ -2809,6 +2821,8 @@ async function fetchPracticeLibrary() {
     } catch (error) {
       setDuelStatus("idle");
       setDuelMessage(error instanceof Error ? error.message : "Could not load fresh bot questions.");
+    } finally {
+      duelStartBusyRef.current = false;
     }
   }
 
@@ -2817,10 +2831,10 @@ async function fetchPracticeLibrary() {
       await apiRequest("/api/duels/rated/queue", {
         method: "DELETE",
       });
-    } catch (error) {
-      setDuelMessage(error instanceof Error ? error.message : "Could not leave the duel queue.");
-    } finally {
       resetDuel(false);
+    } catch (error) {
+      resetDuel(false);
+      setDuelMessage(error instanceof Error ? error.message : "Could not leave the duel queue.");
     }
   }
 
@@ -2929,7 +2943,9 @@ async function fetchPracticeLibrary() {
           body: JSON.stringify({ requestId: notification.requestId, userId: notification.requestUser?.id }),
         });
         fetchFriendRequests();
-      } catch {}
+      } catch (error) {
+        setDuelMessage(error instanceof Error ? error.message : "Could not accept friend request.");
+      }
       return;
     }
 
@@ -2945,7 +2961,9 @@ async function fetchPracticeLibrary() {
             body: JSON.stringify({ challengeId: notification.challengeId }),
           });
         }
-      } catch {}
+      } catch (error) {
+        setDuelMessage(error instanceof Error ? error.message : "Could not decline challenge.");
+      }
       return;
     }
 
@@ -2956,7 +2974,9 @@ async function fetchPracticeLibrary() {
           body: JSON.stringify({ requestId: notification.requestId, userId: notification.requestUser?.id }),
         });
         fetchFriendRequests();
-      } catch {}
+      } catch (error) {
+        setDuelMessage(error instanceof Error ? error.message : "Could not decline friend request.");
+      }
       return;
     }
   }
@@ -3152,7 +3172,6 @@ async function fetchPracticeLibrary() {
   async function finishAuthentication(data) {
     setEmailChallenge(null);
     setGoogleSignup(null);
-    localStorage.setItem(SESSION_TOKEN_KEY, "true");
     const mergedUser = mergeUserPerformance(data.user);
     setUser(mergedUser);
     setUserRating(mergedUser.rating ?? 1480);
@@ -3254,7 +3273,6 @@ async function fetchPracticeLibrary() {
     } catch {
       // Best-effort logout.
     } finally {
-      localStorage.removeItem(SESSION_TOKEN_KEY);
       setAuthStatus("unauthenticated");
       setUser(null);
       setUserRating(1480);
@@ -4743,44 +4761,53 @@ async function fetchPracticeLibrary() {
               </span>
             </div>
             <div className="practice-question-status-strip" aria-label="Question progress">
-              {currentPracticeQuestions.map((question, index) => {
-                const questionProgress = practiceProgress[question.id];
-                const isCurrent = index === practiceQuestionIndex;
-                const isAnswered = Boolean(questionProgress);
-                const wasCorrectFirstTime = questionProgress?.correct === true;
-                return (
-                  <button
-                    key={question.id}
-                    type="button"
-                    className={
-                      "practice-question-status" +
-                      (isCurrent ? " practice-question-status-current" : "") +
-                      (isAnswered
-                        ? wasCorrectFirstTime
-                          ? " practice-question-status-correct"
-                          : " practice-question-status-wrong"
-                        : "")
-                    }
-                    onClick={() => {
-                      setPracticeQuestionIndex(index);
-                      restorePracticeAnswer(currentPracticeQuestions[index]);
-                      setPracticeQuestionStartedAt(Date.now());
-                    }}
-                    aria-label={
-                      isAnswered
-                        ? `Question ${index + 1}, first attempt ${wasCorrectFirstTime ? "correct" : "wrong"}`
-                        : `Question ${index + 1}, not attempted`
-                    }
-                    title={
-                      isAnswered
-                        ? `Question ${index + 1}: first attempt ${wasCorrectFirstTime ? "correct" : "wrong"}`
-                        : `Question ${index + 1}`
-                    }
-                  >
-                    {index + 1}
-                  </button>
-                );
-              })}
+              {(() => {
+                const total = currentPracticeQuestions.length;
+                const windowSize = 50;
+                const start = total > windowSize
+                  ? Math.max(0, Math.min(total - windowSize, practiceQuestionIndex - Math.floor(windowSize / 2)))
+                  : 0;
+                const end = Math.min(total, start + windowSize);
+                return currentPracticeQuestions.slice(start, end).map((question, offset) => {
+                  const index = start + offset;
+                  const questionProgress = practiceProgress[question.id];
+                  const isCurrent = index === practiceQuestionIndex;
+                  const isAnswered = Boolean(questionProgress);
+                  const wasCorrectFirstTime = questionProgress?.correct === true;
+                  return (
+                    <button
+                      key={question.id}
+                      type="button"
+                      className={
+                        "practice-question-status" +
+                        (isCurrent ? " practice-question-status-current" : "") +
+                        (isAnswered
+                          ? wasCorrectFirstTime
+                            ? " practice-question-status-correct"
+                            : " practice-question-status-wrong"
+                          : "")
+                      }
+                      onClick={() => {
+                        setPracticeQuestionIndex(index);
+                        restorePracticeAnswer(currentPracticeQuestions[index]);
+                        setPracticeQuestionStartedAt(Date.now());
+                      }}
+                      aria-label={
+                        isAnswered
+                          ? `Question ${index + 1}, first attempt ${wasCorrectFirstTime ? "correct" : "wrong"}`
+                          : `Question ${index + 1}, not attempted`
+                      }
+                      title={
+                        isAnswered
+                          ? `Question ${index + 1}: first attempt ${wasCorrectFirstTime ? "correct" : "wrong"}`
+                          : `Question ${index + 1}`
+                      }
+                    >
+                      {index + 1}
+                    </button>
+                  );
+                });
+              })()}
             </div>
             <div className="quiz-meta">
               {practiceProgress[currentPracticeQuestion.id]?.firstAttemptCorrect === true && <span className="first-attempt-badge" role="status">✓ 1st attempt <strong>Correct</strong></span>}
@@ -5642,7 +5669,9 @@ async function fetchPracticeLibrary() {
   }
 
   if (duelInvite) return <main className="mx-auto w-full max-w-5xl px-4 py-4 sm:px-6">
-    {["live", "finished"].includes(duelStatus) ? renderCompete(true) : <section className="mx-auto my-10 max-w-lg rounded-3xl border border-slate-200 bg-white p-6 text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 sm:p-8">
+    {["live", "finished"].includes(duelStatus)
+      ? <Suspense fallback={<div className="p-8 text-center text-sm text-slate-400">Loading duel…</div>}>{renderCompete(true)}</Suspense>
+      : <section className="mx-auto my-10 max-w-lg rounded-3xl border border-slate-200 bg-white p-6 text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 sm:p-8">
       <h1 className="text-2xl font-bold tracking-tight">Friend challenge</h1>
       <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300" role={duelInviteError ? "alert" : "status"}>
         {duelInviteError || "Joining the duel as Guest…"}
@@ -5695,11 +5724,13 @@ async function fetchPracticeLibrary() {
       onAcceptNotification={handleAcceptNotification}
       onDeclineNotification={handleDeclineNotification}
     >
-      {renderView()}
+      <Suspense fallback={<div className="p-8 text-center text-sm text-slate-400">Loading view…</div>}>
+        {renderView()}
+        {!testMode && friendDuelTarget && <FriendDuelSetup key={friendDuelTarget.id} opponent={friendDuelTarget} onClose={() => setFriendDuelTarget(null)} onSend={handleDirectChallenge} />}
+        {!testMode && showLinkDuelSetup && <FriendDuelSetup onClose={() => setShowLinkDuelSetup(false)} onSend={createLinkDuel} />}
+      </Suspense>
       {!testMode && <NotificationPrompt notifications={notifications} />}
       {!testMode && pushChallengeId && <ChallengeNotificationLanding key={pushChallengeId} challengeId={pushChallengeId} onAccept={handleAcceptNotification} onDecline={handleDeclineNotification} onClose={() => setPushChallengeId(null)} />}
-      {!testMode && friendDuelTarget && <FriendDuelSetup key={friendDuelTarget.id} opponent={friendDuelTarget} onClose={() => setFriendDuelTarget(null)} onSend={handleDirectChallenge} />}
-      {!testMode && showLinkDuelSetup && <FriendDuelSetup onClose={() => setShowLinkDuelSetup(false)} onSend={createLinkDuel} />}
       {!testMode && <FeatureAccessDialog feature={lockedFeature} onClose={() => setLockedFeature(null)} onPlans={() => { setLockedFeature(null); setActiveView("Pricing"); }} />}
     </AppShell>
   );

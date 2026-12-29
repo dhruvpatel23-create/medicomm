@@ -1,12 +1,50 @@
 import { createMailer, createEmailWorker, queueThankYou } from './server/email.mjs';
+import { callGeminiJson, resolveGeminiApiKey } from './server/geminiClient.mjs';
+import {
+  DEFAULT_USER_RATING,
+  DEFAULT_USER_STREAK,
+  DEFAULT_CORRECT_ANSWERS,
+  DEFAULT_ATTEMPTED_QUESTIONS,
+  DUEL_DURATION_SECONDS,
+  DUEL_QUESTION_COUNT,
+  DUEL_ELO_K_FACTOR,
+  COMMUNITY_THREAD_WORD_LIMIT,
+  COMMUNITY_THREAD_IMAGE_LIMIT_BYTES,
+  VIVA_QUESTION_COUNT,
+  VIVA_MAX_CHAPTERS,
+  VIVA_GENERATION_LIMIT_PER_HOUR,
+  VIVA_ANSWER_IMAGE_LIMIT_BYTES,
+  VIVA_RECENT_PROMPT_LIMIT,
+  VIVA_VARIETY_ATTEMPTS,
+  CLINICAL_CASE_COUNT,
+  CLINICAL_CASE_MAX_CHAPTERS,
+  CLINICAL_CASE_GENERATION_LIMIT_PER_HOUR,
+  CLINICAL_CASE_RECENT_STEM_LIMIT,
+  CLINICAL_CASE_GENERATION_STALE_MS,
+  DUEL_FALLBACK_QUESTIONS,
+  resolveGeminiModel,
+  getFastGeminiThinkingConfig,
+} from './server/enums/constants.mjs';
+import {
+  hashPassword,
+  verifyPassword,
+  getLeaderboardRegion,
+  createUserSerializers,
+} from './server/services/userService.mjs';
+import { createHealthController } from './server/controllers/healthController.mjs';
+import { createCommunityController } from './server/controllers/communityController.mjs';
+import { createMobileAuthService } from './server/mobile/services/mobileAuthService.mjs';
+import { createMobileAuthController } from './server/mobile/controllers/mobileAuthController.mjs';
+import { createMobileHomeService } from './server/mobile/services/mobileHomeService.mjs';
+import { createMobileHomeController } from './server/mobile/controllers/mobileHomeController.mjs';
+import { createMobileRouter } from './server/mobile/routes/mobileRouter.mjs';
 import { createEmailVerification } from './server/emailVerification.mjs';
 import { createFirebaseEmailAuth } from './server/firebaseEmailAuth.mjs';
 import { createNotepadStore, createDraftHandler } from './server/notepadStore.mjs';
 import { createMatch, validDuelQuestion, lockAnswer, settleMatch, matchProgress } from "./server/duels.mjs";
 import { challengeExpiry, createLinkDuelHandlers, getLinkDuelGuest, linkDuelGuest } from "./server/linkDuels.mjs";
 import { createServer } from "node:http";
-import { createHash, randomBytes, pbkdf2, timingSafeEqual } from "node:crypto";
-import { promisify } from "node:util";
+import { createHash, randomBytes, randomInt } from "node:crypto";
 import { HttpError, readJson, createLimiter, limitAuthentication, sessionHash, issueSession, sessionToken, sessionUser, sessionCookie, checkOrigin } from './server/security.mjs';
 import { createStateStore, validateSupabaseState } from './server/stateStore.mjs';
 import { startRuntimeMetrics } from './server/runtimeMetrics.mjs';
@@ -29,7 +67,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { gzipSync } from "node:zlib";
+import { gzip as gzipCallback, gzipSync } from "node:zlib";
 import { resolveCollegeState } from "./collegeStateLookup.mjs";
 import { isValidCountry } from "./src/data/countries.js";
 import { VIVA_CHAPTER_FALLBACKS } from "./src/data/vivaChapters.js";
@@ -97,74 +135,10 @@ const firebase = isFirebaseEnabled ? firebaseServices() : null;
 const firebaseNamespace = process.env.FIREBASE_NAMESPACE || supabaseStateKey;
 const firebaseState = firebase ? createFirebaseState({ db: firebase.db, namespace: firebaseNamespace }) : null;
 let googleConfigPromise = null;
-const DEFAULT_USER_RATING = 1480;
-const DEFAULT_USER_STREAK = 1;
-const DEFAULT_CORRECT_ANSWERS = 0;
-const DEFAULT_ATTEMPTED_QUESTIONS = 0;
-const PASSWORD_HASH_ITERATIONS = 220000;
-const derivePassword = promisify(pbkdf2);
 const uploads = isFirebaseEnabled && uploadStorage === 'firebase' ? createFirebaseUploads(firebase.bucket)
   : createUploads({ url: supabaseUrl, key: supabaseServiceRoleKey, bucket: uploadBucket, directory: uploadsDir });
 const limitRequest = createLimiter();
 let stopping = false;
-const LEGACY_PASSWORD_HASH_ITERATIONS = 120000;
-const DUEL_DURATION_SECONDS = 180;
-const DUEL_QUESTION_COUNT = 5;
-const DUEL_ELO_K_FACTOR = 32;
-const COMMUNITY_THREAD_WORD_LIMIT = 300;
-const COMMUNITY_THREAD_IMAGE_LIMIT_BYTES = 5 * 1024 * 1024;
-const VIVA_QUESTION_COUNT = 5;
-const VIVA_MAX_CHAPTERS = 30;
-const VIVA_GENERATION_LIMIT_PER_HOUR = 6;
-const VIVA_ANSWER_IMAGE_LIMIT_BYTES = 5 * 1024 * 1024;
-const VIVA_RECENT_PROMPT_LIMIT = 60;
-const VIVA_VARIETY_ATTEMPTS = 1;
-const CLINICAL_CASE_COUNT = 3;
-const CLINICAL_CASE_MAX_CHAPTERS = 30;
-const CLINICAL_CASE_GENERATION_LIMIT_PER_HOUR = 6;
-const CLINICAL_CASE_RECENT_STEM_LIMIT = 30;
-const CLINICAL_CASE_GENERATION_STALE_MS = 5 * 60 * 1000;
-const RETIRED_GEMINI_MODELS = new Map([
-  ["gemini-2.5-flash-lite", "gemini-3.5-flash-lite"],
-]);
-const DUEL_FALLBACK_QUESTIONS = [
-  {
-    prompt: "Which cranial nerve is primarily responsible for lateral eye movement?",
-    options: ["Oculomotor", "Trochlear", "Abducens", "Optic"],
-    answer: "Abducens",
-  },
-  {
-    prompt: "A patient with diabetic ketoacidosis is expected to have which acid-base disturbance?",
-    options: ["Metabolic acidosis", "Metabolic alkalosis", "Respiratory acidosis", "Respiratory alkalosis"],
-    answer: "Metabolic acidosis",
-  },
-  {
-    prompt: "Which valve is most commonly affected in infective endocarditis among IV drug users?",
-    options: ["Mitral", "Aortic", "Pulmonic", "Tricuspid"],
-    answer: "Tricuspid",
-  },
-  {
-    prompt: "The antidote for acetaminophen overdose is:",
-    options: ["Naloxone", "Atropine", "N-acetylcysteine", "Flumazenil"],
-    answer: "N-acetylcysteine",
-  },
-  {
-    prompt: "Which nephron segment is primarily responsible for fine sodium regulation under aldosterone?",
-    options: ["Proximal tubule", "Loop of Henle", "Distal convoluted tubule", "Collecting duct"],
-    answer: "Collecting duct",
-  },
-];
-
-function resolveGeminiModel(configuredModel, fallbackModel) {
-  const model = String(configuredModel ?? fallbackModel).trim().replace(/^models\//, "");
-  return RETIRED_GEMINI_MODELS.get(model) ?? model;
-}
-
-function getFastGeminiThinkingConfig(model) {
-  if (model.startsWith("gemini-3")) return { thinkingConfig: { thinkingLevel: "minimal" } };
-  if (model.startsWith("gemini-2.5-flash")) return { thinkingConfig: { thinkingBudget: 0 } };
-  return {};
-}
 
 ensureStorage();
 
@@ -348,11 +322,12 @@ async function initializeDatabaseStore() {
       if (isFirebaseEnabled) await firebaseState.save(data, revision);
       else if (isSupabaseEnabled) await writeSupabaseDatabase(data, revision);
       else {
-        const temporary = `${databasePath}.tmp`;
+        const temporary = `${databasePath}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`;
         try {
           await fs.writeFile(temporary, JSON.stringify(data, null, 2), { mode: 0o600 });
           await fs.rename(temporary, databasePath);
         } catch (error) {
+          await fs.unlink(temporary).catch(() => {});
           console.error(JSON.stringify({
             event: "local_database_write_failed",
             code: error.code,
@@ -402,8 +377,13 @@ const linkDuelHandlers = createLinkDuelHandlers({
   readDatabase, transact: writeDatabase.transact, requireSessionUser, getSessionUser,
   parseRequestBody, sendJson, getQuestionPool: getDuelQuestionPool, pickQuestions: pickDuelQuestions, expireDuels,
 });
-const massTestStore = createMassTestStore({ directory: path.join(runtimeDataDir, 'mass-tests'),
-  db: firebase?.db, namespace: firebaseNamespace });
+const massTestStore = createMassTestStore({
+  directory: path.join(runtimeDataDir, 'mass-tests'),
+  db: firebase?.db,
+  namespace: isFirebaseEnabled ? firebaseNamespace : supabaseStateKey,
+  url: isSupabaseEnabled ? supabaseUrl : '',
+  key: isSupabaseEnabled ? supabaseServiceRoleKey : '',
+});
 const handleFmgeTests = createFmgeTestsHandler({ readDatabase, writeDatabase, getSessionUser, parseRequestBody, sendJson,
   massStore: massTestStore, readAccess: readTestAccess });
 const handleNeetPgTests = createFmgeTestsHandler({ exam: 'neetpg', readDatabase, writeDatabase, getSessionUser, parseRequestBody, sendJson,
@@ -578,7 +558,16 @@ function applyPracticeFilters(questions, url) {
   return questions.filter((question) => questionMatchesFilters(question, filters));
 }
 
+const practiceLibraryCache = new WeakMap();
+
 function buildPracticeLibrary(library, storedQuestions = []) {
+  const fmgeSessions = readFmgeSessions();
+  const usmleModules = readUsmleModules();
+  const cacheKey = `${library?.exam?.questionCount ?? ""}:${storedQuestions.length}:${storedQuestions[0]?.id ?? ""}:${storedQuestions.at(-1)?.id ?? ""}:${fmgeSessions.length}:${usmleModules.length}`;
+  const cached = practiceLibraryCache.get(library);
+  if (cached && cached.key === cacheKey) {
+    return cached.value;
+  }
   const embeddedAiQuestions = (library.subjects ?? []).flatMap((subject) =>
     (subject.questions ?? []).filter((question) => question.source === "ai").map((question) => normalizeQuestion(question, subject, library.exam)),
   );
@@ -633,13 +622,13 @@ function buildPracticeLibrary(library, storedQuestions = []) {
     }));
   const allSubjects = [...librarySubjects, ...supplementalSubjects];
 
-  return {
+  const built = {
     ...library,
-    fmgeSessions: readFmgeSessions().map((session) => ({
+    fmgeSessions: fmgeSessions.map((session) => ({
       ...session,
       questions: session.questions.map((question) => normalizeQuestion(question, session)),
     })),
-    usmleModules: readUsmleModules().map((module) => ({
+    usmleModules: usmleModules.map((module) => ({
       ...module,
       questions: module.questions.map((question) => normalizeQuestion(question, module)),
     })),
@@ -670,6 +659,8 @@ function buildPracticeLibrary(library, storedQuestions = []) {
       };
     }),
   };
+  practiceLibraryCache.set(library, { key: cacheKey, value: built });
+  return built;
 }
 
 function collectQuestionImageUrls(question) {
@@ -783,23 +774,91 @@ function validateGeneratedQuestion(question, library) {
 }
 
 async function requestGeminiQuestion(payload, library) {
-  const apiKey = process.env.GEMINI_API_KEY ?? process.env.GOOGLE_API_KEY ?? process.env.GOOGLE_AI_STUDIO_API_KEY;
+  const apiKey = resolveGeminiApiKey();
   if (!apiKey) {
     throw new Error("Topic-wise questions are not available yet.");
   }
 
   const model = resolveGeminiModel(process.env.GEMINI_MODEL, "gemini-2.5-flash");
   const subjectList = (library.subjects ?? []).map((subject) => `${subject.id}: ${subject.title}`).join(", ");
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-    {
-      method: "POST",
-      signal: AbortSignal.timeout(45000),
-      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-      body: JSON.stringify({
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: {
+  return await callGeminiJson({
+    apiKey,
+    model,
+    errorMessage: "Gemini could not generate a question.",
+    body: {
+      generationConfig: {
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: "object",
+          required: [
+            "examId",
+            "year",
+            "subjectId",
+            "topic",
+            "prompt",
+            "options",
+            "answerIndex",
+            "answer",
+            "explanation",
+            "difficulty",
+          ],
+          properties: {
+            examId: { type: "string" },
+            year: { type: "integer" },
+            subjectId: { type: "string" },
+            topic: { type: "string" },
+            prompt: { type: "string" },
+            options: {
+              type: "array",
+              minItems: 4,
+              maxItems: 4,
+              items: { type: "string" },
+            },
+            answerIndex: { type: "integer", minimum: 0, maximum: 3 },
+            answer: { type: "string" },
+            explanation: { type: "string" },
+            difficulty: { type: "string" },
+          },
+        },
+        temperature: 0.7,
+      },
+      contents: [
+        {
+          role: "user",
+          parts: [
+            {
+              text:
+                "Create one supplemental medical MCQ. Return only JSON with keys examId, year, subjectId, topic, prompt, options, answerIndex, answer, explanation, difficulty. " +
+                `Valid subjectIds are: ${subjectList}. ` +
+                `Request: ${JSON.stringify(payload)}`,
+            },
+          ],
+        },
+      ],
+    },
+  });
+}
+
+async function requestGeminiQuestionBatch(payload, library, count) {
+  const apiKey = resolveGeminiApiKey();
+  if (!apiKey) {
+    throw new Error("Topic-wise questions are not available yet.");
+  }
+
+  const model = resolveGeminiModel(process.env.GEMINI_MODEL, "gemini-2.5-flash");
+  const subjectList = (library.subjects ?? []).map((subject) => `${subject.id}: ${subject.title}`).join(", ");
+  const parsed = await callGeminiJson({
+    apiKey,
+    model,
+    errorMessage: "Gemini could not generate questions.",
+    body: {
+      generationConfig: {
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: "array",
+          minItems: count,
+          maxItems: count,
+          items: {
             type: "object",
             required: [
               "examId",
@@ -831,118 +890,26 @@ async function requestGeminiQuestion(payload, library) {
               difficulty: { type: "string" },
             },
           },
-          temperature: 0.7,
         },
-        contents: [
-          {
-            role: "user",
-            parts: [
-              {
-                text:
-                  "Create one supplemental medical MCQ. Return only JSON with keys examId, year, subjectId, topic, prompt, options, answerIndex, answer, explanation, difficulty. " +
-                  `Valid subjectIds are: ${subjectList}. ` +
-                  `Request: ${JSON.stringify(payload)}`,
-              },
-            ],
-          },
-        ],
-      }),
-    },
-  );
-
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(data.error?.message ?? "Gemini could not generate a question.");
-  }
-
-  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!text) throw new Error("Gemini returned an empty response.");
-  return JSON.parse(text);
-}
-
-async function requestGeminiQuestionBatch(payload, library, count) {
-  const apiKey = process.env.GEMINI_API_KEY ?? process.env.GOOGLE_API_KEY ?? process.env.GOOGLE_AI_STUDIO_API_KEY;
-  if (!apiKey) {
-    throw new Error("Topic-wise questions are not available yet.");
-  }
-
-  const model = resolveGeminiModel(process.env.GEMINI_MODEL, "gemini-2.5-flash");
-  const subjectList = (library.subjects ?? []).map((subject) => `${subject.id}: ${subject.title}`).join(", ");
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-    {
-      method: "POST",
-      signal: AbortSignal.timeout(45000),
-      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-      body: JSON.stringify({
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: "array",
-            minItems: count,
-            maxItems: count,
-            items: {
-              type: "object",
-              required: [
-                "examId",
-                "year",
-                "subjectId",
-                "topic",
-                "prompt",
-                "options",
-                "answerIndex",
-                "answer",
-                "explanation",
-                "difficulty",
-              ],
-              properties: {
-                examId: { type: "string" },
-                year: { type: "integer" },
-                subjectId: { type: "string" },
-                topic: { type: "string" },
-                prompt: { type: "string" },
-                options: {
-                  type: "array",
-                  minItems: 4,
-                  maxItems: 4,
-                  items: { type: "string" },
-                },
-                answerIndex: { type: "integer", minimum: 0, maximum: 3 },
-                answer: { type: "string" },
-                explanation: { type: "string" },
-                difficulty: { type: "string" },
-              },
+        temperature: 0.7,
+      },
+      contents: [
+        {
+          role: "user",
+          parts: [
+            {
+              text:
+                `Create exactly ${count} supplemental medical MCQs. Return only a JSON array. ` +
+                "Every item must include examId, year, subjectId, topic, prompt, options, answerIndex, answer, explanation, difficulty. " +
+                "Use exactly 4 options per question and make answer equal to options[answerIndex]. " +
+                `Valid subjectIds are: ${subjectList}. ` +
+                `Request: ${JSON.stringify(payload)}`,
             },
-          },
-          temperature: 0.7,
+          ],
         },
-        contents: [
-          {
-            role: "user",
-            parts: [
-              {
-                text:
-                  `Create exactly ${count} supplemental medical MCQs. Return only a JSON array. ` +
-                  "Every item must include examId, year, subjectId, topic, prompt, options, answerIndex, answer, explanation, difficulty. " +
-                  "Use exactly 4 options per question and make answer equal to options[answerIndex]. " +
-                  `Valid subjectIds are: ${subjectList}. ` +
-                  `Request: ${JSON.stringify(payload)}`,
-              },
-            ],
-          },
-        ],
-      }),
+      ],
     },
-  );
-
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(data.error?.message ?? "Gemini could not generate questions.");
-  }
-
-  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!text) throw new Error("Gemini returned an empty response.");
-  const parsed = JSON.parse(text);
+  });
   if (!Array.isArray(parsed)) throw new Error("Gemini did not return a question array.");
   return parsed;
 }
@@ -1081,7 +1048,7 @@ function getGeminiRetryDelay(response, attempt) {
       ? retryAfterDate - Date.now()
       : 0;
   const exponentialDelay = 1000 * (2 ** attempt);
-  const jitter = Math.floor(Math.random() * 400);
+  const jitter = randomInt(400);
   return Math.min(10000, Math.max(exponentialDelay, headerDelay, 0) + jitter);
 }
 
@@ -1424,6 +1391,20 @@ function sanitizeVivaSession(session) {
   };
 }
 
+function trimUserSessions(sessions, newSession, maxPerUser = 25, maxTotal = 5000) {
+  let userCount = 0;
+  const kept = [newSession];
+  for (const entry of sessions ?? []) {
+    if (entry.userId === newSession.userId) {
+      userCount++;
+      if (userCount >= maxPerUser) continue;
+    }
+    kept.push(entry);
+    if (kept.length >= maxTotal) break;
+  }
+  return kept;
+}
+
 async function handleCreateVivaSession(request, response) {
   const database = readDatabase();
   const currentUser = requireSessionUser(request, response, database);
@@ -1484,8 +1465,9 @@ async function handleCreateVivaSession(request, response) {
     answers: [],
   };
 
-  database.vivaSessions = [session, ...(database.vivaSessions ?? [])].slice(0, 1000);
-  await writeDatabase(database);
+  await writeDatabase.transact(latest => {
+    latest.vivaSessions = trimUserSessions(latest.vivaSessions, session);
+  });
   return sendJson(response, 201, { session: sanitizeVivaSession(session) });
 }
 
@@ -1539,43 +1521,41 @@ async function handleSubmitVivaAnswer(request, response, sessionId) {
     return sendJson(response, 502, { message: error instanceof Error ? error.message : "The AI examiner could not review this answer." });
   }
 
-  const database = readDatabase();
-  const latestSessionIndex = (database.vivaSessions ?? []).findIndex(
-    (entry) => entry.id === sessionId && entry.userId === currentUser.id,
-  );
-  if (latestSessionIndex === -1) return sendJson(response, 404, { message: "Viva session not found." });
-
-  const latestSession = database.vivaSessions[latestSessionIndex];
-  const latestQuestion = latestSession.questions?.[latestSession.currentQuestionIndex];
-  if (latestSession.status !== "active" || latestQuestion?.id !== question.id) {
-    return sendJson(response, 409, { message: "This Viva session changed while the answer was being reviewed." });
-  }
-  const concurrentlySavedAnswer = (latestSession.answers ?? []).find((entry) => entry.questionId === question.id);
-  if (concurrentlySavedAnswer) {
-    return sendJson(response, 200, {
-      session: sanitizeVivaSession(latestSession),
-      evaluation: sanitizeVivaAnswer(concurrentlySavedAnswer),
-    });
-  }
-
   const submittedAt = new Date().toISOString();
   const answerRecord = {
     id: randomBytes(10).toString("hex"),
     questionId: question.id,
-    questionIndex: latestSession.currentQuestionIndex,
+    questionIndex: session.currentQuestionIndex,
     answer,
     hasImage: Boolean(answerImage),
     ...evaluation,
     submittedAt,
   };
-  latestSession.answers = [...(latestSession.answers ?? []), answerRecord];
-  latestSession.updatedAt = submittedAt;
-  database.vivaSessions[latestSessionIndex] = latestSession;
-  await writeDatabase(database);
 
-  return sendJson(response, 201, {
-    session: sanitizeVivaSession(latestSession),
-    evaluation: sanitizeVivaAnswer(answerRecord),
+  const outcome = await writeDatabase.transact(latest => {
+    const idx = (latest.vivaSessions ?? []).findIndex(
+      (entry) => entry.id === sessionId && entry.userId === currentUser.id,
+    );
+    if (idx === -1) throw new HttpError(404, "Viva session not found.");
+    const latestSession = latest.vivaSessions[idx];
+    const latestQuestion = latestSession.questions?.[latestSession.currentQuestionIndex];
+    if (latestSession.status !== "active" || latestQuestion?.id !== question.id) {
+      throw new HttpError(409, "This Viva session changed while the answer was being reviewed.");
+    }
+    const concurrentlySavedAnswer = (latestSession.answers ?? []).find((entry) => entry.questionId === question.id);
+    if (concurrentlySavedAnswer) {
+      return { status: 200, session: latestSession, answer: concurrentlySavedAnswer };
+    }
+    const savedRecord = { ...answerRecord, questionIndex: latestSession.currentQuestionIndex };
+    latestSession.answers = [...(latestSession.answers ?? []), savedRecord];
+    latestSession.updatedAt = submittedAt;
+    latest.vivaSessions[idx] = latestSession;
+    return { status: 201, session: latestSession, answer: savedRecord };
+  });
+
+  return sendJson(response, outcome.status, {
+    session: sanitizeVivaSession(outcome.session),
+    evaluation: sanitizeVivaAnswer(outcome.answer),
   });
 }
 
@@ -1899,7 +1879,7 @@ async function requestGeminiShortNotePrompt({ subjectTitle, topic, kind }) {
 }
 
 const notepadStore = isFirebaseEnabled ? createFirebaseNotepad({ db: firebase.db, namespace: firebaseNamespace })
-  : createNotepadStore({ url: supabaseUrl, key: supabaseServiceRoleKey, namespace: supabaseStateKey });
+  : createNotepadStore({ url: supabaseUrl, key: supabaseServiceRoleKey, namespace: supabaseStateKey, localDir: !isSupabaseEnabled ? path.join(runtimeDataDir, 'notepad') : '' });
 const rowNotepadStorage = isFirebaseEnabled || process.env.NOTEPAD_ROW_STORAGE === 'true';
 const handleNotepadDraft = createDraftHandler({ store: notepadStore, readDatabase, requireSessionUser, parseRequestBody, sendJson });
 const shortNoteBank = loadShortNoteBank(shortNotesPath);
@@ -2182,9 +2162,11 @@ async function handleCreateClinicalCaseSession(request, response) {
     answers: [],
   };
 
-  database.clinicalCaseSessions = [session, ...(database.clinicalCaseSessions ?? [])].slice(0, 1000);
-  chargeTokens(database, currentUser.id, CLINICAL_CASE_COUNT * 10, `clinical:${session.id}`);
-  await writeDatabase(database);
+  await writeDatabase.transact(latest => {
+    requireTokens(latest, currentUser.id, CLINICAL_CASE_COUNT * 10);
+    latest.clinicalCaseSessions = trimUserSessions(latest.clinicalCaseSessions, session);
+    chargeTokens(latest, currentUser.id, CLINICAL_CASE_COUNT * 10, `clinical:${session.id}`);
+  });
   sendJson(response, 202, { session: sanitizeClinicalCaseSession(session) });
   void completeClinicalCaseGeneration({
     sessionId: session.id,
@@ -2234,34 +2216,41 @@ async function handleSubmitClinicalCaseAnswer(request, response, sessionId) {
     return sendJson(response, 502, { message: error instanceof Error ? error.message : "The AI examiner could not review this clinical case." });
   }
 
-  const database = readDatabase();
-  const latestSessionIndex = (database.clinicalCaseSessions ?? []).findIndex(
-    (entry) => entry.id === sessionId && entry.userId === currentUser.id,
-  );
-  if (latestSessionIndex === -1) return sendJson(response, 404, { message: "Clinical Cases session not found." });
-  const latestSession = database.clinicalCaseSessions[latestSessionIndex];
-  const latestCase = latestSession.cases?.[latestSession.currentCaseIndex];
-  if (latestSession.status !== "active" || latestCase?.id !== clinicalCase.id) {
-    return sendJson(response, 409, { message: "This Clinical Cases session changed while the answer was being reviewed." });
-  }
-  const concurrentlySavedAnswer = (latestSession.answers ?? []).find((entry) => entry.caseId === clinicalCase.id);
-  if (concurrentlySavedAnswer) return sendJson(response, 200, { session: sanitizeClinicalCaseSession(latestSession), evaluation: sanitizeClinicalCaseAnswer(concurrentlySavedAnswer) });
-
   const submittedAt = new Date().toISOString();
   const answerRecord = {
     id: randomBytes(10).toString("hex"),
     caseId: clinicalCase.id,
-    caseIndex: latestSession.currentCaseIndex,
+    caseIndex: session.currentCaseIndex,
     answer,
     hasImage: Boolean(answerImage),
     ...evaluation,
     submittedAt,
   };
-  latestSession.answers = [...(latestSession.answers ?? []), answerRecord];
-  latestSession.updatedAt = submittedAt;
-  database.clinicalCaseSessions[latestSessionIndex] = latestSession;
-  await writeDatabase(database);
-  return sendJson(response, 201, { session: sanitizeClinicalCaseSession(latestSession), evaluation: sanitizeClinicalCaseAnswer(answerRecord) });
+
+  const outcome = await writeDatabase.transact(latest => {
+    const idx = (latest.clinicalCaseSessions ?? []).findIndex(
+      (entry) => entry.id === sessionId && entry.userId === currentUser.id,
+    );
+    if (idx === -1) throw new HttpError(404, "Clinical Cases session not found.");
+    const latestSession = latest.clinicalCaseSessions[idx];
+    const latestCase = latestSession.cases?.[latestSession.currentCaseIndex];
+    if (latestSession.status !== "active" || latestCase?.id !== clinicalCase.id) {
+      throw new HttpError(409, "This Clinical Cases session changed while the answer was being reviewed.");
+    }
+    const concurrentlySavedAnswer = (latestSession.answers ?? []).find((entry) => entry.caseId === clinicalCase.id);
+    if (concurrentlySavedAnswer) {
+      return { status: 200, session: latestSession, answer: concurrentlySavedAnswer };
+    }
+    const savedRecord = { ...answerRecord, caseIndex: latestSession.currentCaseIndex };
+    latestSession.answers = [...(latestSession.answers ?? []), savedRecord];
+    latestSession.updatedAt = submittedAt;
+    latest.clinicalCaseSessions[idx] = latestSession;
+    return { status: 201, session: latestSession, answer: savedRecord };
+  });
+  return sendJson(response, outcome.status, {
+    session: sanitizeClinicalCaseSession(outcome.session),
+    evaluation: sanitizeClinicalCaseAnswer(outcome.answer),
+  });
 }
 
 async function handleAdvanceClinicalCaseSession(request, response, sessionId) {
@@ -2302,14 +2291,29 @@ function getAllPracticeQuestions(library) {
 function sendJson(response, statusCode, payload, headers = {}) {
   const compress = /\bgzip\b/.test(response.req?.headers['accept-encoding'] ?? '');
   const json = JSON.stringify(payload);
-  const body = compress ? gzipSync(json) : json;
-  response.writeHead(statusCode, {
+  const responseHeaders = {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store",
     ...(compress ? { "Content-Encoding": "gzip" } : {}),
     Vary: 'Origin, Accept-Encoding',
     ...headers,
-  });
+  };
+  if (compress && json.length > 32768) {
+    gzipCallback(json, (err, compressed) => {
+      if (response.writableEnded) return;
+      if (err) {
+        delete responseHeaders["Content-Encoding"];
+        response.writeHead(statusCode, responseHeaders);
+        response.end(json);
+        return;
+      }
+      response.writeHead(statusCode, responseHeaders);
+      response.end(compressed);
+    });
+    return;
+  }
+  const body = compress ? gzipSync(json) : json;
+  response.writeHead(statusCode, responseHeaders);
   response.end(body);
 }
 
@@ -2362,122 +2366,75 @@ async function serveStaticFile(response, requestPath, privateResource = false) {
   }
 }
 
-async function hashPassword(password, salt = randomBytes(16).toString("hex")) {
-  const hash = (await derivePassword(password, salt, PASSWORD_HASH_ITERATIONS, 64, "sha512")).toString("hex");
-  return { salt, hash, iterations: PASSWORD_HASH_ITERATIONS };
-}
+const {
+  sanitizeUser,
+  sanitizePublicUserProfile,
+  sanitizeLeaderboardUser,
+  sanitizeSearchableUser,
+  sanitizeDuelOpponent,
+} = createUserSerializers({
+  getStateStore: () => stateStore,
+  readDatabase,
+  subscriptionDetails,
+  tokenStatus,
+});
 
-async function verifyPassword(password, salt, expectedHash, iterations = LEGACY_PASSWORD_HASH_ITERATIONS) {
-  const attempt = await derivePassword(password, salt, iterations, 64, "sha512");
-  const stored = Buffer.from(expectedHash, "hex");
-  return stored.length === attempt.length && timingSafeEqual(attempt, stored);
-}
+const healthController = createHealthController({
+  readDatabase,
+  readPracticeQuestionBank,
+  buildPracticeLibrary,
+  getAllPracticeQuestions,
+  isStopping: () => stopping,
+  getStateStore: () => stateStore,
+  isFirebaseEnabled,
+  isSupabaseEnabled,
+  firebaseState,
+  readSupabaseDatabase,
+  sendJson,
+});
 
-function sanitizeUser(user) {
-  const database = stateStore.accountSnapshot(user.id);
-  const membership = subscriptionDetails(database, user.id);
-  const practiceAccess = membership.hasPracticeAccess;
-  return {
-    ...membership,
-    tokens: tokenStatus(database, user.id),
-    hasPracticeAccess: practiceAccess,
-    isSubscribed: practiceAccess,
-    plan: membership.plan || null,
-    subscription: membership.plan || null,
-    id: user.id,
-    name: user.name,
-    username: user.username ?? user.name,
-    email: user.email,
-    emailVerified: Boolean(user.emailVerifiedAt),
-    emailVerifiedAt: user.emailVerifiedAt || null,
-    medicalCollege: user.medicalCollege,
-    mbbsBatch: user.mbbsBatch ?? null,
-    medicalState: user.medicalState ?? "",
-    medicalCountry: user.medicalCountry ?? "",
-    contactNumber: user.contactNumber,
-    rating: Number.isFinite(user.rating) ? user.rating : DEFAULT_USER_RATING,
-    streak: Number.isFinite(user.streak) ? user.streak : DEFAULT_USER_STREAK,
-    correctAnswers: Number.isFinite(user.correctAnswers) ? user.correctAnswers : DEFAULT_CORRECT_ANSWERS,
-    attemptedQuestions: Number.isFinite(user.attemptedQuestions) ? user.attemptedQuestions : DEFAULT_ATTEMPTED_QUESTIONS,
-    questionBookmarks: Array.isArray(user.questionBookmarks) ? user.questionBookmarks.slice(0, 500) : [],
-    profileImageUrl: user.profileImagePath ? `/uploads/${user.profileImagePath}` : null,
-    createdAt: user.createdAt,
-  };
-}
+const communityController = createCommunityController({
+  readDatabase,
+  writeDatabase,
+  getSessionUser,
+  requireSessionUser,
+  parseRequestBody,
+  sendJson,
+  subscriptionDetails,
+  canAccessFeature,
+  sanitizeCommunity,
+  uploads,
+});
 
-function getLeaderboardRegion(medicalCollege) {
-  const mappedState = resolveCollegeState(medicalCollege);
-  if (mappedState) return mappedState;
-
-  const normalized = String(medicalCollege ?? "").trim();
-  if (!normalized) return "Registered users";
-
-  const segments = normalized
-    .split(",")
-    .map((segment) => segment.trim())
-    .filter(Boolean);
-
-  if (segments.length < 2) return "Registered users";
-  return segments.at(-1) ?? "Registered users";
-}
-
-function sanitizePublicUserProfile(user, currentUserId = null) {
-  return {
-    hasPracticeAccess: subscriptionDetails(readDatabase(), user.id).hasPracticeAccess,
-    id: user.id,
-    name: user.name,
-    medicalCollege: user.medicalCollege,
-    mbbsBatch: user.mbbsBatch ?? null,
-    rating: Number.isFinite(user.rating) ? user.rating : DEFAULT_USER_RATING,
-    streak: Number.isFinite(user.streak) ? user.streak : DEFAULT_USER_STREAK,
-    correctAnswers: Number.isFinite(user.correctAnswers) ? user.correctAnswers : DEFAULT_CORRECT_ANSWERS,
-    attemptedQuestions: Number.isFinite(user.attemptedQuestions) ? user.attemptedQuestions : DEFAULT_ATTEMPTED_QUESTIONS,
-    profileImageUrl: user.profileImagePath ? `/uploads/${user.profileImagePath}` : null,
-    state: getLeaderboardRegion(user.medicalCollege),
-    createdAt: user.createdAt,
-    isCurrentUser: currentUserId ? user.id === currentUserId : false,
-  };
-}
-
-function sanitizeLeaderboardUser(user, currentUserId = null) {
-  return {
-    id: user.id,
-    name: user.name,
-    state: getLeaderboardRegion(user.medicalCollege),
-    college: user.medicalCollege || "Medical college",
-    score: Number.isFinite(user.rating) ? user.rating : DEFAULT_USER_RATING,
-    streak: Number.isFinite(user.streak) ? user.streak : DEFAULT_USER_STREAK,
-    isCurrentUser: currentUserId ? user.id === currentUserId : false,
-  };
-}
-
-function sanitizeSearchableUser(user, currentUserId = null) {
-  return {
-    hasPracticeAccess: subscriptionDetails(readDatabase(), user.id).hasPracticeAccess,
-    id: user.id,
-    name: user.name,
-    medicalCollege: user.medicalCollege,
-    mbbsBatch: user.mbbsBatch ?? null,
-    profileImageUrl: user.profileImagePath ? `/uploads/${user.profileImagePath}` : null,
-    state: getLeaderboardRegion(user.medicalCollege),
-    rating: Number.isFinite(user.rating) ? user.rating : DEFAULT_USER_RATING,
-    streak: Number.isFinite(user.streak) ? user.streak : DEFAULT_USER_STREAK,
-    isCurrentUser: currentUserId ? user.id === currentUserId : false,
-  };
-}
-
-function sanitizeDuelOpponent(user, currentUserId = null) {
-  return {
-    id: user.id,
-    name: user.name,
-    medicalCollege: user.medicalCollege,
-    mbbsBatch: user.mbbsBatch ?? null,
-    rating: Number.isFinite(user.rating) ? user.rating : DEFAULT_USER_RATING,
-    specialty: getLeaderboardRegion(user.medicalCollege),
-    profileImageUrl: user.profileImagePath ? `/uploads/${user.profileImagePath}` : null,
-    isCurrentUser: currentUserId ? user.id === currentUserId : false,
-  };
-}
+// Mobile App API: Isolated /api/mobile/v1/* handlers sharing the same stateStore.
+const mobileAuthService = createMobileAuthService({
+  readDatabase,
+  writeDatabase,
+  subscriptionDetails,
+  tokenStatus,
+  normalizeContactNumber,
+});
+const mobileAuthController = createMobileAuthController({
+  authService: mobileAuthService,
+  parseRequestBody,
+  sendJson,
+});
+const mobileHomeService = createMobileHomeService({
+  readDatabase,
+  writeDatabase,
+  tokenStatus,
+  getPracticeQuestionCount: () => getAllPracticeQuestions(buildPracticeLibrary(readPracticeQuestionBank())).length,
+  shortNoteBank,
+});
+const mobileHomeController = createMobileHomeController({
+  homeService: mobileHomeService,
+  sendJson,
+});
+const handleMobileApi = createMobileRouter({
+  authController: mobileAuthController,
+  homeController: mobileHomeController,
+  sendJson,
+});
 
 function sanitizeCommunity(community, users, currentUserId = null) {
   const members = community.memberIds
@@ -2525,14 +2482,14 @@ function getDirectConversationWithUserMetadata(conversation, users, currentUserI
   };
 }
 
-function sanitizeDirectConversation(conversation, users, currentUserId) {
+function sanitizeDirectConversation(conversation, users, currentUserId, database = undefined) {
   const { otherParticipantId, otherParticipant } = getDirectConversationWithUserMetadata(conversation, users, currentUserId);
   return {
     id: conversation.id,
     participantIds: conversation.participantIds ?? [],
     otherParticipantId,
     otherParticipant: otherParticipant
-      ? sanitizeSearchableUser(otherParticipant, currentUserId)
+      ? sanitizeSearchableUser(otherParticipant, currentUserId, database)
       : {
           id: otherParticipantId,
           name: "Unknown user",
@@ -2580,7 +2537,7 @@ function validateSignupPayload(payload, { passwordRequired = true } = {}) {
 
   if (!/^(2019|202[0-6])$/.test(String(payload.mbbsBatch ?? ""))) return "Select an MBBS batch from 2019 to 2026.";
 
-  if (!/^\S+@\S+\.\S+$/.test(payload.email)) return "Enter a valid email address.";
+  if (!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(payload.email)) return "Enter a valid email address.";
   if (!isValidSignupPhone(payload.contactNumber)) return "Enter exactly 10 digits for your contact number, without a country code.";
   if (!passwordRequired) return null;
   if (typeof payload.password !== "string" || payload.password.length < 8 || payload.password.length > 128) return "Password must contain 8 to 128 characters.";
@@ -2597,17 +2554,17 @@ async function handlePublicUserProfile(request, response, userId) {
   const database = readDatabase();
   const sessionUser = getSessionUser(request, database);
   if (!sessionUser) {
-    sendJson(response, 401, { error: "Please log in to view profiles." });
+    sendJson(response, 401, { message: "Please log in to view profiles.", error: "Please log in to view profiles." });
     return;
   }
 
   const targetUser = database.users.find((user) => user.id === userId);
   if (!targetUser) {
-    sendJson(response, 404, { error: "User profile not found." });
+    sendJson(response, 404, { message: "User profile not found.", error: "User profile not found." });
     return;
   }
 
-  sendJson(response, 200, { user: { ...sanitizePublicUserProfile(targetUser, sessionUser.id),
+  sendJson(response, 200, { user: { ...sanitizePublicUserProfile(targetUser, sessionUser.id, database),
     friendshipStatus: (sessionUser.friendIds ?? []).includes(targetUser.id) ? "friends"
       : (database.friendRequests ?? []).some(r => r.fromUserId === sessionUser.id && r.toUserId === targetUser.id && r.status === "pending") ? "outgoing"
       : (database.friendRequests ?? []).some(r => r.fromUserId === targetUser.id && r.toUserId === sessionUser.id && r.status === "pending") ? "incoming" : "none",
@@ -2675,14 +2632,17 @@ async function handleSignup(request, response) {
     return sendJson(response, 202, challenge);
   }
 
-  database.users.push(user);
-  const token = issueSession(database, user.id);
-  try {
-    await writeDatabase(database);
-  } catch (error) {
-    if (error.status === 409) requireAvailableUsername(readDatabase().users, user.username);
-    throw error;
-  }
+  const token = await writeDatabase.transact(latest => {
+    requireAvailableUsername(latest.users, user.username);
+    if (latest.users.some((entry) => entry.email.toLowerCase() === email)) {
+      throw new HttpError(409, "An account with this email already exists.");
+    }
+    if (latest.users.some((entry) => normalizeContactNumber(entry.contactNumber) === contactNumber)) {
+      throw new HttpError(409, "An account with this mobile number already exists.");
+    }
+    latest.users.push(user);
+    return issueSession(latest, user.id);
+  });
 
   return sendJson(response, 201, {
     user: sanitizeUser(user),
@@ -2794,19 +2754,29 @@ async function handleProfileUpdate(request, response) {
   if (lockedFields.some(field => Object.hasOwn(payload, field) && String(payload[field] ?? "") !== String(sessionUser[field] ?? ""))) {
     return sendJson(response, 403, { message: "Personal details cannot be changed after signup." });
   }
-  const userIndex = database.users.findIndex(user => user.id === sessionUser.id);
-  const updatedUser = { ...database.users[userIndex] };
-
+  let nextProfileImagePath;
   if (payload.profileImageDataUrl) {
-    updatedUser.profileImagePath = await saveProfileImage(
-      updatedUser.id,
+    nextProfileImagePath = await saveProfileImage(
+      sessionUser.id,
       payload.profileImageDataUrl,
-      updatedUser.profileImagePath,
+      sessionUser.profileImagePath,
     );
   }
 
-  database.users[userIndex] = updatedUser;
-  await writeDatabase(database);
+  const { updatedUser, previousImagePath } = await writeDatabase.transact(latest => {
+    const userIndex = latest.users.findIndex(user => user.id === sessionUser.id);
+    if (userIndex === -1) throw new HttpError(404, "User not found.");
+    const prevPath = latest.users[userIndex].profileImagePath;
+    const nextUser = {
+      ...latest.users[userIndex],
+      ...(nextProfileImagePath ? { profileImagePath: nextProfileImagePath } : {}),
+    };
+    latest.users[userIndex] = nextUser;
+    return { updatedUser: nextUser, previousImagePath: prevPath };
+  });
+  if (nextProfileImagePath && previousImagePath && previousImagePath !== nextProfileImagePath) {
+    await uploads.remove?.(previousImagePath).catch(() => {});
+  }
 
   return sendJson(response, 200, { user: sanitizeUser(updatedUser) });
 }
@@ -2820,38 +2790,9 @@ async function handleProfileStatsUpdate(request, response) {
     return sendJson(response, 401, { message: "Please log in to update your stats." });
   }
 
-  const payload = await parseRequestBody(request);
-  const userIndex = database.users.findIndex((user) => user.id === sessionUser.id);
-
-  if (userIndex === -1) {
-    return sendJson(response, 404, { message: "User not found." });
-  }
-
-  const nextRating = Number.isFinite(database.users[userIndex].rating)
-    ? database.users[userIndex].rating
-    : DEFAULT_USER_RATING;
-  const nextStreak = Number.isFinite(payload.streak)
-    ? Math.max(1, Math.round(payload.streak))
-    : database.users[userIndex].streak;
-  const nextCorrectAnswers = Number.isFinite(payload.correctAnswers)
-    ? Math.max(0, Math.round(payload.correctAnswers))
-    : database.users[userIndex].correctAnswers;
-  const nextAttemptedQuestions = Number.isFinite(payload.attemptedQuestions)
-    ? Math.max(0, Math.round(payload.attemptedQuestions))
-    : database.users[userIndex].attemptedQuestions;
-
-  const updatedUser = {
-    ...database.users[userIndex],
-    rating: nextRating,
-    streak: nextStreak,
-    correctAnswers: nextCorrectAnswers,
-    attemptedQuestions: nextAttemptedQuestions,
-  };
-
-  database.users[userIndex] = updatedUser;
-  await writeDatabase(database);
-
-  return sendJson(response, 200, { user: sanitizeUser(updatedUser) });
+  return sendJson(response, 403, {
+    message: "Stats are derived from verified practice activity and cannot be modified directly.",
+  });
 }
 
 async function handleDashboard(request, response, url) {
@@ -2861,37 +2802,47 @@ async function handleDashboard(request, response, url) {
   if (url.pathname === '/api/analytics') {
     if (request.method === 'GET') return sendJson(response, 200, { events: analyticsEventsData(initial, signedIn.id) });
     const payload = await parseRequestBody(request);
-    const database = readDatabase();
-    const events = syncAnalyticsEvents(database, signedIn.id, payload.events);
-    await writeDatabase(database);
+    const events = await writeDatabase.transact(latest => syncAnalyticsEvents(latest, signedIn.id, payload.events));
     return sendJson(response, 200, { events });
   }
   if (request.method === 'GET' && url.pathname === '/api/practice/live') return practiceLive.connect(request, response, signedIn);
   if (request.method === 'GET' && url.pathname === '/api/practice/progress') return sendJson(response, 200, { user: sanitizeUser(signedIn), progress: practiceProgressData(initial, signedIn.id) });
   if (request.method === 'GET') return sendJson(response, 200, dashboardData(initial, signedIn, getLeaderboardRegion));
   const payload = await parseRequestBody(request);
-  const database = readDatabase();
-  const user = database.users.find(item => item.id === signedIn.id);
-  if (!user) return sendJson(response, 401, { message: 'Please sign in again.' });
   if (url.pathname === '/api/dashboard/goal') {
-    try { user.studyGoal = validateStudyGoal(payload); }
-    catch (error) { return sendJson(response, 400, { message: error.message }); }
-    await writeDatabase(database);
-    return sendJson(response, 200, { goal: user.studyGoal });
+    try {
+      const goal = await writeDatabase.transact(latest => {
+        const user = latest.users.find(item => item.id === signedIn.id);
+        if (!user) throw new HttpError(401, 'Please sign in again.');
+        user.studyGoal = validateStudyGoal(payload);
+        return user.studyGoal;
+      });
+      return sendJson(response, 200, { goal });
+    } catch (error) {
+      if (error instanceof HttpError) throw error;
+      return sendJson(response, 400, { message: error.message });
+    }
   }
-  const library = filterLibraryByPlan(
-    buildPracticeLibrary(readPracticeQuestionBank(), database.questions ?? []),
-    subscriptionDetails(database, user.id),
-  );
-  const subjects = payload.mode === 'pyq' ? library.subjects : payload.mode === 'ai' ? library.aiSubjects
-    : payload.mode === 'fmge' ? library.fmgeSessions : payload.mode === 'usmle' ? [...(library.usmleSubjects ?? []), ...(library.usmleModules ?? [])] : [];
-  const subject = subjects?.find(item => item.id === payload.subjectId);
-  const question = subject?.questions.find(item => item.id === payload.questionId && !item.locked);
-  let result;
-  try { result = recordPracticeAttempt(database, user.id, payload, subject, question); }
-  catch (error) { return sendJson(response, 400, { message: error.message }); }
-  await writeDatabase(database);
-  return sendJson(response, 200, { user: sanitizeUser(result.user), attempt: result.attempt, progress: result.progress });
+  const rawBank = readPracticeQuestionBank();
+  try {
+    const result = await writeDatabase.transact(latest => {
+      const user = latest.users.find(item => item.id === signedIn.id);
+      if (!user) throw new HttpError(401, 'Please sign in again.');
+      const library = filterLibraryByPlan(
+        buildPracticeLibrary(rawBank, latest.questions ?? []),
+        subscriptionDetails(latest, user.id),
+      );
+      const subjects = payload.mode === 'pyq' ? library.subjects : payload.mode === 'ai' ? library.aiSubjects
+        : payload.mode === 'fmge' ? library.fmgeSessions : payload.mode === 'usmle' ? [...(library.usmleSubjects ?? []), ...(library.usmleModules ?? [])] : [];
+      const subject = subjects?.find(item => item.id === payload.subjectId);
+      const question = subject?.questions.find(item => item.id === payload.questionId && !item.locked);
+      return recordPracticeAttempt(latest, user.id, payload, subject, question);
+    });
+    return sendJson(response, 200, { user: sanitizeUser(result.user), attempt: result.attempt, progress: result.progress });
+  } catch (error) {
+    if (error instanceof HttpError) throw error;
+    return sendJson(response, 400, { message: error.message });
+  }
 }
 
 async function handleQuestionBookmarkUpdate(request, response) {
@@ -2956,13 +2907,17 @@ async function handleQuestionBookmarkUpdate(request, response) {
     ].slice(0, 500);
   }
 
-  database.users[userIndex] = {
-    ...database.users[userIndex],
-    questionBookmarks: nextBookmarks,
-  };
-  await writeDatabase(database);
+  const savedBookmarks = await writeDatabase.transact(latest => {
+    const idx = latest.users.findIndex(u => u.id === currentUser.id);
+    if (idx === -1) throw new HttpError(404, "User not found.");
+    const latestExisting = Array.isArray(latest.users[idx].questionBookmarks) ? latest.users[idx].questionBookmarks : [];
+    const filtered = latestExisting.filter(b => !bookmarkMatches(b));
+    const updated = shouldSave ? [nextBookmarks[0], ...filtered].slice(0, 500) : filtered;
+    latest.users[idx] = { ...latest.users[idx], questionBookmarks: updated };
+    return updated;
+  });
 
-  return sendJson(response, 200, { bookmarks: nextBookmarks });
+  return sendJson(response, 200, { bookmarks: savedBookmarks });
 }
 
 function requireSessionUser(request, response, database) {
@@ -2975,18 +2930,6 @@ function requireSessionUser(request, response, database) {
   }
 
   return user;
-}
-
-function handleCommunitiesList(request, response) {
-  const database = readDatabase();
-  const currentUser = getSessionUser(request, database);
-  const communityAccess = canAccessFeature(subscriptionDetails(database, currentUser?.id), 'community');
-  const communities = database.communities.map((community) => {
-    const entry = sanitizeCommunity(community, database.users, currentUser?.id ?? null);
-    return communityAccess ? entry : { ...entry, messages: [] };
-  });
-
-  return sendJson(response, 200, { communities });
 }
 
 function handleUserSearch(request, response, url) {
@@ -3013,7 +2956,7 @@ function handleUserSearch(request, response, url) {
     })
     .sort((left, right) => left.name.localeCompare(right.name))
     .slice(0, 12)
-    .map((user) => sanitizeSearchableUser(user, currentUser.id));
+    .map((user) => sanitizeSearchableUser(user, currentUser.id, database));
 
   return sendJson(response, 200, { users });
 }
@@ -3028,47 +2971,47 @@ async function handleFriends(request, response, url = null) {
   database.friendRequests = Array.isArray(database.friendRequests) ? database.friendRequests : [];
   currentUser.friendIds = Array.isArray(currentUser.friendIds) ? currentUser.friendIds : [];
 
-  const getPayload = () => {
-    const friendIds = new Set(currentUser.friendIds ?? []);
+  const getPayload = (db = database, viewer = currentUser) => {
+    const friendIds = new Set(viewer.friendIds ?? []);
     const records = new Map();
-    for (const match of database.duels ?? []) {
-      if (match.status !== "completed" || match.type === "bot" || match.playerIds?.length !== 2 || !match.playerIds.includes(currentUser.id)) continue;
-      const opponentId = match.playerIds.find(id => id !== currentUser.id);
+    for (const match of db.duels ?? []) {
+      if (match.status !== "completed" || match.type === "bot" || match.playerIds?.length !== 2 || !match.playerIds.includes(viewer.id)) continue;
+      const opponentId = match.playerIds.find(id => id !== viewer.id);
       if (!friendIds.has(opponentId)) continue;
-      const verdict = match.results?.[currentUser.id]?.verdict;
+      const verdict = match.results?.[viewer.id]?.verdict;
       if (!["win", "loss", "draw"].includes(verdict)) continue;
       const record = records.get(opponentId) ?? { wins: 0, losses: 0, draws: 0, total: 0 };
       record[verdict === "win" ? "wins" : verdict === "loss" ? "losses" : "draws"]++;
       record.total++;
       records.set(opponentId, record);
     }
-    const friends = database.users
-      .filter(user => user.id !== currentUser.id && friendIds.has(user.id))
+    const friends = db.users
+      .filter(user => user.id !== viewer.id && friendIds.has(user.id))
       .sort((a, b) => a.name.localeCompare(b.name))
-      .map(user => ({ ...sanitizeSearchableUser(user, currentUser.id), headToHead: records.get(user.id) ?? { wins: 0, losses: 0, draws: 0, total: 0 } }));
+      .map(user => ({ ...sanitizeSearchableUser(user, viewer.id, db), headToHead: records.get(user.id) ?? { wins: 0, losses: 0, draws: 0, total: 0 } }));
 
-    const allRequests = database.friendRequests ?? [];
-    const userMap = new Map(database.users.map(u => [u.id, u]));
+    const allRequests = db.friendRequests ?? [];
+    const userMap = new Map(db.users.map(u => [u.id, u]));
 
     const incomingRequests = allRequests
-      .filter(req => req.toUserId === currentUser.id && req.status === "pending")
+      .filter(req => req.toUserId === viewer.id && req.status === "pending")
       .map(req => {
         const fromUser = userMap.get(req.fromUserId);
         return {
           id: req.id,
-          user: fromUser ? sanitizeSearchableUser(fromUser, currentUser.id) : null,
+          user: fromUser ? sanitizeSearchableUser(fromUser, viewer.id, db) : null,
           createdAt: req.createdAt,
         };
       })
       .filter(req => req.user);
 
     const outgoingRequests = allRequests
-      .filter(req => req.fromUserId === currentUser.id && req.status === "pending")
+      .filter(req => req.fromUserId === viewer.id && req.status === "pending")
       .map(req => {
         const toUser = userMap.get(req.toUserId);
         return {
           id: req.id,
-          user: toUser ? sanitizeSearchableUser(toUser, currentUser.id) : null,
+          user: toUser ? sanitizeSearchableUser(toUser, viewer.id, db) : null,
           createdAt: req.createdAt,
         };
       })
@@ -3093,49 +3036,58 @@ async function handleFriends(request, response, url = null) {
     if (action === "accept") {
       const requestId = String(payload?.requestId ?? "").trim();
       const targetUserId = String(payload?.userId ?? "").trim();
-      const requestIndex = database.friendRequests.findIndex(
-        req => req.toUserId === currentUser.id && req.status === "pending" && (req.id === requestId || req.fromUserId === targetUserId)
-      );
-      if (requestIndex === -1) {
-        return sendJson(response, 404, { message: "Friend request not found or already handled." });
-      }
-      const matched = database.friendRequests[requestIndex];
-      const sender = database.users.find(u => u.id === matched.fromUserId);
-      if (sender) {
-        sender.friendIds = [...new Set([...(sender.friendIds ?? []), currentUser.id])];
-      }
-      currentUser.friendIds = [...new Set([...(currentUser.friendIds ?? []), matched.fromUserId])];
-      database.friendRequests.splice(requestIndex, 1);
-      await writeDatabase(database);
-      return sendJson(response, 200, { message: "Friend request accepted.", ...getPayload() });
+      const resPayload = await writeDatabase.transact(latest => {
+        latest.friendRequests = Array.isArray(latest.friendRequests) ? latest.friendRequests : [];
+        const viewer = latest.users.find(u => u.id === currentUser.id);
+        if (!viewer) throw new HttpError(401, "Please sign in again.");
+        const requestIndex = latest.friendRequests.findIndex(
+          req => req.toUserId === viewer.id && req.status === "pending" && (req.id === requestId || req.fromUserId === targetUserId)
+        );
+        if (requestIndex === -1) throw new HttpError(404, "Friend request not found or already handled.");
+        const matched = latest.friendRequests[requestIndex];
+        const sender = latest.users.find(u => u.id === matched.fromUserId);
+        if (sender) {
+          sender.friendIds = [...new Set([...(sender.friendIds ?? []), viewer.id])];
+        }
+        viewer.friendIds = [...new Set([...(viewer.friendIds ?? []), matched.fromUserId])];
+        latest.friendRequests.splice(requestIndex, 1);
+        return getPayload(latest, viewer);
+      });
+      return sendJson(response, 200, { message: "Friend request accepted.", ...resPayload });
     }
 
     if (action === "decline") {
       const requestId = String(payload?.requestId ?? "").trim();
       const targetUserId = String(payload?.userId ?? "").trim();
-      const requestIndex = database.friendRequests.findIndex(
-        req => req.toUserId === currentUser.id && req.status === "pending" && (req.id === requestId || req.fromUserId === targetUserId)
-      );
-      if (requestIndex === -1) {
-        return sendJson(response, 404, { message: "Friend request not found." });
-      }
-      database.friendRequests.splice(requestIndex, 1);
-      await writeDatabase(database);
-      return sendJson(response, 200, { message: "Friend request declined.", ...getPayload() });
+      const resPayload = await writeDatabase.transact(latest => {
+        latest.friendRequests = Array.isArray(latest.friendRequests) ? latest.friendRequests : [];
+        const viewer = latest.users.find(u => u.id === currentUser.id);
+        if (!viewer) throw new HttpError(401, "Please sign in again.");
+        const requestIndex = latest.friendRequests.findIndex(
+          req => req.toUserId === viewer.id && req.status === "pending" && (req.id === requestId || req.fromUserId === targetUserId)
+        );
+        if (requestIndex === -1) throw new HttpError(404, "Friend request not found.");
+        latest.friendRequests.splice(requestIndex, 1);
+        return getPayload(latest, viewer);
+      });
+      return sendJson(response, 200, { message: "Friend request declined.", ...resPayload });
     }
 
     if (action === "cancel") {
       const requestId = String(payload?.requestId ?? "").trim();
       const targetUserId = String(payload?.userId ?? "").trim();
-      const requestIndex = database.friendRequests.findIndex(
-        req => req.fromUserId === currentUser.id && req.status === "pending" && (req.id === requestId || req.toUserId === targetUserId)
-      );
-      if (requestIndex === -1) {
-        return sendJson(response, 404, { message: "Friend request not found." });
-      }
-      database.friendRequests.splice(requestIndex, 1);
-      await writeDatabase(database);
-      return sendJson(response, 200, { message: "Friend request cancelled.", ...getPayload() });
+      const resPayload = await writeDatabase.transact(latest => {
+        latest.friendRequests = Array.isArray(latest.friendRequests) ? latest.friendRequests : [];
+        const viewer = latest.users.find(u => u.id === currentUser.id);
+        if (!viewer) throw new HttpError(401, "Please sign in again.");
+        const requestIndex = latest.friendRequests.findIndex(
+          req => req.fromUserId === viewer.id && req.status === "pending" && (req.id === requestId || req.toUserId === targetUserId)
+        );
+        if (requestIndex === -1) throw new HttpError(404, "Friend request not found.");
+        latest.friendRequests.splice(requestIndex, 1);
+        return getPayload(latest, viewer);
+      });
+      return sendJson(response, 200, { message: "Friend request cancelled.", ...resPayload });
     }
 
     // Default: send friend request
@@ -3143,48 +3095,44 @@ async function handleFriends(request, response, url = null) {
     if (!targetId || targetId === currentUser.id) {
       return sendJson(response, 400, { message: "Choose another learner to add as a friend." });
     }
-    const targetUser = database.users.find(user => user.id === targetId);
-    if (!targetUser) {
-      return sendJson(response, 404, { message: "That learner could not be found." });
-    }
-    const friendIds = new Set(currentUser.friendIds ?? []);
-    if (friendIds.has(targetId)) {
-      return sendJson(response, 400, { message: "You are already friends with this learner." });
-    }
 
-    // Check if target user already sent a request to current user -> auto-accept
-    const incomingIndex = database.friendRequests.findIndex(
-      req => req.fromUserId === targetId && req.toUserId === currentUser.id && req.status === "pending"
-    );
-    if (incomingIndex !== -1) {
-      currentUser.friendIds = [...new Set([...(currentUser.friendIds ?? []), targetId])];
-      targetUser.friendIds = [...new Set([...(targetUser.friendIds ?? []), currentUser.id])];
-      database.friendRequests.splice(incomingIndex, 1);
-      await writeDatabase(database);
-      return sendJson(response, 200, { message: "Mutual request accepted! You are now friends.", accepted: true, ...getPayload() });
-    }
+    const resPayload = await writeDatabase.transact(latest => {
+      latest.friendRequests = Array.isArray(latest.friendRequests) ? latest.friendRequests : [];
+      const viewer = latest.users.find(u => u.id === currentUser.id);
+      if (!viewer) throw new HttpError(401, "Please sign in again.");
+      const targetUser = latest.users.find(user => user.id === targetId);
+      if (!targetUser) throw new HttpError(404, "That learner could not be found.");
+      const friendIds = new Set(viewer.friendIds ?? []);
+      if (friendIds.has(targetId)) throw new HttpError(400, "You are already friends with this learner.");
 
-    // Check if already requested
-    const alreadySent = database.friendRequests.some(
-      req => req.fromUserId === currentUser.id && req.toUserId === targetId && req.status === "pending"
-    );
-    if (alreadySent) {
-      return sendJson(response, 400, { message: "Friend request already sent." });
-    }
+      // Check if target user already sent a request to current user -> auto-accept
+      const incomingIndex = latest.friendRequests.findIndex(
+        req => req.fromUserId === targetId && req.toUserId === viewer.id && req.status === "pending"
+      );
+      if (incomingIndex !== -1) {
+        viewer.friendIds = [...new Set([...(viewer.friendIds ?? []), targetId])];
+        targetUser.friendIds = [...new Set([...(targetUser.friendIds ?? []), viewer.id])];
+        latest.friendRequests.splice(incomingIndex, 1);
+        return { message: "Mutual request accepted! You are now friends.", accepted: true, ...getPayload(latest, viewer) };
+      }
 
-    const reqId = typeof randomBytes === "function" ? randomBytes(8).toString("hex") : ("req_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
-    database.friendRequests.push({
-      id: reqId,
-      fromUserId: currentUser.id,
-      toUserId: targetId,
-      status: "pending",
-      createdAt: new Date().toISOString(),
+      // Check if already requested
+      const alreadySent = latest.friendRequests.some(
+        req => req.fromUserId === viewer.id && req.toUserId === targetId && req.status === "pending"
+      );
+      if (alreadySent) throw new HttpError(400, "Friend request already sent.");
+
+      const reqId = randomBytes(8).toString("hex");
+      latest.friendRequests.push({
+        id: reqId,
+        fromUserId: viewer.id,
+        toUserId: targetId,
+        status: "pending",
+        createdAt: new Date().toISOString(),
+      });
+      return { message: `Friend request sent to ${targetUser.name}.`, ...getPayload(latest, viewer) };
     });
-    await writeDatabase(database);
-    return sendJson(response, 200, {
-      message: `Friend request sent to ${targetUser.name}.`,
-      ...getPayload(),
-    });
+    return sendJson(response, 200, resPayload);
   }
 }
 
@@ -3225,27 +3173,30 @@ async function handleOpenDirectConversation(request, response) {
     return sendJson(response, 404, { message: "That user could not be found." });
   }
 
-  let conversation =
-    database.directConversations.find((entry) => {
-      const participants = entry.participantIds ?? [];
-      return participants.length === 2 && participants.includes(currentUser.id) && participants.includes(targetUserId);
-    }) ?? null;
-
-  if (!conversation) {
+  const { conversation, usersSnapshot, dbSnapshot } = await writeDatabase.transact(latest => {
+    const existing =
+      (latest.directConversations ?? []).find((entry) => {
+        const participants = entry.participantIds ?? [];
+        return participants.length === 2 && participants.includes(currentUser.id) && participants.includes(targetUserId);
+      }) ?? null;
+    if (existing) {
+      return { conversation: existing, usersSnapshot: latest.users, dbSnapshot: latest };
+    }
     const createdAt = new Date().toISOString();
-    conversation = {
+    const created = {
       id: randomBytes(10).toString("hex"),
       participantIds: [currentUser.id, targetUserId],
       createdAt,
       updatedAt: createdAt,
       messages: [],
     };
-    database.directConversations.unshift(conversation);
-    await writeDatabase(database);
-  }
+    latest.directConversations ??= [];
+    latest.directConversations.unshift(created);
+    return { conversation: created, usersSnapshot: latest.users, dbSnapshot: latest };
+  });
 
   return sendJson(response, 200, {
-    conversation: sanitizeDirectConversation(conversation, database.users, currentUser.id),
+    conversation: sanitizeDirectConversation(conversation, usersSnapshot, currentUser.id, dbSnapshot),
   });
 }
 
@@ -3277,29 +3228,40 @@ async function handleSendDirectMessage(request, response, conversationId) {
   }
 
   const createdAt = new Date().toISOString();
-  conversation.messages.push({
-    id: randomBytes(8).toString("hex"),
-    userId: currentUser.id,
-    userName: currentUser.name,
-    text,
-    type,
-    challengeId: payload.challengeId ? String(payload.challengeId).trim() : null,
-    createdAt,
-  });
-  conversation.updatedAt = createdAt;
+  const messageId = randomBytes(8).toString("hex");
+  const challengeId = payload.challengeId ? String(payload.challengeId).trim() : null;
 
-  database.directConversations[conversationIndex] = conversation;
-  for (const recipientId of conversation.participantIds ?? []) {
-    if (recipientId === currentUser.id) continue;
-    queuePush(database, { userId: recipientId, kind: 'messages', key: `message:${conversation.messages.at(-1).id}`,
-      group: `inbox:${conversation.id}:${recipientId}`, title: `${currentUser.name} sent you a message`,
-      body: 'You have a new message in your personal inbox.', url: `/?notification=inbox&conversation=${encodeURIComponent(conversation.id)}` });
-  }
-  await writeDatabase(database);
+  const { updatedConversation, latestUsers, latestDb } = await writeDatabase.transact(latest => {
+    const idx = (latest.directConversations ?? []).findIndex(item => item.id === conversationId);
+    if (idx === -1) throw new HttpError(404, "Conversation not found.");
+    const conv = latest.directConversations[idx];
+    if (!(conv.participantIds ?? []).includes(currentUser.id)) {
+      throw new HttpError(403, "You are not a participant in this conversation.");
+    }
+    conv.messages.push({
+      id: messageId,
+      userId: currentUser.id,
+      userName: currentUser.name,
+      text,
+      type,
+      challengeId,
+      createdAt,
+    });
+    if (conv.messages.length > 500) conv.messages = conv.messages.slice(-500);
+    conv.updatedAt = createdAt;
+    latest.directConversations[idx] = conv;
+    for (const recipientId of conv.participantIds ?? []) {
+      if (recipientId === currentUser.id) continue;
+      queuePush(latest, { userId: recipientId, kind: 'messages', key: `message:${messageId}`,
+        group: `inbox:${conv.id}:${recipientId}`, title: `${currentUser.name} sent you a message`,
+        body: 'You have a new message in your personal inbox.', url: `/?notification=inbox&conversation=${encodeURIComponent(conv.id)}` });
+    }
+    return { updatedConversation: conv, latestUsers: latest.users, latestDb: latest };
+  });
   void pushService.tick();
 
   return sendJson(response, 200, {
-    conversation: sanitizeDirectConversation(conversation, database.users, currentUser.id),
+    conversation: sanitizeDirectConversation(updatedConversation, latestUsers, currentUser.id, latestDb),
   });
 }
 
@@ -3360,19 +3322,26 @@ async function handleDuelQuestions(request, response, url) {
   if (!/^[a-zA-Z0-9-]{1,100}$/.test(id)) return sendJson(response, 422, { message: "A valid match session is required." });
   let dirty = expireDuels(database);
   duel = database.duels.find(d => d.id === id);
-  if (!duel) {
-    if (!id.startsWith("bot-")) return sendJson(response, 404, { message: "Rated match not found. Join the rated queue." });
-    const active = database.duels.find(d => d.status === "matched" && d.playerIds.includes(currentUser.id));
-    if (active) return sendJson(response, 409, { message: "Finish your existing match first." });
-    duel = createMatch(id, [currentUser.id], pickDuelQuestions(), { [currentUser.id]: currentUser.rating }, Date.now(), "bot");
-    chargeTokens(database, currentUser.id, 5, `battle:${duel.id}`);
-    database.duels.push(duel);
-    dirty = true;
+  let latestUsers;
+  if (!duel || dirty) {
+    ({ duel, latestUsers } = await writeDatabase.transact(latest => {
+      expireDuels(latest);
+      let found = latest.duels.find(d => d.id === id);
+      if (!found) {
+        if (!id.startsWith("bot-")) throw new HttpError(404, "Rated match not found. Join the rated queue.");
+        const active = latest.duels.find(d => d.status === "matched" && d.playerIds.includes(currentUser.id));
+        if (active) throw new HttpError(409, "Finish your existing match first.");
+        const latestUser = latest.users.find(u => u.id === currentUser.id) ?? currentUser;
+        found = createMatch(id, [currentUser.id], pickDuelQuestions(), { [currentUser.id]: latestUser.rating }, Date.now(), "bot");
+        chargeTokens(latest, currentUser.id, 5, `battle:${found.id}`);
+        latest.duels.push(found);
+      }
+      return { duel: found, latestUsers: latest.users };
+    }));
   }
   if (!duel.playerIds.includes(currentUser.id)) return sendJson(response, 403, { message: "You are not a participant." });
   if (!duel.questions) return sendJson(response, 409, { message: "This older match has expired. Start a new match." });
-  if (dirty) await writeDatabase(database);
-  const opponent = database.users.find(u => u.id !== currentUser.id && duel.playerIds.includes(u.id));
+  const opponent = (latestUsers ?? database.users).find(u => u.id !== currentUser.id && duel.playerIds.includes(u.id));
   const opponentDetails = duel.type === "link"
     ? currentUser.guest ? { id: opponent?.id, name: opponent?.name ?? "Host" } : linkDuelGuest(duel.guestId)
     : opponent ? sanitizeDuelOpponent(opponent, currentUser.id) : { id: "medicomm-clinical-bot", name: "Clinical Bot", rating: currentUser.rating, ratingless: true };
@@ -3412,7 +3381,7 @@ async function handleDuelAction(request, response, url, action) {
       user: match.type === "link" ? null : sanitizeUser(snapshot.users.find(user => user.id === playerId)) } };
   }
 
-  if (duel.type === "link" && duel.status === "matched" &&
+  if (duel.status === "matched" &&
     (action === "answer" || shouldFinish(duel) || Date.now() >= duel.expiresAt)) {
     const result = await writeDatabase.transact(latest => {
       const match = latest.duels.find(item => item.id === id);
@@ -3427,70 +3396,76 @@ async function handleDuelAction(request, response, url, action) {
 }
 
 async function handleJoinRatedDuelQueue(request, response) {
-  const database = readDatabase();
-  const currentUser = requireSessionUser(request, response, database);
+  const initial = readDatabase();
+  const currentUser = requireSessionUser(request, response, initial);
   if (!currentUser) return null;
 
-  let dirty = expireDuels(database);
-  const activeDuel = findActiveRatedDuel(database, currentUser.id);
-  if (activeDuel) {
-    if (dirty) await writeDatabase(database);
-    return sendJson(response, 200, buildRatedDuelPayload(activeDuel, currentUser, database));
-  }
+  const outcome = await writeDatabase.transact(latest => {
+    expireDuels(latest);
+    const activeDuel = findActiveRatedDuel(latest, currentUser.id);
+    if (activeDuel) {
+      return { status: 200, body: buildRatedDuelPayload(activeDuel, currentUser, latest) };
+    }
 
-  const existingQueueEntry = (database.duelQueue ?? []).find((entry) => entry.userId === currentUser.id);
-  if (existingQueueEntry) {
-    if (dirty) await writeDatabase(database);
-    return sendJson(response, 200, {
-      status: "waiting",
-      ticketId: existingQueueEntry.id,
-      queuedAt: existingQueueEntry.createdAt,
-      waitingCount: database.duelQueue.length,
-    });
-  }
+    const existingQueueEntry = (latest.duelQueue ?? []).find((entry) => entry.userId === currentUser.id);
+    if (existingQueueEntry) {
+      return {
+        status: 200,
+        body: {
+          status: "waiting",
+          ticketId: existingQueueEntry.id,
+          queuedAt: existingQueueEntry.createdAt,
+          waitingCount: latest.duelQueue.length,
+        },
+      };
+    }
 
-  const busyPlayers = new Set(database.duels.filter(d => d.status === "matched").flatMap(d => d.playerIds));
-  requireTokens(database, currentUser.id, 5);
-  if (busyPlayers.has(currentUser.id)) return sendJson(response, 409, { message: "Finish your existing match first." });
-  const queuedOpponent = (database.duelQueue ?? [])
-    .map((entry) => ({
-      entry,
-      user: database.users.find((user) => user.id === entry.userId),
-    }))
-    .filter(({ user }) => user && user.id !== currentUser.id && !busyPlayers.has(user.id) && tokenStatus(database, user.id).remaining >= 5)
-    .sort(
-      (left, right) =>
-        Math.abs((left.user.rating ?? DEFAULT_USER_RATING) - (currentUser.rating ?? DEFAULT_USER_RATING)) -
-        Math.abs((right.user.rating ?? DEFAULT_USER_RATING) - (currentUser.rating ?? DEFAULT_USER_RATING)),
-    )[0];
+    const latestUser = latest.users.find(u => u.id === currentUser.id);
+    if (!latestUser) throw new HttpError(401, "Please sign in again.");
+    const busyPlayers = new Set(latest.duels.filter(d => d.status === "matched").flatMap(d => d.playerIds));
+    requireTokens(latest, latestUser.id, 5);
+    if (busyPlayers.has(latestUser.id)) throw new HttpError(409, "Finish your existing match first.");
+    const queuedOpponent = (latest.duelQueue ?? [])
+      .map((entry) => ({
+        entry,
+        user: latest.users.find((user) => user.id === entry.userId),
+      }))
+      .filter(({ user }) => user && user.id !== latestUser.id && !busyPlayers.has(user.id) && tokenStatus(latest, user.id).remaining >= 5)
+      .sort(
+        (left, right) =>
+          Math.abs((left.user.rating ?? DEFAULT_USER_RATING) - (latestUser.rating ?? DEFAULT_USER_RATING)) -
+          Math.abs((right.user.rating ?? DEFAULT_USER_RATING) - (latestUser.rating ?? DEFAULT_USER_RATING)),
+      )[0];
 
-  if (queuedOpponent?.user) {
+    if (queuedOpponent?.user) {
+      const duel = createMatch(randomBytes(10).toString("hex"), [queuedOpponent.user.id, latestUser.id],
+        pickDuelQuestions(), { [queuedOpponent.user.id]: queuedOpponent.user.rating, [latestUser.id]: latestUser.rating });
+      latest.duelQueue = (latest.duelQueue ?? []).filter((entry) => entry.id !== queuedOpponent.entry.id);
+      latest.duels.push(duel);
+      for (const playerId of duel.playerIds) chargeTokens(latest, playerId, 5, `battle:${duel.id}`);
+      return { status: 201, body: buildRatedDuelPayload(duel, latestUser, latest) };
+    }
+
     const now = new Date().toISOString();
-    const duel = createMatch(randomBytes(10).toString("hex"), [queuedOpponent.user.id, currentUser.id],
-      pickDuelQuestions(), { [queuedOpponent.user.id]: queuedOpponent.user.rating, [currentUser.id]: currentUser.rating });
-    database.duelQueue = (database.duelQueue ?? []).filter((entry) => entry.id !== queuedOpponent.entry.id);
-    database.duels.push(duel);
-    for (const playerId of duel.playerIds) chargeTokens(database, playerId, 5, `battle:${duel.id}`);
-    await writeDatabase(database);
-    return sendJson(response, 201, buildRatedDuelPayload(duel, currentUser, database));
-  }
-
-  const now = new Date().toISOString();
-  const ticket = {
-    id: randomBytes(10).toString("hex"),
-    userId: currentUser.id,
-    rating: Number.isFinite(currentUser.rating) ? currentUser.rating : DEFAULT_USER_RATING,
-    createdAt: now,
-  };
-  database.duelQueue = [ticket, ...(database.duelQueue ?? [])];
-  await writeDatabase(database);
-
-  return sendJson(response, 202, {
-    status: "waiting",
-    ticketId: ticket.id,
-    queuedAt: ticket.createdAt,
-    waitingCount: database.duelQueue.length,
+    const ticket = {
+      id: randomBytes(10).toString("hex"),
+      userId: latestUser.id,
+      rating: Number.isFinite(latestUser.rating) ? latestUser.rating : DEFAULT_USER_RATING,
+      createdAt: now,
+    };
+    latest.duelQueue = [ticket, ...(latest.duelQueue ?? [])];
+    return {
+      status: 202,
+      body: {
+        status: "waiting",
+        ticketId: ticket.id,
+        queuedAt: ticket.createdAt,
+        waitingCount: latest.duelQueue.length,
+      },
+    };
   });
+
+  return sendJson(response, outcome.status, outcome.body);
 }
 
 async function handleRatedDuelQueueStatus(request, response) {
@@ -3520,8 +3495,9 @@ async function handleLeaveRatedDuelQueue(request, response) {
   const currentUser = requireSessionUser(request, response, database);
   if (!currentUser) return null;
 
-  database.duelQueue = database.duelQueue.filter(entry => entry.userId !== currentUser.id);
-  await writeDatabase(database);
+  await writeDatabase.transact(latest => {
+    latest.duelQueue = (latest.duelQueue ?? []).filter(entry => entry.userId !== currentUser.id);
+  });
 
   return sendJson(response, 200, { success: true });
 }
@@ -3554,64 +3530,58 @@ async function handleCreateDuelChallenge(request, response) {
   const subjectTitles = settings.subjectIds === null ? ['All subjects']
     : duelSubjectCatalog(getDuelQuestionPool()).filter(subject => settings.subjectIds.includes(subject.id)).map(subject => subject.title);
 
-  if (!Array.isArray(database.challengeRooms)) database.challengeRooms = [];
-
-  const now = Date.now();
-  database.challengeRooms = database.challengeRooms.filter(room => room.kind === "link"
-    ? challengeExpiry(room) > now : now - (room.createdAtMs || 0) < 600000);
-
-  database.challengeRooms.forEach((r) => {
-    if (r.challengerId === currentUser.id && r.status === "waiting") {
-      r.status = "cancelled";
+  const { room, conversation, latestUsers, latestDb, notificationQueued } = await writeDatabase.transact(latest => {
+    if (!Array.isArray(latest.challengeRooms)) latest.challengeRooms = [];
+    const now = Date.now();
+    latest.challengeRooms = latest.challengeRooms.filter(r => r.kind === "link"
+      ? challengeExpiry(r) > now : now - (r.createdAtMs || 0) < 600000);
+    latest.challengeRooms.forEach((r) => {
+      if (r.challengerId === currentUser.id && r.status === "waiting") {
+        r.status = "cancelled";
+      }
+    });
+    const challengeId = "ch-" + randomBytes(8).toString("hex");
+    const createdRoom = {
+      id: challengeId,
+      challengerId: currentUser.id,
+      challengedId: opponent.id,
+      ...settings,
+      subjectTitles,
+      status: "waiting",
+      duelId: null,
+      createdAt: new Date().toISOString(),
+      createdAtMs: now,
+    };
+    latest.challengeRooms.push(createdRoom);
+    let conv = (latest.directConversations ?? []).find(
+      (c) => (c.participantIds ?? []).includes(currentUser.id) && (c.participantIds ?? []).includes(opponent.id)
+    );
+    const createdAt = new Date().toISOString();
+    if (!conv) {
+      conv = { id: randomBytes(10).toString('hex'), participantIds: [currentUser.id, opponent.id],
+        createdAt, updatedAt: createdAt, messages: [] };
+      latest.directConversations ??= [];
+      latest.directConversations.unshift(conv);
     }
+    const challengeMsg = {
+      id: randomBytes(8).toString("hex"),
+      userId: currentUser.id,
+      userName: currentUser.name,
+      text: `1v1 challenge: ${settings.questionCount} questions · ${subjectTitles.join(', ')}.`,
+      type: "challenge",
+      challengeId: createdRoom.id,
+      createdAt,
+    };
+    if (!Array.isArray(conv.messages)) conv.messages = [];
+    conv.messages.push(challengeMsg);
+    if (conv.messages.length > 500) conv.messages = conv.messages.slice(-500);
+    conv.updatedAt = createdAt;
+    const queued = queuePush(latest, { userId: opponent.id, kind: 'challenges', key: `challenge:${createdRoom.id}`,
+      group: `challenge:${currentUser.id}:${opponent.id}`, title: `${currentUser.name} challenged you for 1v1`,
+      body: `${settings.questionCount} questions · ${subjectTitles.join(', ')}. Open Medulla to accept.`,
+      url: `/?notification=challenge&challenge=${encodeURIComponent(createdRoom.id)}` });
+    return { room: createdRoom, conversation: conv, latestUsers: latest.users, latestDb: latest, notificationQueued: queued };
   });
-
-  const challengeId = "ch-" + randomBytes(8).toString("hex");
-  const room = {
-    id: challengeId,
-    challengerId: currentUser.id,
-    challengedId: opponent.id,
-    ...settings,
-    subjectTitles,
-    status: "waiting",
-    duelId: null,
-    createdAt: new Date().toISOString(),
-    createdAtMs: now,
-  };
-  database.challengeRooms.push(room);
-
-  let conversation = (database.directConversations ?? []).find(
-    (c) => (c.participantIds ?? []).includes(currentUser.id) && (c.participantIds ?? []).includes(opponent.id)
-  );
-
-  const createdAt = new Date().toISOString();
-  if (!conversation) {
-    conversation = { id: randomBytes(10).toString('hex'), participantIds: [currentUser.id, opponent.id],
-      createdAt, updatedAt: createdAt, messages: [] };
-    database.directConversations ??= [];
-    database.directConversations.unshift(conversation);
-  }
-  const challengeMsg = {
-    id: randomBytes(8).toString("hex"),
-    userId: currentUser.id,
-    userName: currentUser.name,
-    text: `1v1 challenge: ${settings.questionCount} questions · ${subjectTitles.join(', ')}.`,
-    type: "challenge",
-    challengeId: room.id,
-    createdAt,
-  };
-
-  if (conversation) {
-    if (!Array.isArray(conversation.messages)) conversation.messages = [];
-    conversation.messages.push(challengeMsg);
-    conversation.updatedAt = createdAt;
-  }
-
-  const notificationQueued = queuePush(database, { userId: opponent.id, kind: 'challenges', key: `challenge:${room.id}`,
-    group: `challenge:${currentUser.id}:${opponent.id}`, title: `${currentUser.name} challenged you for 1v1`,
-    body: `${settings.questionCount} questions · ${subjectTitles.join(', ')}. Open Medulla to accept.`,
-    url: `/?notification=challenge&challenge=${encodeURIComponent(room.id)}` });
-  await writeDatabase(database);
   console.info('Challenge notification queued', { queued: notificationQueued });
   void pushService.tick();
   return sendJson(response, 201, {
@@ -3622,7 +3592,7 @@ async function handleCreateDuelChallenge(request, response) {
       subjectTitles: room.subjectTitles,
       opponent: sanitizeDuelOpponent(opponent, currentUser.id),
     },
-    conversation: conversation ? sanitizeDirectConversation(conversation, database.users, currentUser.id) : null,
+    conversation: conversation ? sanitizeDirectConversation(conversation, latestUsers, currentUser.id, latestDb) : null,
   });
 }
 
@@ -3704,31 +3674,54 @@ async function handleAcceptDuelChallenge(request, response) {
   let settings;
   try { settings = validateFriendDuelSettings(room, getDuelQuestionPool()); }
   catch (error) { return sendJson(response, 400, { message: error.message }); }
-  const duel = createMatch(
-    duelId,
-    [room.challengerId, currentUser.id],
-    pickDuelQuestions(settings.questionCount, settings.subjectIds),
-    { [room.challengerId]: challenger.rating ?? DEFAULT_USER_RATING, [currentUser.id]: currentUser.rating ?? DEFAULT_USER_RATING },
-    Date.now(),
-    "challenge"
-  );
 
-  database.duels.push(duel);
-  room.status = "matched";
-  room.duelId = duel.id;
-  for (const playerId of duel.playerIds) chargeTokens(database, playerId, 5, `battle:${duel.id}`);
-
-  await writeDatabase(database);
-  return sendJson(response, 200, {
-    status: "matched",
-    duel: {
-      id: duel.id,
-      createdAt: duel.createdAt,
-      startedAt: duel.startedAt,
-      playerIds: duel.playerIds,
-    },
-    opponent: sanitizeDuelOpponent(challenger, currentUser.id),
+  const outcome = await writeDatabase.transact(latest => {
+    const latestRoom = (latest.challengeRooms ?? []).find((r) => r.id === room.id);
+    if (!latestRoom) throw new HttpError(404, "Challenge not found.");
+    if (latestRoom.status === "cancelled") throw new HttpError(409, "This challenge was cancelled by the host.");
+    if (latestRoom.status === "declined") throw new HttpError(409, "This challenge was declined.");
+    const latestChallenger = latest.users.find((u) => u.id === latestRoom.challengerId);
+    if (!latestChallenger) throw new HttpError(404, "Challenger not found.");
+    if (latestRoom.status === "matched" && latestRoom.duelId) {
+      const existingDuel = latest.duels.find((d) => d.id === latestRoom.duelId);
+      if (existingDuel) {
+        return {
+          status: "matched",
+          duel: {
+            id: existingDuel.id,
+            createdAt: existingDuel.createdAt,
+            startedAt: existingDuel.startedAt,
+            playerIds: existingDuel.playerIds,
+          },
+          opponent: sanitizeDuelOpponent(latestChallenger, currentUser.id),
+        };
+      }
+    }
+    const duel = createMatch(
+      duelId,
+      [latestRoom.challengerId, currentUser.id],
+      pickDuelQuestions(settings.questionCount, settings.subjectIds),
+      { [latestRoom.challengerId]: latestChallenger.rating ?? DEFAULT_USER_RATING, [currentUser.id]: currentUser.rating ?? DEFAULT_USER_RATING },
+      Date.now(),
+      "challenge"
+    );
+    latest.duels.push(duel);
+    latestRoom.status = "matched";
+    latestRoom.duelId = duel.id;
+    for (const playerId of duel.playerIds) chargeTokens(latest, playerId, 5, `battle:${duel.id}`);
+    return {
+      status: "matched",
+      duel: {
+        id: duel.id,
+        createdAt: duel.createdAt,
+        startedAt: duel.startedAt,
+        playerIds: duel.playerIds,
+      },
+      opponent: sanitizeDuelOpponent(latestChallenger, currentUser.id),
+    };
   });
+
+  return sendJson(response, 200, outcome);
 }
 
 async function handleDeclineDuelChallenge(request, response) {
@@ -3745,28 +3738,33 @@ async function handleDeclineDuelChallenge(request, response) {
     return sendJson(response, 403, { message: "Only the challenged player can decline this challenge." });
   }
 
-  room.status = "declined";
-
-  const challenger = database.users.find((u) => u.id === room.challengerId);
-  if (challenger) {
-    const conversation = (database.directConversations ?? []).find(
-      (c) => (c.participantIds ?? []).includes(currentUser.id) && (c.participantIds ?? []).includes(challenger.id)
-    );
-    if (conversation) {
-      const createdAt = new Date().toISOString();
-      conversation.messages.push({
-        id: randomBytes(8).toString("hex"),
-        userId: currentUser.id,
-        userName: currentUser.name,
-        text: `${currentUser.name} declined the 1v1 challenge.`,
-        type: "text",
-        createdAt,
-      });
-      conversation.updatedAt = createdAt;
+  await writeDatabase.transact(latest => {
+    const latestRoom = (latest.challengeRooms ?? []).find((r) => r.id === challengeId);
+    if (!latestRoom) throw new HttpError(404, "Challenge not found.");
+    if (latestRoom.challengedId !== currentUser.id) {
+      throw new HttpError(403, "Only the challenged player can decline this challenge.");
     }
-  }
-
-  await writeDatabase(database);
+    latestRoom.status = "declined";
+    const challenger = latest.users.find((u) => u.id === latestRoom.challengerId);
+    if (challenger) {
+      const conversation = (latest.directConversations ?? []).find(
+        (c) => (c.participantIds ?? []).includes(currentUser.id) && (c.participantIds ?? []).includes(challenger.id)
+      );
+      if (conversation) {
+        const createdAt = new Date().toISOString();
+        conversation.messages.push({
+          id: randomBytes(8).toString("hex"),
+          userId: currentUser.id,
+          userName: currentUser.name,
+          text: `${currentUser.name} declined the 1v1 challenge.`,
+          type: "text",
+          createdAt,
+        });
+        if (conversation.messages.length > 500) conversation.messages = conversation.messages.slice(-500);
+        conversation.updatedAt = createdAt;
+      }
+    }
+  });
   return sendJson(response, 200, { success: true, message: "Challenge declined." });
 }
 
@@ -3784,41 +3782,15 @@ async function handleCancelDuelChallenge(request, response) {
     return sendJson(response, 403, { message: "Only the host who initiated the challenge can cancel it." });
   }
 
-  room.status = "cancelled";
-  await writeDatabase(database);
-  return sendJson(response, 200, { success: true, message: "Challenge cancelled." });
-}
-
-function handleSummary(response) {
-  const database = readDatabase();
-  const practiceLibrary = buildPracticeLibrary(readPracticeQuestionBank(), database.questions);
-  const uniqueQuestionIds = new Set(getAllPracticeQuestions(practiceLibrary).map((question) => question.id));
-  const attemptedQuestions = database.users.reduce(
-    (total, user) => total + (Number.isFinite(user.attemptedQuestions) ? user.attemptedQuestions : 0),
-    0,
-  );
-  const correctAnswers = database.users.reduce(
-    (total, user) => total + (Number.isFinite(user.correctAnswers) ? user.correctAnswers : 0),
-    0,
-  );
-
-  return sendJson(response, 200, {
-    users: database.users.length,
-    communities: database.communities.length,
-    practiceQuestions: uniqueQuestionIds.size,
-    attemptedQuestions,
-    correctAnswers,
+  await writeDatabase.transact(latest => {
+    const latestRoom = (latest.challengeRooms ?? []).find((r) => r.id === challengeId);
+    if (!latestRoom || latestRoom.kind === "link") throw new HttpError(404, "Challenge not found.");
+    if (latestRoom.challengerId !== currentUser.id) {
+      throw new HttpError(403, "Only the host who initiated the challenge can cancel it.");
+    }
+    latestRoom.status = "cancelled";
   });
-}
-
-async function handleStorageStatus(response) {
-  let ready = !stopping && stateStore.healthy;
-  if (ready && isFirebaseEnabled) {
-    try { await firebaseState.check(); } catch { ready = false; }
-  } else if (ready && isSupabaseEnabled) {
-    try { await readSupabaseDatabase(); } catch { ready = false; }
-  }
-  return sendJson(response, ready ? 200 : 503, { status: ready ? 'ready' : 'unavailable' });
+  return sendJson(response, 200, { success: true, message: "Challenge cancelled." });
 }
 
 function handlePracticeQuestionBank(request, response, url) {
@@ -3834,7 +3806,7 @@ function handlePracticeQuestionBank(request, response, url) {
     filters: {
       exams: library.exams ?? [],
       subjects: (library.subjects ?? []).map((subject) => ({ id: subject.id, title: subject.title })),
-      topics: [...new Set(allQuestions.map((question) => question.topic).filter(Boolean))].sort(),
+      topics: [...new Set(allQuestions.map((question) => question.topic).filter(Boolean))].sort((a, b) => a.localeCompare(b)),
       sources: ["official", "ai", "usmle", "fmge"],
     },
     questions: hasQuestionFilters ? applyPracticeFilters(allQuestions, url) : [],
@@ -3850,7 +3822,14 @@ async function handleGenerateQuestion(request, response) {
 
   const library = readPracticeQuestionBank();
   const payload = await parseRequestBody(request);
-  const generated = await requestGeminiQuestion(payload, library);
+  let generated;
+  try {
+    generated = await requestGeminiQuestion(payload, library);
+  } catch (error) {
+    return sendJson(response, error instanceof HttpError ? error.status : 502, {
+      message: error instanceof Error ? error.message : "AI question generator is unavailable.",
+    });
+  }
   const validationMessage = validateGeneratedQuestion(generated, library);
 
   if (validationMessage) {
@@ -3870,8 +3849,9 @@ async function handleGenerateQuestion(request, response) {
     { id: generated.examId ?? library.exam?.id ?? "neet-pg-pyqs", year: Number(generated.year) || null },
   );
 
-  database.questions.unshift(question);
-  await writeDatabase(database);
+  await writeDatabase.transact(latest => {
+    latest.questions = [question, ...(latest.questions ?? [])].slice(0, 2000);
+  });
 
   return sendJson(response, 201, {
     question,
@@ -3906,18 +3886,25 @@ async function handleGenerateQuestionBatch(request, response) {
   }
 
   const neededCount = targetCount - existingQuestions.length;
-  const generatedQuestions = await requestGeminiQuestionBatch(
-    {
-      examId: payload.examId ?? library.exam?.id ?? "neet-pg-pyqs",
-      subjectId,
-      subjectTitle: subject.title,
-      count: neededCount,
-      difficulty: payload.difficulty ?? "exam",
-      topic: payload.topic ?? "High-yield review",
-    },
-    library,
-    neededCount,
-  );
+  let generatedQuestions;
+  try {
+    generatedQuestions = await requestGeminiQuestionBatch(
+      {
+        examId: payload.examId ?? library.exam?.id ?? "neet-pg-pyqs",
+        subjectId,
+        subjectTitle: subject.title,
+        count: neededCount,
+        difficulty: payload.difficulty ?? "exam",
+        topic: payload.topic ?? "High-yield review",
+      },
+      library,
+      neededCount,
+    );
+  } catch (error) {
+    return sendJson(response, error instanceof HttpError ? error.status : 502, {
+      message: error instanceof Error ? error.message : "AI question generator is unavailable.",
+    });
+  }
 
   const now = new Date().toISOString();
   const normalizedQuestions = [];
@@ -3947,186 +3934,13 @@ async function handleGenerateQuestionBatch(request, response) {
     );
   }
 
-  database.questions.unshift(...normalizedQuestions);
-  await writeDatabase(database);
+  await writeDatabase.transact(latest => {
+    latest.questions = [...normalizedQuestions, ...(latest.questions ?? [])].slice(0, 2000);
+  });
 
   return sendJson(response, 201, {
     questions: [...existingQuestions, ...normalizedQuestions].slice(0, targetCount),
     message: `${subject.title} AI practice now has ${targetCount} supplemental questions.`,
-  });
-}
-
-async function handleCreateCommunity(request, response) {
-  const database = readDatabase();
-  const currentUser = requireSessionUser(request, response, database);
-  if (!currentUser) return;
-
-  const payload = await parseRequestBody(request);
-  const name = String(payload.name ?? "").trim();
-  const description = String(payload.description ?? "").trim();
-  const topic = String(payload.topic ?? "").trim();
-
-  if (!name || !description || !topic) {
-    return sendJson(response, 400, { message: "Community name, topic, and description are required." });
-  }
-
-  if (database.communities.some((community) => community.name.toLowerCase() === name.toLowerCase())) {
-    return sendJson(response, 409, { message: "A community with that name already exists." });
-  }
-
-  const community = {
-    id: randomBytes(10).toString("hex"),
-    name,
-    description,
-    topic,
-    adminUserId: currentUser.id,
-    memberIds: [currentUser.id],
-    messages: [
-      {
-        id: randomBytes(8).toString("hex"),
-        userId: null,
-        userName: "Medulla Bot",
-        text: `${currentUser.name} created this community. Introduce yourself and start the discussion.`,
-        createdAt: new Date().toISOString(),
-      },
-    ],
-    createdAt: new Date().toISOString(),
-  };
-
-  database.communities.unshift(community);
-  await writeDatabase(database);
-
-  return sendJson(response, 201, {
-    community: sanitizeCommunity(community, database.users, currentUser.id),
-  });
-}
-
-async function handleJoinCommunity(request, response, communityId) {
-  const database = readDatabase();
-  const currentUser = requireSessionUser(request, response, database);
-  if (!currentUser) return;
-
-  const communityIndex = database.communities.findIndex((community) => community.id === communityId);
-  if (communityIndex === -1) {
-    return sendJson(response, 404, { message: "Community not found." });
-  }
-
-  const community = database.communities[communityIndex];
-  if (!community.memberIds.includes(currentUser.id)) {
-    community.memberIds.push(currentUser.id);
-    database.communities[communityIndex] = community;
-    await writeDatabase(database);
-  }
-
-  return sendJson(response, 200, {
-    community: sanitizeCommunity(community, database.users, currentUser.id),
-  });
-}
-
-async function handleSendCommunityMessage(request, response, communityId) {
-  const database = readDatabase();
-  const currentUser = requireSessionUser(request, response, database);
-  if (!currentUser) return;
-
-  const communityIndex = database.communities.findIndex((community) => community.id === communityId);
-  if (communityIndex === -1) {
-    return sendJson(response, 404, { message: "Community not found." });
-  }
-
-  const community = database.communities[communityIndex];
-  if (!community.memberIds.includes(currentUser.id)) {
-    return sendJson(response, 403, { message: "Join the community before sending messages." });
-  }
-
-  const payload = await parseRequestBody(request);
-  const text = String(payload.text ?? "").trim();
-  const parentMessageId = String(payload.parentMessageId ?? "").trim() || null;
-  const imageDataUrl = String(payload.imageDataUrl ?? "").trim() || null;
-  const wordCount = text ? text.split(/\s+/).length : 0;
-  if (!text && !imageDataUrl) {
-    return sendJson(response, 400, { message: "Add text or an image before publishing." });
-  }
-  if (wordCount > COMMUNITY_THREAD_WORD_LIMIT) {
-    return sendJson(response, 400, { message: "Threads can contain at most " + COMMUNITY_THREAD_WORD_LIMIT + " words." });
-  }
-
-  if (parentMessageId) {
-    const parentMessage = community.messages.find((message) => message.id === parentMessageId);
-    if (!parentMessage) {
-      return sendJson(response, 404, { message: "That thread could not be found." });
-    }
-    if (parentMessage.parentMessageId) {
-      return sendJson(response, 400, { message: "Replies can only be added to the main post." });
-    }
-    if (imageDataUrl) {
-      return sendJson(response, 400, { message: "Images can only be attached to the main thread." });
-    }
-  }
-
-  const messageId = randomBytes(8).toString("hex");
-  let imagePath = null;
-  if (imageDataUrl) {
-    try {
-      imagePath = await saveCommunityThreadImage(messageId, imageDataUrl);
-    } catch (error) {
-      return sendJson(response, 400, { message: error instanceof Error ? error.message : "Could not save that image." });
-    }
-  }
-  community.messages.push({
-    id: messageId,
-    userId: currentUser.id,
-    userName: currentUser.name,
-    text,
-    parentMessageId,
-    imagePath,
-    createdAt: new Date().toISOString(),
-  });
-
-  database.communities[communityIndex] = community;
-  await writeDatabase(database);
-
-  return sendJson(response, 200, {
-    community: sanitizeCommunity(community, database.users, currentUser.id),
-  });
-}
-
-async function handleRemoveCommunityMember(request, response, communityId, memberId) {
-  const database = readDatabase();
-  const currentUser = requireSessionUser(request, response, database);
-  if (!currentUser) return;
-
-  const communityIndex = database.communities.findIndex((community) => community.id === communityId);
-  if (communityIndex === -1) {
-    return sendJson(response, 404, { message: "Community not found." });
-  }
-
-  const community = database.communities[communityIndex];
-  if (community.adminUserId !== currentUser.id) {
-    return sendJson(response, 403, { message: "Only the community admin can remove members." });
-  }
-
-  if (memberId === currentUser.id) {
-    return sendJson(response, 400, { message: "The admin cannot remove themselves from the community." });
-  }
-
-  if (!community.memberIds.includes(memberId)) {
-    return sendJson(response, 404, { message: "That member is not in this community." });
-  }
-
-  community.memberIds = community.memberIds.filter((id) => id !== memberId);
-  const removedUser = database.users.find((user) => user.id === memberId);
-  community.messages.push({
-    id: randomBytes(8).toString("hex"),
-    userId: null,
-    userName: "Medulla Bot",
-    text: `${removedUser?.name ?? "A member"} was removed by the admin.`,
-    createdAt: new Date().toISOString(),
-  });
-  database.communities[communityIndex] = community;
-  await writeDatabase(database);
-
-  return sendJson(response, 200, {
-    community: sanitizeCommunity(community, database.users, currentUser.id),
   });
 }
 
@@ -4144,8 +3958,8 @@ async function handleRequest(request, response) {
   });
   try {
     const url = new URL(request.url, 'http://localhost');
-    if (url.pathname === '/health/live') return sendJson(response, stopping ? 503 : 200, { status: stopping ? 'stopping' : 'alive' });
-    if (url.pathname === '/health/ready') return await handleStorageStatus(response);
+    if (url.pathname === '/health/live') return healthController.live(response);
+    if (url.pathname === '/health/ready') return await healthController.storageStatus(response);
     if (url.pathname === '/api/payments/webhook' && request.method === 'POST') {
       limitRequest(`webhook:${request.socket.remoteAddress}`, 300, 60000);
       return await handlePayment(request, response, url);
@@ -4153,15 +3967,28 @@ async function handleRequest(request, response) {
     checkOrigin(request, response, allowedOrigins);
     if (request.method === 'OPTIONS') { response.writeHead(204); response.end(); return; }
     if (stopping) throw new HttpError(503, 'Server is restarting.');
-    const normalizedPath = path.posix.normalize(decodeURIComponent(url.pathname).replaceAll('\\', '/'));
+    let decodedPath;
+    try {
+      decodedPath = decodeURIComponent(url.pathname);
+    } catch {
+      throw new HttpError(400, 'Invalid request path.');
+    }
+    const normalizedPath = path.posix.normalize(decodedPath.replaceAll('\\', '/'));
     const isShortNoteCatalog = normalizedPath.toLowerCase() === '/short-notes.json';
     const isTheoryAnswerAsset = normalizedPath.toLowerCase().startsWith('/theory-answers/');
+    const isPrivateUpload = url.pathname.startsWith('/uploads/user-') ||
+      (url.pathname.startsWith('/uploads/') && stateStore.isPrivateImage(path.basename(url.pathname)));
     const testRoute = url.pathname.match(/^\/api\/practice\/(fmge|neetpg)-tests(?:\/|$)/);
     const accessDatabase = () => readTestAccess(request);
-    if (firebaseEmailAuth && (url.pathname.startsWith('/api/') || url.pathname.startsWith('/uploads/user-')) &&
+    if (firebaseEmailAuth && (url.pathname.startsWith('/api/') || isPrivateUpload) &&
         !url.pathname.startsWith('/api/auth/')) await firebaseEmailAuth.checkSession(request);
     if (firebaseEmailAuth && url.pathname === '/api/auth/session') await firebaseEmailAuth.checkSession(request);
+    const peer = process.env.TRUST_PROXY === 'true'
+      ? String(request.headers['x-forwarded-for'] || request.socket.remoteAddress).split(',').at(-1).trim()
+      : request.socket.remoteAddress;
     if (['GET', 'HEAD'].includes(request.method) && (isShortNoteCatalog || isTheoryAnswerAsset)) {
+      if (!stateStore.healthy) throw new HttpError(503, 'Storage is unavailable.');
+      limitRequest(`theory:${peer}`, 600, 60000);
       const asset = normalizedPath;
       if (isTheoryAnswerAsset) {
         const validAsset = /^\/theory-answers\/(?:[a-z0-9_-]+\/)*[a-z0-9_-][a-z0-9_. -]*\.(?:pdf|webp|jpe?g|png)$/i.test(asset);
@@ -4197,29 +4024,27 @@ async function handleRequest(request, response) {
       if (!user) throw new HttpError(401, 'Sign in to access this feature.');
       requireFeature(database, user.id, restrictedFeature);
     }
-    if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/uploads/user-')) {
+    if (url.pathname.startsWith('/api/') || isPrivateUpload) {
       if (!stateStore.healthy) throw new HttpError(503, 'Storage is unavailable.');
-      // Only trust a forwarded address when the deployment restricts direct access.
-      const peer = process.env.TRUST_PROXY === 'true'
-        ? String(request.headers['x-forwarded-for'] || request.socket.remoteAddress).split(',').at(-1).trim()
-        : request.socket.remoteAddress;
       const testUser = getSessionUser(request, readTestAccess(request));
       // Many candidates can share a college/campus IP; limit authenticated test
       // traffic per account without weakening the IP limits on other routes.
       limitRequest(testUser ? `${testRoute ? 'test-api' : 'api-user'}:${testUser.id}` : `api:${peer}`, testUser ? (testRoute ? 240 : 600) : 1200, 60000);
       const costly = request.method === 'POST' && /^\/api\/(?:generate-question|viva\/|clinical-cases\/|short-notes\/)/.test(url.pathname);
       if (costly) {
-        const user = getSessionUser(request, readDatabase());
-        if (!user) throw new HttpError(401, 'Please sign in.');
-        limitRequest(`ai:${user.id}`, 60, 3600000);
+        if (!testUser) throw new HttpError(401, 'Please sign in.');
+        limitRequest(`ai:${testUser.id}`, 60, 3600000);
         limitRequest('ai:global', 1000, 3600000);
       }
       if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method)) {
         const imageRoute = url.pathname === '/api/profile' || /\/(?:messages|answers)$/.test(url.pathname) || url.pathname === '/api/short-notes/reviews' || url.pathname === '/api/notepad/draft';
         request.parsedBody = await readJson(request, imageRoute ? 8 * 1024 * 1024 : 256 * 1024);
       }
-      if (['/api/auth/login', '/api/auth/signup', '/api/auth/google', '/api/auth/verify-email', '/api/auth/resend-email', '/api/auth/forgot-password', '/api/auth/reset-password', '/api/auth/firebase/resend-verification'].includes(url.pathname)) {
+      if (['/api/auth/login', '/api/auth/signup', '/api/auth/google', '/api/auth/verify-email', '/api/auth/resend-email', '/api/auth/forgot-password', '/api/auth/reset-password', '/api/auth/firebase/resend-verification', '/api/mobile/v1/auth/login', '/api/mobile/v1/auth/signup'].includes(url.pathname)) {
         limitAuthentication(limitRequest, peer, url.pathname, request.parsedBody);
+      }
+      if (url.pathname.startsWith('/api/mobile/v1/')) {
+        return await handleMobileApi(request, response, url);
       }
     }
 
@@ -4233,7 +4058,17 @@ async function handleRequest(request, response) {
       if (!user) throw new HttpError(401, 'Please sign in.');
       const community = database.communities.some(entry => (entry.memberIds ?? []).includes(user.id) && (entry.messages ?? []).some(message => message.imagePath === name));
       if (!profile && !community && !ownsTheoryAnswerImage(database, user.id, name) && !(rowNotepadStorage && await notepadStore.ownsImage(user.id, name))) throw new HttpError(404, 'Not found.');
-      const bytes = uploadBucket ? await uploads.read(name) : await fs.readFile(path.join(uploadsDir, name));
+      let bytes;
+      if (uploadBucket) {
+        bytes = await uploads.read(name);
+      } else {
+        try {
+          bytes = await fs.readFile(path.join(uploadsDir, name));
+        } catch (error) {
+          if (error?.code === 'ENOENT') throw new HttpError(404, 'Not found.');
+          throw error;
+        }
+      }
       response.writeHead(200, { 'Content-Type': getStaticMimeType(name), 'Cache-Control': 'private, no-store' });
       response.end(request.method === 'HEAD' ? undefined : bytes);
       return;
@@ -4242,7 +4077,6 @@ async function handleRequest(request, response) {
       ? path.join(url.pathname.split("/")[2], path.basename(url.pathname))
       : path.basename(url.pathname);
     const uploadFileCandidates = [
-      path.join(uploadsDir, requestedFile),
       path.join(distUploadsDir, requestedFile),
       path.join(publicUploadsDir, requestedFile),
       path.join(legacyUploadsDir, requestedFile),
@@ -4271,6 +4105,7 @@ async function handleRequest(request, response) {
       if (firebaseEmailAuth) throw new HttpError(410, 'Use the Firebase verification link in your email, then sign in.');
       const payload = await parseRequestBody(request);
       const result = await emailVerification.verify(payload.challengeId, payload.code);
+      if (!result?.user) throw new HttpError(400, 'Invalid verification code.');
       return sendJson(response, 200, { user: sanitizeUser(result.user) }, { 'Set-Cookie': sessionCookie(result.token, production) });
     }
     if (request.method === 'POST' && url.pathname === '/api/auth/resend-email') {
@@ -4325,8 +4160,8 @@ async function handleRequest(request, response) {
     if (request.method === "POST" && url.pathname === "/api/duels/rated/queue") return await handleJoinRatedDuelQueue(request, response);
     if (request.method === "GET" && url.pathname === "/api/duels/rated/queue") return await handleRatedDuelQueueStatus(request, response);
     if (request.method === "DELETE" && url.pathname === "/api/duels/rated/queue") return await handleLeaveRatedDuelQueue(request, response);
-    if (request.method === "GET" && url.pathname === "/api/summary") return handleSummary(response);
-    if (request.method === "GET" && url.pathname === "/api/storage/status") return await handleStorageStatus(response);
+    if (request.method === "GET" && url.pathname === "/api/summary") return healthController.summary(response);
+    if (request.method === "GET" && url.pathname === "/api/storage/status") return await healthController.storageStatus(response);
     if (request.method === "GET" && url.pathname === "/api/practice") return handlePracticeQuestionBank(request, response, url);
     if (request.method === "POST" && url.pathname === "/api/generate-question") return await handleGenerateQuestion(request, response);
     if (request.method === "POST" && url.pathname === "/api/generate-questions") return await handleGenerateQuestionBatch(request, response);
@@ -4368,22 +4203,22 @@ async function handleRequest(request, response) {
     if (request.method === "GET" && publicUserMatch) {
       return await handlePublicUserProfile(request, response, publicUserMatch[1]);
     }
-    if (request.method === "GET" && url.pathname === "/api/communities") return handleCommunitiesList(request, response);
-    if (request.method === "POST" && url.pathname === "/api/communities") return await handleCreateCommunity(request, response);
+    if (request.method === "GET" && url.pathname === "/api/communities") return communityController.list(request, response);
+    if (request.method === "POST" && url.pathname === "/api/communities") return await communityController.create(request, response);
 
     const joinMatch = url.pathname.match(/^\/api\/communities\/([^/]+)\/join$/);
     if (request.method === "POST" && joinMatch) {
-      return await handleJoinCommunity(request, response, joinMatch[1]);
+      return await communityController.join(request, response, joinMatch[1]);
     }
 
     const messagesMatch = url.pathname.match(/^\/api\/communities\/([^/]+)\/messages$/);
     if (request.method === "POST" && messagesMatch) {
-      return await handleSendCommunityMessage(request, response, messagesMatch[1]);
+      return await communityController.sendMessage(request, response, messagesMatch[1]);
     }
 
     const removeMemberMatch = url.pathname.match(/^\/api\/communities\/([^/]+)\/members\/([^/]+)$/);
     if (request.method === "DELETE" && removeMemberMatch) {
-      return await handleRemoveCommunityMember(request, response, removeMemberMatch[1], removeMemberMatch[2]);
+      return await communityController.removeMember(request, response, removeMemberMatch[1], removeMemberMatch[2]);
     }
 
     const directMessageMatch = url.pathname.match(/^\/api\/direct-messages\/([^/]+)\/messages$/);
@@ -4422,6 +4257,15 @@ const server = createServer({ requestTimeout: 30000, headersTimeout: 15000, keep
 server.maxRequestsPerSocket = 1000;
 server.listen(port, host, () => {
   console.log(`Medulla listening on http://${host}:${server.address().port}`);
+});
+
+process.on('uncaughtException', (error) => {
+  stopping = true;
+  console.error(JSON.stringify({ event: 'uncaught_exception', message: error?.message || String(error) }));
+  const deadline = setTimeout(() => process.exit(1), 5000);
+  deadline.unref();
+  server.close(() => { clearTimeout(deadline); process.exit(1); });
+  server.closeIdleConnections?.();
 });
 
 for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, () => {

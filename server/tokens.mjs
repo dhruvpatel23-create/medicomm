@@ -24,7 +24,10 @@ export function chargeTokens(database, userId, cost, key, now = Date.now()) {
   const user = database.users.find(user => user.id === userId);
   if (!user) throw new HttpError(401, 'Sign in to use tokens.');
   const status = tokenStatus(database, userId, now);
-  if (status.resetsAt && Object.hasOwn(user.tokens.charges, key)) return;
+  if (status.resetsAt) {
+    user.tokens.charges ??= {};
+    if (Object.hasOwn(user.tokens.charges, key)) return;
+  }
   requireTokens(database, userId, cost, now);
   if (!status.resetsAt) user.tokens = { startedAt: now, charges: {} };
   user.tokens.charges[key] = cost;

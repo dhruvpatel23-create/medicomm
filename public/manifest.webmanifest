@@ -2,6 +2,7 @@
   "id": "/",
   "name": "Medulla",
   "short_name": "Medulla",
+  "description": "High-yield NEET PG, FMGE, and MBBS exam preparation with AI Viva, Clinical Cases, Short Notes, and live duels.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -19,6 +20,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/icons/medulla-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

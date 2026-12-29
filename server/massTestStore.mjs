@@ -23,8 +23,23 @@ export function testAttemptScore(attempt) {
 
 // Each participant has an independent transaction. Immutable question sets are
 // shared once, rather than rewriting 300 questions on every answer selection.
-export function createMassTestStore({ directory, db, namespace = 'medicomm' }) {
+export function createMassTestStore({ directory, db, namespace = 'medicomm', url = '', key = '', fetchImpl = fetch }) {
   const root = db?.collection('medullaApps').doc(namespace);
+  const useSupabase = !root && Boolean(url && key);
+  const baseUrl = String(url || '').replace(/\/$/, '');
+  const supaHeaders = { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=representation' };
+  async function supaRequest(endpoint, method = 'GET', body) {
+    const response = await fetchImpl(`${baseUrl}/rest/v1/${endpoint}`, {
+      method,
+      headers: supaHeaders,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!response.ok) {
+      throw new HttpError(response.status === 409 ? 409 : 503, response.status === 409 ? 'Your test changed on another device. Please retry.' : 'Mass test storage is unavailable.');
+    }
+    return response.status === 204 ? null : response.json();
+  }
   const blobs = root && createFirebaseBlobs(root);
   const questionsCache = new Map();
   const empty = (test, userId) => ({ testId: test.id, eventId: test.eventId, eventKey: eventKey(test), userId, waitingJoinedAt: null, attempt: null });
@@ -43,6 +58,22 @@ export function createMassTestStore({ directory, db, namespace = 'medicomm' }) {
             const snap = await doc.get();
             if (!snap.exists) throw new Error('Question set is missing.');
             value = await blobs.get(snap.data().blob);
+          }
+        } else if (useSupabase) {
+          if (value) {
+            const response = await fetchImpl(`${baseUrl}/rest/v1/medicomm_mass_test_question_sets`, {
+              method: 'POST',
+              headers: { ...supaHeaders, Prefer: 'resolution=ignore-duplicates,return=minimal' },
+              body: JSON.stringify({ app_key: namespace, id, questions: value }),
+              signal: AbortSignal.timeout(15000),
+            });
+            if (!response.ok) {
+              throw new HttpError(503, 'Mass test storage is unavailable.');
+            }
+          } else {
+            const rows = await supaRequest(`medicomm_mass_test_question_sets?app_key=eq.${encodeURIComponent(namespace)}&id=eq.${encodeURIComponent(id)}&limit=1`);
+            if (!rows?.length) throw new Error('Question set is missing.');
+            value = rows[0].questions;
           }
         } else {
           const target = path.join(directory, `questions-${id}.json`);
@@ -128,6 +159,12 @@ export function createMassTestStore({ directory, db, namespace = 'medicomm' }) {
           .select('ranking', 'userId').get();
         return snapshot.docs.filter(doc => doc.data().ranking).map(doc => ({ ...doc.data().ranking, userId: doc.data().userId }));
       }
+      if (useSupabase) {
+        const rows = await supaRequest(
+          `medicomm_mass_test_participants?app_key=eq.${encodeURIComponent(namespace)}&event_key=eq.${encodeURIComponent(eventKey(test))}&ranking=not.is.null&select=user_id,ranking`,
+        );
+        return (rows ?? []).filter(r => r.ranking).map(r => ({ ...r.ranking, userId: r.user_id }));
+      }
       let names;
       try { names = (await fs.readdir(directory)).filter(name => /^[a-f0-9]{64}\.json$/.test(name)); }
       catch (error) { if (error.code === 'ENOENT') return []; throw error; }
@@ -147,6 +184,12 @@ export function createMassTestStore({ directory, db, namespace = 'medicomm' }) {
     },
     async get(test, userId) {
       const key = participantKey(test, userId);
+      if (useSupabase) {
+        const rows = await supaRequest(
+          `medicomm_mass_test_participants?app_key=eq.${encodeURIComponent(namespace)}&participant_key=eq.${encodeURIComponent(key)}&limit=1`,
+        );
+        return hydrate(rows?.[0]?.data ?? empty(test, userId));
+      }
       const row = root ? (await ref(key).get()).data() ?? empty(test, userId) : await readLocal(key, test, userId);
       return hydrate(row);
     },
@@ -159,6 +202,37 @@ export function createMassTestStore({ directory, db, namespace = 'medicomm' }) {
         if (result.changed) transaction.set(ref(key), await pack(record));
         return result.value;
       });
+      if (useSupabase) {
+        const rows = await supaRequest(
+          `medicomm_mass_test_participants?app_key=eq.${encodeURIComponent(namespace)}&participant_key=eq.${encodeURIComponent(key)}&limit=1`,
+        );
+        const currentRow = rows?.[0] ?? null;
+        const revision = currentRow?.revision ?? 0;
+        const record = await hydrate(currentRow?.data ?? empty(test, userId));
+        const result = operation(record);
+        if (result.changed) {
+          const packed = await pack(record);
+          const payload = {
+            app_key: namespace,
+            participant_key: key,
+            event_key: packed.eventKey,
+            user_id: userId,
+            ranking: packed.ranking ?? null,
+            data: packed,
+            revision: revision + 1,
+            updated_at: new Date().toISOString(),
+          };
+          const saved = revision === 0
+            ? await supaRequest('medicomm_mass_test_participants', 'POST', payload)
+            : await supaRequest(
+                `medicomm_mass_test_participants?app_key=eq.${encodeURIComponent(namespace)}&participant_key=eq.${encodeURIComponent(key)}&revision=eq.${revision}`,
+                'PATCH',
+                payload,
+              );
+          if (!saved?.length) throw new HttpError(409, 'Your test changed on another device. Please retry.');
+        }
+        return result.value;
+      }
       const release = await lock(key);
       try {
         const record = await hydrate(await readLocal(key, test, userId));

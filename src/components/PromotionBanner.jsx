@@ -16,8 +16,13 @@ export default function PromotionBanner({ userId, onSignIn, onOpenTest }) {
   const [error, setError] = useState('');
   const [confirmation, setConfirmation] = useState('');
   useEffect(() => {
-    const timer = window.setInterval(() => setClock(Date.now()), 1000);
-    return () => window.clearInterval(timer);
+    const tick = () => { if (!document.hidden) setClock(Date.now()); };
+    const timer = window.setInterval(tick, 1000);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', tick);
+    };
   }, []);
 
   if (isPending) return <div className="promotion-loading" role="status">Loading upcoming events…</div>;

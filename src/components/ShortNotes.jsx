@@ -1,5 +1,5 @@
 import { prepareTheoryImage, imageBytes } from "../lib/theoryImages";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, Camera, Check, CheckCircle2, ChevronRight, Clock, Eye, FileText, GitFork, Highlighter, Layers3, Loader2, LockKeyhole, PenSquare, PenTool, Plus, Search, Sparkles, Star, Trash2, Upload, X } from "lucide-react";
 import { apiRequest } from "../lib/api";
 import "./ShortNotes.css";
@@ -162,27 +162,32 @@ export default function ShortNotes({ subjectId, subjectTitle, userId, backLabel 
     if (signedIn) {
       apiRequest(`/api/short-notes/custom?subjectId=${encodeURIComponent(subjectId)}`).then(data => {
         if (!active || !Array.isArray(data.questions)) return;
+        const map = new Map();
+        for (const item of data.questions) map.set(item.id, item);
+        const toUpload = [];
         setCustomQuestions(current => {
-          const map = new Map();
-          for (const item of data.questions) map.set(item.id, item);
+          const nextMap = new Map(map);
           for (const item of current) {
-            if (!map.has(item.id) && item.subjectId === subjectId) {
-              map.set(item.id, item);
-              apiRequest("/api/short-notes/custom", {
-                method: "POST",
-                body: JSON.stringify({
-                  subjectId: item.subjectId,
-                  subjectTitle: item.subjectTitle || subjectTitle,
-                  prompt: item.prompt,
-                  kind: item.kind,
-                }),
-              }).catch(() => {});
+            if (!nextMap.has(item.id) && item.subjectId === subjectId) {
+              nextMap.set(item.id, item);
+              toUpload.push(item);
             }
           }
-          const merged = [...map.values()];
+          const merged = [...nextMap.values()];
           try { localStorage.setItem(customNotesKey, JSON.stringify(merged)); } catch {}
           return merged;
         });
+        for (const item of toUpload) {
+          apiRequest("/api/short-notes/custom", {
+            method: "POST",
+            body: JSON.stringify({
+              subjectId: item.subjectId,
+              subjectTitle: item.subjectTitle || subjectTitle,
+              prompt: item.prompt,
+              kind: item.kind,
+            }),
+          }).catch(() => {});
+        }
       }).catch(() => {});
     }
     return () => { active = false; };
@@ -218,25 +223,41 @@ export default function ShortNotes({ subjectId, subjectTitle, userId, backLabel 
   useEffect(() => { onNavigate(); titleRef.current?.focus({ preventScroll: true }); }, [topicId, questionId]);
 
   const subject = bank?.subjects.find(item => item.id === subjectId);
-  const subjectCustomQuestions = customQuestions.filter(q => !q.subjectId || q.subjectId === subjectId);
-  const customReviewed = subjectCustomQuestions.filter(q => reviews[q.id]).length;
+  const subjectCustomQuestions = useMemo(
+    () => customQuestions.filter(q => !q.subjectId || q.subjectId === subjectId),
+    [customQuestions, subjectId],
+  );
+  const customReviewed = useMemo(
+    () => subjectCustomQuestions.filter(q => reviews[q.id]).length,
+    [subjectCustomQuestions, reviews],
+  );
 
   const isCustomTopic = topicId === "custom-notes";
-  const customTopic = isCustomTopic ? {
-    id: "custom-notes",
-    title: "Custom Notes",
-    isCustom: true,
-    questions: subjectCustomQuestions,
-  } : null;
+  const customTopic = useMemo(
+    () =>
+      isCustomTopic
+        ? {
+            id: "custom-notes",
+            title: "Custom Notes",
+            isCustom: true,
+            questions: subjectCustomQuestions,
+          }
+        : null,
+    [isCustomTopic, subjectCustomQuestions],
+  );
 
   const topic = customTopic || subject?.topics.find(item => item.id === topicId);
   const question = topic?.questions.find(item => item.id === questionId) || subjectCustomQuestions.find(item => item.id === questionId);
 
-  const allQuestions = subject?.topics.flatMap(item => item.questions) ?? [];
-  const samples = subject?.topics.flatMap(item => item.questions
-    .filter(question => question.isSample)
-    .map(question => ({ question, topicId: item.id }))) ?? [];
-  const totalReviewed = allQuestions.filter(item => reviews[item.id]).length;
+  const allQuestions = useMemo(() => subject?.topics.flatMap(item => item.questions) ?? [], [subject]);
+  const samples = useMemo(
+    () =>
+      subject?.topics.flatMap(item =>
+        item.questions.filter(q => q.isSample).map(q => ({ question: q, topicId: item.id })),
+      ) ?? [],
+    [subject],
+  );
+  const totalReviewed = useMemo(() => allQuestions.filter(item => reviews[item.id]).length, [allQuestions, reviews]);
   const topicReviewed = topic?.isCustom ? customReviewed : (topic?.questions.filter(item => reviews[item.id]).length ?? 0);
 
   const savedReview = question && (attempts[attemptIndex] || reviews[question.id]);
@@ -245,13 +266,26 @@ export default function ShortNotes({ subjectId, subjectTitle, userId, backLabel 
   const locked = busy || imageBusy;
   const normalizedSearch = search.toLowerCase().trim();
 
-  const visibleQuestions = topic?.questions.filter(item =>
-    item.prompt.toLowerCase().includes(normalizedSearch)
-    && (filter === "all" || filter === item.kind || (filter === "unreviewed" && !reviews[item.id]) || (filter === "saved" && reviews[item.id]))
-    && (!starred || (item.emphasis ?? 0) > 0)) ?? [];
+  const visibleQuestions = useMemo(
+    () =>
+      topic?.questions.filter(
+        item =>
+          item.prompt.toLowerCase().includes(normalizedSearch) &&
+          (filter === "all" || filter === item.kind || (filter === "unreviewed" && !reviews[item.id]) || (filter === "saved" && reviews[item.id])) &&
+          (!starred || (item.emphasis ?? 0) > 0),
+      ) ?? [],
+    [topic, normalizedSearch, filter, reviews, starred],
+  );
 
-  const visibleTopics = subject?.topics.filter(item => item.title.toLowerCase().includes(normalizedSearch)
-    || item.questions.some(q => q.prompt.toLowerCase().includes(normalizedSearch))) ?? [];
+  const visibleTopics = useMemo(
+    () =>
+      subject?.topics.filter(
+        item =>
+          item.title.toLowerCase().includes(normalizedSearch) ||
+          item.questions.some(q => q.prompt.toLowerCase().includes(normalizedSearch)),
+      ) ?? [],
+    [subject, normalizedSearch],
+  );
 
   function openQuestion(id, initialTab = "answer", nextTopicId = topicId) {
     if (locked) return;
@@ -383,9 +417,11 @@ export default function ShortNotes({ subjectId, subjectTitle, userId, backLabel 
       if (signedIn) {
         await apiRequest(`/api/short-notes/custom?questionId=${encodeURIComponent(id)}`, { method: "DELETE" });
       }
-    } catch { /* proceed locally */ }
-    setCustomQuestions(current => current.filter(q => q.id !== id));
-    if (questionId === id) backToList();
+      setCustomQuestions(current => current.filter(q => q.id !== id));
+      if (questionId === id) backToList();
+    } catch (error) {
+      setCreateError(error instanceof Error ? error.message : "Could not delete custom note. Please try again.");
+    }
   }
 
   async function handleGeneratePrompt() {

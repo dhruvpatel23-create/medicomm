@@ -160,3 +160,13 @@ test('TEST1 sends each discounted price to Razorpay and rejects forged or stale 
     assert.equal(verified.body.hasPracticeAccess, true);
   }
 });
+
+test('test coupons TEST1 and TEST2 are rejected when allowTestCoupons is false', () => {
+  for (const coupon of ['TEST1', 'TEST2', ' test2 ']) {
+    assert.throws(
+      () => paymentQuote({ planId: 'lite', coupon }, { allowTestCoupons: false }),
+      error => error.status === 400,
+    );
+  }
+  assert.equal(paymentQuote({ planId: 'lite', coupon: 'FIRST50' }, { allowTestCoupons: false }).amount, 51935);
+});

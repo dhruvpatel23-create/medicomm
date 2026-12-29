@@ -44,10 +44,23 @@ export function usePracticeRecorder(userId, onSaved, onProgress) {
         progressCallback.current?.(data.progress);
       } catch { /* The retry fetch below also recovers malformed or interrupted events. */ }
     });
-    const retry = () => { void drain(current); void refreshProgress(current); };
+    const retry = () => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      void drain(current);
+      void refreshProgress(current);
+    };
+    const onVisibility = () => { if (!document.hidden) retry(); };
     retry(); window.addEventListener('online', retry); window.addEventListener('focus', retry);
-    const timer = window.setInterval(retry, 15000);
-    return () => { current.active = false; live?.close(); window.clearInterval(timer); window.removeEventListener('online', retry); window.removeEventListener('focus', retry); };
+    document.addEventListener('visibilitychange', onVisibility);
+    const timer = window.setInterval(retry, live ? 60000 : 15000);
+    return () => {
+      current.active = false;
+      live?.close();
+      window.clearInterval(timer);
+      window.removeEventListener('online', retry);
+      window.removeEventListener('focus', retry);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, [userId]);
   async function refreshProgress(current) {
     if (!current.active || !current.userId || current.userId === 'guest' || current.busy || current.loadingProgress) return;

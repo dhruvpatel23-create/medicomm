@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowLeft, ArrowRight, Check, Clock3, Flag, Loader2, LockKeyhole, Play, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import { apiRequest } from '../lib/api';
@@ -186,7 +186,18 @@ export default function FmgePracticeTests({ onSessionChange, category = 'practic
     {notice && <p className="ft-notice" role="status">{notice}</p>}
   </>;
 
-  const tests = catalog?.tests.filter(test => (test.category ?? 'practice') === category) ?? [];
+  const tests = useMemo(
+    () => catalog?.tests.filter(test => (test.category ?? 'practice') === category) ?? [],
+    [catalog, category],
+  );
+  const answered = useMemo(
+    () => (attempt?.questions ? attempt.questions.filter(q => attempt.answers[q.id] != null).length : 0),
+    [attempt?.questions, attempt?.answers],
+  );
+  const marked = useMemo(
+    () => (attempt?.questions ? attempt.questions.filter(q => attempt.marked[q.id]).length : 0),
+    [attempt?.questions, attempt?.marked],
+  );
 
   if (!attempt && waitingRoom) {
     const untilStart = Math.max(0, Math.ceil((Date.parse(waitingRoom.startsAt) - now - offset) / 1000));
@@ -283,8 +294,6 @@ export default function FmgePracticeTests({ onSessionChange, category = 'practic
   }
 
   const question = attempt.questions[attempt.currentIndex] ?? attempt.questions[0];
-  const answered = attempt.questions.filter(q => attempt.answers[q.id] != null).length;
-  const marked = attempt.questions.filter(q => attempt.marked[q.id]).length;
   const blocked = busy || remaining === 0 || Boolean(error);
   const partLabel = neetPg ? `Section ${String.fromCharCode(64 + attempt.part)}` : `Part ${attempt.part}`;
   return <div className="fmge-tests">

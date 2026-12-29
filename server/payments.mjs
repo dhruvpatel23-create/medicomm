@@ -9,12 +9,22 @@ export function hasPracticeAccess(database, userId) {
   return subscriptionDetails(database, userId).hasPracticeAccess;
 }
 
-export function paymentQuote(payload) {
+export function paymentQuote(
+  payload,
+  {
+    allowTestCoupons = process.env.NODE_ENV !== 'production' ||
+      String(process.env.RAZORPAY_KEY_ID || '').startsWith('rzp_test_'),
+  } = {},
+) {
   const plan = PAYMENT_PLANS.find(item => item.id === payload.planId);
   if (!plan) throw new HttpError(400, 'Choose a valid plan.');
   const coupon = String(payload.coupon ?? '').trim().toUpperCase();
+  const isTestCoupon = ['TEST1', 'TEST2'].includes(coupon);
+  if (isTestCoupon && !allowTestCoupons) {
+    throw new HttpError(400, 'That coupon code is not valid.');
+  }
   const discountPercent = new Map([['FIRST50', 35], ['LAUNCH25', 25], ['KT1980', 25]]).get(coupon);
-  if (coupon && !['TEST1', 'TEST2'].includes(coupon) && discountPercent === undefined) throw new HttpError(400, 'That coupon code is not valid.');
+  if (coupon && !isTestCoupon && discountPercent === undefined) throw new HttpError(400, 'That coupon code is not valid.');
   const amount = coupon === 'TEST2' ? 900 : coupon === 'TEST1' ? plan.discountedAmount
     : discountPercent === undefined ? plan.amount : Math.round(plan.amount * (100 - discountPercent) / 100);
   return { planId: plan.id, originalAmount: plan.amount, amount, currency: plan.currency, coupon };
@@ -30,6 +40,7 @@ export function createPaymentHandler({ readDatabase, writeDatabase, requireSessi
   enqueueThankYou = () => {}, afterPayment = () => {}, requireVerifiedEmail = false,
   webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET,
   keyId = process.env.RAZORPAY_KEY_ID, keySecret = process.env.RAZORPAY_KEY_SECRET, client }) {
+  const allowTestCoupons = process.env.NODE_ENV !== 'production' || String(keyId || '').startsWith('rzp_test_');
   const gateway = client || (keyId && keySecret ? new Razorpay({ key_id: keyId, key_secret: keySecret }) : null);
   if (!client && gateway) gateway.api.rq.defaults.timeout = 20000;
   async function provider(operation) {
@@ -92,7 +103,7 @@ export function createPaymentHandler({ readDatabase, writeDatabase, requireSessi
       await completePayment(stored, payment, entity.id);
       return sendJson(response, 200, { received: true });
     }
-    if (url.pathname === '/api/payment-quote') return sendJson(response, 200, paymentQuote(await parseRequestBody(request)));
+    if (url.pathname === '/api/payment-quote') return sendJson(response, 200, paymentQuote(await parseRequestBody(request), { allowTestCoupons }));
     const user = requireSessionUser(request, response, readDatabase());
     if (!user) return;
     if (!gateway) throw new HttpError(503, 'Checkout is not configured yet. Please try again later.');
@@ -101,17 +112,27 @@ export function createPaymentHandler({ readDatabase, writeDatabase, requireSessi
       if (requireVerifiedEmail && !readDatabase().users.find(entry => entry.id === user.id)?.emailVerifiedAt) {
         throw new HttpError(403, 'Please sign out and sign in again to verify your email before buying a subscription.');
       }
-      const plan = paymentQuote(payload);
+      const plan = paymentQuote(payload, { allowTestCoupons });
       if (!Number.isSafeInteger(payload.amount) || payload.amount < 100) throw new HttpError(400, 'Amount must be an integer of at least 100 paise.');
       if (!plan || payload.amount !== plan.amount || payload.currency !== plan.currency) throw new HttpError(400, 'The selected plan or price is invalid. Please refresh and try again.');
       const receipt = `med_${randomUUID().replaceAll('-', '')}`;
       const order = await provider(() => gateway.orders.create({ amount: plan.amount, currency: plan.currency, receipt }));
       if (!order.id || order.amount !== plan.amount || order.currency !== plan.currency) throw new HttpError(500, 'Razorpay returned an invalid order.');
-      const database = readDatabase();
-      database.paymentOrders ??= [];
-      database.paymentOrders.push({ orderId: order.id, userId: user.id, planId: plan.planId, amount: plan.amount, coupon: plan.coupon, originalAmount: plan.originalAmount,
-        currency: plan.currency, receipt, status: 'created', testMode: keyId.startsWith('rzp_test_'), createdAt: new Date().toISOString() });
-      await writeDatabase(database);
+      const orderRecord = {
+        orderId: order.id, userId: user.id, planId: plan.planId, amount: plan.amount, coupon: plan.coupon, originalAmount: plan.originalAmount,
+        currency: plan.currency, receipt, status: 'created', testMode: keyId.startsWith('rzp_test_'), createdAt: new Date().toISOString(),
+      };
+      if (typeof writeDatabase.transact === 'function') {
+        await writeDatabase.transact(latest => {
+          latest.paymentOrders ??= [];
+          latest.paymentOrders.push(orderRecord);
+        });
+      } else {
+        const database = readDatabase();
+        database.paymentOrders ??= [];
+        database.paymentOrders.push(orderRecord);
+        await writeDatabase(database);
+      }
       return sendJson(response, 200, { order_id: order.id, amount: plan.amount, currency: plan.currency, key_id: keyId, test_mode: keyId.startsWith('rzp_test_') });
     }
     const { razorpay_payment_id: paymentId, razorpay_order_id: orderId, razorpay_signature: signature } = payload;

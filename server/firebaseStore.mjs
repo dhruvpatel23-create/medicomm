@@ -87,43 +87,75 @@ export function createFirebaseState({ db, namespace = 'medicomm' }) {
     cached = { manifest, ledger };
     return { data, revision: manifest.revision, membershipCount: ledger.length };
   }
+  let inFlightSaves = 0;
   async function save(data, revision) {
     if (!cached || cached.manifest.revision !== revision) throw new HttpError(409, 'Reload the latest Firebase state.');
-    const ledger = preserveMemberships(data, cached.ledger);
-    const fields = Object.fromEntries(await Promise.all(Object.entries(data).map(async ([key, value]) => {
-      const old = cached.manifest.fields[key];
-      return [key, old?.digest === fingerprint(value) ? old : await blobs.put(value)];
-    })));
-    const ledgerRef = cached.manifest.ledger.digest === fingerprint(ledger) ? cached.manifest.ledger : await blobs.put(ledger);
-    const manifest = { format: 1, revision: revision + 1, fields, ledger: ledgerRef, updatedAt: new Date().toISOString(), migration: cached.manifest.migration };
-    if (jsonBytes(manifest).length > 700000) throw new Error('Firebase manifest is too large.');
-    let committed;
-    await db.runTransaction(async tx => {
-      const current = await tx.get(root);
-      if (!current.exists || current.data().revision !== revision) throw new HttpError(409, 'Data changed on another server. Please retry.');
-      const previous = current.data();
-      committed = { ...previous, ...manifest, statsVersion: (previous.statsVersion || 0) + 1,
-        liveStats: { ...previous.liveStats, ...liveStateStats(data, ledger.length) } };
-      tx.set(root, committed);
-    });
-    cached = { manifest: committed, ledger };
+    inFlightSaves++;
+    try {
+      const ledger = preserveMemberships(data, cached.ledger);
+      const fields = Object.fromEntries(await Promise.all(Object.entries(data).map(async ([key, value]) => {
+        const old = cached.manifest.fields[key];
+        return [key, old?.digest === fingerprint(value) ? old : await blobs.put(value)];
+      })));
+      const ledgerRef = cached.manifest.ledger.digest === fingerprint(ledger) ? cached.manifest.ledger : await blobs.put(ledger);
+      const manifest = { format: 1, revision: revision + 1, fields, ledger: ledgerRef, updatedAt: new Date().toISOString(), migration: cached.manifest.migration };
+      if (jsonBytes(manifest).length > 700000) throw new Error('Firebase manifest is too large.');
+      let committed;
+      await db.runTransaction(async tx => {
+        const current = await tx.get(root);
+        if (!current.exists || current.data().revision !== revision) throw new HttpError(409, 'Data changed on another server. Please retry.');
+        const previous = current.data();
+        committed = { ...previous, ...manifest, statsVersion: (previous.statsVersion || 0) + 1,
+          liveStats: { ...previous.liveStats, ...liveStateStats(data, ledger.length) } };
+        tx.set(root, committed);
+      });
+      cached = { manifest: committed, ledger };
+    } finally {
+      inFlightSaves--;
+    }
   }
   async function refreshLiveStats() {
     for (let retry = 0; retry < 4; retry++) {
-      const loaded = await load(), snapshot = cached.manifest;
+      const loaded = await load(), snapshot = cached?.manifest;
+      if (!snapshot) return null;
       const liveStats = { ...liveStateStats(loaded.data, loaded.membershipCount),
         notepad: await countNotepadRecords(root), notepadNeedsRefresh: false };
       try {
+        let nextRoot = null;
         await db.runTransaction(async tx => {
           const current = await tx.get(root), value = current.exists ? current.data() : {};
           if (value.revision !== loaded.revision || (value.statsVersion || 0) !== (snapshot.statsVersion || 0)) throw new HttpError(409, 'Data changed while refreshing counters.');
-          tx.set(root, { ...value, statsVersion: (value.statsVersion || 0) + 1, liveStats });
+          nextRoot = { ...value, statsVersion: (value.statsVersion || 0) + 1, liveStats };
+          tx.set(root, nextRoot);
         });
+        if (cached?.manifest?.revision === loaded.revision && nextRoot) {
+          cached = { manifest: nextRoot, ledger: cached.ledger };
+        }
         return liveStats;
       } catch (error) { if (error.status !== 409 || retry === 3) throw error; }
     }
   }
-  return { root, blobs, load, save, refreshLiveStats, async check() {
+  async function gcBlobs() {
+    if (inFlightSaves > 0) return { deleted: 0, skipped: 'save_in_progress' };
+    const snap = await root.get();
+    if (!snap.exists) return { deleted: 0 };
+    const manifest = snap.data();
+    const keep = new Set([
+      manifest?.ledger?.digest,
+      ...Object.values(manifest?.fields || {}).map(item => item?.digest),
+    ].filter(Boolean));
+    const allBlobs = await root.collection('blobs').select().get();
+    let deleted = 0;
+    for (const doc of allBlobs.docs) {
+      if (inFlightSaves > 0) break;
+      if (!keep.has(doc.id)) {
+        await doc.ref.delete();
+        deleted++;
+      }
+    }
+    return { deleted };
+  }
+  return { root, blobs, load, save, refreshLiveStats, gcBlobs, async check() {
     const snap = await root.get();
     if (!snap.exists || snap.data().format !== 1) throw new Error('Firebase state is unavailable.');
   }, async importState(data, ledger, migration) {

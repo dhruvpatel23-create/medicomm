@@ -3,18 +3,18 @@ import { ArrowLeft, ArrowRight, Rows3, Columns3 } from 'lucide-react';
 import OnepageNote from './OnepageNote';
 
 export default function TheoryAnswerDocument({ document }) {
-  if (!document?.pages?.length) return null;
-
   const [pageIndex, setPageIndex] = useState(0);
   const [viewMode, setViewMode] = useState("swipe"); // "swipe" | "scroll"
   const touchRef = useRef(null);
   const containerRef = useRef(null);
 
-  const pageCount = document.pages.length;
+  const pageCount = document?.pages?.length ?? 0;
 
   const goTo = useCallback((idx) => {
     setPageIndex(Math.max(0, Math.min(pageCount - 1, idx)));
   }, [pageCount]);
+
+  if (!pageCount) return null;
 
   function handleTouchStart(e) {
     if (viewMode !== "swipe") return;

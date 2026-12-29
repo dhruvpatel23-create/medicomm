@@ -107,22 +107,39 @@ export function createFirebaseEmailAuth({ auth, getConfig, readDatabase, writeDa
     catch { sent = false; log({ event: 'firebase_verification_delivery_failed', provider: 'firebase' }); }
     return { verificationRequired: true, firebase: true, email, idToken: result.idToken, resendAfter: sent ? 60 : 0, sent };
   }
+  const resendLimits = new Map();
   return {
     async signup(user, password, validateNewUser) {
-      let identity = await lookup(user.email);
+      const email = emailOf(user.email);
+      const initialDb = readDatabase();
+      if (account(initialDb, email)) throw new HttpError(409, 'This email already has an account. Please sign in.');
+      validateNewUser(initialDb, user);
+
+      let identity = await lookup(email);
+      let createdIdentity = false;
       if (!identity) {
-        try { identity = await auth.createUser({ uid: user.id, email: user.email, password, emailVerified: false, displayName: user.name }); }
-        catch (error) { if (error.code !== 'auth/email-already-exists') throw unavailable(); identity = await lookup(user.email); }
+        try {
+          identity = await auth.createUser({ uid: user.id, email, password, emailVerified: false, displayName: user.name });
+          createdIdentity = true;
+        }
+        catch (error) { if (error.code !== 'auth/email-already-exists') throw unavailable(); identity = await lookup(email); }
       }
-      const signed = await passwordSignIn(user.email, password);
-      if (signed.identity.uid !== identity.uid) throw invalid();
-      await updateTokenState(readDatabase, writeDatabase, database => {
-        if (account(database, user.email)) throw new HttpError(409, 'This email already has an account. Please sign in.');
-        checkIdentity(user, identity, database);
-        validateNewUser(database, user);
-        database.users.push({ ...user, firebaseAuthUid: identity.uid, authProvider: 'firebase' });
-      });
-      return verification(signed.result, user.email);
+      try {
+        const signed = await passwordSignIn(email, password);
+        if (signed.identity.uid !== identity.uid) throw invalid();
+        await updateTokenState(readDatabase, writeDatabase, database => {
+          if (account(database, email)) throw new HttpError(409, 'This email already has an account. Please sign in.');
+          checkIdentity(user, identity, database);
+          validateNewUser(database, user);
+          database.users.push({ ...user, email, firebaseAuthUid: identity.uid, authProvider: 'firebase' });
+        });
+        return verification(signed.result, email);
+      } catch (error) {
+        if (createdIdentity && typeof auth.deleteUser === 'function') {
+          await auth.deleteUser(identity.uid).catch(() => {});
+        }
+        throw error;
+      }
     },
     async login(email, password) {
       email = emailOf(email);
@@ -183,10 +200,22 @@ export function createFirebaseEmailAuth({ auth, getConfig, readDatabase, writeDa
       let claims;
       try { claims = await auth.verifyIdToken(idToken, true); } catch { throw new HttpError(401, 'Sign in again to request verification.'); }
       if (claims.firebase?.sign_in_provider !== 'password') throw invalid();
-      const identity = await lookup(emailOf(claims.email));
-      const user = account(readDatabase(), emailOf(claims.email));
+      const email = emailOf(claims.email);
+      if (!email) throw invalid();
+      const identity = await lookup(email);
+      const user = account(readDatabase(), email);
       checkIdentity(user, identity);
       if (identity.uid !== claims.uid) throw invalid();
+      const nowMs = now();
+      const history = (resendLimits.get(email) || []).filter(ts => nowMs - ts < 3600000);
+      if (history.length && nowMs - history.at(-1) < 60000) {
+        throw new HttpError(429, 'Wait a minute before requesting another verification email.');
+      }
+      if (history.length >= 5) {
+        throw new HttpError(429, 'Too many verification emails requested. Try again later.');
+      }
+      history.push(nowMs);
+      resendLimits.set(email, history);
       await sendVerification(idToken, emailOf(identity.email));
       return { resendAfter: 60 };
     },

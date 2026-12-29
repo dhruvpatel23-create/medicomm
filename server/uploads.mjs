@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { writeFile, unlink } from 'node:fs/promises';
+import { writeFile, readFile, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { HttpError } from './security.mjs';
 
@@ -31,6 +31,13 @@ export function createUploads({ url, key, bucket, directory, fetchImpl = fetch }
       return name;
     },
     async read(name) {
+      if (!bucket) {
+        let bytes;
+        try { bytes = await readFile(path.join(directory, name)); }
+        catch (error) { throw new HttpError(error?.code === 'ENOENT' ? 404 : 503, 'Image is unavailable.'); }
+        if (bytes.length > 5 * 1024 * 1024) throw new HttpError(502, 'Invalid stored image.');
+        return bytes;
+      }
       const response = await fetchImpl(endpoint(name), { headers, signal: AbortSignal.timeout(15000) });
       if (!response.ok) throw new HttpError(response.status === 404 ? 404 : 503, 'Image is unavailable.');
       const bytes = Buffer.from(await response.arrayBuffer());

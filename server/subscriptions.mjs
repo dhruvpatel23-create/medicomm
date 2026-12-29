@@ -52,12 +52,21 @@ export function reconcileSubscriptions(database) {
       target[key] = value; changed = true;
     }
   };
+  const ordersByUser = new Map();
   for (const order of database.paymentOrders ?? []) {
     const dates = paidOrderDates(order);
     if (dates) assign(order, { ...dates, purchaseDateSource: order.purchaseDateSource || 'saved_verification' });
+    if (order?.userId) {
+      const list = ordersByUser.get(order.userId) ?? [];
+      list.push(order);
+      ordersByUser.set(order.userId, list);
+    }
   }
   for (const user of database.users ?? []) {
-    const details = subscriptionDetails(database, user.id);
+    const userOrders = ordersByUser.get(user.id) ?? [];
+    const details = userOrders.length
+      ? subscriptionDetails({ users: [user], paymentOrders: userOrders }, user.id)
+      : subscriptionDetails({ users: [user], paymentOrders: [] }, user.id);
     if (details.subscriptionOrderId) assign(user, {
       subscriptionPurchasedAt: details.subscriptionPurchasedAt,
       subscriptionExpiresAt: details.subscriptionExpiresAt,
