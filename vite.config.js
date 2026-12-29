@@ -39,23 +39,6 @@ const privateTheoryAssets = {
 
 export default defineConfig({
   plugins: [react(), privateTheoryAssets],
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          react: ["react", "react-dom"],
-          radix: [
-            "@radix-ui/react-dialog",
-            "@radix-ui/react-dropdown-menu",
-            "@radix-ui/react-tabs",
-            "@radix-ui/react-tooltip",
-          ],
-          motion: ["framer-motion"],
-          icons: ["lucide-react"],
-        },
-      },
-    },
-  },
   optimizeDeps: {
     entries: ["index.html"],
   },
