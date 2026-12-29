@@ -370,7 +370,7 @@ writeDatabase.transact = async update => {
   practiceLive.publish(readDatabase);
   return result;
 };
-const practiceLive = createPracticeLive({ readDatabase, getSessionUser, sanitizeUser });
+const practiceLive = createPracticeLive({ readDatabase, getSessionUser, sanitizeUser: (...args) => sanitizeUser(...args) });
 
 const handleWebsiteReviews = createReviewHandler({ readDatabase, writeDatabase, getSessionUser, parseRequestBody, sendJson });
 const linkDuelHandlers = createLinkDuelHandlers({
