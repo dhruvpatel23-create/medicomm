@@ -4154,6 +4154,11 @@ async function handleRequest(request, response) {
     if (request.method === 'OPTIONS') { response.writeHead(204); response.end(); return; }
     if (stopping) throw new HttpError(503, 'Server is restarting.');
     const normalizedPath = path.posix.normalize(decodeURIComponent(url.pathname).replaceAll('\\', '/'));
+    if (['GET', 'HEAD'].includes(request.method) && normalizedPath.toLowerCase().startsWith('/theory-notes/')) {
+      // Serve the note media from its source directory, even when dist predates it.
+      const validAsset = /^\/theory-notes\/(?:[a-z0-9_-]+\/)+[a-z0-9_-][a-z0-9_.-]*\.(?:webp|png|jpe?g|svg|woff2?|txt)$/i.test(normalizedPath);
+      return await serveFile(request, response, validAsset ? [path.join(publicDir, normalizedPath)] : [], getStaticMimeType);
+    }
     const isShortNoteCatalog = normalizedPath.toLowerCase() === '/short-notes.json';
     const isTheoryAnswerAsset = normalizedPath.toLowerCase().startsWith('/theory-answers/');
     const testRoute = url.pathname.match(/^\/api\/practice\/(fmge|neetpg)-tests(?:\/|$)/);

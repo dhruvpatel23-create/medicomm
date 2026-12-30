@@ -47,6 +47,16 @@ test('theory routes serve the source library with University Prep access enforce
     });
   });
   const get = (route, token) => fetch(base + route, { headers: token ? { Cookie: `medicomm_session=${token}` } : {} });
+  const illustration = '/theory-notes/pathology/gangrene-dry-wet-comparison.webp';
+  const image = await get(illustration);
+  assert.equal(image.status, 200);
+  assert.equal(image.headers.get('content-type'), 'image/webp');
+  assert.deepEqual(Buffer.from(await image.arrayBuffer()), await readFile(new URL(`../public${illustration}`, import.meta.url)));
+  const imageHead = await fetch(base + illustration, { method: 'HEAD' });
+  assert.equal(imageHead.status, 200);
+  assert.equal(imageHead.headers.get('content-length'), image.headers.get('content-length'));
+  assert.equal((await get('/theory-notes/pathology/missing.webp')).status, 404);
+
   assert.equal((await get('/short-notes.json')).status, 401);
   assert.equal((await get('/short-notes.json?subjectId=forensic-medicine')).status, 401);
   const source = JSON.parse((await readFile(new URL('../public/short-notes.json', import.meta.url), 'utf8')).replace(/^\uFEFF/, ''));
