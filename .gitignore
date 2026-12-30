@@ -18,3 +18,9 @@ scripts/__pycache__/
 *firebase-adminsdk*.json
 firebase-admin.json
 serviceAccountKey.json
+
+# Temporary note catalog writes and built copies
+/public/short-notes.json.*.tmp
+/dist/short-notes.json
+/dist/theory-answers/
+/dist/theory-notes/

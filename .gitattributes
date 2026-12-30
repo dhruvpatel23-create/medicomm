@@ -1,0 +1,7 @@
+# Collapse large note catalogs and media in GitHub diffs.
+public/short-notes.json linguist-generated
+public/theory-answers/** linguist-generated
+public/theory-notes/** linguist-generated
+dist/short-notes.json linguist-generated
+dist/theory-answers/** linguist-generated
+dist/theory-notes/** linguist-generated
