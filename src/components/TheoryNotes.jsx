@@ -297,7 +297,7 @@ function normalizeSearch(text) {
   return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
-export default function TheoryNotes({ subjectId, subjectTitle, topics, onBack, onNavigate }) {
+export default function TheoryNotes({ subjectId, subjectTitle, topics, userId, onBack, onNavigate }) {
   const [query, setQuery] = useState("");
   const [fullNotesOnly, setFullNotesOnly] = useState(false);
   const [activeNote, setActiveNote] = useState(null);
@@ -319,7 +319,7 @@ export default function TheoryNotes({ subjectId, subjectTitle, topics, onBack, o
 
   if (activeNote) {
     const charts = subjectId === "pharmacology" ? pharmacologyClassificationCharts[activeNote.title] : undefined;
-    return <TheoryNoteReader note={activeNote} subjectTitle={subjectTitle} classificationCharts={charts} onBack={() => {
+    return <TheoryNoteReader note={activeNote} subjectId={subjectId} subjectTitle={subjectTitle} classificationCharts={charts} userId={userId} onBack={() => {
       returningToList.current = true;
       setActiveNote(null);
       onNavigate();

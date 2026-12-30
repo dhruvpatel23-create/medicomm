@@ -3762,6 +3762,7 @@ async function fetchPracticeLibrary() {
         subjectId={selectedPracticeSubjectId}
         subjectTitle={currentPracticeSubject?.title}
         topics={theoryNotesTopics[selectedPracticeSubjectId]}
+        userId={user?.id}
         onNavigate={scrollPracticeViewToTop}
         onBack={() => {
           handleBackToPracticeDirectory();

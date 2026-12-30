@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowLeft, ArrowRight, BookOpen, Check, Columns3, Eraser, Hand, Highlighter, Minus, PenLine, Plus, Redo2, RotateCcw, Rows3, Undo2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, Columns3, Eraser, Hand, Highlighter, Minus, PenLine, Plus, Redo2, RotateCcw, Rows3, ScanLine, Undo2, X } from "lucide-react";
 import "./AnswerNotepad.css";
 import { drawSmoothStroke } from "./notepadInk.js";
 import OnepageNote from "./OnepageNote";
 
 const WIDTH = 1200;
 const HEIGHT = 1700;
+const NOTE_WIDTH = 640;
 
 const penInks = [
   ["Midnight", "#1e293b"],
@@ -75,14 +76,14 @@ function drawSegment(context, stroke, from, to) {
   context.restore();
 }
 
-function redraw(canvas, strokes) {
+function redraw(canvas, strokes, width = WIDTH, height = HEIGHT) {
   const context = canvas?.getContext("2d");
   if (!context) return;
-  context.setTransform(canvas.width / WIDTH, 0, 0, canvas.height / HEIGHT, 0, 0);
-  context.clearRect(0, 0, WIDTH, HEIGHT);
+  context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+  context.clearRect(0, 0, width, height);
   for (const stroke of strokes) {
     if (stroke.clear) {
-      context.clearRect(0, 0, WIDTH, HEIGHT);
+      context.clearRect(0, 0, width, height);
       continue;
     }
     if (stroke.smooth) {
@@ -128,6 +129,7 @@ function StaticPageCanvas({ strokes, width, height }) {
 export default function TheoryAnswerNotepad({
   question,
   document: doc,
+  noteContent,
   topicTitle,
   userId,
   isOpen = true,
@@ -136,11 +138,12 @@ export default function TheoryAnswerNotepad({
 }) {
   const pages = doc?.pages || [];
   const pageCount = Math.max(1, pages.length);
-  const storageKey = `medicomm-theory-annotations:${userId || "guest"}:${question?.id || "default"}`;
+  const storagePrefix = noteContent ? "medicomm-theory-note-annotations" : "medicomm-theory-annotations";
+  const storageKey = `${storagePrefix}:${userId || "guest"}:${question?.id || "default"}`;
 
   const [data, setData] = useState(() => readAnnotations(storageKey, pageCount));
   const [redo, setRedo] = useState([]);
-  const [tool, setTool] = useState("pen"); // "pen" | "highlighter" | "eraser" | "pan"
+  const [tool, setTool] = useState("pen");
   const [penColor, setPenColor] = useState(penInks[0][1]);
   const [highlighterColor, setHighlighterColor] = useState(highlighterColors[0][1]);
   const [penStyle, setPenStyle] = useState("ballpoint");
@@ -153,8 +156,13 @@ export default function TheoryAnswerNotepad({
   const [toolsOpen, setToolsOpen] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(true);
   const [viewMode, setViewMode] = useState("swipe"); // "swipe" | "scroll"
+  const [noteHeight, setNoteHeight] = useState(1);
+  const [noteFit, setNoteFit] = useState(1);
 
   const canvasRef = useRef(null);
+  const noteMeasureRef = useRef(null);
+  const laserPathRef = useRef(null);
+  const laserFadeRef = useRef(null);
   const inkFrameRef = useRef(null);
   const committedCanvasRef = useRef(null);
   const displayScale = useRef(Math.min(2, Math.max(1, window.devicePixelRatio || 1))).current;
@@ -176,6 +184,9 @@ export default function TheoryAnswerNotepad({
   const currentPageIndex = Math.min(data.pageIndex, pageCount - 1);
   const currentPage = data.pages[currentPageIndex] || { strokes: [] };
   const currentImgUrl = pages[currentPageIndex] || "";
+  const surfaceWidth = noteContent ? NOTE_WIDTH : WIDTH;
+  const surfaceHeight = noteContent ? noteHeight : HEIGHT;
+  const noteResolution = Math.min(displayScale, Math.sqrt(4_000_000 / (NOTE_WIDTH * noteHeight)), 8192 / noteHeight);
 
   const activeColor = tool === "highlighter" ? highlighterColor : penColor;
   const activeSize = tool === "highlighter" ? highlighterSize : tool === "eraser" ? eraserSize : penSize;
@@ -198,6 +209,7 @@ export default function TheoryAnswerNotepad({
     return () => {
       flush();
       cancelAnimationFrame(inkFrameRef.current);
+      laserFadeRef.current?.cancel();
       pageAnimationRef.current?.cancel();
       window.removeEventListener("pagehide", flush);
       document.removeEventListener("visibilitychange", hide);
@@ -232,12 +244,27 @@ export default function TheoryAnswerNotepad({
     canvasRef.current = canvas;
     const current = dataRef.current;
     const page = current.pages[current.pageIndex] || { strokes: [] };
-    redraw(canvas, page.strokes);
-  }, []);
+    redraw(canvas, page.strokes, surfaceWidth, surfaceHeight);
+  }, [surfaceWidth, surfaceHeight]);
 
   useLayoutEffect(() => {
-    redraw(canvasRef.current, currentPage.strokes);
-  }, [currentPage.strokes]);
+    redraw(canvasRef.current, currentPage.strokes, surfaceWidth, surfaceHeight);
+  }, [currentPage.strokes, surfaceWidth, surfaceHeight]);
+
+  const attachNoteBody = useCallback((body) => {
+    noteMeasureRef.current?.disconnect();
+    if (!body) return;
+    const workspace = body.closest(".an-workspace");
+    const measure = () => {
+      setNoteHeight(Math.max(1, body.offsetHeight));
+      setNoteFit(Math.min(1, Math.max(1, workspace.clientWidth - 16) / NOTE_WIDTH));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(body);
+    observer.observe(workspace);
+    noteMeasureRef.current = observer;
+  }, []);
 
   useLayoutEffect(() => {
     const anchor = zoomAnchorRef.current;
@@ -252,8 +279,8 @@ export default function TheoryAnswerNotepad({
   function point(event) {
     const bounds = canvasRef.current.getBoundingClientRect();
     return {
-      x: Math.max(0, Math.min(WIDTH, ((event.clientX - bounds.left) * WIDTH) / bounds.width)),
-      y: Math.max(0, Math.min(HEIGHT, ((event.clientY - bounds.top) * HEIGHT) / bounds.height)),
+      x: Math.max(0, Math.min(surfaceWidth, ((event.clientX - bounds.left) * surfaceWidth) / bounds.width)),
+      y: Math.max(0, Math.min(surfaceHeight, ((event.clientY - bounds.top) * surfaceHeight) / bounds.height)),
       pressure: event.pointerType === "pen" ? event.pressure || 0.5 : 0.5,
     };
   }
@@ -263,11 +290,17 @@ export default function TheoryAnswerNotepad({
     const canvas = canvasRef.current;
     const active = activeStroke.current;
     if (!canvas || !active) return;
+    if (active.stroke.tool === "laser") {
+      const [first, ...rest] = active.stroke.points;
+      const trail = rest.map(({ x, y }) => `L${x} ${y}`).join(" ");
+      laserPathRef.current?.setAttribute("d", `M${first.x} ${first.y} l.01 0 ${trail}`);
+      return;
+    }
     const context = canvas.getContext("2d");
     context.setTransform(1, 0, 0, 1, 0, 0);
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.drawImage(committedCanvasRef.current, 0, 0);
-    context.setTransform(canvas.width / WIDTH, 0, 0, canvas.height / HEIGHT, 0, 0);
+    context.setTransform(canvas.width / surfaceWidth, 0, 0, canvas.height / surfaceHeight, 0, 0);
     drawSmoothStroke(context, active.stroke);
   }
 
@@ -301,8 +334,14 @@ export default function TheoryAnswerNotepad({
     if (workspaceRef.current?.hasPointerCapture(id)) workspaceRef.current.releasePointerCapture(id);
   }
 
+  function clearLaser() {
+    laserFadeRef.current?.cancel();
+    laserPathRef.current?.removeAttribute("d");
+  }
+
   function chooseTool(next) {
     finish();
+    clearLaser();
     toolRef.current = next;
     setTool(next);
     setConfirmClear(false);
@@ -318,6 +357,7 @@ export default function TheoryAnswerNotepad({
   }
 
   function start(event) {
+    if (noteContent && toolRef.current === "pan" && event.target.closest("a, summary")) return;
     pageAnimationRef.current?.cancel();
     if (event.pointerType === "touch") {
       if (activeStroke.current?.pointerType === "pen") return;
@@ -328,7 +368,8 @@ export default function TheoryAnswerNotepad({
         event.preventDefault();
         activeStroke.current = null;
         panRef.current = null;
-        redraw(canvasRef.current, pageRef().strokes);
+        clearLaser();
+        redraw(canvasRef.current, pageRef().strokes, surfaceWidth, surfaceHeight);
         if (!pinchRef.current) {
           const pair = touchPair();
           const bounds = canvasRef.current.getBoundingClientRect();
@@ -344,7 +385,7 @@ export default function TheoryAnswerNotepad({
       if (pinchRef.current) return;
       const bounds = workspaceRef.current.getBoundingClientRect();
       const edge = event.clientX - bounds.left < 32 || bounds.right - event.clientX < 32;
-      if (zoomRef.current <= 1 && (edge || pencilOnly || toolRef.current === "pan")) {
+      if (!noteContent && zoomRef.current <= 1 && (edge || pencilOnly || toolRef.current === "pan")) {
         swipeRef.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
         if (edge) {
           event.preventDefault();
@@ -354,7 +395,7 @@ export default function TheoryAnswerNotepad({
     }
     if (activeStroke.current || panRef.current || pinchRef.current || (event.pointerType === "mouse" && event.button !== 0))
       return;
-    if (toolRef.current === "pan" || (pencilOnly && event.pointerType === "touch") || event.target !== canvasRef.current) {
+    if (toolRef.current === "pan" || (pencilOnly && event.pointerType === "touch" && toolRef.current !== "laser") || event.target !== canvasRef.current) {
       event.preventDefault();
       event.currentTarget.setPointerCapture(event.pointerId);
       panRef.current = {
@@ -376,12 +417,16 @@ export default function TheoryAnswerNotepad({
     const effectiveColor = effectiveTool === "highlighter" ? highlighterColor : penColor;
     const effectiveSize = effectiveTool === "eraser" ? eraserSize : effectiveTool === "highlighter" ? highlighterSize : penSize;
 
-    const canvas = canvasRef.current;
-    const base = committedCanvasRef.current || document.createElement("canvas");
-    base.width = canvas.width;
-    base.height = canvas.height;
-    base.getContext("2d").drawImage(canvas, 0, 0);
-    committedCanvasRef.current = base;
+    if (effectiveTool === "laser") {
+      clearLaser();
+    } else {
+      const canvas = canvasRef.current;
+      const base = committedCanvasRef.current || document.createElement("canvas");
+      base.width = canvas.width;
+      base.height = canvas.height;
+      base.getContext("2d").drawImage(canvas, 0, 0);
+      committedCanvasRef.current = base;
+    }
 
     const stroke = {
       tool: effectiveTool === "highlighter" ? "pen" : effectiveTool,
@@ -430,7 +475,7 @@ export default function TheoryAnswerNotepad({
 
   function finish(event) {
     const swipe = swipeRef.current;
-    if (viewMode === "swipe" && swipe && event?.pointerId === swipe.id && event.type === "pointerup" && !pinchRef.current) {
+    if (!noteContent && viewMode === "swipe" && swipe && event?.pointerId === swipe.id && event.type === "pointerup" && !pinchRef.current) {
       const dx = event.clientX - swipe.x;
       const dy = event.clientY - swipe.y;
       if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
@@ -464,6 +509,23 @@ export default function TheoryAnswerNotepad({
     if (event?.type === "pointerup") addSamples(event);
     cancelAnimationFrame(inkFrameRef.current);
     inkFrameRef.current = null;
+    if (active.stroke.tool === "laser") {
+      if (event?.type === "pointerup" && laserPathRef.current) {
+        paintActive();
+        const path = laserPathRef.current;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const fade = path.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 750, easing: reducedMotion ? "steps(1, end)" : "ease-out" });
+        laserFadeRef.current = fade;
+        fade.onfinish = () => {
+          if (laserFadeRef.current === fade) path.removeAttribute("d");
+        };
+      } else {
+        clearLaser();
+      }
+      activeStroke.current = null;
+      releasePointer(active.pointerId);
+      return;
+    }
     activeStroke.current = null;
     releasePointer(active.pointerId);
     updatePage({ ...pageRef(), strokes: [...pageRef().strokes, active.stroke] });
@@ -552,7 +614,7 @@ export default function TheoryAnswerNotepad({
           <header className="an-header">
             <BookOpen size={20} className="an-accent" />
             <div className="an-heading">
-              <Dialog.Title>Exam-Ready Model Answer</Dialog.Title>
+              <Dialog.Title>{noteContent ? "Annotate Theory Note" : "Exam-Ready Model Answer"}</Dialog.Title>
               <Dialog.Description title={question?.prompt || doc?.title}>
                 {question?.prompt || doc?.title}
               </Dialog.Description>
@@ -590,7 +652,7 @@ export default function TheoryAnswerNotepad({
                 id="an-theory-close"
                 type="button"
                 className="an-tool shrink-0"
-                aria-label="Close answer viewer"
+                aria-label={noteContent ? "Close annotation viewer" : "Close answer viewer"}
                 onClick={() => {
                   finish();
                   onClose?.();
@@ -682,8 +744,19 @@ export default function TheoryAnswerNotepad({
                     title="Eraser mode"
                   />
                 </button>
+                {noteContent && (
+                  <button type="button" className={`tan-tool-btn${tool === "laser" ? " is-active" : ""}`} aria-pressed={tool === "laser"} onClick={() => chooseTool("laser")}>
+                    <div className="tan-tool-btn-icon-box"><ScanLine size={18} aria-hidden="true" /></div>
+                    <div className="tan-tool-btn-info">
+                      <span className="tan-tool-btn-label">Laser Pen</span>
+                      <span className="tan-tool-btn-sub">Fading ink</span>
+                    </div>
+                    <span className="tan-tool-btn-indicator" style={{ background: "#ef4444" }} />
+                  </button>
+                )}
               </div>
 
+              {tool !== "laser" && <>
               {/* Color Swatches */}
               <div className="flex flex-col gap-1">
                 <span className="text-[10.5px] font-semibold text-slate-500 uppercase tracking-wider">
@@ -777,6 +850,7 @@ export default function TheoryAnswerNotepad({
                   }}
                 />
               </label>
+              </>}
 
               {/* Move Page / Pan */}
               <button
@@ -861,12 +935,12 @@ export default function TheoryAnswerNotepad({
                   checked={pencilOnly}
                   onChange={(event) => setPencilOnly(event.target.checked)}
                 />
-                <span>Stylus only (finger to scroll)</span>
+                <span>{noteContent ? "Stylus only for saved ink" : "Stylus only (finger to scroll)"}</span>
               </label>
 
               {confirmClear && (
                 <div role="alert" className="an-clear flex flex-col gap-2 p-3 text-xs rounded-lg mt-2">
-                  <span>Clear your highlights & notes on this page?</span>
+                  <span>{noteContent ? "Clear your highlights and annotations on this note?" : "Clear your highlights & notes on this page?"}</span>
                   <div className="flex gap-2">
                     <button
                       type="button"
@@ -899,7 +973,22 @@ export default function TheoryAnswerNotepad({
             onPointerCancel={finish}
             onLostPointerCapture={finish}
           >
-            {viewMode === "scroll" ? (
+            {noteContent ? (
+              <div className="an-note-sheet" style={{ width: NOTE_WIDTH, zoom: noteFit * zoom }}>
+                <div className="an-note-body" ref={attachNoteBody}>{noteContent}</div>
+                <canvas
+                  ref={attachCanvas}
+                  width={Math.max(1, Math.floor(NOTE_WIDTH * noteResolution))}
+                  height={Math.max(1, Math.floor(noteHeight * noteResolution))}
+                  className="an-canvas an-note-ink"
+                  aria-label="Theory note annotation canvas"
+                  onContextMenu={(event) => event.preventDefault()}
+                />
+                <svg className="an-note-laser" viewBox={`0 0 ${NOTE_WIDTH} ${noteHeight}`} aria-hidden="true">
+                  <path ref={laserPathRef} />
+                </svg>
+              </div>
+            ) : viewMode === "scroll" ? (
               <div className="an-page-scroll-container flex flex-col items-center gap-6 py-4 w-full" style={{ width: `${zoom * 100}%`, margin: '0 auto' }}>
                 {pages.map((imgSrc, pIdx) => (
                   <div
@@ -995,7 +1084,7 @@ export default function TheoryAnswerNotepad({
           <footer className="an-footer">
             <div className="flex flex-wrap items-center justify-between gap-3 w-full">
               {/* Multi-page Navigation & View Toggle */}
-              <div className="flex items-center gap-3">
+              {!noteContent && <div className="flex items-center gap-3">
                 {viewMode === "swipe" && (
                   <div className="an-page-navigation">
                     <button
@@ -1051,7 +1140,7 @@ export default function TheoryAnswerNotepad({
                     <span>Vertical scroll</span>
                   </button>
                 </div>
-              </div>
+              </div>}
 
               {/* Status */}
               <div className="an-draft-status text-xs flex items-center gap-1.5 text-slate-500">

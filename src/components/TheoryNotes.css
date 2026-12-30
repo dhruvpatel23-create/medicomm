@@ -197,6 +197,13 @@
 .theory-note-reader :is(p, ul, ol, figure) { margin: 0; }
 .theory-note-reader a { color: var(--note-accent); text-decoration: underline; text-underline-offset: .15em; }
 
+.theory-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .theory-note-back {
   display: inline-flex;
   align-items: center;
@@ -212,6 +219,8 @@
   font-weight: 650;
   cursor: pointer;
 }
+
+.theory-note-annotate { margin-inline-start: auto; }
 
 .theory-note-back:hover { background: var(--note-soft); }
 .theory-note-header { margin-top: 18px; }

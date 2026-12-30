@@ -74,6 +74,14 @@
 }
 
 .an-page-scale { min-width: 0; margin-inline: auto; }
+.an-note-sheet { position: relative; margin-inline: auto; }
+.an-note-body .app-view.theory-note-reader { width: 100%; max-width: none; margin: 0; }
+.an-note-ink, .an-note-laser { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.an-note-ink { aspect-ratio: auto; }
+.an-note-laser { pointer-events: none; }
+.an-note-laser path { fill: none; stroke: #ef4444; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px #ff3434); }
+.an-panning .an-note-sheet { cursor: grab; }
+.an-panning .an-note-ink { pointer-events: none; }
 .an-panning .an-canvas { cursor: grab; }
 .an-panning .an-canvas:active { cursor: grabbing; }
 .an-thickness { display: grid; grid-template-columns: 1fr auto; gap: 8px; }

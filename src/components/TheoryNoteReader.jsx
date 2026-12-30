@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef } from "react";
-import { ArrowDown, ArrowLeft } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { ArrowDown, ArrowLeft, PenLine } from "lucide-react";
+import TheoryAnswerNotepad from "./TheoryAnswerNotepad";
 
 function createTermHighlighter(terms) {
   if (!terms?.length) return text => text;
@@ -161,19 +162,11 @@ function NoteClassification({ note, id, charts }) {
   );
 }
 
-export default function TheoryNoteReader({ note, subjectTitle, classificationCharts, onBack }) {
-  const heading = useRef(null);
-  const prefix = useId();
+function NoteContent({ note, subjectTitle, classificationCharts, prefix, heading }) {
   const highlight = createTermHighlighter(note.highlightTerms);
 
-  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
-
   return (
-    <article className={`app-view theory-note-reader${note.highlightTerms ? " theory-note-reader-study-style" : ""}${note.widerTableLabels ? " theory-note-reader-wide-table-labels" : ""}`} aria-labelledby={`${prefix}-title`}>
-      <button className="theory-note-back" type="button" onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" /> Back to {subjectTitle} topics
-      </button>
-
+    <>
       <header className="theory-note-header">
         <p className="theory-note-context">Second year / {subjectTitle} / Theory Notes</p>
         <h2 id={`${prefix}-title`} ref={heading} tabIndex={-1}>{note.title}</h2>
@@ -194,6 +187,46 @@ export default function TheoryNoteReader({ note, subjectTitle, classificationCha
         <summary>Textbook and clinical references</summary>
         <ul>{note.sources.map(([label, url]) => <li key={label}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul>
       </details>
+    </>
+  );
+}
+
+export default function TheoryNoteReader({ note, subjectId, subjectTitle, classificationCharts, userId, onBack }) {
+  const heading = useRef(null);
+  const annotateButton = useRef(null);
+  const [annotating, setAnnotating] = useState(false);
+  const prefix = useId();
+  const readerClass = `theory-note-reader${note.highlightTerms ? " theory-note-reader-study-style" : ""}${note.widerTableLabels ? " theory-note-reader-wide-table-labels" : ""}`;
+  const contentProps = { note, subjectTitle, classificationCharts };
+
+  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
+
+  return (
+    <article className={`app-view ${readerClass}`} aria-labelledby={`${prefix}-title`}>
+      <div className="theory-note-actions">
+        <button className="theory-note-back" type="button" onClick={onBack}>
+          <ArrowLeft size={16} aria-hidden="true" /> Back to {subjectTitle} topics
+        </button>
+        <button className="theory-note-back theory-note-annotate" ref={annotateButton} type="button" aria-haspopup="dialog" onClick={() => setAnnotating(true)}>
+          <PenLine size={16} aria-hidden="true" /> Annotate
+        </button>
+      </div>
+      <NoteContent {...contentProps} prefix={prefix} heading={heading} />
+      {annotating && (
+        <TheoryAnswerNotepad
+          question={{ id: JSON.stringify([subjectId, note.title]), prompt: note.title }}
+          userId={userId}
+          noteContent={(
+            <article className={`app-view ${readerClass}`} aria-labelledby={`${prefix}-annotate-title`}>
+              <NoteContent {...contentProps} prefix={`${prefix}-annotate`} />
+            </article>
+          )}
+          onClose={() => {
+            setAnnotating(false);
+            requestAnimationFrame(() => annotateButton.current?.focus({ preventScroll: true }));
+          }}
+        />
+      )}
     </article>
   );
 }
