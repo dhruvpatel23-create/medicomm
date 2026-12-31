@@ -1,0 +1,1 @@
+export const THEORY_NOTE_SAMPLE_LIMIT = 5;

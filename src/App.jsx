@@ -3758,11 +3758,12 @@ async function fetchPracticeLibrary() {
 
     if (isTheory && practiceStage === "theory-notes" && theoryNotesTopics[selectedPracticeSubjectId]) {
       return <TheoryNotes
-        key={selectedPracticeSubjectId}
+        key={[selectedPracticeSubjectId, user?.id, user?.hasPracticeAccess, user?.subscriptionStatus].join(":")}
         subjectId={selectedPracticeSubjectId}
         subjectTitle={currentPracticeSubject?.title}
         topics={theoryNotesTopics[selectedPracticeSubjectId]}
         userId={user?.id}
+        onUnlock={() => setLockedFeature("theoryNotes")}
         onNavigate={scrollPracticeViewToTop}
         onBack={() => {
           handleBackToPracticeDirectory();

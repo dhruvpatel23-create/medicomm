@@ -13,9 +13,9 @@ const privateTheoryAssets = {
       } catch {
         return next();
       }
-      if (/^\/(?:short-notes\.json$|theory-answers\/)/i.test(pathname)) {
+      if (/^\/(?:short-notes\.json$|theory-answers\/|theory-notes\/)/i.test(pathname)) {
         // Route encoded and case-variant paths through the proxy before Vite serves public files.
-        const route = pathname.toLowerCase() === "/short-notes.json" ? "/short-notes.json" : "/theory-answers/";
+        const route = pathname.split("/").slice(0, 2).join("/").toLowerCase();
         request.url = route + encodeURI(pathname.slice(route.length)) + url.search;
       }
       next();
@@ -44,10 +44,11 @@ export default defineConfig({
       "/api": "http://127.0.0.1:4174",
       "/uploads": "http://127.0.0.1:4174",
       "/short-notes.json": "http://127.0.0.1:4174",
+      "/theory-notes/": "http://127.0.0.1:4174",
       "/theory-answers/": "http://127.0.0.1:4174",
     },
     fs: {
-      deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/short-notes.json", "**/theory-answers/**"],
+      deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/short-notes.json", "**/theory-answers/**", "**/theory-notes/**", "**/src/data/theoryNotes/**"],
     },
   },
 });

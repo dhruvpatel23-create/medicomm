@@ -8,7 +8,7 @@ import path from 'node:path';
 import { issueSession } from './security.mjs';
 import { UNIVERSITY_PREP_SAMPLE_LIMIT, UNIVERSITY_PREP_SUBJECTS } from '../src/data/universityPrep.js';
 
-test('theory routes serve the source library with University Prep access enforced on notes and assets', { timeout: 180000 }, async t => {
+test('Theory Notes trial, subscriber media and University Prep access', { timeout: 180000 }, async t => {
   const directory = await mkdtemp(path.join(tmpdir(), 'medulla-theory-publication-'));
   const seed = {
     users: [
@@ -47,7 +47,47 @@ test('theory routes serve the source library with University Prep access enforce
     });
   });
   const get = (route, token) => fetch(base + route, { headers: token ? { Cookie: `medicomm_session=${token}` } : {} });
-  const illustration = '/theory-notes/pathology/gangrene-dry-wet-comparison.webp';
+  const catalog = subjectId => '/api/theory-notes?' + new URLSearchParams({ subjectId });
+  const detail = (subjectId, title) => catalog(subjectId) + '&title=' + encodeURIComponent(title);
+  for (const id of ['anatomy', 'physiology', 'pathology', 'pharmacology', 'microbiology']) {
+    const { notes } = await (await get(catalog(id))).json();
+    assert.ok(notes.length > 5, id);
+    assert.deepEqual(notes.filter(entry => !entry.locked), notes.slice(0, 5), id);
+    assert.ok(notes.every(entry => Object.keys(entry).length === 2 && entry.title));
+    for (const { title } of notes.slice(0, 5)) {
+      const response = await get(detail(id, title));
+      assert.equal(response.status, 200, title);
+      assert.equal((await response.json()).note.title, title);
+    }
+    const sixth = detail(id, notes[5].title);
+    for (const token of [undefined, freeToken, expiredToken]) {
+      const response = await get(sixth, token);
+      assert.equal(response.status, 403, id);
+      assert.equal((await response.json()).note, undefined);
+    }
+    const paid = await get(sixth, subscriberToken);
+    assert.equal(paid.status, 200, id);
+    assert.match(paid.headers.get('cache-control'), /no-store/);
+    assert.equal((await paid.json()).note.title, notes[5].title);
+  }
+  const pathology = await (await get(catalog('pathology'), freeToken)).json();
+  assert.equal(pathology.notes[4].title, 'Necrosis');
+  assert.equal(pathology.notes[4].locked, false);
+  assert.equal(pathology.notes[5].title, 'Gangrene');
+  assert.equal(pathology.notes[5].locked, true);
+  const paidCatalog = await (await get(catalog('pathology'), subscriberToken)).json();
+  assert.ok(paidCatalog.notes.every(entry => !entry.locked));
+  assert.equal((await get(detail('anatomy', 'Gangrene'), subscriberToken)).status, 404);
+  const lockedImage = '/theory-notes/pathology/gangrene-dry-wet-comparison.webp';
+  for (const token of [undefined, freeToken, expiredToken]) {
+    assert.equal((await get(lockedImage, token)).status, 403);
+  }
+  assert.equal((await fetch(base + lockedImage, { method: 'HEAD' })).status, 403);
+  const paidImage = await get(lockedImage, subscriberToken);
+  assert.equal(paidImage.status, 200);
+  assert.match(paidImage.headers.get('cache-control'), /no-store/);
+  await paidImage.body.cancel();
+  const illustration = '/theory-notes/pathology/cell-injury-comparison.webp';
   const image = await get(illustration);
   assert.equal(image.status, 200);
   assert.equal(image.headers.get('content-type'), 'image/webp');

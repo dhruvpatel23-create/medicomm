@@ -46,6 +46,7 @@ import { buildShortNoteReviewInstructions } from "./server/shortNotesPrompt.mjs"
 import { buildTheoryTextbookInstructions, textbookSourceSchema, normalizeTextbookSources } from "./server/theoryTextbooks.mjs";
 import { fetchGeminiReviewWithFallback } from "./server/geminiReviewTransport.mjs";
 import { dashboardData, practiceProgressData, recordPracticeAttempt, validateStudyGoal, analyticsEventsData, syncAnalyticsEvents } from "./server/dashboard.mjs";
+import { theoryNotesResponse, theoryNoteImageAccess } from './server/theoryNotes.mjs';
 import { canAccessFeature, filterLibraryByPlan } from "./src/data/planAccess.js";
 import { requireFeature, routeFeature, isTrialPracticeRoute } from "./server/planAccess.mjs";
 import { createPaymentHandler, hasPracticeAccess } from "./server/payments.mjs";
@@ -1904,13 +1905,13 @@ const rowNotepadStorage = isFirebaseEnabled || process.env.NOTEPAD_ROW_STORAGE =
 const handleNotepadDraft = createDraftHandler({ store: notepadStore, readDatabase, requireSessionUser, parseRequestBody, sendJson });
 const shortNoteBank = loadShortNoteBank(shortNotesPath);
 const shortNoteAccess = createShortNoteAccess(shortNoteBank);
-const canReadFullShortNotes = (database, userId) => canAccessFeature(subscriptionDetails(database, userId), 'practice');
+const canReadFullStudyNotes = (database, userId) => canAccessFeature(subscriptionDetails(database, userId), 'practice');
 const handleShortNotes = createShortNotesHandler({
   reviewStore: rowNotepadStorage ? notepadStore : null,
   questions: indexShortNoteQuestions(shortNoteBank),
   readDatabase, writeDatabase, requireSessionUser, parseRequestBody, sendJson,
   reviewAccessError: (database, userId, question) => shortNoteAccess.isUniversityPrepSubject(question.subjectId)
-    && !shortNoteAccess.isSample(question) && !canReadFullShortNotes(database, userId) ? UNIVERSITY_PREP_UPGRADE_MESSAGE : null,
+    && !shortNoteAccess.isSample(question) && !canReadFullStudyNotes(database, userId) ? UNIVERSITY_PREP_UPGRADE_MESSAGE : null,
   parseAnswerImage: parseVivaAnswerImage, evaluate: requestClinicalCaseEvaluation,
   saveAnswerImage: dataUrl => uploads.save(dataUrl), removeAnswerImage: name => uploads.remove(name),
   generatePrompt: requestGeminiShortNotePrompt,
@@ -4155,11 +4156,6 @@ async function handleRequest(request, response) {
     if (request.method === 'OPTIONS') { response.writeHead(204); response.end(); return; }
     if (stopping) throw new HttpError(503, 'Server is restarting.');
     const normalizedPath = path.posix.normalize(decodeURIComponent(url.pathname).replaceAll('\\', '/'));
-    if (['GET', 'HEAD'].includes(request.method) && normalizedPath.toLowerCase().startsWith('/theory-notes/')) {
-      // Serve the note media from its source directory, even when dist predates it.
-      const validAsset = /^\/theory-notes\/(?:[a-z0-9_-]+\/)+[a-z0-9_-][a-z0-9_.-]*\.(?:webp|png|jpe?g|svg|woff2?|txt)$/i.test(normalizedPath);
-      return await serveFile(request, response, validAsset ? [path.join(publicDir, normalizedPath)] : [], getStaticMimeType);
-    }
     const isShortNoteCatalog = normalizedPath.toLowerCase() === '/short-notes.json';
     const isTheoryAnswerAsset = normalizedPath.toLowerCase().startsWith('/theory-answers/');
     const testRoute = url.pathname.match(/^\/api\/practice\/(fmge|neetpg)-tests(?:\/|$)/);
@@ -4167,6 +4163,18 @@ async function handleRequest(request, response) {
     if (firebaseEmailAuth && (url.pathname.startsWith('/api/') || url.pathname.startsWith('/uploads/user-')) &&
         !url.pathname.startsWith('/api/auth/')) await firebaseEmailAuth.checkSession(request);
     if (firebaseEmailAuth && url.pathname === '/api/auth/session') await firebaseEmailAuth.checkSession(request);
+    if (['GET', 'HEAD'].includes(request.method) && normalizedPath.toLowerCase().startsWith('/theory-notes/')) {
+      const font = /^\/theory-notes\/fonts\/[a-z0-9_.-]+\.woff2?$/i.test(normalizedPath);
+      const access = font ? 'free' : theoryNoteImageAccess(normalizedPath);
+      if (access === 'missing') throw new HttpError(404, 'Illustration not found.');
+      if (access === 'subscriber') {
+        if (firebaseEmailAuth && sessionToken(request)) await firebaseEmailAuth.checkSession(request);
+        const database = accessDatabase();
+        const user = getSessionUser(request, database);
+        if (!user || !canReadFullStudyNotes(database, user.id)) throw new HttpError(403, 'Subscribe to unlock this Theory Note.');
+      }
+      return await serveFile(request, response, [path.join(publicDir, normalizedPath)], getStaticMimeType, 'private, no-store');
+    }
     if (['GET', 'HEAD'].includes(request.method) && (isShortNoteCatalog || isTheoryAnswerAsset)) {
       const asset = normalizedPath;
       if (isTheoryAnswerAsset) {
@@ -4179,7 +4187,7 @@ async function handleRequest(request, response) {
       if (firebaseEmailAuth && sessionToken(request)) await firebaseEmailAuth.checkSession(request);
       const database = accessDatabase();
       const user = getSessionUser(request, database);
-      const subscribed = Boolean(user && canReadFullShortNotes(database, user.id));
+      const subscribed = Boolean(user && canReadFullStudyNotes(database, user.id));
       if (isTheoryAnswerAsset) {
         if (!subscribed && shortNoteAccess.isListedAsset(asset)) throw new HttpError(403, UNIVERSITY_PREP_UPGRADE_MESSAGE);
         return await serveFile(request, response, subscribed ? [path.join(publicDir, asset)] : [], getStaticMimeType, 'private, no-store');
@@ -4211,10 +4219,16 @@ async function handleRequest(request, response) {
       const peer = process.env.TRUST_PROXY === 'true'
         ? String(request.headers['x-forwarded-for'] || request.socket.remoteAddress).split(',').at(-1).trim()
         : request.socket.remoteAddress;
-      const testUser = getSessionUser(request, readTestAccess(request));
+      const database = accessDatabase();
+      const testUser = getSessionUser(request, database);
       // Many candidates can share a college/campus IP; limit authenticated test
       // traffic per account without weakening the IP limits on other routes.
       limitRequest(testUser ? `${testRoute ? 'test-api' : 'api-user'}:${testUser.id}` : `api:${peer}`, testUser ? (testRoute ? 240 : 600) : 1200, 60000);
+      if (request.method === 'GET' && url.pathname === '/api/theory-notes') {
+        const subscribed = Boolean(testUser && canReadFullStudyNotes(database, testUser.id));
+        const { status, body } = theoryNotesResponse(url.searchParams, subscribed);
+        return sendJson(response, status, body, { 'Cache-Control': 'private, no-store' });
+      }
       const costly = request.method === 'POST' && /^\/api\/(?:generate-question|viva\/|clinical-cases\/|short-notes\/)/.test(url.pathname);
       if (costly) {
         const user = getSessionUser(request, readDatabase());
