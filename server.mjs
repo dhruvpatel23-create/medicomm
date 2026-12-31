@@ -3824,7 +3824,8 @@ async function handleStorageStatus(response) {
 function handlePracticeQuestionBank(request, response, url) {
   const database = readDatabase();
   const rawLibrary = readPracticeQuestionBank();
-  const membership = subscriptionDetails(database, getSessionUser(request, database)?.id);
+  const user = getSessionUser(request, database);
+  const membership = user ? subscriptionDetails(database, user.id) : null;
   const library = filterLibraryByPlan(buildPracticeLibrary(rawLibrary, database.questions), membership);
   const hasQuestionFilters = ["examId", "year", "subjectId", "topic", "source"].some((filter) => url.searchParams.has(filter));
   const allQuestions = getAllPracticeQuestions(library);
@@ -4189,7 +4190,9 @@ async function handleRequest(request, response) {
     }
     const practiceResource = /^\/api\/(?:practice(?:\/|$)|generate-questions?(?:\/|$)|viva\/|clinical-cases\/|short-notes\/)/.test(url.pathname)
       || /\/(?:practice-question-bank|topic-wise-question-bank|short-notes)\.json$/i.test(normalizedPath);
-    if (practiceResource) {
+    // The catalog handler filters guest questions by plan before applying query filters.
+    const practiceCatalog = request.method === 'GET' && url.pathname === '/api/practice';
+    if (practiceResource && !practiceCatalog) {
       const database = accessDatabase();
       const user = getSessionUser(request, database);
       if (!user) throw new HttpError(401, 'Sign in to unlock Practice.');
@@ -4332,7 +4335,7 @@ async function handleRequest(request, response) {
     if (request.method === "DELETE" && url.pathname === "/api/duels/rated/queue") return await handleLeaveRatedDuelQueue(request, response);
     if (request.method === "GET" && url.pathname === "/api/summary") return handleSummary(response);
     if (request.method === "GET" && url.pathname === "/api/storage/status") return await handleStorageStatus(response);
-    if (request.method === "GET" && url.pathname === "/api/practice") return handlePracticeQuestionBank(request, response, url);
+    if (practiceCatalog) return handlePracticeQuestionBank(request, response, url);
     if (request.method === "POST" && url.pathname === "/api/generate-question") return await handleGenerateQuestion(request, response);
     if (request.method === "POST" && url.pathname === "/api/generate-questions") return await handleGenerateQuestionBatch(request, response);
     if (request.method === "POST" && url.pathname === "/api/viva/sessions") return await handleCreateVivaSession(request, response);
