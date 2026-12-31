@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Potassium secretion by a principal cell" font-family="Arial, Helvetica, sans-serif">
+  <title>Potassium secretion by a principal cell</title>
+  <defs>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#192d40"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116759"/>
+  </marker>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#155583"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33148"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#663c90"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#d0dbe1" stroke-width="2"/>
+  <text x="500" y="56" fill="#192d40" font-size="36" text-anchor="middle" font-weight="750">Potassium secretion by a principal cell</text>
+  <text x="500" y="91" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">Aldosterone-sensitive distal nephron</text>
+  <rect x="23" y="129" width="278" height="443" rx="16" fill="#eaf3fa" stroke="#b1cadb" stroke-width="2"/>
+  <rect x="301" y="129" width="398" height="443" rx="7" fill="#fff2e3" stroke="#dac0a5" stroke-width="2"/>
+  <rect x="699" y="129" width="278" height="443" rx="16" fill="#fbecef" stroke="#dec1c8" stroke-width="2"/>
+  <text x="161" y="166" fill="#155583" font-size="24" text-anchor="middle" font-weight="600">Tubular lumen</text>
+  <text x="500" y="166" fill="#192d40" font-size="24" text-anchor="middle" font-weight="600">Principal cell</text>
+  <text x="838" y="166" fill="#a33148" font-size="24" text-anchor="middle" font-weight="600">Blood side</text>
+  <path d="M142 253H460" fill="none" stroke="#155583" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <text x="123" y="261" fill="#155583" font-size="24" text-anchor="middle" font-weight="600">Na⁺</text>
+  <rect x="246" y="195" width="110" height="49" rx="16" fill="#eaf3fa" stroke="#155583" stroke-width="2"/>
+  <text x="301" y="226.5" fill="#155583" font-size="21" text-anchor="middle" font-weight="750">ENaC</text>
+  <path d="M460 253H817" fill="none" stroke="#155583" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <rect x="636" y="193" width="125" height="53" rx="16" fill="#fbebef" stroke="#a33148" stroke-width="2"/>
+  <text x="698.5" y="226.5" fill="#a33148" font-size="17" text-anchor="middle" font-weight="750">Na⁺/K⁺ pump</text>
+  <text x="849" y="260" fill="#155583" font-size="24" text-anchor="middle" font-weight="600">3 Na⁺</text>
+  <path d="M815 343H469" fill="none" stroke="#116759" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <text x="855" y="350" fill="#116759" font-size="24" text-anchor="middle" font-weight="600">2 K⁺</text>
+  <path d="M469 343V389H161" fill="none" stroke="#116759" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <rect x="232" y="405" width="138" height="47" rx="16" fill="#e8f6ef" stroke="#116759" stroke-width="2"/>
+  <text x="301" y="435.5" fill="#116759" font-size="19" text-anchor="middle" font-weight="750">ROMK / BK</text>
+  <text x="134" y="397" fill="#116759" font-size="24" text-anchor="middle" font-weight="600">K⁺</text>
+  <rect x="743" y="462" width="198" height="55" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="842" y="496.5" fill="#663c90" font-size="21" text-anchor="middle" font-weight="750">Aldosterone</text>
+  <path d="M742 488H568" fill="none" stroke="#663c90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="347" y="463" width="218" height="55" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="456" y="497.5" fill="#663c90" font-size="21" text-anchor="middle" font-weight="750">MR → SGK1</text>
+  <path d="M346 486H209V274" fill="none" stroke="#663c90" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <text x="500" y="611" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">Na⁺ uptake makes the lumen more negative and promotes K⁺ secretion.</text>
+  <text x="500" y="643" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">High tubular flow can recruit BK channels.</text>
+</svg>

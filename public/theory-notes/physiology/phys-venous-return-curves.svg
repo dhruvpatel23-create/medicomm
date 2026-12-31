@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="645" viewBox="0 0 1000 645">
+<rect width="1000" height="645" rx="18" fill="#fffdf7"/>
+<g fill="#263039" font-family="system-ui,Segoe UI,sans-serif"><text x="500" y="49" font-size="34" text-anchor="middle" font-weight="700">Cardiac function and venous return</text>
+<path d="M117 93v414h807" stroke="#44505a" stroke-width="4" fill="none"/>
+<path d="M125 464 C239 461 321 408 386 304 C496 165 600 140 900 138" stroke="#a64354" stroke-width="6" fill="none"/>
+<path d="M124 262 H302 L795 507" stroke="#1a6f74" stroke-width="6" fill="none"/>
+
+
+<circle cx="386" cy="304" r="8" fill="#263039"/>
+<text x="402" y="319" font-size="24" font-weight="700">Steady state</text>
+<text x="596" y="123" font-size="25" fill="#9c3542">Cardiac output</text>
+<text x="638" y="400" font-size="25" fill="#1a6f74">Venous return</text>
+<text x="129" y="243" font-size="20" fill="#1a6f74">Flow plateau with venous collapse</text>
+<text x="698" y="548" font-size="22" >Mean systemic</text><text x="698" y="574" font-size="22" >filling pressure</text>
+<text x="495" y="611" font-size="26" text-anchor="middle">Right atrial pressure →</text>
+<text x="45" y="320" font-size="26" text-anchor="middle" transform="rotate(-90 45 320)">Flow (L/min)</text></g>
+</svg>

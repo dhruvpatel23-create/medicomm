@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="The Ferguson reflex in labour" font-family="Arial, Helvetica, sans-serif">
+  <title>The Ferguson reflex in labour</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">The Ferguson reflex in labour</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Cervical stretch reinforces a contraction in a prepared uterus</text>
+  <rect x="249" y="127" width="502" height="65" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="500" y="166.5" fill="#185882" font-size="25" font-weight="750" text-anchor="middle">Presenting part stretches cervix</text>
+  <path d="M500 192V234" fill="none" stroke="#185882" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <rect x="249" y="235" width="502" height="65" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="500" y="274.5" fill="#654393" font-size="23" font-weight="750" text-anchor="middle">Sensory input to maternal hypothalamus</text>
+  <path d="M500 300V341" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="249" y="342" width="502" height="65" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="500" y="381.5" fill="#654393" font-size="23" font-weight="750" text-anchor="middle">Posterior pituitary releases oxytocin</text>
+  <path d="M500 407V449" fill="none" stroke="#a33348" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <rect x="249" y="450" width="502" height="65" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="500" y="489.5" fill="#a33348" font-size="24" font-weight="750" text-anchor="middle">Myometrium contracts more strongly</text>
+  <path d="M751 482H858V159H752" fill="none" stroke="#116558" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <text x="852" y="330" fill="#116558" font-size="19" font-weight="600" text-anchor="end">More</text>
+  <text x="852" y="357" fill="#116558" font-size="19" font-weight="600" text-anchor="end">stretch</text>
+  <rect x="148" y="575" width="704" height="64" rx="13" fill="#edf2f5" stroke="#1d3146" stroke-width="2"/>
+  <text x="500" y="614" fill="#1d3146" font-size="23" font-weight="750" text-anchor="middle">Delivery removes the cervical stretch stimulus.</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Thyroid hormone synthesis" font-family="Arial, Helvetica, sans-serif">
+  <title>Thyroid hormone synthesis</title>
+  <defs>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#192d40"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116759"/>
+  </marker>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#155583"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33148"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#663c90"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#d0dbe1" stroke-width="2"/>
+  <text x="500" y="56" fill="#192d40" font-size="36" text-anchor="middle" font-weight="750">Thyroid hormone synthesis</text>
+  <text x="500" y="91" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">Iodide moves from blood to the follicular colloid</text>
+  <rect x="23" y="129" width="278" height="443" rx="16" fill="#eaf3fa" stroke="#b1cadb" stroke-width="2"/>
+  <rect x="301" y="129" width="398" height="443" rx="7" fill="#fff2e3" stroke="#dac0a5" stroke-width="2"/>
+  <rect x="699" y="129" width="278" height="443" rx="16" fill="#fbecef" stroke="#dec1c8" stroke-width="2"/>
+  <text x="161" y="166" fill="#155583" font-size="24" text-anchor="middle" font-weight="600">Blood</text>
+  <text x="500" y="166" fill="#192d40" font-size="24" text-anchor="middle" font-weight="600">Follicular cell</text>
+  <text x="838" y="166" fill="#a33148" font-size="24" text-anchor="middle" font-weight="600">Colloid</text>
+  <text x="124" y="239" fill="#155583" font-size="24" text-anchor="middle" font-weight="600">I⁻ + Na⁺</text>
+  <path d="M180 232H464" fill="none" stroke="#155583" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <rect x="246" y="251" width="114" height="49" rx="16" fill="#eaf3fa" stroke="#155583" stroke-width="2"/>
+  <text x="303" y="282.5" fill="#155583" font-size="22" text-anchor="middle" font-weight="750">NIS</text>
+  <path d="M472 232H804" fill="none" stroke="#155583" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <rect x="628" y="251" width="143" height="49" rx="16" fill="#eaf3fa" stroke="#155583" stroke-width="2"/>
+  <text x="699.5" y="282.5" fill="#155583" font-size="21" text-anchor="middle" font-weight="750">Pendrin</text>
+  <path d="M807 246V326" fill="none" stroke="#663c90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="744" y="325" width="202" height="60" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="845" y="362" fill="#663c90" font-size="23" text-anchor="middle" font-weight="750">TPO + H₂O₂</text>
+  <text x="841" y="417" fill="#663c90" font-size="23" text-anchor="middle" font-weight="600">MIT and DIT</text>
+  <path d="M839 430V467" fill="none" stroke="#663c90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="740" y="468" width="201" height="63" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="840.5" y="506.5" fill="#663c90" font-size="22" text-anchor="middle" font-weight="750">T₃ / T₄ on Tg</text>
+  <path d="M739 501H626" fill="none" stroke="#116759" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <rect x="377" y="466" width="247" height="74" rx="16" fill="#e8f6ef" stroke="#116759" stroke-width="2"/>
+  <text x="500.5" y="495" fill="#116759" font-size="22" text-anchor="middle" font-weight="750">Endocytosis</text>
+  <text x="500.5" y="525" fill="#116759" font-size="22" text-anchor="middle" font-weight="470">Lysosomal release</text>
+  <path d="M376 503H165" fill="none" stroke="#116759" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <text x="139" y="483" fill="#116759" font-size="24" text-anchor="middle" font-weight="600">T₃ and T₄</text>
+  <text x="500" y="612" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">TPO organifies iodide and couples iodotyrosines on thyroglobulin (Tg).</text>
+  <text x="500" y="645" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">MIT + DIT → T₃. DIT + DIT → T₄.</text>
+</svg>

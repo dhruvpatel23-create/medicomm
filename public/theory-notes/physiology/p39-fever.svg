@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Set point and body temperature in fever" font-family="Arial, Helvetica, sans-serif">
+  <title>Set point and body temperature in fever</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Set point and body temperature in fever</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Actual temperature lags behind the change in the defended set point</text>
+  <rect x="112" y="156" width="815" height="345" rx="2" fill="#fff" stroke="#c1cdd5" stroke-width="2"/>
+  <text x="77" y="200" fill="#1d3146" font-size="18" font-weight="600" text-anchor="middle">Higher</text>
+  <text x="77" y="415" fill="#1d3146" font-size="18" font-weight="600" text-anchor="middle">Usual</text>
+  <path d="M112 407H925" fill="none" stroke="#4d6176" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  <path d="M120 406H229V208H676V407H919" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="13 8"/>
+  <path d="M120 407H225C301 407 335 219 465 216C538 211 641 216 675 220C758 229 781 382 863 401Q889 407 919 407" fill="none" stroke="#a33348" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="420" y="190" fill="#654393" font-size="21" font-weight="600" text-anchor="middle">Set point rises</text>
+  <text x="561" y="258" fill="#a33348" font-size="21" font-weight="600" text-anchor="middle">Body temperature</text>
+  <text x="761" y="377" fill="#654393" font-size="21" font-weight="600" text-anchor="middle">Set point falls</text>
+  <path d="M112 501H924" fill="none" stroke="#1d3146" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ink)"/>
+  <text x="849" y="529" fill="#1d3146" font-size="21" font-weight="600" text-anchor="middle">Time</text>
+  <rect x="148" y="560" width="325" height="64" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="310.5" y="599" fill="#185882" font-size="22" font-weight="750" text-anchor="middle">Chills and shivering</text>
+  <rect x="531" y="560" width="325" height="64" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="693.5" y="599" fill="#116558" font-size="22" font-weight="750" text-anchor="middle">Sweating and vasodilation</text>
+</svg>

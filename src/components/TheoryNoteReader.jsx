@@ -85,6 +85,7 @@ function NoteBlock({ block, highlight }) {
           ))}
         </div>
         <figcaption>
+          {block.fullSize && <a className="theory-note-figure-full-size" href={block.image} target="_blank" rel="noreferrer">Open full-size diagram</a>}
           <ul className="theory-note-figure-labels">{block.labels.map(label => <li key={label}>{highlight(label)}</li>)}</ul>
           <p>{block.caption}</p>
         </figcaption>
@@ -162,13 +163,13 @@ function NoteClassification({ note, id, charts }) {
   );
 }
 
-function NoteContent({ note, subjectTitle, classificationCharts, prefix, heading }) {
+function NoteContent({ note, subjectTitle, yearLabel, classificationCharts, prefix, heading }) {
   const highlight = createTermHighlighter(note.highlightTerms);
 
   return (
     <>
       <header className="theory-note-header">
-        <p className="theory-note-context">Second year / {subjectTitle} / Theory Notes</p>
+        <p className="theory-note-context">{yearLabel} / {subjectTitle} / Theory Notes</p>
         <h2 id={`${prefix}-title`} ref={heading} tabIndex={-1}>{note.title}</h2>
         <h3>Definition</h3>
         <NotePoints points={note.definition} highlight={highlight} />
@@ -191,13 +192,13 @@ function NoteContent({ note, subjectTitle, classificationCharts, prefix, heading
   );
 }
 
-export default function TheoryNoteReader({ note, subjectId, subjectTitle, classificationCharts, userId, onBack }) {
+export default function TheoryNoteReader({ note, subjectId, subjectTitle, yearLabel = "Second year", classificationCharts, userId, onBack }) {
   const heading = useRef(null);
   const annotateButton = useRef(null);
   const [annotating, setAnnotating] = useState(false);
   const prefix = useId();
   const readerClass = `theory-note-reader${note.highlightTerms ? " theory-note-reader-study-style" : ""}${note.widerTableLabels ? " theory-note-reader-wide-table-labels" : ""}`;
-  const contentProps = { note, subjectTitle, classificationCharts };
+  const contentProps = { note, subjectTitle, yearLabel, classificationCharts };
 
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
 

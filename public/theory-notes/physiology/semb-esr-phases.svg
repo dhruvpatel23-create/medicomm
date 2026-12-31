@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Sedimentation in a Westergren column</title>
+<rect x="1" y="1" width="998" height="678" rx="12" fill="#fbfaf6" stroke="#cbd8dd"/>
+<text x="500" y="55" fill="#1d3146" font-size="35" font-weight="750" text-anchor="middle">Sedimentation in a Westergren column</text>
+<text x="500" y="90" fill="#1d3146" font-size="21" font-weight="460" text-anchor="middle">The plasma–red cell boundary moves down as cells settle</text>
+<rect x="131" y="157" width="98" height="300" rx="12" fill="#fcf3c9" stroke="#cbd8dd"/>
+<path d="M134 170H226V445Q226 454 216 454H144Q134 454 134 445Z" fill="#b94960"/>
+<path d="M134 170h92" fill="none" stroke="#80223d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="499" fill="#1d3146" font-size="24" font-weight="600" text-anchor="middle">Aggregation</text>
+<text x="180" y="530" fill="#1d3146" font-size="19" font-weight="450" text-anchor="middle">Small clear plasma layer</text>
+<rect x="451" y="157" width="98" height="300" rx="12" fill="#fcf3c9" stroke="#cbd8dd"/>
+<path d="M454 264H546V445Q546 454 536 454H464Q454 454 454 445Z" fill="#b94960"/>
+<path d="M454 264h92" fill="none" stroke="#80223d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="500" y="499" fill="#1d3146" font-size="24" font-weight="600" text-anchor="middle">Settling</text>
+<text x="500" y="530" fill="#1d3146" font-size="19" font-weight="450" text-anchor="middle">Rouleaux descend</text>
+<rect x="771" y="157" width="98" height="300" rx="12" fill="#fcf3c9" stroke="#cbd8dd"/>
+<path d="M774 326H866V445Q866 454 856 454H784Q774 454 774 445Z" fill="#b94960"/>
+<path d="M774 326h92" fill="none" stroke="#80223d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="820" y="499" fill="#1d3146" font-size="24" font-weight="600" text-anchor="middle">Packing</text>
+<text x="820" y="530" fill="#1d3146" font-size="19" font-weight="450" text-anchor="middle">Cells crowd at the base</text>
+<text x="500" y="601" fill="#1d3146" font-size="23" font-weight="600" text-anchor="middle">Read the clear plasma column at 60 minutes and report in mm/h.</text>
+<text x="500" y="634" fill="#1d3146" font-size="19" font-weight="450" text-anchor="middle">The boundaries shown are illustrative, with no fixed phase duration.</text>
+</svg>

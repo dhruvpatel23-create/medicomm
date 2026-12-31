@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<rect width="1000" height="620" rx="18" fill="#fffdf7"/>
+<g fill="#20262c" font-family="system-ui,Segoe UI,sans-serif">
+<text x="500" y="49" text-anchor="middle" font-size="34" font-weight="700">Skeletal muscle length–tension</text>
+<rect x="403" y="101" width="65" height="378" fill="#f3ead3"/>
+<text x="434" y="131" text-anchor="middle" font-size="21" font-weight="600">Optimum</text>
+<path d="M143 95V479H939" stroke="#333c41" stroke-width="3" fill="none"/>
+<text x="49" y="289" transform="rotate(-90 49 289)" text-anchor="middle" font-size="28">Relative tension</text>
+<path d="M143 199H935" stroke="#d4d6d0" stroke-width="1.5" stroke-dasharray="5 8"/>
+<text x="124" y="207" text-anchor="end" font-size="22">1.0</text>
+<text x="124" y="486" text-anchor="end" font-size="22">0</text>
+<path d="M143 445 L208 389 L273 319 L338 249 L403 196 L468 189 L533 214 L598 238 L663 256 L728 261 L793 249 L858 216 L923 143" stroke="#344349" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143 445 L208 389 L273 319 L338 249 L403 199 L468 199 L533 235 L598 277 L663 322 L728 367 L793 412 L858 454 L923 479" stroke="#8b2f53" stroke-width="6" stroke-dasharray="14 8" fill="none" stroke-linecap="round"/>
+<path d="M143 479 L208 479 L273 479 L338 479 L403 476 L468 469 L533 458 L598 440 L663 413 L728 373 L793 317 L858 241 L923 143" stroke="#126c67" stroke-width="6" stroke-dasharray="4 9" fill="none" stroke-linecap="round"/>
+<g font-size="23" text-anchor="middle"><path d="M143 479v9" stroke="#333c41" stroke-width="2"/><text x="143" y="514">1.2</text><path d="M273.00000000000006 479v9" stroke="#333c41" stroke-width="2"/><text x="273.00000000000006" y="514">1.6</text><path d="M403.00000000000006 479v9" stroke="#333c41" stroke-width="2"/><text x="403.00000000000006" y="514">2.0</text><path d="M468.0000000000001 479v9" stroke="#333c41" stroke-width="2"/><text x="468.0000000000001" y="514">2.2</text><path d="M598 479v9" stroke="#333c41" stroke-width="2"/><text x="598" y="514">2.6</text><path d="M728 479v9" stroke="#333c41" stroke-width="2"/><text x="728" y="514">3.0</text><path d="M858.0000000000001 479v9" stroke="#333c41" stroke-width="2"/><text x="858.0000000000001" y="514">3.4</text><path d="M923.0000000000002 479v9" stroke="#333c41" stroke-width="2"/><text x="923.0000000000002" y="514">3.6</text></g>
+<g font-size="24" font-weight="600">
+ <path d="M178 558h47" stroke="#8b2f53" stroke-width="6" stroke-dasharray="14 8"/><text x="237" y="566">Active</text>
+ <path d="M411 558h47" stroke="#126c67" stroke-width="6" stroke-dasharray="4 9"/><text x="470" y="566">Passive</text>
+ <path d="M665 558h47" stroke="#344349" stroke-width="5"/><text x="724" y="566">Total</text>
+</g>
+<text x="500" y="604" text-anchor="middle" font-size="27">Starting sarcomere length (μm)</text>
+</g></svg>

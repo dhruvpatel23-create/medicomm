@@ -173,6 +173,68 @@ import { antifungals } from "../data/theoryNotes/antifungalPharmacotherapy";
 import { antivirals } from "../data/theoryNotes/antiviralPharmacotherapy";
 import { antimalarials } from "../data/theoryNotes/antimalarialPharmacotherapy";
 import { antiparasitics } from "../data/theoryNotes/antiparasiticPharmacotherapy";
+import { anatomicalTerminology, surfaceAndRadiologicalAnatomy, bonesAndOssification, jointClassification, muscleTissue } from "../data/theoryNotes/generalAnatomy";
+import { bloodVesselsAndAnastomoses, generalLymphaticAnatomy, peripheralNervesAndDermatomes } from "../data/theoryNotes/anatomyVesselsAndNerves";
+import { pectoralRegion, breastAndLymphaticDrainage } from "../data/theoryNotes/pectoralRegionAndBreast";
+import {
+  axillaAndAxillaryNodes,
+  shoulderGirdleMovements,
+  shoulderJointRotatorCuff,
+  brachialPlexus,
+  armCompartments,
+} from "../data/theoryNotes/axillaShoulderAndArm";
+import {
+  elbowAndCubitalFossa,
+  forearmCompartments,
+  wristAndRetinacula,
+  handMusclesAndGrip,
+  handSpacesAndSheaths,
+} from "../data/theoryNotes/elbowForearmAndHand";
+import { upperLimbNerveLesions } from "../data/theoryNotes/limbNerveLesions";
+import { thoracicWall, diaphragm, pleuraAndRecesses, lungsAndSegments } from "../data/theoryNotes/thoracicWallPleuraAndLungs";
+import { mediastinum, thoracicOesophagus, thoracicDrainage } from "../data/theoryNotes/mediastinumOesophagusAndDrainage";
+import { pericardiumAndSinuses, heartAndValves } from "../data/theoryNotes/pericardiumAndHeart";
+import {
+  homeostasisAndFluids,
+  membranesAndTransport,
+  membraneAndActionPotentials,
+  synapsesAndNMJ,
+  musclePhysiology,
+} from "../data/theoryNotes/physiologyFoundations";
+import {
+  plasmaProteinsAndErythropoiesis,
+  leucocytesAndImmunity,
+  haemostasisAndFibrinolysis,
+  bloodGroupsAndTransfusion as physiologyBloodGroupsAndTransfusion,
+  pacemakerAndECG,
+} from "../data/theoryNotes/bloodImmunityAndECG";
+import {
+  cardiacCycleAndSounds, cardiacOutputAndReturn, haemodynamicsAndPressure,
+  microcirculationAndRegionalFlow, cardiovascularResponsesAndShock,
+} from "../data/theoryNotes/cardiovascularPhysiology";
+import {
+  ventilationAndPulmonaryFunction, alveolarVentilationAndExchange,
+  respiratoryGasTransport, respiratoryControlAndAdaptation,
+} from "../data/theoryNotes/respiratoryPhysiologyNotes";
+import { renalCirculationAndClearance } from "../data/theoryNotes/renalFiltrationNotes";
+import * as renalTubularNotes from "../data/theoryNotes/renalTubularPhysiology";
+import * as digestiveNotes from "../data/theoryNotes/digestivePhysiology";
+import * as endocrineNotes from "../data/theoryNotes/endocrinePhysiologyNotes";
+import * as mineralReproductionNotes from "../data/theoryNotes/mineralAndReproduction";
+import * as sensoryMotorNotes from "../data/theoryNotes/sensoryAndMotorPhysiology";
+import * as integrativeNeuroNotes from "../data/theoryNotes/integrativeNeurophysiology";
+import * as cellHaematologyNotes from "../data/theoryNotes/cellAndHaematologyPhysiology";
+import * as musclePerformanceNotes from "../data/theoryNotes/musclePerformancePhysiology";
+import * as renalTestsSkinNotes from "../data/theoryNotes/renalTestsDialysisAndSkin";
+import * as endocrineIntegrationNotes from "../data/theoryNotes/endocrineIntegrationPhysiology";
+import * as fertilityNotes from "../data/theoryNotes/fertilityAndPregnancyTestingPhysiology";
+import * as advancedCardiovascularNotes from "../data/theoryNotes/advancedCardiovascularPhysiology";
+import * as respiratoryEnvironmentNotes from "../data/theoryNotes/respiratoryAndEnvironmentalPhysiology";
+import * as cellularNeuroNotes from "../data/theoryNotes/cellularNeurophysiology";
+import * as centralPathwayNotes from "../data/theoryNotes/centralPathwaysPhysiology";
+import * as corticalNotes from "../data/theoryNotes/corticalAndNetworkPhysiology";
+import { cerebrospinalFluidAndBarriers } from "../data/theoryNotes/brainFluidPhysiology";
+import * as specialSenseNotes from "../data/theoryNotes/specialSensesAndAdaptationPhysiology";
 import TheoryNoteReader from "./TheoryNoteReader";
 import "./TheoryNotes.css";
 
@@ -203,6 +265,116 @@ const pathologyNotes = new Map(
 );
 
 const notesBySubject = {
+  anatomy: new Map([
+    anatomicalTerminology,
+    surfaceAndRadiologicalAnatomy,
+    bonesAndOssification,
+    jointClassification,
+    muscleTissue,
+    bloodVesselsAndAnastomoses,
+    generalLymphaticAnatomy,
+    peripheralNervesAndDermatomes,
+    pectoralRegion,
+    breastAndLymphaticDrainage,
+    axillaAndAxillaryNodes,
+    shoulderGirdleMovements,
+    shoulderJointRotatorCuff,
+    brachialPlexus,
+    armCompartments,
+    elbowAndCubitalFossa,
+    forearmCompartments,
+    wristAndRetinacula,
+    handMusclesAndGrip,
+    handSpacesAndSheaths,
+    upperLimbNerveLesions,
+    thoracicWall,
+    diaphragm,
+    pleuraAndRecesses,
+    lungsAndSegments,
+    mediastinum,
+    thoracicOesophagus,
+    thoracicDrainage,
+    pericardiumAndSinuses,
+    heartAndValves,
+  ].map(note => [note.title, note])),
+  physiology: new Map([
+    homeostasisAndFluids,
+    membranesAndTransport,
+    membraneAndActionPotentials,
+    synapsesAndNMJ,
+    musclePhysiology,
+    plasmaProteinsAndErythropoiesis,
+    leucocytesAndImmunity,
+    haemostasisAndFibrinolysis,
+    physiologyBloodGroupsAndTransfusion,
+    pacemakerAndECG,
+    cardiacCycleAndSounds,
+    cardiacOutputAndReturn,
+    haemodynamicsAndPressure,
+    microcirculationAndRegionalFlow,
+    cardiovascularResponsesAndShock,
+    ventilationAndPulmonaryFunction,
+    alveolarVentilationAndExchange,
+    respiratoryGasTransport,
+    respiratoryControlAndAdaptation,
+    renalCirculationAndClearance,
+    renalTubularNotes.renalTubularTransport,
+    renalTubularNotes.urineConcentrationAndMicturition,
+    renalTubularNotes.acidBaseAndElectrolytes,
+    digestiveNotes.gutMotilityAndControl,
+    digestiveNotes.gastrointestinalSecretions,
+    digestiveNotes.digestionAndAbsorptionNotes,
+    endocrineNotes.hormoneSignallingAndPituitary,
+    endocrineNotes.thyroidPhysiologyNotes,
+    endocrineNotes.adrenalPhysiologyNotes,
+    endocrineNotes.pancreaticEndocrinePhysiology,
+    mineralReproductionNotes.calciumAndPhosphate,
+    mineralReproductionNotes.maleReproductivePhysiology,
+    mineralReproductionNotes.femaleReproductivePhysiology,
+    mineralReproductionNotes.pregnancyPhysiology,
+    sensoryMotorNotes.sensoryPhysiologyAndPain,
+    sensoryMotorNotes.spinalReflexesAndMotorPathways,
+    sensoryMotorNotes.postureAndMovement,
+    integrativeNeuroNotes.autonomicPhysiology,
+    integrativeNeuroNotes.hypothalamusAndHigherFunctions,
+    integrativeNeuroNotes.visionPhysiology,
+    cellHaematologyNotes.cellStructureAndJunctions,
+    cellHaematologyNotes.erythrocyteSedimentationRate,
+    cellHaematologyNotes.haemolysisAndFragility,
+    cellHaematologyNotes.mononuclearPhagocytesAndSpleen,
+    musclePerformanceNotes.electromyography,
+    musclePerformanceNotes.muscleEnergeticsAndFatigue,
+    renalTestsSkinNotes.renalTestsAndFailure,
+    renalTestsSkinNotes.dialysisAndArtificialKidney,
+    renalTestsSkinNotes.diuresisAndDiuretics,
+    renalTestsSkinNotes.skinStructureAndFunction,
+    endocrineIntegrationNotes.nonClassicalEndocrineOrgans,
+    endocrineIntegrationNotes.localHormonesAndParacrine,
+    fertilityNotes.infertilityPhysiology,
+    fertilityNotes.pregnancyTestPhysiology,
+    fertilityNotes.contraceptionPhysiology,
+    advancedCardiovascularNotes.arrhythmiasAndElectrolytes,
+    advancedCardiovascularNotes.heartLungPreparation,
+    advancedCardiovascularNotes.arterialAndJugularPulse,
+    advancedCardiovascularNotes.regionalVascularBeds,
+    advancedCardiovascularNotes.heartFailurePhysiology,
+    respiratoryEnvironmentNotes.respiratoryPeriodicity,
+    respiratoryEnvironmentNotes.spacePhysiology,
+    respiratoryEnvironmentNotes.heatAndColdResponses,
+    respiratoryEnvironmentNotes.artificialRespirationPhysiology,
+    cellularNeuroNotes.neuronAndGlia,
+    cellularNeuroNotes.nerveFibreRepair,
+    cellularNeuroNotes.neurotransmittersAndModulators,
+    centralPathwayNotes.brainstemAndReticularFormation,
+    centralPathwayNotes.thalamicSensoryRelays,
+    centralPathwayNotes.internalCapsulePhysiology,
+    corticalNotes.corticalLocalisation,
+    corticalNotes.experimentalNeurophysiology,
+    corticalNotes.excitabilityAndEpilepsy,
+    cerebrospinalFluidAndBarriers,
+    specialSenseNotes.hearingAndVestibularPhysiology,
+    specialSenseNotes.chemicalSensesAndAdaptation,
+  ].map(note => [note.title, note])),
   pathology: pathologyNotes,
   pharmacology: new Map([
     drugAdministrationAndAbsorption,
@@ -293,6 +465,8 @@ const notesBySubject = {
   ].map(note => [note.title, note])),
 };
 
+const firstYearSubjects = new Set(["anatomy", "physiology", "biochemistry"]);
+
 function normalizeSearch(text) {
   return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -304,6 +478,7 @@ export default function TheoryNotes({ subjectId, subjectTitle, topics, userId, o
   const listHeading = useRef(null);
   const returningToList = useRef(false);
   const publishedNotes = notesBySubject[subjectId];
+  const yearLabel = firstYearSubjects.has(subjectId) ? "First year" : "Second year";
   const searchTerms = normalizeSearch(query).split(" ").filter(Boolean);
   const visibleTopics = topics.filter(({ title, points }) => {
     if (fullNotesOnly && !publishedNotes?.has(title)) return false;
@@ -319,7 +494,7 @@ export default function TheoryNotes({ subjectId, subjectTitle, topics, userId, o
 
   if (activeNote) {
     const charts = subjectId === "pharmacology" ? pharmacologyClassificationCharts[activeNote.title] : undefined;
-    return <TheoryNoteReader note={activeNote} subjectId={subjectId} subjectTitle={subjectTitle} classificationCharts={charts} userId={userId} onBack={() => {
+    return <TheoryNoteReader note={activeNote} subjectId={subjectId} subjectTitle={subjectTitle} yearLabel={yearLabel} classificationCharts={charts} userId={userId} onBack={() => {
       returningToList.current = true;
       setActiveNote(null);
       onNavigate();
@@ -333,7 +508,7 @@ export default function TheoryNotes({ subjectId, subjectTitle, topics, userId, o
       </button>
 
       <header className="theory-notes-header">
-        <p className="eyebrow">Second year / {subjectTitle}</p>
+        <p className="eyebrow">{yearLabel} / {subjectTitle}</p>
         <h2 id="theory-notes-title" tabIndex={-1} ref={listHeading}>Theory Notes</h2>
         <p className="view-subtitle">{publishedNotes ? "Read the full notes or browse the topic outlines." : "Browse the topic outlines."}</p>
       </header>

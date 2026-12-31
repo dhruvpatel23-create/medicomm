@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Hormonal control of spermatogenesis" font-family="Arial, Helvetica, sans-serif">
+  <title>Hormonal control of spermatogenesis</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Hormonal control of spermatogenesis</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">LH and FSH act on different testicular cells</text>
+  <rect x="301" y="130" width="398" height="66" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="500" y="170" fill="#185882" font-size="25" font-weight="750" text-anchor="middle">Hypothalamus → pulsatile GnRH</text>
+  <path d="M500 196V237" fill="none" stroke="#185882" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <rect x="335" y="238" width="330" height="58" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="500" y="274" fill="#654393" font-size="24" font-weight="750" text-anchor="middle">Anterior pituitary</text>
+  <path d="M500 296V327H255M500 327H745" fill="none" stroke="#654393" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M255 327V382" fill="none" stroke="#a33348" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <path d="M745 327V382" fill="none" stroke="#116558" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <text x="215" y="366" fill="#a33348" font-size="24" font-weight="600" text-anchor="middle">LH</text>
+  <text x="789" y="366" fill="#116558" font-size="24" font-weight="600" text-anchor="middle">FSH</text>
+  <rect x="59" y="384" width="391" height="81" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="254.5" y="416.5" fill="#a33348" font-size="24" font-weight="750" text-anchor="middle">Leydig cells</text>
+  <text x="254.5" y="446.5" fill="#a33348" font-size="24" font-weight="510" text-anchor="middle">Produce testosterone</text>
+  <rect x="551" y="384" width="391" height="81" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="746.5" y="416.5" fill="#116558" font-size="23" font-weight="750" text-anchor="middle">Sertoli cells</text>
+  <text x="746.5" y="446.5" fill="#116558" font-size="23" font-weight="510" text-anchor="middle">Support germ-cell development</text>
+  <path d="M451 426H549" fill="none" stroke="#a33348" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <text x="502" y="488" fill="#a33348" font-size="20" font-weight="600" text-anchor="middle">Local testosterone supports Sertoli function</text>
+  <path d="M746 465V522" fill="none" stroke="#116558" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <rect x="557" y="523" width="377" height="58" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="745.5" y="559" fill="#116558" font-size="24" font-weight="750" text-anchor="middle">Spermatogenesis</text>
+  <text x="500" y="626" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Testosterone and estradiol restrain the axis. Sertoli inhibin B mainly restrains FSH.</text>
+</svg>

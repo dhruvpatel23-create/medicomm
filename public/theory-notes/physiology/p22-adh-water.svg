@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="ADH and collecting duct water transport" font-family="Arial, Helvetica, sans-serif">
+  <title>ADH and collecting duct water transport</title>
+  <defs>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#192d40"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116759"/>
+  </marker>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#155583"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33148"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#663c90"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#d0dbe1" stroke-width="2"/>
+  <text x="500" y="56" fill="#192d40" font-size="36" text-anchor="middle" font-weight="750">ADH and collecting duct water transport</text>
+  <text x="500" y="91" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">V₂ signalling changes the water permeability of a principal cell</text>
+  <rect x="23" y="129" width="278" height="443" rx="16" fill="#eaf3fa" stroke="#b1cadb" stroke-width="2"/>
+  <rect x="301" y="129" width="398" height="443" rx="7" fill="#fff2e3" stroke="#dac0a5" stroke-width="2"/>
+  <rect x="699" y="129" width="278" height="443" rx="16" fill="#fbecef" stroke="#dec1c8" stroke-width="2"/>
+  <text x="161" y="166" fill="#155583" font-size="24" text-anchor="middle" font-weight="600">Tubular lumen</text>
+  <text x="500" y="166" fill="#192d40" font-size="24" text-anchor="middle" font-weight="600">Principal cell</text>
+  <text x="838" y="166" fill="#a33148" font-size="24" text-anchor="middle" font-weight="600">Medulla / blood</text>
+  <rect x="749" y="198" width="189" height="52" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="843.5" y="231" fill="#663c90" font-size="20" text-anchor="middle" font-weight="750">ADH in blood</text>
+  <path d="M748 222H697" fill="none" stroke="#663c90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="637" y="197" width="61" height="51" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="667.5" y="229.5" fill="#663c90" font-size="22" text-anchor="middle" font-weight="750">V₂</text>
+  <path d="M637 221H566" fill="none" stroke="#663c90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="378" y="195" width="187" height="55" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="471.5" y="229.5" fill="#663c90" font-size="17" text-anchor="middle" font-weight="750">Gs → cAMP → PKA</text>
+  <path d="M469 251V306" fill="none" stroke="#663c90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="349" y="308" width="240" height="58" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="469" y="344" fill="#663c90" font-size="22" text-anchor="middle" font-weight="750">AQP2 vesicles</text>
+  <path d="M349 337H302V434" fill="none" stroke="#663c90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <path d="M119 449H880" fill="none" stroke="#155583" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <text x="127" y="429" fill="#155583" font-size="26" text-anchor="middle" font-weight="600">H₂O</text>
+  <rect x="242" y="466" width="123" height="50" rx="16" fill="#eaf3fa" stroke="#155583" stroke-width="2"/>
+  <text x="303.5" y="498" fill="#155583" font-size="22" text-anchor="middle" font-weight="750">AQP2</text>
+  <rect x="625" y="466" width="143" height="50" rx="16" fill="#eaf3fa" stroke="#155583" stroke-width="2"/>
+  <text x="696.5" y="498" fill="#155583" font-size="20" text-anchor="middle" font-weight="750">AQP3 / AQP4</text>
+  <text x="860" y="430" fill="#155583" font-size="26" text-anchor="middle" font-weight="600">H₂O</text>
+  <text x="500" y="615" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">AQP2 inserts into the apical membrane. AQP3 and AQP4 provide basolateral exit.</text>
+  <text x="500" y="646" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">Net water movement requires an osmotic gradient.</text>
+</svg>

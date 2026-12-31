@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Vitamin B₁₂ absorption" font-family="Arial, Helvetica, sans-serif">
+  <title>Vitamin B₁₂ absorption</title>
+  <defs>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#192d40"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116759"/>
+  </marker>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#155583"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33148"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#663c90"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#d0dbe1" stroke-width="2"/>
+  <text x="500" y="56" fill="#192d40" font-size="36" text-anchor="middle" font-weight="750">Vitamin B₁₂ absorption</text>
+  <text x="500" y="91" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">The carrier changes as B₁₂ moves through the digestive tract</text>
+  <rect x="40" y="127" width="420" height="104" rx="16" fill="#eaf3fa" stroke="#155583" stroke-width="2"/>
+  <text x="250" y="171" fill="#155583" font-size="23" text-anchor="middle" font-weight="750">1. Stomach</text>
+  <text x="250" y="201" fill="#155583" font-size="23" text-anchor="middle" font-weight="470">Acid and pepsin free food B₁₂</text>
+  <rect x="540" y="127" width="420" height="104" rx="16" fill="#eaf3fa" stroke="#155583" stroke-width="2"/>
+  <text x="750" y="171" fill="#155583" font-size="23" text-anchor="middle" font-weight="750">2. Stomach</text>
+  <text x="750" y="201" fill="#155583" font-size="23" text-anchor="middle" font-weight="470">B₁₂ binds haptocorrin</text>
+  <rect x="540" y="278" width="420" height="104" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="750" y="322" fill="#663c90" font-size="23" text-anchor="middle" font-weight="750">3. Duodenum</text>
+  <text x="750" y="352" fill="#663c90" font-size="23" text-anchor="middle" font-weight="470">Proteases digest haptocorrin</text>
+  <rect x="40" y="278" width="420" height="104" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="250" y="322" fill="#663c90" font-size="23" text-anchor="middle" font-weight="750">4. Small intestine</text>
+  <text x="250" y="352" fill="#663c90" font-size="23" text-anchor="middle" font-weight="470">B₁₂ binds intrinsic factor</text>
+  <rect x="40" y="429" width="420" height="104" rx="16" fill="#e8f6ef" stroke="#116759" stroke-width="2"/>
+  <text x="250" y="473" fill="#116759" font-size="23" text-anchor="middle" font-weight="750">5. Terminal ileum</text>
+  <text x="250" y="503" fill="#116759" font-size="23" text-anchor="middle" font-weight="470">Cubilin–amnionless takes up B₁₂</text>
+  <rect x="540" y="429" width="420" height="104" rx="16" fill="#e8f6ef" stroke="#116759" stroke-width="2"/>
+  <text x="750" y="473" fill="#116759" font-size="23" text-anchor="middle" font-weight="750">6. Plasma</text>
+  <text x="750" y="503" fill="#116759" font-size="23" text-anchor="middle" font-weight="470">B₁₂ binds transcobalamin</text>
+  <path d="M460 180H538" fill="none" stroke="#155583" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <path d="M750 231V276" fill="none" stroke="#155583" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <path d="M540 331H462" fill="none" stroke="#663c90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <path d="M250 382V427" fill="none" stroke="#663c90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <path d="M460 482H538" fill="none" stroke="#116759" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <rect x="62" y="573" width="876" height="64" rx="16" fill="#f1f4f5" stroke="#192d40" stroke-width="2"/>
+  <text x="500" y="612" fill="#192d40" font-size="21" text-anchor="middle" font-weight="750">Intrinsic factor comes from gastric parietal cells.</text>
+</svg>

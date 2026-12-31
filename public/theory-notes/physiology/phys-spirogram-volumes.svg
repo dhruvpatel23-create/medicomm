@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660">
+<rect width="1000" height="660" rx="18" fill="#fffdf7"/>
+<g fill="#263039" font-family="system-ui,Segoe UI,sans-serif"><text x="500" y="49" font-size="34" text-anchor="middle" font-weight="700">Lung volumes and capacities</text>
+<path d="M119 92v463h808" stroke="#44505a" stroke-width="3" fill="none"/>
+<g stroke="#9da3a1" stroke-width="1.5" stroke-dasharray="5 8"><path d="M123 116H905 M123 278H905 M123 328H905 M123 474H905"/></g>
+<path d="M130 328 C149 328 155 278 179 278 C201 278 209 328 235 328 C257 328 265 278 287 278 C310 278 320 328 345 328 C382 328 389 116 433 116 C464 116 486 278 503 332 C533 425 554 474 585 474 C609 474 632 334 651 324" stroke="#1a6f74" stroke-width="6" fill="none"/>
+<g stroke="#925069" stroke-width="3" fill="none"><path d="M681 116h21 M691 116v162 M681 278h21 M691 278v50 M681 328h21 M691 328v146 M681 474h21 M691 474v81 M681 555h21 M841 116h21 M851 116v358 M841 474h21"/></g>
+<text x="711" y="208" font-size="22" >IRV</text><text x="711" y="309" font-size="22" >VT</text><text x="711" y="410" font-size="22" >ERV</text><text x="711" y="527" font-size="22" >RV</text><text x="868" y="303" font-size="22" >VC</text><text x="140" y="107" font-size="22" >TLC</text><text x="140" y="356" font-size="22" >FRC</text><text x="437" y="612" font-size="22" >Time →</text>
+<text x="42" y="325" font-size="26" text-anchor="middle" transform="rotate(-90 42 325)">Lung volume</text>
+<text x="522" y="640" font-size="19" text-anchor="middle">Residual volume is inferred with a separate lung-volume measurement.</text></g>
+</svg>

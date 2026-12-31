@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Two-cell model of estradiol synthesis" font-family="Arial, Helvetica, sans-serif">
+  <title>Two-cell model of estradiol synthesis</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Two-cell model of estradiol synthesis</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Theca makes androgen substrate. Granulosa converts it to oestrogen.</text>
+  <rect x="37" y="134" width="449" height="396" rx="13" fill="#fbeced" stroke="#d6afb8" stroke-width="2"/>
+  <rect x="514" y="134" width="449" height="396" rx="13" fill="#eaf5ee" stroke="#a5caba" stroke-width="2"/>
+  <text x="260" y="172" fill="#a33348" font-size="28" font-weight="600" text-anchor="middle">Theca interna</text>
+  <text x="742" y="172" fill="#116558" font-size="28" font-weight="600" text-anchor="middle">Granulosa</text>
+  <rect x="114" y="212" width="299" height="65" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="263.5" y="251.5" fill="#a33348" font-size="24" font-weight="750" text-anchor="middle">LH receptor signalling</text>
+  <rect x="591" y="212" width="299" height="65" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="740.5" y="251.5" fill="#116558" font-size="24" font-weight="750" text-anchor="middle">FSH receptor signalling</text>
+  <path d="M263 277V319" fill="none" stroke="#a33348" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <path d="M740 278V319" fill="none" stroke="#116558" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <rect x="79" y="320" width="367" height="80" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="262.5" y="352" fill="#a33348" font-size="23" font-weight="750" text-anchor="middle">Cholesterol → androgens</text>
+  <text x="262.5" y="382" fill="#a33348" font-size="23" font-weight="510" text-anchor="middle">CYP17A1 contributes</text>
+  <rect x="558" y="320" width="368" height="80" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="742" y="352" fill="#116558" font-size="23" font-weight="750" text-anchor="middle">Androgens → oestrogens</text>
+  <text x="742" y="382" fill="#116558" font-size="23" font-weight="510" text-anchor="middle">Aromatase (CYP19A1)</text>
+  <path d="M448 362H556" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <text x="501" y="426" fill="#654393" font-size="20" font-weight="600" text-anchor="middle">Androgen transfer</text>
+  <path d="M742 401V458" fill="none" stroke="#116558" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <rect x="593" y="459" width="298" height="47" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="742" y="489.5" fill="#116558" font-size="22" font-weight="750" text-anchor="middle">Estradiol release</text>
+  <text x="500" y="604" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">FSH supports the granulosa enzyme that converts theca-derived androgens.</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Pancreatic bicarbonate secretion" font-family="Arial, Helvetica, sans-serif">
+  <title>Pancreatic bicarbonate secretion</title>
+  <defs>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#192d40"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116759"/>
+  </marker>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#155583"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33148"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#663c90"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#d0dbe1" stroke-width="2"/>
+  <text x="500" y="56" fill="#192d40" font-size="36" text-anchor="middle" font-weight="750">Pancreatic bicarbonate secretion</text>
+  <text x="500" y="91" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">Secretin links duodenal acid to ductal fluid secretion</text>
+  <rect x="23" y="129" width="278" height="443" rx="16" fill="#eaf3fa" stroke="#b1cadb" stroke-width="2"/>
+  <rect x="301" y="129" width="398" height="443" rx="7" fill="#fff2e3" stroke="#dac0a5" stroke-width="2"/>
+  <rect x="699" y="129" width="278" height="443" rx="16" fill="#fbecef" stroke="#dec1c8" stroke-width="2"/>
+  <text x="161" y="166" fill="#155583" font-size="24" text-anchor="middle" font-weight="600">Blood side</text>
+  <text x="500" y="166" fill="#192d40" font-size="24" text-anchor="middle" font-weight="600">Pancreatic duct cell</text>
+  <text x="838" y="166" fill="#a33148" font-size="24" text-anchor="middle" font-weight="600">Duct lumen</text>
+  <rect x="55" y="207" width="183" height="58" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="146.5" y="243" fill="#663c90" font-size="22" text-anchor="middle" font-weight="750">Secretin</text>
+  <path d="M238 236H356" fill="none" stroke="#663c90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="357" y="205" width="253" height="62" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="483.5" y="243" fill="#663c90" font-size="22" text-anchor="middle" font-weight="750">Gs → cAMP → PKA</text>
+  <path d="M612 237H728V247" fill="none" stroke="#663c90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="676" y="247" width="105" height="54" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="728.5" y="281" fill="#663c90" font-size="22" text-anchor="middle" font-weight="750">CFTR</text>
+  <path d="M168 378H471" fill="none" stroke="#155583" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <text x="162" y="350" fill="#155583" font-size="22" text-anchor="middle" font-weight="600">Na⁺ + HCO₃⁻</text>
+  <text x="506" y="334" fill="#192d40" font-size="22" text-anchor="middle" font-weight="600">Carbonic anhydrase</text>
+  <text x="505" y="366" fill="#192d40" font-size="21" text-anchor="middle" font-weight="600">also supplies HCO₃⁻</text>
+  <path d="M535 411H870" fill="none" stroke="#116759" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <text x="851" y="390" fill="#116759" font-size="23" text-anchor="middle" font-weight="600">HCO₃⁻ out</text>
+  <path d="M850 485H554" fill="none" stroke="#a33148" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <text x="855" y="471" fill="#a33148" font-size="23" text-anchor="middle" font-weight="600">Cl⁻ in</text>
+  <text x="665" y="522" fill="#192d40" font-size="20" text-anchor="middle" font-weight="600">Cl⁻ / HCO₃⁻ exchange</text>
+  <text x="500" y="614" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">CFTR recycles chloride and can also conduct bicarbonate.</text>
+  <text x="500" y="647" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">Water follows anion secretion. Bicarbonate buffers acid in the duodenum.</text>
+</svg>

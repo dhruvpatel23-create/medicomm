@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Baroreflex on standing" font-family="Arial, Helvetica, sans-serif">
+  <title>Baroreflex on standing</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Baroreflex on standing</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">A rapid negative feedback response to a fall in arterial pressure</text>
+  <rect x="40" y="128" width="420" height="104" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="250" y="172" fill="#185882" font-size="22" font-weight="750" text-anchor="middle">1. Stand upright</text>
+  <text x="250" y="202" fill="#185882" font-size="22" font-weight="510" text-anchor="middle">Dependent venous pooling</text>
+  <rect x="540" y="128" width="420" height="104" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="750" y="172" fill="#185882" font-size="22" font-weight="750" text-anchor="middle">2. Stroke volume falls</text>
+  <text x="750" y="202" fill="#185882" font-size="22" font-weight="510" text-anchor="middle">↓ Filling and arterial stretch</text>
+  <rect x="540" y="280" width="420" height="104" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="750" y="324" fill="#654393" font-size="22" font-weight="750" text-anchor="middle">3. Afferent firing falls</text>
+  <text x="750" y="354" fill="#654393" font-size="22" font-weight="510" text-anchor="middle">Carotid sinus (IX), aortic arch (X)</text>
+  <rect x="40" y="280" width="420" height="104" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="250" y="324" fill="#654393" font-size="22" font-weight="750" text-anchor="middle">4. Medullary response</text>
+  <text x="250" y="354" fill="#654393" font-size="22" font-weight="510" text-anchor="middle">↑ Sympathetic, ↓ cardiac vagal</text>
+  <rect x="40" y="432" width="420" height="104" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="250" y="476" fill="#116558" font-size="22" font-weight="750" text-anchor="middle">5. Heart response</text>
+  <text x="250" y="506" fill="#116558" font-size="22" font-weight="510" text-anchor="middle">↑ Rate and contractility</text>
+  <rect x="540" y="432" width="420" height="104" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="750" y="476" fill="#116558" font-size="22" font-weight="750" text-anchor="middle">6. Vessel response</text>
+  <text x="750" y="506" fill="#116558" font-size="22" font-weight="510" text-anchor="middle">Arterioles and veins constrict</text>
+  <path d="M460 180H539" fill="none" stroke="#185882" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <path d="M750 232V279" fill="none" stroke="#185882" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <path d="M540 331H461" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <path d="M250 384V431" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <path d="M460 484H539" fill="none" stroke="#116558" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <rect x="52" y="575" width="896" height="59" rx="13" fill="#edf2f5" stroke="#1d3146" stroke-width="2"/>
+  <text x="500" y="611.5" fill="#1d3146" font-size="20" font-weight="750" text-anchor="middle">Cardiac output and vascular resistance help restore arterial pressure.</text>
+</svg>

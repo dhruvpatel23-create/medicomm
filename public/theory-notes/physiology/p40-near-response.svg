@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="The near response" font-family="Arial, Helvetica, sans-serif">
+  <title>The near response</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">The near response</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">One visual demand produces three coordinated motor adjustments</text>
+  <rect x="271" y="126" width="458" height="65" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="500" y="165.5" fill="#185882" font-size="23" font-weight="750" text-anchor="middle">Near target → cortical visual processing</text>
+  <path d="M500 191V228" fill="none" stroke="#185882" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <rect x="271" y="229" width="458" height="67" rx="13" fill="#edf2f5" stroke="#1d3146" stroke-width="2"/>
+  <text x="500" y="269.5" fill="#1d3146" font-size="24" font-weight="750" text-anchor="middle">Midbrain oculomotor circuits</text>
+  <path d="M500 296V329H175M500 329H825" fill="none" stroke="#1d3146" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M175 329V380" fill="none" stroke="#116558" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <path d="M500 329V380" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <path d="M825 329V380" fill="none" stroke="#a33348" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <rect x="21" y="381" width="308" height="134" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="175" y="410" fill="#116558" font-size="21" font-weight="750" text-anchor="middle">Accommodation</text>
+  <text x="175" y="440" fill="#116558" font-size="21" font-weight="510" text-anchor="middle">Ciliary muscle contracts</text>
+  <text x="175" y="470" fill="#116558" font-size="21" font-weight="510" text-anchor="middle">Zonules slacken</text>
+  <text x="175" y="500" fill="#116558" font-size="21" font-weight="510" text-anchor="middle">Lens rounds up</text>
+  <rect x="346" y="381" width="308" height="134" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="500" y="425" fill="#654393" font-size="20" font-weight="750" text-anchor="middle">Convergence</text>
+  <text x="500" y="455" fill="#654393" font-size="20" font-weight="510" text-anchor="middle">Both medial recti contract</text>
+  <text x="500" y="485" fill="#654393" font-size="20" font-weight="510" text-anchor="middle">Eyes align on near target</text>
+  <rect x="671" y="381" width="308" height="134" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="825" y="425" fill="#a33348" font-size="21" font-weight="750" text-anchor="middle">Miosis</text>
+  <text x="825" y="455" fill="#a33348" font-size="21" font-weight="510" text-anchor="middle">Iris sphincter contracts</text>
+  <text x="825" y="485" fill="#a33348" font-size="21" font-weight="510" text-anchor="middle">Depth of focus increases</text>
+  <text x="500" y="577" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Ciliary muscle and sphincter receive parasympathetic signals via III and the ciliary ganglion.</text>
+  <text x="500" y="611" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">The medial recti receive somatic motor signals via III.</text>
+</svg>

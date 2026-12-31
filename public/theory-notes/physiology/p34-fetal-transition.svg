@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Fetal shunts and the transition at birth" font-family="Arial, Helvetica, sans-serif">
+  <title>Fetal shunts and the transition at birth</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Fetal shunts and the transition at birth</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">The placenta supplies oxygen before the lungs are ventilated</text>
+  <rect x="31" y="136" width="277" height="59" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="169.5" y="172.5" fill="#a33348" font-size="20" font-weight="750" text-anchor="middle">Placenta → umbilical vein</text>
+  <path d="M308 165H343" fill="none" stroke="#a33348" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <rect x="344" y="133" width="313" height="68" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="500.5" y="159" fill="#a33348" font-size="21" font-weight="750" text-anchor="middle">Ductus venosus → IVC</text>
+  <text x="500.5" y="189" fill="#a33348" font-size="21" font-weight="510" text-anchor="middle">Some flow bypasses liver</text>
+  <path d="M658 165H694" fill="none" stroke="#a33348" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <rect x="695" y="136" width="275" height="59" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="832.5" y="172.5" fill="#654393" font-size="23" font-weight="750" text-anchor="middle">Right atrium</text>
+  <path d="M832 196V234H248" fill="none" stroke="#654393" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M248 234V278" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <path d="M751 234V278" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="33" y="279" width="431" height="101" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="248.5" y="306.5" fill="#a33348" font-size="21" font-weight="750" text-anchor="middle">Foramen ovale</text>
+  <text x="248.5" y="336.5" fill="#a33348" font-size="21" font-weight="510" text-anchor="middle">Right atrium → left atrium → LV</text>
+  <text x="248.5" y="366.5" fill="#a33348" font-size="21" font-weight="510" text-anchor="middle">Ascending aorta to upper body</text>
+  <rect x="536" y="279" width="431" height="101" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="751.5" y="306.5" fill="#185882" font-size="21" font-weight="750" text-anchor="middle">Ductus arteriosus</text>
+  <text x="751.5" y="336.5" fill="#185882" font-size="21" font-weight="510" text-anchor="middle">RV → pulmonary artery → aorta</text>
+  <text x="751.5" y="366.5" fill="#185882" font-size="21" font-weight="510" text-anchor="middle">Descending aorta to lower body</text>
+  <path d="M751 381V425" fill="none" stroke="#185882" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <rect x="535" y="426" width="433" height="49" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="751.5" y="457.5" fill="#185882" font-size="20" font-weight="750" text-anchor="middle">Umbilical arteries → placenta</text>
+  <rect x="34" y="513" width="431" height="89" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="249.5" y="549.5" fill="#116558" font-size="20" font-weight="750" text-anchor="middle">First breaths</text>
+  <text x="249.5" y="579.5" fill="#116558" font-size="20" font-weight="510" text-anchor="middle">↓ Lung resistance → ↑ left atrial filling</text>
+  <rect x="535" y="513" width="431" height="89" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="750.5" y="549.5" fill="#654393" font-size="20" font-weight="750" text-anchor="middle">Cord clamping</text>
+  <text x="750.5" y="579.5" fill="#654393" font-size="20" font-weight="510" text-anchor="middle">↑ Systemic resistance, ↓ placental flow</text>
+  <text x="500" y="643" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Left atrial pressure closes the atrial flap. Higher oxygen favours ductal constriction.</text>
+</svg>
