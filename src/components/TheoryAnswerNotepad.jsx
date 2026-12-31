@@ -174,6 +174,7 @@ export default function TheoryAnswerNotepad({
   const zoomRef = useRef(1);
   const zoomAnchorRef = useRef(null);
   const toolRef = useRef("pen");
+  const penTapRef = useRef(false);
   const swipeRef = useRef(null);
   const pageScaleRef = useRef(null);
   const pageAnimationRef = useRef(null);
@@ -186,6 +187,7 @@ export default function TheoryAnswerNotepad({
   const currentImgUrl = pages[currentPageIndex] || "";
   const surfaceWidth = noteContent ? NOTE_WIDTH : WIDTH;
   const surfaceHeight = noteContent ? noteHeight : HEIGHT;
+  const noteScale = noteFit * zoom;
   const noteResolution = Math.min(displayScale, Math.sqrt(4_000_000 / (NOTE_WIDTH * noteHeight)), 8192 / noteHeight);
 
   const activeColor = tool === "highlighter" ? highlighterColor : penColor;
@@ -337,6 +339,26 @@ export default function TheoryAnswerNotepad({
   function clearLaser() {
     laserFadeRef.current?.cancel();
     laserPathRef.current?.removeAttribute("d");
+  }
+
+  // Some pen drivers deliver pointer events without a compatibility click.
+  // Activate through the same click handler as a finger or keyboard, exactly once.
+  function pressControl(event) {
+    penTapRef.current = false;
+    if (event.pointerType !== "pen" || event.button !== 0) return;
+    if (!event.target.closest(".an-controls, .an-header, .an-footer")) return;
+    const button = event.target.closest("button") || event.target.closest("label")?.control;
+    if (!button?.matches("button:enabled, input[type=checkbox]:enabled")) return;
+    event.preventDefault();
+    penTapRef.current = true;
+    button.click();
+  }
+
+  function suppressRepeatedPenClick(event) {
+    if (!penTapRef.current || (!event.detail && !event.nativeEvent.pointerType)) return;
+    penTapRef.current = false;
+    event.preventDefault();
+    event.stopPropagation();
   }
 
   function chooseTool(next) {
@@ -591,6 +613,8 @@ export default function TheoryAnswerNotepad({
         <Dialog.Overlay className="an-overlay fixed inset-0 bg-slate-950/60 backdrop-blur-sm" />
         <Dialog.Content
           className="an-dialog fixed overflow-hidden shadow-2xl"
+          onPointerDownCapture={pressControl}
+          onClickCapture={suppressRepeatedPenClick}
           onEscapeKeyDown={() => {
             finish();
             onClose?.();
@@ -974,19 +998,21 @@ export default function TheoryAnswerNotepad({
             onLostPointerCapture={finish}
           >
             {noteContent ? (
-              <div className="an-note-sheet" style={{ width: NOTE_WIDTH, zoom: noteFit * zoom }}>
-                <div className="an-note-body" ref={attachNoteBody}>{noteContent}</div>
-                <canvas
-                  ref={attachCanvas}
-                  width={Math.max(1, Math.floor(NOTE_WIDTH * noteResolution))}
-                  height={Math.max(1, Math.floor(noteHeight * noteResolution))}
-                  className="an-canvas an-note-ink"
-                  aria-label="Theory note annotation canvas"
-                  onContextMenu={(event) => event.preventDefault()}
-                />
-                <svg className="an-note-laser" viewBox={`0 0 ${NOTE_WIDTH} ${noteHeight}`} aria-hidden="true">
-                  <path ref={laserPathRef} />
-                </svg>
+              <div className="an-note-frame" style={{ width: NOTE_WIDTH * noteScale, height: noteHeight * noteScale }}>
+                <div className="an-note-sheet" style={{ width: NOTE_WIDTH, transform: `scale(${noteScale})` }}>
+                  <div className="an-note-body" ref={attachNoteBody}>{noteContent}</div>
+                  <canvas
+                    ref={attachCanvas}
+                    width={Math.max(1, Math.floor(NOTE_WIDTH * noteResolution))}
+                    height={Math.max(1, Math.floor(noteHeight * noteResolution))}
+                    className="an-canvas an-note-ink"
+                    aria-label="Theory note annotation canvas"
+                    onContextMenu={(event) => event.preventDefault()}
+                  />
+                  <svg className="an-note-laser" preserveAspectRatio="none" viewBox={`0 0 ${NOTE_WIDTH} ${noteHeight}`} aria-hidden="true">
+                    <path ref={laserPathRef} />
+                  </svg>
+                </div>
               </div>
             ) : viewMode === "scroll" ? (
               <div className="an-page-scroll-container flex flex-col items-center gap-6 py-4 w-full" style={{ width: `${zoom * 100}%`, margin: '0 auto' }}>

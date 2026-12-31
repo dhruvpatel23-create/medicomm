@@ -329,15 +329,17 @@
 .theory-note-classes-flowchart:has(> :nth-child(4):last-child)::before { inset-inline: 12.5%; }
 
 @media (max-width: 720px) {
-  .theory-note-classes.theory-note-classes-flowchart:has(> :is(:nth-child(3), :nth-child(4)):last-child) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    max-width: 34ch;
-  }
+  :where(.theory-note-reader:not(.an-note-body > *)) {
+    .theory-note-classes.theory-note-classes-flowchart:has(> :is(:nth-child(3), :nth-child(4)):last-child) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      max-width: 34ch;
+    }
 
-  .theory-note-classes-flowchart:has(> :is(:nth-child(3), :nth-child(4)):last-child)::before { content: none; }
-  .theory-note-classes-flowchart:has(> :is(:nth-child(3), :nth-child(4)):last-child) > div {
-    border-top: 1px solid var(--note-accent);
+    .theory-note-classes-flowchart:has(> :is(:nth-child(3), :nth-child(4)):last-child)::before { content: none; }
+    .theory-note-classes-flowchart:has(> :is(:nth-child(3), :nth-child(4)):last-child) > div {
+      border-top: 1px solid var(--note-accent);
+    }
   }
 }
 
@@ -561,32 +563,44 @@
 .theory-note-sources ul { margin-top: 6px; padding-inline-start: 20px; }
 
 @media (max-width: 480px) {
-  .theory-note-table :is(th, td) { padding: 7px; }
-  .theory-note-table th[scope="row"] { width: 22%; }
-  .theory-note-reader-wide-table-labels .theory-note-table:not(.theory-note-table-stacked) th[scope="row"] { width: 34%; }
-  .theory-note-table-stacked,
-  .theory-note-table-stacked tbody,
-  .theory-note-table-stacked tr,
-  .theory-note-table-stacked td,
-  .theory-note-table-stacked th[scope="row"] { display: block; width: 100%; }
-  .theory-note-table-stacked thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .theory-note-table-stacked tbody th[scope="row"] {
-    background: var(--note-soft);
-    padding: 9px 10px;
-  }
-  .theory-note-table-stacked tbody td { border-top: 0; padding: 6px 10px; }
-  .theory-note-table-stacked tbody td:last-child { padding-bottom: 10px; }
-  .theory-note-table-stacked td::before {
-    content: attr(data-column);
-    display: block;
-    font-weight: 700;
-    color: var(--note-ink);
-    margin-bottom: 3px;
+  :where(.theory-note-reader:not(.an-note-body > *)) {
+    .theory-note-table :is(th, td) { padding: 7px; }
+    .theory-note-table th[scope="row"] { width: 22%; }
+    &.theory-note-reader-wide-table-labels .theory-note-table:not(.theory-note-table-stacked) th[scope="row"] { width: 34%; }
+    .theory-note-table-stacked,
+    .theory-note-table-stacked tbody,
+    .theory-note-table-stacked tr,
+    .theory-note-table-stacked td,
+    .theory-note-table-stacked th[scope="row"] { display: block; width: 100%; }
+    .theory-note-table-stacked thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .theory-note-table-stacked tbody th[scope="row"] {
+      background: var(--note-soft);
+      padding: 9px 10px;
+    }
+    .theory-note-table-stacked tbody td { border-top: 0; padding: 6px 10px; }
+    .theory-note-table-stacked tbody td:last-child { padding-bottom: 10px; }
+    .theory-note-table-stacked td::before {
+      content: attr(data-column);
+      display: block;
+      font-weight: 700;
+      color: var(--note-ink);
+      margin-bottom: 3px;
+    }
   }
 }
+
+/* Keep the same line breaks in the fixed-width annotation sheet at every viewport size. */
+.an-note-body .theory-note-reader { padding: 40px; font-size: 19px; }
+.an-note-body .theory-note-header h2 { font-size: 48px; }
+.an-note-body .theory-note-header h3,
+.an-note-body .theory-note-classification h3,
+.an-note-body .theory-note-section h3 { font-size: 27px; }
+.an-note-body .theory-drug-chart .theory-drug-group,
+.an-note-body .theory-drug-card > strong,
+.an-note-body .theory-drug-card ul { font-size: 15px; }

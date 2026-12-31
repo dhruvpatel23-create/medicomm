@@ -6,6 +6,12 @@
 .an-dialog { z-index: 2001; inset: 0; display: grid; grid-template-columns: 176px minmax(0, 1fr); grid-template-rows: 48px minmax(0, 1fr) 48px; border-radius: 0; background: #faf9fc; color: #283149; font-family: inherit; }
 .an-dialog button, .an-dialog select, .an-dialog input { font: inherit; }
 .an-dialog button { cursor: pointer; }
+.an-dialog :is(.an-controls, .an-header, .an-footer) :is(button, label, select) {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.an-dialog .an-controls input[type="range"] { touch-action: none; }
 .an-dialog button:disabled { opacity: .3; cursor: not-allowed; }
 .an-dialog :is(button, select, input):focus-visible, .an-launch:focus-visible { outline: 3px solid #a78bda; outline-offset: 3px; }
 .an-header, .an-toolbar, .an-footer { background: #fff; border-color: #e9e5f0; }
@@ -74,7 +80,10 @@
 }
 
 .an-page-scale { min-width: 0; margin-inline: auto; }
-.an-note-sheet { position: relative; margin-inline: auto; }
+/* The scroll area follows the scaled page. Layout, saved ink and laser stay in page units. */
+.an-note-frame { margin-inline: auto; overflow: clip; overflow-anchor: none; }
+.an-note-sheet { position: relative; transform-origin: top left; }
+.an-note-body { display: flow-root; -webkit-text-size-adjust: none; text-size-adjust: none; }
 .an-note-body .app-view.theory-note-reader { width: 100%; max-width: none; margin: 0; }
 .an-note-ink, .an-note-laser { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .an-note-ink { aspect-ratio: auto; }
@@ -259,23 +268,9 @@
 }
 
 @media (max-width: 640px) {
-  .tan-tools-dock {
-    flex-direction: row;
-    gap: 4px;
-    padding: 3px;
-  }
-  .tan-tool-btn {
-    flex: 1;
-    justify-content: center;
-    padding: 8px 6px;
-    gap: 6px;
-  }
-  .tan-tool-btn.is-active {
-    transform: none;
-  }
-  .tan-tool-btn-sub, .tan-tool-btn-indicator {
-    display: none;
-  }
+  /* The slide-out toolbox is still a single narrow column. */
+  .tan-tool-btn-sub, .tan-tool-btn-indicator { display: none; }
+  .tan-tool-btn.is-active { transform: none; }
 }
 
 /* ==========================================================================
@@ -291,6 +286,7 @@
 }
 
 #an-theory-controls .tan-tool-btn {
+  min-height: 42px;
   padding: 6px 8px;
   gap: 7px;
   border-radius: 8px;
@@ -322,8 +318,8 @@
 }
 
 #an-theory-controls .an-swatch {
-  width: 26px;
-  height: 30px;
+  width: 30px;
+  height: 36px;
 }
 
 #an-theory-controls .an-swatch > span {
@@ -364,15 +360,15 @@
 }
 
 #an-theory-controls .an-zoom .an-tool {
-  min-width: 28px;
-  min-height: 28px;
+  min-width: 36px;
+  min-height: 36px;
   padding: 3px;
   font-size: 10.5px !important;
 }
 
 #an-theory-controls .an-compact-controls .an-tool {
-  min-width: 28px;
-  min-height: 28px;
+  min-width: 36px;
+  min-height: 36px;
   padding: 4px;
 }
 
