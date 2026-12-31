@@ -546,7 +546,12 @@ export default function TheoryNotes({ subjectId, subjectTitle, topics, userId, o
               ) : (
                 <details>
                   <summary>
-                    <span>{title}</span>
+                    <span>
+                      {title}
+                      {subjectId === "biochemistry" && (
+                        <span className="theory-notes-coming-soon">Coming soon</span>
+                      )}
+                    </span>
                     <ChevronDown size={18} aria-hidden="true" />
                   </summary>
                   <ul className="theory-notes-points">

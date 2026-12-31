@@ -1518,6 +1518,540 @@
       ]
     }
   ],
+  "biochemistry": [
+    {
+      "title": "Cellular organelles and metabolic compartmentalization",
+      "points": [
+        "Subtopics — Mitochondria, lysosomes, peroxisomes, endoplasmic reticulum and cytosolic pathways.",
+        "Related question — Explain where major metabolic reactions occur and why compartmentalization matters."
+      ]
+    },
+    {
+      "title": "Biochemical organization of membranes",
+      "points": [
+        "Subtopics — Bilayer, membrane proteins, lipid asymmetry and transport principles.",
+        "Related question — Explain how membrane composition and proteins determine permeability."
+      ]
+    },
+    {
+      "title": "Carbohydrate chemistry",
+      "points": [
+        "Subtopics — Monosaccharides, stereochemistry, reducing sugars and polysaccharides.",
+        "Related question — Compare starch, glycogen and cellulose and explain reducing properties."
+      ]
+    },
+    {
+      "title": "Lipid chemistry",
+      "points": [
+        "Subtopics — Fatty acids, triglycerides, phospholipids, sphingolipids, glycolipids and sterols.",
+        "Related question — Classify biologically important lipids and compare saturated and unsaturated fatty acids."
+      ]
+    },
+    {
+      "title": "Amino acid chemistry",
+      "points": [
+        "Subtopics — Classification, acid–base properties, zwitterions and essential amino acids.",
+        "Related question — Explain the isoelectric point and classify amino acids by side chain."
+      ]
+    },
+    {
+      "title": "Protein structure and folding",
+      "points": [
+        "Subtopics — Peptide bonds, primary through quaternary structure, folding and denaturation.",
+        "Related question — Describe the four levels of protein structure and explain denaturation."
+      ]
+    },
+    {
+      "title": "Enzyme classification, cofactors and regulation",
+      "points": [
+        "Subtopics — Enzyme classes, coenzymes, metal cofactors, allostery and covalent regulation.",
+        "Related question — Compare allosteric and covalent control of enzyme activity."
+      ]
+    },
+    {
+      "title": "Enzyme kinetics and inhibition",
+      "points": [
+        "Subtopics — Michaelis–Menten kinetics, Km, Vmax and types of inhibition.",
+        "Related question — Compare competitive and noncompetitive inhibition using Km and Vmax."
+      ]
+    },
+    {
+      "title": "Clinical enzymology and isoenzymes",
+      "points": [
+        "Subtopics — Tissue distribution, isoenzyme patterns and interpretation of common enzyme markers.",
+        "Related question — Explain why enzyme results must be interpreted in clinical context."
+      ]
+    },
+    {
+      "title": "Nucleotide chemistry",
+      "points": [
+        "Subtopics — Purine and pyrimidine bases, nucleosides, nucleotides and activated intermediates.",
+        "Related question — Distinguish a base, a nucleoside and a nucleotide using examples."
+      ]
+    },
+    {
+      "title": "Porphyrin and haemoprotein chemistry",
+      "points": [
+        "Subtopics — Porphyrin structure, haem, oxygen binding, haemoglobin, myoglobin and structural variants.",
+        "Related question — Compare haemoglobin and myoglobin and explain the biochemical basis of sickling."
+      ]
+    },
+    {
+      "title": "Bioenergetics and biological oxidation",
+      "points": [
+        "Subtopics — Free energy, ATP, high-energy intermediates and redox carriers.",
+        "Related question — Explain how ATP hydrolysis can drive an energetically unfavourable reaction."
+      ]
+    },
+    {
+      "title": "Tricarboxylic acid cycle",
+      "points": [
+        "Subtopics — Reactions, regulation, energy yield, biosynthetic roles and anaplerosis.",
+        "Related question — Explain why the TCA cycle is amphibolic and identify its regulatory steps."
+      ]
+    },
+    {
+      "title": "Electron transport and oxidative phosphorylation",
+      "points": [
+        "Subtopics — Respiratory complexes, proton gradient, ATP synthase, shuttles, inhibitors and uncouplers.",
+        "Related question — Draw the respiratory chain and distinguish inhibitors from uncouplers."
+      ]
+    },
+    {
+      "title": "Carbohydrate and protein digestion",
+      "points": [
+        "Subtopics — Enzymes, hydrolysis products and intestinal transport of sugars, amino acids and peptides.",
+        "Related question — Trace digestion of starch and compare uptake of amino acids and small peptides."
+      ]
+    },
+    {
+      "title": "Lipid digestion and absorption",
+      "points": [
+        "Subtopics — Bile salts, pancreatic lipase, micelles, re-esterification and chylomicrons.",
+        "Related question — Explain why disruption of micelle formation can cause steatorrhoea."
+      ]
+    },
+    {
+      "title": "Glycolysis and anaerobic lactate formation",
+      "points": [
+        "Subtopics — Glycolytic reactions, regulation, net energy, the Cori cycle and red-cell metabolism.",
+        "Related question — Compare aerobic and anaerobic glycolysis and explain lactate formation in red cells."
+      ]
+    },
+    {
+      "title": "Pyruvate dehydrogenase and fates of pyruvate",
+      "points": [
+        "Subtopics — Pyruvate dehydrogenase cofactors, regulation and alternative fates of pyruvate.",
+        "Related question — Trace conversion of pyruvate to acetyl-CoA and explain the role of thiamine."
+      ]
+    },
+    {
+      "title": "Gluconeogenesis",
+      "points": [
+        "Subtopics — Precursors, bypass reactions, hormonal regulation and tissue roles.",
+        "Related question — Explain how gluconeogenesis bypasses irreversible glycolytic reactions."
+      ]
+    },
+    {
+      "title": "Glycogen metabolism and storage disorders",
+      "points": [
+        "Subtopics — Glycogenesis, glycogenolysis, hormonal control and selected storage disorders.",
+        "Related question — Contrast liver and muscle glycogen and explain representative glycogen storage disorders."
+      ]
+    },
+    {
+      "title": "Pentose phosphate pathway and G6PD deficiency",
+      "points": [
+        "Subtopics — Oxidative and nonoxidative phases, NADPH and red-cell antioxidant defence.",
+        "Related question — Explain oxidant haemolysis in G6PD deficiency."
+      ]
+    },
+    {
+      "title": "Fructose, galactose and polyol metabolism",
+      "points": [
+        "Subtopics — Fructose and galactose pathways, their inborn errors and sorbitol accumulation.",
+        "Related question — Distinguish hereditary fructose intolerance from classic galactosaemia."
+      ]
+    },
+    {
+      "title": "Fatty acid oxidation",
+      "points": [
+        "Subtopics — Carnitine shuttle, β-oxidation, energy yield and selected inherited defects.",
+        "Related question — Calculate the principles of β-oxidation yield and explain the significance of carnitine transport."
+      ]
+    },
+    {
+      "title": "Ketone bodies",
+      "points": [
+        "Subtopics — Ketogenesis, extrahepatic utilization, nutritional ketosis and ketoacidosis.",
+        "Related question — Explain ketone production in fasting and uncontrolled diabetes."
+      ]
+    },
+    {
+      "title": "Fatty acid and triglyceride synthesis",
+      "points": [
+        "Subtopics — Acetyl-CoA carboxylase, fatty acid synthase, malonyl-CoA and triglyceride synthesis.",
+        "Related question — Compare fatty acid synthesis with oxidation and explain regulation by malonyl-CoA."
+      ]
+    },
+    {
+      "title": "Complex lipid metabolism",
+      "points": [
+        "Subtopics — Phospholipid and sphingolipid synthesis and degradation, and representative storage disorders.",
+        "Related question — Explain how impaired degradation produces a sphingolipid storage disorder."
+      ]
+    },
+    {
+      "title": "Eicosanoids",
+      "points": [
+        "Subtopics — Arachidonic acid, cyclooxygenase and lipoxygenase products and their biological roles.",
+        "Related question — Compare major prostaglandins, thromboxanes and leukotrienes."
+      ]
+    },
+    {
+      "title": "Cholesterol and bile acid metabolism",
+      "points": [
+        "Subtopics — Cholesterol synthesis, HMG-CoA reductase, bile acid synthesis and enterohepatic cycling.",
+        "Related question — Explain regulation of cholesterol synthesis and its conversion to bile acids."
+      ]
+    },
+    {
+      "title": "Lipoprotein metabolism and dyslipidaemias",
+      "points": [
+        "Subtopics — Chylomicrons, VLDL, LDL, HDL, apolipoproteins and receptor-mediated uptake.",
+        "Related question — Trace the exogenous and endogenous lipoprotein pathways."
+      ]
+    },
+    {
+      "title": "Nitrogen handling and ammonia transport",
+      "points": [
+        "Subtopics — Transamination, deamination, glutamine and the glucose–alanine cycle.",
+        "Related question — Explain how peripheral tissues transport nitrogen to the liver."
+      ]
+    },
+    {
+      "title": "Urea cycle and hyperammonaemia",
+      "points": [
+        "Subtopics — Urea cycle reactions, regulation, energy cost and major defects.",
+        "Related question — Draw the urea cycle and explain hyperammonaemia in a representative enzyme defect."
+      ]
+    },
+    {
+      "title": "Phenylalanine and tyrosine metabolism",
+      "points": [
+        "Subtopics — Phenylalanine hydroxylation, tyrosine degradation and products, PKU and alkaptonuria.",
+        "Related question — Distinguish the biochemical defects in PKU and alkaptonuria."
+      ]
+    },
+    {
+      "title": "Tryptophan metabolism",
+      "points": [
+        "Subtopics — Tryptophan degradation, serotonin, melatonin and niacin synthesis.",
+        "Related question — Trace the formation of serotonin and niacin from tryptophan."
+      ]
+    },
+    {
+      "title": "Sulfur amino acid metabolism",
+      "points": [
+        "Subtopics — Methionine cycle, methyl transfer, cysteine, transsulfuration and homocystinuria.",
+        "Related question — Explain how impaired transsulfuration raises homocysteine."
+      ]
+    },
+    {
+      "title": "Branched-chain amino acid metabolism",
+      "points": [
+        "Subtopics — Leucine, isoleucine and valine catabolism and maple syrup urine disease.",
+        "Related question — Identify the blocked step in maple syrup urine disease."
+      ]
+    },
+    {
+      "title": "Haem synthesis and porphyrias",
+      "points": [
+        "Subtopics — Haem biosynthetic pathway, feedback regulation, lead interference and porphyrias.",
+        "Related question — Localize representative enzyme defects and distinguish acute from cutaneous porphyria patterns."
+      ]
+    },
+    {
+      "title": "Bilirubin metabolism and jaundice",
+      "points": [
+        "Subtopics — Haem breakdown, bilirubin transport, conjugation and excretion.",
+        "Related question — Compare the biochemical patterns of prehepatic, hepatocellular and obstructive jaundice."
+      ]
+    },
+    {
+      "title": "Purine metabolism and urate",
+      "points": [
+        "Subtopics — De novo synthesis, salvage, degradation, hyperuricaemia and Lesch–Nyhan syndrome.",
+        "Related question — Explain how defective purine salvage affects urate production."
+      ]
+    },
+    {
+      "title": "Pyrimidine metabolism and orotic aciduria",
+      "points": [
+        "Subtopics — De novo and salvage pathways, nucleotide interconversion and degradation.",
+        "Related question — Explain the biochemical defect in hereditary orotic aciduria."
+      ]
+    },
+    {
+      "title": "Integration of metabolism in feeding and fasting",
+      "points": [
+        "Subtopics — Fuel selection by liver, muscle, adipose tissue and brain across nutritional states.",
+        "Related question — Compare the fuels used during feeding, short fasting and prolonged starvation."
+      ]
+    },
+    {
+      "title": "Biochemical basis of diabetes and ketoacidosis",
+      "points": [
+        "Subtopics — Insulin deficiency and resistance, altered fuel metabolism and ketone production.",
+        "Related question — Explain the metabolic sequence leading to diabetic ketoacidosis."
+      ]
+    },
+    {
+      "title": "Plasma proteins and electrophoresis",
+      "points": [
+        "Subtopics — Albumin, globulins, protein functions and serum electrophoresis patterns.",
+        "Related question — Interpret basic serum protein electrophoresis patterns."
+      ]
+    },
+    {
+      "title": "Immunochemistry and immunoassays",
+      "points": [
+        "Subtopics — Immunoglobulin structure, antigen binding, ELISA formats and assay interference.",
+        "Related question — Explain the principle of ELISA and compare direct and sandwich formats."
+      ]
+    },
+    {
+      "title": "Liver function tests",
+      "points": [
+        "Subtopics — Bilirubin fractions, aminotransferases, cholestatic markers and synthetic function.",
+        "Related question — Distinguish hepatocellular, cholestatic and synthetic dysfunction patterns."
+      ]
+    },
+    {
+      "title": "Kidney function tests",
+      "points": [
+        "Subtopics — Creatinine, urea, clearance, estimated GFR and urine albumin.",
+        "Related question — Explain how creatinine, estimated GFR and urine albumin contribute different information."
+      ]
+    },
+    {
+      "title": "Thyroid function tests",
+      "points": [
+        "Subtopics — TSH, free thyroid hormones, feedback and common discordant patterns.",
+        "Related question — Interpret representative primary and central thyroid dysfunction profiles."
+      ]
+    },
+    {
+      "title": "Biochemical tests for diabetes",
+      "points": [
+        "Subtopics — Glucose testing, oral glucose tolerance, HbA1c and analytical or clinical limitations.",
+        "Related question — Compare fasting glucose, glucose tolerance testing and HbA1c."
+      ]
+    },
+    {
+      "title": "Lipid profile interpretation",
+      "points": [
+        "Subtopics — Cholesterol fractions, triglycerides, non-HDL cholesterol and interpretation limits.",
+        "Related question — Explain what each major component of a lipid profile measures."
+      ]
+    },
+    {
+      "title": "Cardiac biomarkers",
+      "points": [
+        "Subtopics — Troponins, marker-release kinetics, serial testing and sources of elevation.",
+        "Related question — Explain why serial sampling and clinical context matter when interpreting troponin."
+      ]
+    },
+    {
+      "title": "Water and electrolyte biochemistry",
+      "points": [
+        "Subtopics — Sodium, potassium, osmolality and representative abnormalities.",
+        "Related question — Distinguish measured osmolality from effective tonicity using an example."
+      ]
+    },
+    {
+      "title": "Acid–base biochemistry",
+      "points": [
+        "Subtopics — Buffers, acid–base relationships, anion gap and blood gas patterns.",
+        "Related question — Calculate the anion gap and interpret a simple metabolic acid–base disturbance."
+      ]
+    },
+    {
+      "title": "Hormones and biochemical signalling",
+      "points": [
+        "Subtopics — Receptor classes, second messengers, kinase cascades and endocrine testing.",
+        "Related question — Compare cAMP, IP₃/DAG and receptor tyrosine kinase pathways."
+      ]
+    },
+    {
+      "title": "Energy balance and nutritional assessment",
+      "points": [
+        "Subtopics — Energy requirements, respiratory quotient, dietary balance and assessment.",
+        "Related question — Explain respiratory quotient and compare it for different fuels."
+      ]
+    },
+    {
+      "title": "Protein nutrition and protein–energy malnutrition",
+      "points": [
+        "Subtopics — Protein quality, essential amino acids, nitrogen balance, marasmus and kwashiorkor.",
+        "Related question — Explain nitrogen balance and compare marasmus with kwashiorkor."
+      ]
+    },
+    {
+      "title": "Fat-soluble vitamins",
+      "points": [
+        "Subtopics — Vitamins A, D, E and K, functions, deficiency and toxicity.",
+        "Related question — Explain the biochemical basis of night blindness, rickets and impaired coagulation."
+      ]
+    },
+    {
+      "title": "B-complex vitamins in energy and amino acid metabolism",
+      "points": [
+        "Subtopics — Thiamine, riboflavin, niacin, pantothenate, pyridoxine and biotin.",
+        "Related question — Match vitamins to coenzymes, reactions and characteristic deficiencies."
+      ]
+    },
+    {
+      "title": "Folate and vitamin B₁₂",
+      "points": [
+        "Subtopics — One-carbon transfer, methylmalonyl metabolism and deficiency markers.",
+        "Related question — Distinguish folate from B₁₂ deficiency using biochemical findings."
+      ]
+    },
+    {
+      "title": "Vitamin C",
+      "points": [
+        "Subtopics — Collagen hydroxylation, antioxidant activity, iron absorption and scurvy.",
+        "Related question — Explain the biochemical basis of the connective-tissue findings in scurvy."
+      ]
+    },
+    {
+      "title": "Calcium, phosphate and magnesium",
+      "points": [
+        "Subtopics — Absorption, storage, distribution and biochemical roles.",
+        "Related question — Explain the interaction between calcium and phosphate in mineralized tissues."
+      ]
+    },
+    {
+      "title": "Iron metabolism",
+      "points": [
+        "Subtopics — Absorption, transferrin, ferritin, hepcidin and iron status.",
+        "Related question — Compare biochemical patterns of iron deficiency and overload."
+      ]
+    },
+    {
+      "title": "Iodine, zinc, copper and selenium",
+      "points": [
+        "Subtopics — Biological roles, transport and representative deficiencies or overload states.",
+        "Related question — Match each element to a major biochemical function."
+      ]
+    },
+    {
+      "title": "Oxidative stress and antioxidant defence",
+      "points": [
+        "Subtopics — Reactive oxygen species, glutathione, catalase and superoxide dismutase.",
+        "Related question — Explain how the glutathione system protects cells against peroxides."
+      ]
+    },
+    {
+      "title": "Xenobiotic metabolism and detoxification",
+      "points": [
+        "Subtopics — Phase I reactions, conjugation routes and compartmentalization.",
+        "Related question — Compare phase I modification with phase II conjugation."
+      ]
+    },
+    {
+      "title": "Collagen and extracellular matrix biochemistry",
+      "points": [
+        "Subtopics — Collagen synthesis, hydroxylation, cross-linking and matrix molecules.",
+        "Related question — Explain the biochemical role of vitamin C in collagen maturation."
+      ]
+    },
+    {
+      "title": "DNA structure and chromatin",
+      "points": [
+        "Subtopics — DNA organization, complementarity, nucleosomes and chromatin packing.",
+        "Related question — Explain how DNA is organized into nucleosomes and chromosomes."
+      ]
+    },
+    {
+      "title": "DNA replication",
+      "points": [
+        "Subtopics — Origins, leading and lagging strands, polymerases, proofreading and telomeres.",
+        "Related question — Compare leading and lagging strand synthesis."
+      ]
+    },
+    {
+      "title": "DNA damage, mutation and repair",
+      "points": [
+        "Subtopics — Types of DNA damage, mutation, mismatch repair and excision pathways.",
+        "Related question — Compare mismatch and excision repair and explain consequences of failure."
+      ]
+    },
+    {
+      "title": "Transcription and RNA processing",
+      "points": [
+        "Subtopics — RNA polymerases, promoters, splicing and post-transcriptional changes.",
+        "Related question — Trace the formation of mature eukaryotic mRNA."
+      ]
+    },
+    {
+      "title": "Translation and protein processing",
+      "points": [
+        "Subtopics — Genetic code, tRNA, ribosomes, initiation, elongation and post-translational processing.",
+        "Related question — Trace translation from initiation to release of a polypeptide."
+      ]
+    },
+    {
+      "title": "Regulation of gene expression",
+      "points": [
+        "Subtopics — Operons, transcription factors, chromatin and epigenetic regulation.",
+        "Related question — Compare the lac operon with a representative eukaryotic regulatory mechanism."
+      ]
+    },
+    {
+      "title": "Recombinant DNA and biotechnology",
+      "points": [
+        "Subtopics — Vectors, cloning, expression and biomedical uses.",
+        "Related question — Explain the roles of a vector and host in recombinant protein production."
+      ]
+    },
+    {
+      "title": "Molecular diagnostics",
+      "points": [
+        "Subtopics — PCR, RT-PCR, sequencing, blotting and choosing diagnostic targets.",
+        "Related question — Compare PCR and reverse-transcription PCR and match common methods to their targets."
+      ]
+    },
+    {
+      "title": "Biochemistry of cancer and tumour markers",
+      "points": [
+        "Subtopics — Oncogenes, tumour suppressors, metabolic change and biomarker limitations.",
+        "Related question — Explain why tumour markers are interpreted with other clinical findings."
+      ]
+    },
+    {
+      "title": "Screening for inherited metabolic disorders",
+      "points": [
+        "Subtopics — Newborn screening, test targets, biochemical profiles and confirmation.",
+        "Related question — Distinguish a screening result from confirmation of an inborn metabolic disorder."
+      ]
+    },
+    {
+      "title": "Clinical biochemistry analytical methods",
+      "points": [
+        "Subtopics — Colorimetry, spectrophotometry, chromatography and electrophoresis.",
+        "Related question — Explain Beer–Lambert law and compare chromatographic and electrophoretic separation."
+      ]
+    },
+    {
+      "title": "Specimen handling and laboratory quality",
+      "points": [
+        "Subtopics — Collection, stability, pre-analytical errors, reference intervals and internal quality control.",
+        "Related question — Distinguish pre-analytical and analytical errors using a laboratory example."
+      ]
+    }
+  ],
   "pathology": [
     {
       "title": "Cell injury",
@@ -2709,21 +3243,15 @@
     },
     {
       "title": "Lymphatic filariasis",
-      "points": [
-        "Lymphatic filariasis"
-      ]
+      "points": ["Lymphatic filariasis"]
     },
     {
       "title": "Visceral leishmaniasis (kala-azar)",
-      "points": [
-        "Visceral leishmaniasis (kala-azar)"
-      ]
+      "points": ["Visceral leishmaniasis (kala-azar)"]
     },
     {
       "title": "Malaria",
-      "points": [
-        "Malaria"
-      ]
+      "points": ["Malaria"]
     },
     {
       "title": "Systemic candidiasis",
@@ -2831,33 +3359,23 @@
     },
     {
       "title": "COVID-19",
-      "points": [
-        "COVID-19"
-      ]
+      "points": ["COVID-19"]
     },
     {
       "title": "Diphtheria",
-      "points": [
-        "Diphtheria"
-      ]
+      "points": ["Diphtheria"]
     },
     {
       "title": "Pertussis",
-      "points": [
-        "Pertussis"
-      ]
+      "points": ["Pertussis"]
     },
     {
       "title": "Pneumococcal pneumonia",
-      "points": [
-        "Pneumococcal pneumonia"
-      ]
+      "points": ["Pneumococcal pneumonia"]
     },
     {
       "title": "Influenza",
-      "points": [
-        "Influenza"
-      ]
+      "points": ["Influenza"]
     },
     {
       "title": "Syphilis",
@@ -2879,66 +3397,43 @@
     },
     {
       "title": "Cholera",
-      "points": [
-        "Cholera"
-      ]
+      "points": ["Cholera"]
     },
     {
       "title": "Hepatitis B",
-      "points": [
-        "Hepatitis B"
-      ]
+      "points": ["Hepatitis B"]
     },
     {
       "title": "Ascariasis",
-      "points": [
-        "Ascariasis"
-      ]
+      "points": ["Ascariasis"]
     },
     {
       "title": "Giardiasis",
-      "points": [
-        "Giardiasis"
-      ]
+      "points": ["Giardiasis"]
     },
     {
       "title": "Intestinal amoebiasis",
-      "points": [
-        "Entamoeba histolytica",
-        "Intestinal amoebiasis"
-      ]
+      "points": ["Entamoeba histolytica", "Intestinal amoebiasis"]
     },
     {
       "title": "Food poisoning",
-      "points": [
-        "Food poisoning"
-      ]
+      "points": ["Food poisoning"]
     },
     {
       "title": "Escherichia coli infections",
-      "points": [
-        "E. coli",
-        "Diarrheagenic E. coli"
-      ]
+      "points": ["E. coli", "Diarrheagenic E. coli"]
     },
     {
       "title": "Hydatid disease (human echinococcosis)",
-      "points": [
-        "Hydatid disease",
-        "Human Echinococcus"
-      ]
+      "points": ["Hydatid disease", "Human Echinococcus"]
     },
     {
       "title": "Hookworm infection",
-      "points": [
-        "Hookworm infection"
-      ]
+      "points": ["Hookworm infection"]
     },
     {
       "title": "Amoebic liver abscess",
-      "points": [
-        "Amoebic liver abscess"
-      ]
+      "points": ["Amoebic liver abscess"]
     },
     {
       "title": "Post-transplant and opportunistic infections",

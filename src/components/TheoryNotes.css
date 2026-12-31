@@ -117,6 +117,21 @@
 .theory-notes-list summary svg { color: var(--ui-muted); }
 .theory-notes-list details[open] summary svg { transform: rotate(180deg); }
 
+.theory-notes-coming-soon {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--ui-line);
+  border-radius: 999px;
+  background: var(--ui-soft);
+  color: var(--ui-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
 .theory-notes-points {
   display: grid;
   gap: 6px;
