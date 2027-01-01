@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Cardiac function curves</title>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#203347"/>
+</marker>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#175786"/>
+</marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#96344b"/>
+</marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#116557"/>
+</marker>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#64468c"/>
+</marker>
+<marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#4e6377"/>
+</marker>
+</defs>
+<rect x="1" y="1" width="998" height="678" rx="13" fill="#fbfaf6" stroke="#bdcbd2" stroke-width="2"/>
+<text x="500" y="56" text-anchor="middle" fill="#203347" font-size="37" font-weight="750">Cardiac function curves</text>
+<text x="500" y="92" text-anchor="middle" fill="#4e6377" font-size="22" font-weight="460">Preload changes the point on a curve. Inotropy changes the curve.</text>
+<rect x="138" y="135" width="750" height="411" rx="13" fill="#fff" stroke="#bdcbd2" stroke-width="2"/>
+<path d="M138 140V532H913" fill="none" stroke="#203347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="520" y="580" text-anchor="middle" fill="#203347" font-size="24" font-weight="600">Filling pressure or preload (relative)</text>
+<text x="55" y="334" fill="#203347" font-size="24" text-anchor="middle" transform="rotate(-90 55 334)">Cardiac output (relative)</text>
+<path d="M139 474C304 451 337 320 478 257S719 191 859 186" fill="none" stroke="#116557" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="795" y="170" text-anchor="middle" fill="#116557" font-size="20" font-weight="600">Increased contractility</text>
+<path d="M139 485C318 474 360 367 484 318S711 270 859 264" fill="none" stroke="#175786" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="801" y="248" text-anchor="middle" fill="#175786" font-size="20" font-weight="600">Baseline</text>
+<path d="M139 511C316 511 387 449 505 415S723 387 859 382" fill="none" stroke="#96344b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="729" y="366" text-anchor="middle" fill="#96344b" font-size="20" font-weight="600">Reduced contractility</text>
+<path d="M505 521V246" fill="none" stroke="#4e6377" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<text x="497" y="619" text-anchor="middle" fill="#4e6377" font-size="22" font-weight="600">At a matched preload, higher contractility gives greater output.</text>
+</svg>

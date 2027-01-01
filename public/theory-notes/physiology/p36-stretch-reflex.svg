@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Stretch reflex and reciprocal inhibition" font-family="Arial, Helvetica, sans-serif">
+  <title>Stretch reflex and reciprocal inhibition</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Stretch reflex and reciprocal inhibition</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Example: patellar tendon tap stretches the quadriceps</text>
+  <rect x="255" y="127" width="490" height="65" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="500" y="166.5" fill="#185882" font-size="26" font-weight="750" text-anchor="middle">Quadriceps muscle spindle stretches</text>
+  <path d="M500 192V232" fill="none" stroke="#185882" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <rect x="302" y="233" width="396" height="62" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="500" y="271" fill="#185882" font-size="23" font-weight="750" text-anchor="middle">Ia afferent enters via dorsal root</text>
+  <path d="M500 295V333H244M500 333H752" fill="none" stroke="#1d3146" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M244 333V372" fill="none" stroke="#116558" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <path d="M752 333V372" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="41" y="373" width="408" height="86" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="245" y="408" fill="#116558" font-size="23" font-weight="750" text-anchor="middle">Direct excitation (+)</text>
+  <text x="245" y="438" fill="#116558" font-size="23" font-weight="510" text-anchor="middle">Agonist α motor neuron</text>
+  <rect x="548" y="373" width="411" height="86" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="753.5" y="408" fill="#654393" font-size="23" font-weight="750" text-anchor="middle">Inhibitory interneuron (−)</text>
+  <text x="753.5" y="438" fill="#654393" font-size="23" font-weight="510" text-anchor="middle">Antagonist α motor neuron</text>
+  <path d="M244 459V509" fill="none" stroke="#116558" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <path d="M752 459V509" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="41" y="510" width="408" height="64" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="245" y="549" fill="#116558" font-size="24" font-weight="750" text-anchor="middle">Quadriceps contracts</text>
+  <rect x="548" y="510" width="411" height="64" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="753.5" y="549" fill="#654393" font-size="24" font-weight="750" text-anchor="middle">Hamstrings relax</text>
+  <text x="500" y="628" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">The agonist branch is monosynaptic. The antagonist branch has an interneuron.</text>
+</svg>

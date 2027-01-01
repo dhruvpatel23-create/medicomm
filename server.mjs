@@ -22,6 +22,8 @@ import {
   CLINICAL_CASE_RECENT_STEM_LIMIT,
   CLINICAL_CASE_GENERATION_STALE_MS,
   DUEL_FALLBACK_QUESTIONS,
+  LEGACY_PASSWORD_HASH_ITERATIONS,
+  PASSWORD_HASH_ITERATIONS,
   resolveGeminiModel,
   getFastGeminiThinkingConfig,
 } from './server/enums/constants.mjs';
@@ -86,6 +88,7 @@ import { buildShortNoteReviewInstructions } from "./server/shortNotesPrompt.mjs"
 import { buildTheoryTextbookInstructions, textbookSourceSchema, normalizeTextbookSources } from "./server/theoryTextbooks.mjs";
 import { fetchGeminiReviewWithFallback } from "./server/geminiReviewTransport.mjs";
 import { dashboardData, practiceProgressData, recordPracticeAttempt, validateStudyGoal, analyticsEventsData, syncAnalyticsEvents } from "./server/dashboard.mjs";
+import { theoryNotesResponse, theoryNoteImageAccess } from './server/theoryNotes.mjs';
 import { canAccessFeature, filterLibraryByPlan } from "./src/data/planAccess.js";
 import { requireFeature, routeFeature, isTrialPracticeRoute } from "./server/planAccess.mjs";
 import { createPaymentHandler, hasPracticeAccess } from "./server/payments.mjs";
@@ -1886,13 +1889,13 @@ const rowNotepadStorage = isFirebaseEnabled || process.env.NOTEPAD_ROW_STORAGE =
 const handleNotepadDraft = createDraftHandler({ store: notepadStore, readDatabase, requireSessionUser, parseRequestBody, sendJson });
 const shortNoteBank = loadShortNoteBank(shortNotesPath);
 const shortNoteAccess = createShortNoteAccess(shortNoteBank);
-const canReadFullShortNotes = (database, userId) => canAccessFeature(subscriptionDetails(database, userId), 'practice');
+const canReadFullStudyNotes = (database, userId) => canAccessFeature(subscriptionDetails(database, userId), 'practice');
 const handleShortNotes = createShortNotesHandler({
   reviewStore: rowNotepadStorage ? notepadStore : null,
   questions: indexShortNoteQuestions(shortNoteBank),
   readDatabase, writeDatabase, requireSessionUser, parseRequestBody, sendJson,
   reviewAccessError: (database, userId, question) => shortNoteAccess.isUniversityPrepSubject(question.subjectId)
-    && !shortNoteAccess.isSample(question) && !canReadFullShortNotes(database, userId) ? UNIVERSITY_PREP_UPGRADE_MESSAGE : null,
+    && !shortNoteAccess.isSample(question) && !canReadFullStudyNotes(database, userId) ? UNIVERSITY_PREP_UPGRADE_MESSAGE : null,
   parseAnswerImage: parseVivaAnswerImage, evaluate: requestClinicalCaseEvaluation,
   saveAnswerImage: dataUrl => uploads.save(dataUrl), removeAnswerImage: name => uploads.remove(name),
   generatePrompt: requestGeminiShortNotePrompt,
@@ -3814,7 +3817,8 @@ async function handleCancelDuelChallenge(request, response) {
 function handlePracticeQuestionBank(request, response, url) {
   const database = readDatabase();
   const rawLibrary = readPracticeQuestionBank();
-  const membership = subscriptionDetails(database, getSessionUser(request, database)?.id);
+  const user = getSessionUser(request, database);
+  const membership = user ? subscriptionDetails(database, user.id) : null;
   const library = filterLibraryByPlan(buildPracticeLibrary(rawLibrary, database.questions), membership);
   const hasQuestionFilters = ["examId", "year", "subjectId", "topic", "source"].some((filter) => url.searchParams.has(filter));
   const allQuestions = getAllPracticeQuestions(library);
@@ -4004,6 +4008,18 @@ async function handleRequest(request, response) {
     const peer = process.env.TRUST_PROXY === 'true'
       ? String(request.headers['x-forwarded-for'] || request.socket.remoteAddress).split(',').at(-1).trim()
       : request.socket.remoteAddress;
+    if (['GET', 'HEAD'].includes(request.method) && normalizedPath.toLowerCase().startsWith('/theory-notes/')) {
+      const font = /^\/theory-notes\/fonts\/[a-z0-9_.-]+\.woff2?$/i.test(normalizedPath);
+      const access = font ? 'free' : theoryNoteImageAccess(normalizedPath);
+      if (access === 'missing') throw new HttpError(404, 'Illustration not found.');
+      if (access === 'subscriber') {
+        if (firebaseEmailAuth && sessionToken(request)) await firebaseEmailAuth.checkSession(request);
+        const database = readTestAccess(request);
+        const user = getSessionUser(request, database);
+        if (!user || !canReadFullStudyNotes(database, user.id)) throw new HttpError(403, 'Subscribe to unlock this Theory Note.');
+      }
+      return await serveFile(request, response, [path.join(publicDir, normalizedPath)], getStaticMimeType, 'private, no-store');
+    }
     if (['GET', 'HEAD'].includes(request.method) && (isShortNoteCatalog || isTheoryAnswerAsset)) {
       if (!stateStore.healthy) throw new HttpError(503, 'Storage is unavailable.');
       limitRequest(`theory:${peer}`, 600, 60000);
@@ -4016,9 +4032,9 @@ async function handleRequest(request, response) {
         }
       }
       if (firebaseEmailAuth && sessionToken(request)) await firebaseEmailAuth.checkSession(request);
-      const database = accessDatabase();
+      const database = readTestAccess(request);
       const user = getSessionUser(request, database);
-      const subscribed = Boolean(user && canReadFullShortNotes(database, user.id));
+      const subscribed = Boolean(user && canReadFullStudyNotes(database, user.id));
       if (isTheoryAnswerAsset) {
         if (!subscribed && shortNoteAccess.isListedAsset(asset)) throw new HttpError(403, UNIVERSITY_PREP_UPGRADE_MESSAGE);
         return await serveFile(request, response, subscribed ? [path.join(publicDir, asset)] : [], getStaticMimeType, 'private, no-store');
@@ -4029,25 +4045,33 @@ async function handleRequest(request, response) {
     }
     const practiceResource = /^\/api\/(?:practice(?:\/|$)|generate-questions?(?:\/|$)|viva\/|clinical-cases\/|short-notes\/)/.test(url.pathname)
       || /\/(?:practice-question-bank|topic-wise-question-bank|short-notes)\.json$/i.test(normalizedPath);
-    if (practiceResource) {
-      const database = accessDatabase();
+    // The catalog handler filters guest questions by plan before applying query filters.
+    const practiceCatalog = request.method === 'GET' && url.pathname === '/api/practice';
+    if (practiceResource && !practiceCatalog) {
+      const database = readTestAccess(request);
       const user = getSessionUser(request, database);
       if (!user) throw new HttpError(401, 'Sign in to unlock Practice.');
       if (!testRoute && !isTrialPracticeRoute(url.pathname, request.method) && !hasPracticeAccess(database, user.id)) throw new HttpError(403, 'Practice unlocks after a verified payment. Choose a plan to continue.');
     }
     const restrictedFeature = routeFeature(normalizedPath, request.method, url.searchParams);
     if (restrictedFeature) {
-      const database = accessDatabase();
+      const database = readTestAccess(request);
       const user = getSessionUser(request, database);
       if (!user) throw new HttpError(401, 'Sign in to access this feature.');
       requireFeature(database, user.id, restrictedFeature);
     }
     if (url.pathname.startsWith('/api/') || isPrivateUpload) {
       if (!stateStore.healthy) throw new HttpError(503, 'Storage is unavailable.');
-      const testUser = getSessionUser(request, readTestAccess(request));
+      const database = readTestAccess(request);
+      const testUser = getSessionUser(request, database);
       // Many candidates can share a college/campus IP; limit authenticated test
       // traffic per account without weakening the IP limits on other routes.
       limitRequest(testUser ? `${testRoute ? 'test-api' : 'api-user'}:${testUser.id}` : `api:${peer}`, testUser ? (testRoute ? 240 : 600) : 1200, 60000);
+      if (request.method === 'GET' && url.pathname === '/api/theory-notes') {
+        const subscribed = Boolean(testUser && canReadFullStudyNotes(database, testUser.id));
+        const { status, body } = theoryNotesResponse(url.searchParams, subscribed);
+        return sendJson(response, status, body, { 'Cache-Control': 'private, no-store' });
+      }
       const costly = request.method === 'POST' && /^\/api\/(?:generate-question|viva\/|clinical-cases\/|short-notes\/)/.test(url.pathname);
       if (costly) {
         if (!testUser) throw new HttpError(401, 'Please sign in.');
@@ -4180,7 +4204,7 @@ async function handleRequest(request, response) {
     if (request.method === "DELETE" && url.pathname === "/api/duels/rated/queue") return await handleLeaveRatedDuelQueue(request, response);
     if (request.method === "GET" && url.pathname === "/api/summary") return healthController.summary(response);
     if (request.method === "GET" && url.pathname === "/api/storage/status") return await healthController.storageStatus(response);
-    if (request.method === "GET" && url.pathname === "/api/practice") return handlePracticeQuestionBank(request, response, url);
+    if (practiceCatalog) return handlePracticeQuestionBank(request, response, url);
     if (request.method === "POST" && url.pathname === "/api/generate-question") return await handleGenerateQuestion(request, response);
     if (request.method === "POST" && url.pathname === "/api/generate-questions") return await handleGenerateQuestionBatch(request, response);
     if (request.method === "POST" && url.pathname === "/api/viva/sessions") return await handleCreateVivaSession(request, response);

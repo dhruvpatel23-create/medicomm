@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Referred pain and sensory convergence" font-family="Arial, Helvetica, sans-serif">
+  <title>Referred pain and sensory convergence</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Referred pain and sensory convergence</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Visceral and somatic input can reach a shared spinal projection neuron</text>
+  <rect x="39" y="138" width="429" height="90" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="253.5" y="175" fill="#a33348" font-size="24" font-weight="750" text-anchor="middle">Visceral input</text>
+  <text x="253.5" y="205" fill="#a33348" font-size="24" font-weight="510" text-anchor="middle">Cardiac nociceptive afferents</text>
+  <rect x="532" y="138" width="429" height="90" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="746.5" y="175" fill="#185882" font-size="24" font-weight="750" text-anchor="middle">Somatic input</text>
+  <text x="746.5" y="205" fill="#185882" font-size="24" font-weight="510" text-anchor="middle">Skin or muscle afferents</text>
+  <path d="M253 228V265H375V309" fill="none" stroke="#a33348" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <path d="M747 228V265H625V309" fill="none" stroke="#185882" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <rect x="243" y="310" width="514" height="76" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="500" y="355" fill="#654393" font-size="25" font-weight="750" text-anchor="middle">Convergence in the spinal dorsal horn</text>
+  <path d="M500 386V448" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="243" y="450" width="514" height="78" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="500" y="481" fill="#116558" font-size="23" font-weight="750" text-anchor="middle">Projection reaches higher centres</text>
+  <text x="500" y="511" fill="#116558" font-size="23" font-weight="510" text-anchor="middle">Pain may be perceived at a somatic site</text>
+  <text x="500" y="616" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Example: pain from cardiac ischaemia may be felt in the arm.</text>
+</svg>

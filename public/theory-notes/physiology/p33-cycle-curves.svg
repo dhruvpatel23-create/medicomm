@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Ovarian hormones and endometrial phases" font-family="Arial, Helvetica, sans-serif">
+  <title>Ovarian hormones and endometrial phases</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Ovarian hormones and endometrial phases</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Representative 28-day cycle. Timing and curve heights vary.</text>
+  <rect x="118" y="208" width="812" height="247" rx="3" fill="#fff" stroke="#bdcbd3" stroke-width="2"/>
+  <path d="M509.3 192V548" fill="none" stroke="#4d6176" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <text x="509.3" y="189" fill="#1d3146" font-size="21" font-weight="600" text-anchor="middle">Ovulation</text>
+  <text x="58" y="329" transform="rotate(-90 58 329)" text-anchor="middle" fill="#1d3146" font-size="20">Relative activity</text>
+  <path d="M118 455v10" fill="none" stroke="#1d3146" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="118" y="489" fill="#1d3146" font-size="19" font-weight="600" text-anchor="middle">1</text>
+  <path d="M298.6 455v10" fill="none" stroke="#1d3146" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="298.6" y="489" fill="#1d3146" font-size="19" font-weight="600" text-anchor="middle">7</text>
+  <path d="M509.3 455v10" fill="none" stroke="#1d3146" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="509.3" y="489" fill="#1d3146" font-size="19" font-weight="600" text-anchor="middle">14</text>
+  <path d="M720 455v10" fill="none" stroke="#1d3146" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="720" y="489" fill="#1d3146" font-size="19" font-weight="600" text-anchor="middle">21</text>
+  <path d="M930.7 455v10" fill="none" stroke="#1d3146" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="930.7" y="489" fill="#1d3146" font-size="19" font-weight="600" text-anchor="middle">28</text>
+  <path d="M118 377C235 376 377 382 470 375C486 365 495 227 509 215C523 236 524 352 549 376C645 391 787 385 930 390" fill="none" stroke="#654393" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 367C171 335 222 357 284 372C368 390 463 384 507 333C527 341 543 377 579 390C729 394 838 393 930 367" fill="none" stroke="#185882" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 397C241 398 348 361 469 253C493 229 503 307 548 340C629 354 689 292 734 295C805 304 856 347 930 396" fill="none" stroke="#a33348" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 421C259 423 409 425 509 415C552 409 589 375 625 328C671 270 716 248 759 259C824 275 859 364 930 418" fill="none" stroke="#116558" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M121 131h24" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="154" y="138" fill="#654393" font-size="20" font-weight="600" text-anchor="start">LH</text>
+  <path d="M240 131h24" fill="none" stroke="#185882" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="273" y="138" fill="#185882" font-size="20" font-weight="600" text-anchor="start">FSH</text>
+  <path d="M408 131h24" fill="none" stroke="#a33348" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="441" y="138" fill="#a33348" font-size="20" font-weight="600" text-anchor="start">Estradiol</text>
+  <path d="M625 131h24" fill="none" stroke="#116558" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="658" y="138" fill="#116558" font-size="20" font-weight="600" text-anchor="start">Progesterone</text>
+  <text x="524" y="511" fill="#1d3146" font-size="17" font-weight="600" text-anchor="middle">Cycle day</text>
+  <rect x="119" y="523" width="126" height="57" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="182" y="558.5" fill="#a33348" font-size="17" font-weight="750" text-anchor="middle">Menstrual</text>
+  <rect x="248" y="523" width="259" height="57" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="377.5" y="558.5" fill="#185882" font-size="21" font-weight="750" text-anchor="middle">Proliferative</text>
+  <rect x="514" y="523" width="416" height="57" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="722" y="558.5" fill="#116558" font-size="21" font-weight="750" text-anchor="middle">Secretory</text>
+  <text x="500" y="623" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Estradiol drives proliferation. Progesterone drives secretory differentiation.</text>
+</svg>

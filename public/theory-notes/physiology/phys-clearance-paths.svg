@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650">
+<rect width="1000" height="650" rx="18" fill="#fffdf7"/>
+<g fill="#263039" font-family="system-ui,Segoe UI,sans-serif"><text x="500" y="45" font-size="33" fill="#263039" text-anchor="middle" font-weight="700">Inulin and creatinine clearance</text><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#263039"/></marker></defs><g transform="translate(39 90)">
+<rect width="436" height="461" rx="15" fill="#f9f2e9" stroke="#cbb49f"/>
+<text x="218" y="49" font-size="29" fill="#263039" text-anchor="middle" font-weight="700">Inulin</text>
+<rect x="52" y="105" width="65" height="283" rx="15" fill="#ca7b83"/>
+<rect x="300" y="123" width="75" height="282" rx="13" fill="#cbe7ec"/>
+<text x="84" y="91" font-size="19" fill="#9c3542" text-anchor="middle">Blood</text><text x="337" y="108" font-size="19" fill="#136f84" text-anchor="middle">Tubule</text>
+<path d="M118 157H292" fill="none" stroke="#263039" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><text x="204" y="145" font-size="20" fill="#263039" text-anchor="middle">Filtration</text>
+<text x="206" y="250" font-size="20" fill="#136f84" text-anchor="middle">Filtration only</text>
+<path d="M337 350v72" fill="none" stroke="#263039" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><text x="336" y="450" font-size="19" fill="#263039" text-anchor="middle">Urine</text>
+</g><g transform="translate(523 90)">
+<rect width="436" height="461" rx="15" fill="#f9f2e9" stroke="#cbb49f"/>
+<text x="218" y="49" font-size="29" fill="#263039" text-anchor="middle" font-weight="700">Creatinine</text>
+<rect x="52" y="105" width="65" height="283" rx="15" fill="#ca7b83"/>
+<rect x="300" y="123" width="75" height="282" rx="13" fill="#cbe7ec"/>
+<text x="84" y="91" font-size="19" fill="#9c3542" text-anchor="middle">Blood</text><text x="337" y="108" font-size="19" fill="#136f84" text-anchor="middle">Tubule</text>
+<path d="M118 157H292" fill="none" stroke="#263039" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><text x="204" y="145" font-size="20" fill="#263039" text-anchor="middle">Filtration</text>
+<path d="M118 250H292" fill="none" stroke="#263039" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><text x="204" y="238" font-size="20" fill="#263039" text-anchor="middle">Secretion</text>
+<path d="M337 350v72" fill="none" stroke="#263039" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><text x="336" y="450" font-size="19" fill="#263039" text-anchor="middle">Urine</text>
+</g><text x="500" y="605" font-size="22" fill="#263039" text-anchor="middle">Inulin clearance = GFR   ·   Creatinine clearance usually runs higher</text></g>
+</svg>

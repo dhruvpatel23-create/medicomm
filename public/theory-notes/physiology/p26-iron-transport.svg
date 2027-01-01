@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-label="Intestinal iron absorption" font-family="Arial, Helvetica, sans-serif">
+  <title>Intestinal iron absorption</title>
+  <defs>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#192d40"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116759"/>
+  </marker>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#155583"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33148"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#663c90"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="758" rx="16" fill="#fbfaf6" stroke="#d0dbe1" stroke-width="2"/>
+  <text x="500" y="56" fill="#192d40" font-size="36" text-anchor="middle" font-weight="750">Intestinal iron absorption</text>
+  <text x="500" y="91" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">Duodenal lumen → epithelial cell → circulating transferrin</text>
+  <rect x="23" y="129" width="278" height="443" rx="16" fill="#eaf3fa" stroke="#b1cadb" stroke-width="2"/>
+  <rect x="301" y="129" width="398" height="443" rx="7" fill="#fff2e3" stroke="#dac0a5" stroke-width="2"/>
+  <rect x="699" y="129" width="278" height="443" rx="16" fill="#fbecef" stroke="#dec1c8" stroke-width="2"/>
+  <text x="161" y="166" fill="#155583" font-size="24" text-anchor="middle" font-weight="600">Duodenal lumen</text>
+  <text x="500" y="166" fill="#192d40" font-size="24" text-anchor="middle" font-weight="600">Enterocyte</text>
+  <text x="838" y="166" fill="#a33148" font-size="24" text-anchor="middle" font-weight="600">Blood</text>
+  <text x="155" y="215" fill="#155583" font-size="22" text-anchor="middle" font-weight="600">Non-haem Fe³⁺</text>
+  <path d="M155 230V279" fill="none" stroke="#155583" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <text x="105" y="263" fill="#155583" font-size="20" text-anchor="middle" font-weight="600">DCYTB</text>
+  <text x="150" y="309" fill="#155583" font-size="26" text-anchor="middle" font-weight="600">Fe²⁺</text>
+  <path d="M190 302H390" fill="none" stroke="#155583" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <rect x="240" y="260" width="125" height="48" rx="16" fill="#eaf3fa" stroke="#155583" stroke-width="2"/>
+  <text x="302.5" y="291" fill="#155583" font-size="21" text-anchor="middle" font-weight="750">DMT1</text>
+  <rect x="390" y="274" width="187" height="58" rx="16" fill="#e8f6ef" stroke="#116759" stroke-width="2"/>
+  <text x="483.5" y="310" fill="#116759" font-size="23" text-anchor="middle" font-weight="750">Cellular Fe²⁺</text>
+  <text x="144" y="444" fill="#155583" font-size="22" text-anchor="middle" font-weight="600">Haem iron</text>
+  <path d="M203 437H486V334" fill="none" stroke="#155583" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <text x="356" y="467" fill="#192d40" font-size="19" text-anchor="middle" font-weight="600">Haem oxygenase releases Fe²⁺</text>
+  <path d="M508 274V247H597" fill="none" stroke="#116759" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <rect x="478" y="188" width="163" height="57" rx="16" fill="#e8f6ef" stroke="#116759" stroke-width="2"/>
+  <text x="559.5" y="223.5" fill="#116759" font-size="18" text-anchor="middle" font-weight="750">Ferritin stores Fe</text>
+  <path d="M577 302H777" fill="none" stroke="#116759" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <rect x="638" y="253" width="127" height="48" rx="16" fill="#e8f6ef" stroke="#116759" stroke-width="2"/>
+  <text x="701.5" y="284" fill="#116759" font-size="18" text-anchor="middle" font-weight="750">Ferroportin</text>
+  <text x="809" y="299" fill="#116759" font-size="23" text-anchor="middle" font-weight="600">Fe²⁺</text>
+  <path d="M811 315V379" fill="none" stroke="#116759" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <text x="893" y="355" fill="#116759" font-size="20" text-anchor="middle" font-weight="600">Hephaestin</text>
+  <text x="815" y="411" fill="#a33148" font-size="24" text-anchor="middle" font-weight="600">Fe³⁺ binds</text>
+  <text x="815" y="442" fill="#a33148" font-size="24" text-anchor="middle" font-weight="600">transferrin</text>
+  <rect x="699" y="489" width="252" height="58" rx="16" fill="#fbebef" stroke="#a33148" stroke-width="2"/>
+  <text x="825" y="525" fill="#a33148" font-size="18" text-anchor="middle" font-weight="750">Marrow and other tissues</text>
+  <path d="M816 457V488" fill="none" stroke="#a33148" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <rect x="382" y="618" width="301" height="65" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="532.5" y="657.5" fill="#663c90" font-size="22" text-anchor="middle" font-weight="750">Hepcidin from liver</text>
+  <path d="M654 618V312" fill="none" stroke="#663c90" stroke-width="4" stroke-dasharray="9 7"/>
+  <path d="M641 312H667" stroke="#663c90" stroke-width="5"/>
+  <text x="826" y="605" fill="#663c90" font-size="21" text-anchor="middle" font-weight="600">Reduces ferroportin</text>
+  <text x="825" y="632" fill="#663c90" font-size="21" text-anchor="middle" font-weight="600">at the cell surface</text>
+  <text x="500" y="718" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">Ferritin stores iron in cells. Transferrin delivers iron through plasma.</text>
+</svg>

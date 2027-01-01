@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" font-family="Arial, sans-serif" role="img">
+<title>Sensory pathways through the thalamus</title>
+<rect x="1" y="1" width="998" height="678" rx="16" fill="#fcfaf4" stroke="#c5d3d6"/>
+<text x="500" y="55" font-weight="600" font-size="35" fill="#233b50" text-anchor="middle">Sensory pathways through the thalamus</text>
+<text x="500" y="92" font-weight="400" font-size="22" fill="#476177" text-anchor="middle">Each modality has a characteristic relay and target</text>
+<text x="175" y="157" font-weight="600" font-size="25" fill="#233b50" text-anchor="middle">Input</text>
+<text x="496" y="157" font-weight="600" font-size="25" fill="#233b50" text-anchor="middle">Relay</text>
+<text x="815" y="157" font-weight="600" font-size="25" fill="#233b50" text-anchor="middle">Cortical target</text>
+<text x="174" y="223" font-weight="600" font-size="24" fill="#1a5785" text-anchor="middle">Body</text>
+<text x="496" y="223" font-weight="600" font-size="28" fill="#1a5785" text-anchor="middle">VPL</text>
+<text x="815" y="223" font-weight="600" font-size="23" fill="#1a5785" text-anchor="middle">Body area of S1</text>
+<path d="M311 215h100m-14 -9l14 9 -14 9 M579 215h81m-14 -9l14 9 -14 9" fill="none" stroke="#1a5785" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 261H952" fill="none" stroke="#c6d7d6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="174" y="323" font-weight="600" font-size="24" fill="#11695f" text-anchor="middle">Face</text>
+<text x="496" y="323" font-weight="600" font-size="28" fill="#11695f" text-anchor="middle">VPM</text>
+<text x="815" y="323" font-weight="600" font-size="23" fill="#11695f" text-anchor="middle">Face area of S1</text>
+<path d="M311 315h100m-14 -9l14 9 -14 9 M579 315h81m-14 -9l14 9 -14 9" fill="none" stroke="#11695f" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 361H952" fill="none" stroke="#c6d7d6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="174" y="423" font-weight="600" font-size="24" fill="#9c3642" text-anchor="middle">Optic tract</text>
+<text x="496" y="423" font-weight="600" font-size="28" fill="#9c3642" text-anchor="middle">LGN</text>
+<text x="815" y="423" font-weight="600" font-size="23" fill="#9c3642" text-anchor="middle">Primary visual cortex</text>
+<path d="M311 415h100m-14 -9l14 9 -14 9 M579 415h81m-14 -9l14 9 -14 9" fill="none" stroke="#9c3642" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 461H952" fill="none" stroke="#c6d7d6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="174" y="523" font-weight="600" font-size="24" fill="#64468c" text-anchor="middle">Inferior colliculus</text>
+<text x="496" y="523" font-weight="600" font-size="28" fill="#64468c" text-anchor="middle">MGN</text>
+<text x="815" y="523" font-weight="600" font-size="23" fill="#64468c" text-anchor="middle">Primary auditory cortex</text>
+<path d="M311 515h100m-14 -9l14 9 -14 9 M579 515h81m-14 -9l14 9 -14 9" fill="none" stroke="#64468c" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 561H952" fill="none" stroke="#c6d7d6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="500" y="619" font-weight="440" font-size="22" fill="#476177" text-anchor="middle">S1 = primary somatosensory cortex. Read each row from left to right.</text>
+</svg>

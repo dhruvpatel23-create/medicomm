@@ -22,7 +22,7 @@ test('promotion dates use IST and public status never exposes learner details', 
   f.setTime('2026-11-16T10:00:00+05:30');
   const response = await f.call('GET', 'visitor');
   assert.equal(response.status, 200);
-  assert.equal(response.body.promotion.startsAt, '2026-11-29T14:00:00+05:30');
+  assert.equal(response.body.promotion.startsAt, '2027-01-03T14:00:00+05:30');
   assert.equal(response.body.promotion.title, 'NEET-PG Grand Test');
   assert.equal(response.body.promotion.id, 'neet-pg-grand-test-2026-11-15');
   assert.equal(response.body.registrationOpen, true);
@@ -77,7 +77,7 @@ test('previous FMGE registrations are preserved and do not register users for th
 
 test('rescheduling keeps existing registrations and extends registration to the new start', async () => {
   const f = fixture();
-  const oldStart = '2026-11-22T14:00:00+05:30';
+  const oldStart = '2026-11-29T14:00:00+05:30';
   const database = f.store.read();
   database.promotionRegistrations = [{
     promotionId: HOME_PROMOTION.id,
@@ -91,7 +91,7 @@ test('rescheduling keeps existing registrations and extends registration to the 
   const status = await f.call();
   assert.equal(status.body.registrationOpen, true);
   assert.equal(status.body.registered, true);
-  assert.equal(status.body.promotion.startsAt, '2026-11-29T14:00:00+05:30');
+  assert.equal(status.body.promotion.startsAt, '2027-01-03T14:00:00+05:30');
 
   f.setTime(HOME_PROMOTION.startsAt);
   assert.equal((await f.call()).body.registrationOpen, false);

@@ -1,0 +1,606 @@
+@font-face {
+  font-family: Carlito;
+  src: url("/theory-notes/fonts/Carlito-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Carlito;
+  src: url("/theory-notes/fonts/Carlito-BoldItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.theory-notes-view {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.theory-notes-view .theory-notes-back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+}
+
+.theory-notes-header h2 {
+  margin: 4px 0 6px;
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  color: var(--ui-ink);
+}
+
+.theory-notes-header .view-subtitle { margin: 0; }
+
+.theory-notes-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.theory-notes-search {
+  display: flex;
+  align-items: center;
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 430px;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  background: var(--ui-surface);
+  color: var(--ui-muted);
+}
+
+.theory-notes-search svg,
+.theory-notes-list summary svg { flex-shrink: 0; }
+
+.theory-notes-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink);
+  font: inherit;
+}
+
+.theory-notes-search input:focus { outline: none; }
+.theory-notes-search:focus-within,
+.theory-notes-list summary:focus-visible {
+  outline: 2px solid var(--ui-brand, #2563eb);
+  outline-offset: 2px;
+}
+
+.theory-notes-count {
+  margin-inline-start: auto;
+  color: var(--ui-muted);
+  font-size: 14px;
+}
+
+.theory-notes-list {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ui-line);
+  border-radius: 14px;
+  background: var(--ui-surface);
+  list-style: none;
+}
+
+.theory-notes-list > li + li { border-top: 1px solid var(--ui-line); }
+
+.theory-notes-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 18px;
+  border-radius: 8px;
+  color: var(--ui-ink);
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.theory-notes-list summary::-webkit-details-marker { display: none; }
+.theory-notes-list summary:hover,
+.theory-notes-list details[open] summary { background: var(--ui-soft); }
+.theory-notes-list summary svg { color: var(--ui-muted); }
+.theory-notes-list details[open] summary svg { transform: rotate(180deg); }
+
+.theory-notes-coming-soon {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--ui-line);
+  border-radius: 999px;
+  background: var(--ui-soft);
+  color: var(--ui-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.theory-notes-points {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 18px 16px 36px;
+  color: var(--ui-muted);
+  list-style: disc;
+}
+
+.theory-notes-empty p { margin: 0 0 12px; }
+
+.theory-notes-filter {
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.theory-notes-filter[aria-pressed="true"] {
+  background: var(--ui-soft);
+  border-color: var(--ui-brand, #2563eb);
+}
+
+.theory-notes-open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ui-ink);
+  text-align: start;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theory-notes-open:hover { background: var(--ui-soft); }
+.theory-notes-open-label {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  color: var(--ui-brand, #2563eb);
+  font-size: 14px;
+}
+
+.app-view.theory-note-reader {
+  --note-ink: #222228;
+  --note-muted: #524843;
+  --note-line: #cbbd9d;
+  --note-soft: #f4ead4;
+  --note-accent: #9c2c32;
+  --note-paper: #eee2c5;
+  width: 100%;
+  max-width: 805px;
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 40px);
+  border: 1px solid var(--note-line);
+  border-radius: 14px;
+  background: var(--note-paper);
+  color: #1c268a;
+  color-scheme: light;
+  font-family: Carlito, Calibri, "Segoe UI", sans-serif;
+  font-size: clamp(17px, 2.2vw, 19px);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.theory-note-reader :is(h2, h3, h4, strong, th) { color: var(--note-ink); }
+.theory-note-reader :is(p, ul, ol, figure) { margin: 0; }
+.theory-note-reader a { color: var(--note-accent); text-decoration: underline; text-underline-offset: .15em; }
+
+.theory-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.theory-note-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--note-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--note-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.theory-note-annotate { margin-inline-start: auto; }
+
+.theory-note-back:hover { background: var(--note-soft); }
+.theory-note-header { margin-top: 18px; }
+.theory-note-header .theory-note-context { color: var(--note-muted); font-size: 14px; }
+.theory-note-header h2 {
+  width: fit-content;
+  margin: 4px 0 15px;
+  padding-bottom: 4px;
+  border-bottom: 4px double var(--note-accent);
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.theory-note-header h3,
+.theory-note-classification h3,
+.theory-note-section h3 {
+  margin: 0;
+  font-size: clamp(21px, 4vw, 27px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.theory-note-header .theory-note-points { margin-top: 7px; }
+.theory-note-classification { margin-top: 21px; }
+.theory-note-classes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+  margin-top: 8px;
+}
+
+.theory-note-classes > div { padding-inline-start: 10px; border-inline-start: 2px solid var(--note-accent); }
+.theory-note-classes :is(ul, li) { list-style: none; }
+.theory-note-classes ul { padding: 0; }
+.theory-note-classes li + li { margin-top: 4px; }
+.theory-note-classes li span { display: block; }
+.theory-note-classification h4 { margin: 0 0 4px; font-size: 1em; font-weight: 700; }
+
+.theory-note-class-root { margin-top: 9px; text-align: center; }
+.theory-note-class-root::after {
+  display: block;
+  width: 1px;
+  height: 13px;
+  margin-inline: auto;
+  background: var(--note-accent);
+  content: "";
+}
+
+.theory-note-classes.theory-note-classes-flowchart {
+  position: relative;
+  gap: 0;
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.theory-note-classes-flowchart::before {
+  position: absolute;
+  inset: 0 25% auto;
+  border-top: 1px solid var(--note-accent);
+  content: "";
+}
+
+.theory-note-classes-flowchart > div { padding: 0 8px; border: 0; }
+.theory-note-classes-flowchart svg { display: block; margin: 0 auto 4px; color: var(--note-accent); }
+.theory-note-classes-flowchart li + li { margin-top: 8px; }
+.theory-note-classes-flowchart li span { font-size: .94em; }
+
+.theory-note-classes:has(> :only-child) {
+  grid-template-columns: minmax(0, 34ch);
+  justify-content: center;
+  text-align: center;
+}
+.theory-note-classes-flowchart:has(> :only-child)::before { content: none; }
+
+.theory-note-classes.theory-note-classes-flowchart:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 820px;
+}
+
+.theory-note-classes.theory-note-classes-flowchart:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 940px;
+}
+
+.theory-note-classes-flowchart:has(> :nth-child(3):last-child)::before { inset-inline: 16.6667%; }
+.theory-note-classes-flowchart:has(> :nth-child(4):last-child)::before { inset-inline: 12.5%; }
+
+@media (max-width: 720px) {
+  :where(.theory-note-reader:not(.an-note-body > *)) {
+    .theory-note-classes.theory-note-classes-flowchart:has(> :is(:nth-child(3), :nth-child(4)):last-child) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      max-width: 34ch;
+    }
+
+    .theory-note-classes-flowchart:has(> :is(:nth-child(3), :nth-child(4)):last-child)::before { content: none; }
+    .theory-note-classes-flowchart:has(> :is(:nth-child(3), :nth-child(4)):last-child) > div {
+      border-top: 1px solid var(--note-accent);
+    }
+  }
+}
+
+.theory-note-reader .theory-note-points {
+  display: grid;
+  gap: 3px;
+  padding-inline-start: 1.2em;
+  list-style: disc;
+}
+
+.theory-drug-charts {
+  container-type: inline-size;
+  display: grid;
+  gap: 16px;
+  margin-top: 10px;
+  min-width: 0;
+}
+
+.theory-drug-chart {
+  --chart-line: #a62a24;
+  --chart-connector: 14px;
+  padding: 10px 8px 15px;
+  border: 1px solid var(--note-line);
+  background: repeating-linear-gradient(transparent 0 22px, #a6adbc66 22px 23px);
+}
+
+.theory-drug-chart figcaption {
+  color: var(--chart-line);
+  font-weight: 750;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.theory-drug-chart .theory-drug-branches {
+  display: flex;
+  list-style: none;
+  padding: var(--chart-connector) 0 0;
+  position: relative;
+}
+
+.theory-drug-branches::before {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  height: var(--chart-connector);
+  border-inline-start: 1px solid var(--chart-line);
+  content: "";
+}
+
+.theory-drug-branch {
+  flex-basis: 0;
+  min-width: 0;
+  position: relative;
+  padding-top: var(--chart-connector);
+  background: linear-gradient(var(--chart-line), var(--chart-line)) center top / 1px var(--chart-connector) no-repeat;
+}
+
+.theory-drug-branch::before {
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 1px solid var(--chart-line);
+  content: "";
+}
+
+.theory-drug-branch:first-child::before { inset-inline-start: 50%; }
+.theory-drug-branch:last-child::before { inset-inline-end: 50%; }
+
+.theory-drug-chart .theory-drug-group,
+.theory-drug-card {
+  margin-inline: 4px;
+  overflow-wrap: anywhere;
+}
+
+.theory-drug-chart .theory-drug-group,
+.theory-drug-card > strong {
+  display: grid;
+  align-items: center;
+  min-height: 42px;
+  padding: 5px 6px;
+  text-align: center;
+  line-height: 1.25;
+  font-size: clamp(13px, 1.6vw, 15px);
+}
+
+.theory-drug-chart .theory-drug-group {
+  background: var(--chart-line);
+  color: #fff9ec;
+}
+
+.theory-drug-card {
+  border: 1px solid #a56b56;
+  background: #fcf0d7;
+  box-shadow: 3px 3px 0 #62534466;
+}
+
+.theory-drug-card > strong {
+  border-bottom: 1px solid #a56b56;
+  background: #f4c6a8;
+}
+
+.theory-drug-card ul {
+  list-style: none;
+  padding: 6px 7px 8px;
+  color: #202e91;
+  font-size: clamp(13px, 1.5vw, 15px);
+  line-height: 1.35;
+}
+
+.theory-drug-card li + li { margin-top: 5px; }
+
+@container (max-width: 700px) {
+  .theory-drug-chart .theory-drug-branches {
+    display: block;
+    padding: 0;
+    margin: 8px 0 0 8px;
+    border-inline-start: 1px solid var(--chart-line);
+  }
+
+  .theory-drug-chart > .theory-drug-branches { margin-inline-start: 0; }
+  .theory-drug-branches::before { content: none; }
+
+  .theory-drug-branch {
+    margin-bottom: 10px;
+    padding: 0 0 0 12px;
+    background: none;
+  }
+
+  .theory-drug-branch:first-child::before,
+  .theory-drug-branch:last-child::before,
+  .theory-drug-branch::before { inset: 20px auto auto 0; width: 12px; }
+
+  .theory-drug-chart .theory-drug-group,
+  .theory-drug-card { margin-inline: 0; }
+
+  .theory-drug-chart .theory-drug-group,
+  .theory-drug-card > strong { text-align: start; padding-inline: 9px; }
+}
+
+.theory-note-section {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px solid var(--note-line);
+}
+
+.theory-note-reader-study-style .theory-note-section { row-gap: 11.5px; }
+.theory-note-reader-study-style .theory-note-points { row-gap: 3.45px; }
+.theory-note-reader .theory-note-key-term { color: var(--note-accent); font-weight: 700; }
+
+.theory-note-section h4 { margin: 0 0 4px; font-size: 1em; font-weight: 700; line-height: 1.4; }
+.theory-note-section h4.theory-note-diagnostic-heading { margin: 5px 0 0; text-decoration: underline; text-underline-offset: 3px; }
+.theory-note-drug-class h4 { text-decoration: underline; text-underline-offset: 4px; }
+.theory-note-table-wrap + .theory-note-drug-class { margin-top: 1em; }
+.theory-note-table .theory-note-drug-list { padding-inline-start: 1.35em; list-style: decimal; }
+.theory-note-drug-list li + li { margin-top: .25em; }
+.theory-note-cbc {
+  padding: 7px 10px;
+  border-block: 1px solid var(--note-line);
+  background: var(--note-soft);
+  font-size: .92em;
+}
+
+.theory-note-cbc dl { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 7px; margin: 0; }
+.theory-note-cbc dt { color: var(--note-ink); font-weight: 700; }
+.theory-note-cbc dd { margin: 0; }
+.theory-note-table-wrap { min-width: 0; overflow-x: auto; border: 1px solid var(--note-line); border-radius: 4px; }
+.theory-note-table { width: 100%; border-collapse: collapse; font-size: .92em; line-height: 1.35; }
+.theory-note-table th, .theory-note-table td { padding: 9px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.theory-note-table thead th { background: var(--note-soft); }
+.theory-note-table tbody :is(th, td) { border-top: 1px solid var(--note-line); }
+.theory-note-table tbody th { width: 23%; font-weight: 650; }
+.theory-note-table-points { margin: 0; padding-left: 1em; list-style: disc; }
+.theory-note-table-points li + li { margin-top: 0.25em; }
+
+.theory-note-flow-block { max-width: 46ch; margin-inline: auto; text-align: center; }
+.theory-note-flow-block h4 { margin-bottom: 7px; }
+.theory-note-reader-study-style .theory-note-flow-block { max-width: none; margin-inline: 0; }
+.theory-note-reader-study-style .theory-note-flow-block h4 { text-align: left; }
+.theory-note-reader-study-style .theory-note-flow { max-width: 46ch; margin-inline: auto; }
+.theory-note-flow {
+  display: grid;
+  gap: 3px;
+  padding: 0;
+  list-style: none;
+}
+
+.theory-note-flow li { display: grid; gap: 3px; }
+.theory-note-flow li > svg { justify-self: center; color: var(--note-accent); }
+.theory-note-flow-step p { font-size: .93em; }
+.theory-note-reader .theory-note-figure { width: 100%; max-width: 480px; margin-inline: auto; }
+.theory-note-figure-image { position: relative; }
+.theory-note-figure-image-half-width { width: 50%; margin-inline: auto; }
+.theory-note-figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.theory-note-figure-marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  aspect-ratio: 1;
+  border: 1px solid var(--note-accent);
+  border-radius: 50%;
+  background: var(--note-soft);
+  color: var(--note-ink);
+  font: 700 13px/1 Carlito, Calibri, sans-serif;
+  transform: translate(-50%, -50%);
+}
+.theory-note-figure figcaption { padding-top: 5px; color: var(--note-muted); font-size: .84em; }
+.theory-note-figure-full-size { display: inline-block; padding-block: 4px; color: inherit; text-decoration: underline; }
+.theory-note-figure-labels {
+  display: grid;
+  gap: 2px;
+  padding: 0;
+  color: var(--note-ink);
+  list-style: none;
+}
+
+.theory-note-figure figcaption p { margin-top: 3px; }
+.theory-note-sources { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--note-line); font-size: 14px; }
+.theory-note-sources summary { color: var(--note-accent); font-weight: 650; cursor: pointer; }
+.theory-note-sources ul { margin-top: 6px; padding-inline-start: 20px; }
+
+@media (max-width: 480px) {
+  :where(.theory-note-reader:not(.an-note-body > *)) {
+    .theory-note-table :is(th, td) { padding: 7px; }
+    .theory-note-table th[scope="row"] { width: 22%; }
+    &.theory-note-reader-wide-table-labels .theory-note-table:not(.theory-note-table-stacked) th[scope="row"] { width: 34%; }
+    .theory-note-table-stacked,
+    .theory-note-table-stacked tbody,
+    .theory-note-table-stacked tr,
+    .theory-note-table-stacked td,
+    .theory-note-table-stacked th[scope="row"] { display: block; width: 100%; }
+    .theory-note-table-stacked thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .theory-note-table-stacked tbody th[scope="row"] {
+      background: var(--note-soft);
+      padding: 9px 10px;
+    }
+    .theory-note-table-stacked tbody td { border-top: 0; padding: 6px 10px; }
+    .theory-note-table-stacked tbody td:last-child { padding-bottom: 10px; }
+    .theory-note-table-stacked td::before {
+      content: attr(data-column);
+      display: block;
+      font-weight: 700;
+      color: var(--note-ink);
+      margin-bottom: 3px;
+    }
+  }
+}
+
+/* Keep the same line breaks in the fixed-width annotation sheet at every viewport size. */
+.an-note-body .theory-note-reader { padding: 40px; font-size: 19px; }
+.an-note-body .theory-note-header h2 { font-size: 48px; }
+.an-note-body .theory-note-header h3,
+.an-note-body .theory-note-classification h3,
+.an-note-body .theory-note-section h3 { font-size: 27px; }
+.an-note-body .theory-drug-chart .theory-drug-group,
+.an-note-body .theory-drug-card > strong,
+.an-note-body .theory-drug-card ul { font-size: 15px; }

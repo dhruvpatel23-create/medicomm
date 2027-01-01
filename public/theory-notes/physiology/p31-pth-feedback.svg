@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="PTH response to low calcium" font-family="Arial, Helvetica, sans-serif">
+  <title>PTH response to low calcium</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">PTH response to low calcium</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">The parathyroid gland responds to the ionised fraction</text>
+  <rect x="266" y="124" width="468" height="57" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="500" y="159.5" fill="#185882" font-size="24" font-weight="750" text-anchor="middle">↓ Ionised calcium → ↓ CaSR activity</text>
+  <path d="M500 181V225" fill="none" stroke="#185882" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <rect x="320" y="226" width="360" height="62" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="500" y="264" fill="#654393" font-size="23" font-weight="750" text-anchor="middle">Parathyroid chief cells ↑ PTH</text>
+  <path d="M500 289V322H176M501 322H824" fill="none" stroke="#654393" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M176 322V365" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <path d="M501 322V365" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <path d="M824 322V365" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="23" y="366" width="306" height="107" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="176" y="396.5" fill="#185882" font-size="22" font-weight="750" text-anchor="middle">Kidney transport</text>
+  <text x="176" y="426.5" fill="#185882" font-size="22" font-weight="510" text-anchor="middle">↑ Ca²⁺ recovery</text>
+  <text x="176" y="456.5" fill="#185882" font-size="22" font-weight="510" text-anchor="middle">↑ Phosphate excretion</text>
+  <rect x="349" y="366" width="305" height="107" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="501.5" y="396.5" fill="#116558" font-size="22" font-weight="750" text-anchor="middle">Kidney CYP27B1</text>
+  <text x="501.5" y="426.5" fill="#116558" font-size="22" font-weight="510" text-anchor="middle">↑ Calcitriol</text>
+  <text x="501.5" y="456.5" fill="#116558" font-size="22" font-weight="510" text-anchor="middle">↑ Gut Ca²⁺ uptake</text>
+  <rect x="675" y="366" width="301" height="107" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="825.5" y="396.5" fill="#a33348" font-size="21" font-weight="750" text-anchor="middle">Bone with sustained PTH</text>
+  <text x="825.5" y="426.5" fill="#a33348" font-size="21" font-weight="510" text-anchor="middle">↑ RANKL signalling</text>
+  <text x="825.5" y="456.5" fill="#a33348" font-size="21" font-weight="510" text-anchor="middle">↑ Mineral release</text>
+  <path d="M176 473V508H353V534" fill="none" stroke="#185882" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <path d="M500 473V534" fill="none" stroke="#116558" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <path d="M824 473V508H647V534" fill="none" stroke="#a33348" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <rect x="274" y="535" width="452" height="63" rx="13" fill="#edf2f5" stroke="#1d3146" stroke-width="2"/>
+  <text x="500" y="573.5" fill="#1d3146" font-size="23" font-weight="750" text-anchor="middle">Restored Ca²⁺ restrains PTH secretion</text>
+  <text x="500" y="643" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Calcitriol also feeds back to suppress PTH synthesis.</text>
+</svg>

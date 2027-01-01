@@ -1,0 +1,3446 @@
+{
+  "anatomy": [
+    {
+      "title": "Anatomical terminology and movements",
+      "points": [
+        "Subtopics — Anatomical position, planes, axes, directional terms and joint movements.",
+        "Related question — Describe the planes and axes used to explain limb movements."
+      ]
+    },
+    {
+      "title": "Surface and radiological anatomy",
+      "points": [
+        "Subtopics — Surface landmarks, projection of deeper structures, laterality and sectional orientation.",
+        "Related question — Identify the side and plane of an axial image and relate a surface landmark to a deeper structure."
+      ]
+    },
+    {
+      "title": "Bones and ossification",
+      "points": [
+        "Subtopics — Bone types, centres of ossification, epiphyses and long-bone blood supply.",
+        "Related question — Explain the blood supply and growth of a long bone."
+      ]
+    },
+    {
+      "title": "Joints and their classification",
+      "points": [
+        "Subtopics — Fibrous, cartilaginous and synovial joints, movements and stability.",
+        "Related question — Classify synovial joints and give an example of each type."
+      ]
+    },
+    {
+      "title": "Muscle tissue: skeletal, cardiac and smooth",
+      "points": [
+        "Skeletal muscle — Striated, multinucleated fibres with peripheral nuclei. Cover fascicle arrangements, attachments, actions and functional muscle groups.",
+        "Cardiac muscle — Branched, striated cells with central nuclei and intercalated discs. Cover location in the myocardium and distinguishing features on a slide.",
+        "Smooth muscle — Spindle-shaped cells with central nuclei and no visible striations. Cover distribution in hollow organs and blood vessels and how to identify it on a slide.",
+        "Related question — Compare skeletal, cardiac and smooth muscle by location, cell shape, nuclei, striations, junctions and voluntary or involuntary control.",
+        "Related question — Compare parallel and pennate fascicles and explain how their arrangement affects force and range of shortening."
+      ]
+    },
+    {
+      "title": "Blood vessels and anastomoses",
+      "points": [
+        "Subtopics — Arterial and venous patterns, anastomoses and end arteries.",
+        "Related question — Explain why end-artery obstruction can cause infarction."
+      ]
+    },
+    {
+      "title": "General lymphatic anatomy",
+      "points": [
+        "Subtopics — Lymphatic channels, nodes, territories and routes to the venous circulation.",
+        "Related question — Trace lymph from a tissue bed to the venous circulation."
+      ]
+    },
+    {
+      "title": "Peripheral nerves and dermatomes",
+      "points": [
+        "Subtopics — Nerve structure, cutaneous territories, dermatomes and injury patterns.",
+        "Related question — Distinguish a dermatome from a named peripheral nerve territory."
+      ]
+    },
+    {
+      "title": "Pectoral region",
+      "points": [
+        "Subtopics — Pectoral muscles, clavipectoral fascia, vessels and nerves.",
+        "Related question — Describe the attachments and functions of pectoralis major and minor."
+      ]
+    },
+    {
+      "title": "Breast and its lymphatic drainage",
+      "points": [
+        "Subtopics — Breast relations, suspensory ligaments, arterial supply and lymphatic routes.",
+        "Related question — Trace lymphatic spread from the breast to regional nodes."
+      ]
+    },
+    {
+      "title": "Axilla and axillary lymph nodes",
+      "points": [
+        "Subtopics — Walls, apex, base, vessels, brachial plexus cords and node groups.",
+        "Related question — Describe axillary contents and name the nerves at risk during axillary surgery."
+      ]
+    },
+    {
+      "title": "Shoulder girdle and scapular movements",
+      "points": [
+        "Subtopics — Sternoclavicular and acromioclavicular joints, scapular rotation and scapular muscle actions.",
+        "Related question — Explain winged scapula and upward rotation during abduction."
+      ]
+    },
+    {
+      "title": "Shoulder joint and rotator cuff",
+      "points": [
+        "Subtopics — Capsule, ligaments, stability, cuff muscles and related spaces.",
+        "Related question — Explain recurrent anterior dislocation and identify the rotator cuff muscles."
+      ]
+    },
+    {
+      "title": "Brachial plexus",
+      "points": [
+        "Subtopics — Roots, trunks, divisions, cords, branches and relations.",
+        "Related question — Draw the plexus and compare Erb and Klumpke palsies."
+      ]
+    },
+    {
+      "title": "Arm and its compartments",
+      "points": [
+        "Subtopics — Flexor and extensor compartments, brachial vessels and nerve relations.",
+        "Related question — Explain radial nerve injury in a humeral shaft fracture."
+      ]
+    },
+    {
+      "title": "Elbow joint and cubital fossa",
+      "points": [
+        "Subtopics — Articulations, ligaments, movements, cubital boundaries and contents.",
+        "Related question — Explain which cubital fossa structures are at risk in a supracondylar fracture."
+      ]
+    },
+    {
+      "title": "Forearm compartments",
+      "points": [
+        "Subtopics — Flexor and extensor muscles, interosseous membrane, arterial supply and nerve courses.",
+        "Related question — Trace the median and ulnar nerves through the forearm."
+      ]
+    },
+    {
+      "title": "Wrist joint and retinacula",
+      "points": [
+        "Subtopics — Radiocarpal and midcarpal joints, tendon compartments and carpal tunnel boundaries.",
+        "Related question — List the contents of the carpal tunnel and explain the wrist's principal movements."
+      ]
+    },
+    {
+      "title": "Hand muscles, vessels and grip",
+      "points": [
+        "Subtopics — Thenar, hypothenar, interosseous and lumbrical muscles, palmar arches and grip.",
+        "Related question — Explain the contribution of intrinsic muscles to precision grip."
+      ]
+    },
+    {
+      "title": "Hand spaces and tendon sheaths",
+      "points": [
+        "Subtopics — Palmar spaces, digital pulp, synovial sheaths and routes of spread.",
+        "Related question — Trace the possible spread of a flexor sheath infection."
+      ]
+    },
+    {
+      "title": "Upper-limb nerve lesions",
+      "points": [
+        "Subtopics — Median, ulnar and radial lesions, sensory loss, motor signs and levels of injury.",
+        "Related question — Compare carpal tunnel syndrome, ulnar claw and wrist drop."
+      ]
+    },
+    {
+      "title": "Thoracic wall and intercostal spaces",
+      "points": [
+        "Subtopics — Ribs, respiratory movements, intercostal muscles and neurovascular relations.",
+        "Related question — Locate the intercostal bundle and explain how chest procedures avoid it."
+      ]
+    },
+    {
+      "title": "Diaphragm",
+      "points": [
+        "Subtopics — Attachments, innervation, movements, major openings and transmitted structures.",
+        "Related question — List the principal diaphragmatic openings and explain phrenic referred pain."
+      ]
+    },
+    {
+      "title": "Pleura and pleural recesses",
+      "points": [
+        "Subtopics — Pleural layers, reflections, recesses and sensory innervation.",
+        "Related question — Draw pleural reflections and identify where fluid collects."
+      ]
+    },
+    {
+      "title": "Lungs and bronchopulmonary segments",
+      "points": [
+        "Subtopics — Surfaces, roots, hilar relations, bronchial branching, segments and lymph nodes.",
+        "Related question — Compare the lung roots and explain the basis of segmental resection."
+      ]
+    },
+    {
+      "title": "Mediastinum and its divisions",
+      "points": [
+        "Subtopics — Boundaries, compartment contents, aortic arch and recurrent laryngeal relations.",
+        "Related question — Classify the mediastinal divisions and explain left recurrent laryngeal compression."
+      ]
+    },
+    {
+      "title": "Thoracic oesophagus",
+      "points": [
+        "Subtopics — Constrictions, relations, blood supply, innervation and lymph drainage.",
+        "Related question — List the anatomical constrictions of the oesophagus."
+      ]
+    },
+    {
+      "title": "Thoracic venous and lymphatic drainage",
+      "points": [
+        "Subtopics — Azygos system, thoracic duct, tributaries and termination.",
+        "Related question — Trace the thoracic duct and explain the function of azygos collaterals."
+      ]
+    },
+    {
+      "title": "Pericardium and its sinuses",
+      "points": [
+        "Subtopics — Fibrous and serous layers, attachments, sinuses and innervation.",
+        "Related question — Describe the transverse and oblique sinuses and their relations."
+      ]
+    },
+    {
+      "title": "Heart chambers and valves",
+      "points": [
+        "Subtopics — Chambers, fibrous skeleton, valves, surface markings and great-vessel connections.",
+        "Related question — Draw right atrial features and relate valve positions to auscultation sites."
+      ]
+    },
+    {
+      "title": "Coronary circulation",
+      "points": [
+        "Subtopics — Coronary arteries, dominance, venous drainage and ischaemic territories.",
+        "Related question — Define coronary dominance and relate arterial territories to common infarct sites."
+      ]
+    },
+    {
+      "title": "Cardiac conducting system",
+      "points": [
+        "Subtopics — SA node, AV node, bundle branches, position and blood supply.",
+        "Related question — Draw the conducting system and identify the anatomical position of its nodes."
+      ]
+    },
+    {
+      "title": "Gluteal region",
+      "points": [
+        "Subtopics — Gluteal muscles, nerve supply, sciatic nerve course and foramina.",
+        "Related question — Explain the anatomical basis of Trendelenburg sign."
+      ]
+    },
+    {
+      "title": "Hip joint",
+      "points": [
+        "Subtopics — Surfaces, capsule, ligaments, movements and femoral head blood supply.",
+        "Related question — Explain avascular necrosis following a femoral neck fracture."
+      ]
+    },
+    {
+      "title": "Anterior thigh and femoral triangle",
+      "points": [
+        "Subtopics — Quadriceps, femoral nerve, triangle boundaries, femoral sheath and canal.",
+        "Related question — Describe the femoral canal and explain the anatomical basis of femoral hernia."
+      ]
+    },
+    {
+      "title": "Adductor canal",
+      "points": [
+        "Subtopics — Boundaries, saphenous nerve, femoral vessels and adductor hiatus.",
+        "Related question — List the contents of the adductor canal and trace their exits."
+      ]
+    },
+    {
+      "title": "Medial thigh and obturator nerve",
+      "points": [
+        "Subtopics — Adductor muscles, obturator canal and nerve distribution.",
+        "Related question — Explain motor and sensory findings in an obturator nerve injury."
+      ]
+    },
+    {
+      "title": "Posterior thigh and sciatic nerve",
+      "points": [
+        "Subtopics — Hamstrings, posterior thigh vessels, sciatic relations and branches.",
+        "Related question — Explain how a proximal sciatic nerve lesion affects the lower limb."
+      ]
+    },
+    {
+      "title": "Popliteal fossa",
+      "points": [
+        "Subtopics — Boundaries, floor, roof, vessel and nerve relations, and genicular branches.",
+        "Related question — Describe the arrangement of neurovascular structures in the popliteal fossa."
+      ]
+    },
+    {
+      "title": "Knee joint",
+      "points": [
+        "Subtopics — Menisci, cruciate and collateral ligaments, bursae and locking.",
+        "Related question — Explain knee locking and distinguish ACL injury from meniscal injury anatomically."
+      ]
+    },
+    {
+      "title": "Leg compartments",
+      "points": [
+        "Subtopics — Anterior, lateral and posterior muscles, arteries and nerves.",
+        "Related question — Explain foot drop after common fibular nerve injury."
+      ]
+    },
+    {
+      "title": "Ankle and subtalar joints",
+      "points": [
+        "Subtopics — Articulations, collateral ligaments, movements, retinacula and tarsal tunnel.",
+        "Related question — Explain the anatomical basis of an inversion injury and identify the tarsal tunnel contents."
+      ]
+    },
+    {
+      "title": "Foot muscles and arches",
+      "points": [
+        "Subtopics — Plantar layers, ligaments and aponeurosis, arch supports and load distribution.",
+        "Related question — Explain how passive and active structures support the longitudinal arches."
+      ]
+    },
+    {
+      "title": "Lower-limb veins and lymphatics",
+      "points": [
+        "Subtopics — Saphenous systems, perforators, deep veins and inguinal nodes.",
+        "Related question — Explain varicose veins and trace superficial lymphatic drainage from the foot."
+      ]
+    },
+    {
+      "title": "Anterior abdominal wall and rectus sheath",
+      "points": [
+        "Subtopics — Muscles, fascial layers, innervation, vessels and the arcuate line.",
+        "Related question — Compare the rectus sheath above and below the arcuate line."
+      ]
+    },
+    {
+      "title": "Inguinal canal and inguinal hernias",
+      "points": [
+        "Subtopics — Walls, rings, spermatic cord, coverings and inferior epigastric relations.",
+        "Related question — Distinguish direct and indirect inguinal hernias anatomically."
+      ]
+    },
+    {
+      "title": "Peritoneum and abdominal spaces",
+      "points": [
+        "Subtopics — Sacs, omenta, mesenteries, recesses and fluid pathways.",
+        "Related question — Draw the boundaries of the epiploic foramen and explain the spread of intraperitoneal fluid."
+      ]
+    },
+    {
+      "title": "Stomach",
+      "points": [
+        "Subtopics — Parts, bed, arterial supply, lymph drainage and vagal supply.",
+        "Related question — Describe the stomach bed and trace lymphatic drainage from the curvatures."
+      ]
+    },
+    {
+      "title": "Duodenum",
+      "points": [
+        "Subtopics — Parts, peritoneal relations, papillae, vessels and pancreatic relations.",
+        "Related question — Explain bleeding from a posterior ulcer in the first part of the duodenum."
+      ]
+    },
+    {
+      "title": "Jejunum and ileum",
+      "points": [
+        "Subtopics — Gross distinctions, mesentery, arterial arcades and lymphatics.",
+        "Related question — Distinguish jejunum and ileum in a specimen."
+      ]
+    },
+    {
+      "title": "Caecum and appendix",
+      "points": [
+        "Subtopics — Positions, blood supply, surface landmarks and pain pathways.",
+        "Related question — Explain migration of appendicitis pain and describe common appendix positions."
+      ]
+    },
+    {
+      "title": "Colon",
+      "points": [
+        "Subtopics — Segmental relations, arterial and lymphatic supply, and watershed territories.",
+        "Related question — Identify the major watershed regions of the colon."
+      ]
+    },
+    {
+      "title": "Liver and hepatic segments",
+      "points": [
+        "Subtopics — Surfaces, peritoneal attachments, segments and porta hepatis.",
+        "Related question — Explain how segmental blood supply determines the functional divisions of the liver."
+      ]
+    },
+    {
+      "title": "Gallbladder and extrahepatic biliary tree",
+      "points": [
+        "Subtopics — Gallbladder, cystic duct, bile duct, arterial supply and hepatocystic triangle.",
+        "Related question — Draw the biliary tree and identify structures at risk in the hepatocystic triangle."
+      ]
+    },
+    {
+      "title": "Portal vein and portosystemic communications",
+      "points": [
+        "Subtopics — Formation, tributaries and major collateral pathways.",
+        "Related question — Trace the portal vein and identify common sites of collateral circulation."
+      ]
+    },
+    {
+      "title": "Pancreas",
+      "points": [
+        "Subtopics — Parts, ducts, relations, arterial supply and lymphatics.",
+        "Related question — Describe pancreatic head relations and trace the main pancreatic duct."
+      ]
+    },
+    {
+      "title": "Spleen",
+      "points": [
+        "Subtopics — Surfaces, visceral impressions, ligaments, vessels and injury anatomy.",
+        "Related question — Explain why splenic trauma can cause significant haemorrhage."
+      ]
+    },
+    {
+      "title": "Coeliac trunk and its branches",
+      "points": [
+        "Subtopics — Origin, branching and arterial territories of the foregut.",
+        "Related question — Draw the three major coeliac branches and trace their main territories."
+      ]
+    },
+    {
+      "title": "Kidney gross anatomy",
+      "points": [
+        "Subtopics — Coverings, relations, hilum, collecting system and segmental arteries.",
+        "Related question — Describe hilar relations and explain renal arterial segmentation."
+      ]
+    },
+    {
+      "title": "Ureter",
+      "points": [
+        "Subtopics — Abdominal and pelvic course, constrictions, relations and blood supply.",
+        "Related question — Trace the ureter and identify its usual sites of narrowing."
+      ]
+    },
+    {
+      "title": "Suprarenal glands",
+      "points": [
+        "Subtopics — Relations, arterial supply, asymmetric venous drainage and lymphatics.",
+        "Related question — Compare the venous drainage of the right and left suprarenal glands."
+      ]
+    },
+    {
+      "title": "Posterior abdominal wall and lumbar plexus",
+      "points": [
+        "Subtopics — Psoas, quadratus lumborum, nerves and fascial communications.",
+        "Related question — Draw the lumbar plexus and trace possible spread along the psoas sheath."
+      ]
+    },
+    {
+      "title": "Abdominal aorta, inferior vena cava and lumbar lymphatics",
+      "points": [
+        "Subtopics — Great vessel branches and tributaries, lumbar nodes and cisterna chyli.",
+        "Related question — Draw the major abdominal aortic branches and trace the beginning of the thoracic duct."
+      ]
+    },
+    {
+      "title": "Bony pelvis and pelvic vessels",
+      "points": [
+        "Subtopics — Pelvic walls, inlet and outlet, internal iliac branches and landmarks.",
+        "Related question — Describe the pelvic inlet and map the internal iliac branches."
+      ]
+    },
+    {
+      "title": "Pelvic floor, fascia and autonomic plexuses",
+      "points": [
+        "Subtopics — Levator ani, pelvic fascia, spaces and autonomic supply.",
+        "Related question — Explain pelvic organ support and the anatomical basis of prolapse."
+      ]
+    },
+    {
+      "title": "Rectum and anal canal",
+      "points": [
+        "Subtopics — Relations, sphincters, pectinate line, vessels, innervation and lymph drainage.",
+        "Related question — Compare anatomy above and below the pectinate line."
+      ]
+    },
+    {
+      "title": "Urinary bladder and urethra",
+      "points": [
+        "Subtopics — Bladder relations, trigone, sphincters and male and female urethral anatomy.",
+        "Related question — Explain patterns of urine extravasation after male urethral injury."
+      ]
+    },
+    {
+      "title": "Prostate and accessory male glands",
+      "points": [
+        "Subtopics — Prostate zones and relations, seminal vesicles and ducts.",
+        "Related question — Explain the relationship of the prostate to the urethra and rectum."
+      ]
+    },
+    {
+      "title": "Testis, epididymis and ductus deferens",
+      "points": [
+        "Subtopics — Coverings, vessels, lymphatic drainage and sperm transport.",
+        "Related question — Compare testicular and scrotal lymph drainage and trace the ductus deferens."
+      ]
+    },
+    {
+      "title": "Uterus and vagina",
+      "points": [
+        "Subtopics — Position, supports, relations, vessels and lymphatics.",
+        "Related question — Explain the ureter’s relationship to the uterine artery."
+      ]
+    },
+    {
+      "title": "Uterine tubes and ovaries",
+      "points": [
+        "Subtopics — Parts, ligaments, vessels and lymph drainage.",
+        "Related question — Identify common sites of tubal ectopic pregnancy and trace ovarian lymph drainage."
+      ]
+    },
+    {
+      "title": "Perineum and pudendal nerve",
+      "points": [
+        "Subtopics — Triangles, perineal pouches, ischioanal fossa and pudendal canal.",
+        "Related question — Trace the pudendal nerve and explain the spread of an ischioanal abscess."
+      ]
+    },
+    {
+      "title": "External genitalia",
+      "points": [
+        "Subtopics — Male and female erectile tissues, external landmarks, vessels and lymphatics.",
+        "Related question — Compare the blood supply and lymph drainage of the external genitalia."
+      ]
+    },
+    {
+      "title": "Skull and cranial fossae",
+      "points": [
+        "Subtopics — Skull base, calvaria, fossae and major foramina.",
+        "Related question — Identify major skull-base foramina and their transmitted structures."
+      ]
+    },
+    {
+      "title": "Scalp",
+      "points": [
+        "Subtopics — Layers, blood supply, sensory innervation and emissary veins.",
+        "Related question — Explain scalp bleeding and the spread of scalp infection."
+      ]
+    },
+    {
+      "title": "Cranial meninges and dural venous sinuses",
+      "points": [
+        "Subtopics — Dural folds, sinus drainage, cavernous sinus and intracranial spaces.",
+        "Related question — List cavernous sinus contents and explain how a facial infection can reach it."
+      ]
+    },
+    {
+      "title": "Face and facial expression",
+      "points": [
+        "Subtopics — Muscles, facial artery and vein, sensory innervation and venous connections.",
+        "Related question — Explain the danger area of the face."
+      ]
+    },
+    {
+      "title": "Parotid gland",
+      "points": [
+        "Subtopics — Capsule, duct, gland relations, innervation and neurovascular contents.",
+        "Related question — Describe structures within the parotid and trace its duct."
+      ]
+    },
+    {
+      "title": "Facial nerve",
+      "points": [
+        "Subtopics — Intratemporal and extracranial course, branches and functional components.",
+        "Related question — Localize a facial nerve lesion using motor, taste and lacrimal findings."
+      ]
+    },
+    {
+      "title": "Neck triangles and cervical plexus",
+      "points": [
+        "Subtopics — Anterior and posterior triangles, boundaries, carotid triangle and cervical plexus branches.",
+        "Related question — List the contents of the carotid triangle and describe the course of the accessory nerve."
+      ]
+    },
+    {
+      "title": "Cervical fascia and deep neck spaces",
+      "points": [
+        "Subtopics — Fascial layers, carotid sheath, retropharyngeal and danger spaces.",
+        "Related question — Explain how a deep neck infection can spread to the mediastinum."
+      ]
+    },
+    {
+      "title": "Thyroid and parathyroid glands",
+      "points": [
+        "Subtopics — Relations, vascular supply, recurrent and external laryngeal nerves.",
+        "Related question — Name the structures at risk during thyroid surgery."
+      ]
+    },
+    {
+      "title": "Root of the neck",
+      "points": [
+        "Subtopics — Scalene relations, subclavian vessels, brachial plexus and cervical pleura.",
+        "Related question — Describe the arrangement of structures around the first rib."
+      ]
+    },
+    {
+      "title": "Infratemporal fossa",
+      "points": [
+        "Subtopics — Boundaries, pterygoid muscles, mandibular nerve, maxillary artery and venous plexus.",
+        "Related question — Explain the anatomical basis of an inferior alveolar nerve block."
+      ]
+    },
+    {
+      "title": "Pterygopalatine fossa",
+      "points": [
+        "Subtopics — Boundaries, maxillary nerve, ganglion, arterial branches and communications.",
+        "Related question — Trace the communications of the fossa with neighbouring regions."
+      ]
+    },
+    {
+      "title": "Oral cavity and floor of mouth",
+      "points": [
+        "Subtopics — Vestibule, oral boundaries, sublingual region and salivary duct relations.",
+        "Related question — Describe the relationship of the lingual nerve to the submandibular duct."
+      ]
+    },
+    {
+      "title": "Tongue",
+      "points": [
+        "Subtopics — Muscles, movements, general sensation, taste and lymph drainage.",
+        "Related question — Trace the sensory and taste pathways from different parts of the tongue."
+      ]
+    },
+    {
+      "title": "Palate",
+      "points": [
+        "Subtopics — Hard and soft palate, muscles, nerve supply and closure mechanisms.",
+        "Related question — Explain how the soft palate closes the nasopharynx during swallowing."
+      ]
+    },
+    {
+      "title": "Pharynx and palatine tonsil",
+      "points": [
+        "Subtopics — Regions, constrictors, gaps, tonsillar bed, swallowing and pharyngeal spaces.",
+        "Related question — Describe tonsillar relations and explain referred ear pain."
+      ]
+    },
+    {
+      "title": "Nose and paranasal sinuses",
+      "points": [
+        "Subtopics — Septum, lateral wall, meati, drainage and arterial supply.",
+        "Related question — Draw sinus drainage and explain common sites of epistaxis."
+      ]
+    },
+    {
+      "title": "Larynx",
+      "points": [
+        "Subtopics — Cartilages, membranes, vocal folds, intrinsic muscles and nerve supply.",
+        "Related question — Explain the effects of recurrent and superior laryngeal nerve injury."
+      ]
+    },
+    {
+      "title": "Orbit and visual apparatus",
+      "points": [
+        "Subtopics — Orbital boundaries, extraocular muscles, lacrimal apparatus and orbital vessels.",
+        "Related question — Predict eye position and diplopia patterns after ocular motor nerve lesions."
+      ]
+    },
+    {
+      "title": "Ear and temporal bone",
+      "points": [
+        "Subtopics — External canal, tympanic membrane, ossicles, middle-ear walls and inner ear.",
+        "Related question — Explain routes of spread from the middle ear and identify structures at risk."
+      ]
+    },
+    {
+      "title": "Vertebral column and craniovertebral joints",
+      "points": [
+        "Subtopics — Vertebral features, discs, ligaments and atlanto-occipital and atlanto-axial joints.",
+        "Related question — Compare the movements of the upper cervical joints."
+      ]
+    },
+    {
+      "title": "Suboccipital region",
+      "points": [
+        "Subtopics — Deep muscles, triangle, vertebral artery and first cervical nerve.",
+        "Related question — Draw the suboccipital triangle and name its contents."
+      ]
+    },
+    {
+      "title": "Spinal cord, roots and ascending and descending tracts",
+      "points": [
+        "Subtopics — Cord sections, segments, blood supply, dorsal columns, spinothalamic and corticospinal tracts.",
+        "Related question — Localize the tract deficits in spinal hemisection."
+      ]
+    },
+    {
+      "title": "Brainstem and cranial nerve nuclei",
+      "points": [
+        "Subtopics — Medulla, pons and midbrain sections, nuclear columns, reticular formation and pathways.",
+        "Related question — Localize crossed brainstem signs and explain lateral medullary syndrome."
+      ]
+    },
+    {
+      "title": "Cerebellum and its connections",
+      "points": [
+        "Subtopics — Lobes, nuclei, peduncles and functional divisions.",
+        "Related question — Explain the anatomical basis and side of cerebellar signs."
+      ]
+    },
+    {
+      "title": "Cerebral cortex and white matter",
+      "points": [
+        "Subtopics — Lobes, functional regions, commissures, projection fibres and internal capsule.",
+        "Related question — Relate an internal capsule lesion to contralateral deficits."
+      ]
+    },
+    {
+      "title": "Basal nuclei",
+      "points": [
+        "Subtopics — Caudate, putamen, pallidum and functional connections.",
+        "Related question — Identify the basal nuclei and describe their relations in a coronal section."
+      ]
+    },
+    {
+      "title": "Diencephalon",
+      "points": [
+        "Subtopics — Thalamus, hypothalamus, epithalamus, subthalamus and major connections.",
+        "Related question — Relate thalamic nuclei to major sensory relays."
+      ]
+    },
+    {
+      "title": "Limbic system",
+      "points": [
+        "Subtopics — Hippocampus, amygdala, fornix and limbic connections.",
+        "Related question — Draw the Papez circuit."
+      ]
+    },
+    {
+      "title": "Ventricles and cerebrospinal fluid",
+      "points": [
+        "Subtopics — Ventricular boundaries, circulation, absorption and common obstruction sites.",
+        "Related question — Trace cerebrospinal fluid and explain obstructive hydrocephalus."
+      ]
+    },
+    {
+      "title": "Cerebral circulation",
+      "points": [
+        "Subtopics — Circle of Willis, cerebral arterial territories, deep arteries and venous drainage.",
+        "Related question — Compare ACA, MCA and PCA lesion patterns."
+      ]
+    },
+    {
+      "title": "Visual pathway and field defects",
+      "points": [
+        "Subtopics — Optic nerves, chiasm, tracts, lateral geniculate body, radiations and visual cortex.",
+        "Related question — Localize lesions producing common visual field defects."
+      ]
+    },
+    {
+      "title": "Central auditory pathway",
+      "points": [
+        "Subtopics — Cochlear nuclei, bilateral relays, inferior colliculus and auditory cortex.",
+        "Related question — Trace the pathway and explain the significance of bilateral projections."
+      ]
+    },
+    {
+      "title": "Autonomic nervous system anatomy",
+      "points": [
+        "Subtopics — Sympathetic chain, splanchnic nerves, parasympathetic ganglia and central connections.",
+        "Related question — Trace the oculosympathetic pathway and localize Horner syndrome."
+      ]
+    },
+    {
+      "title": "Gametogenesis and fertilization",
+      "points": [
+        "Subtopics — Spermatogenesis, oogenesis, fertilization and early cleavage.",
+        "Related question — Compare maturation of male and female gametes and trace normal fertilization."
+      ]
+    },
+    {
+      "title": "Implantation through gastrulation",
+      "points": [
+        "Subtopics — Blastocyst, trophoblast, bilaminar disc, primitive streak and germ layers.",
+        "Related question — Describe implantation and draw formation of the three germ layers."
+      ]
+    },
+    {
+      "title": "Placenta and fetal membranes",
+      "points": [
+        "Subtopics — Chorion, chorionic villi, placental exchange, amnion and umbilical cord.",
+        "Related question — Explain placental exchange and the developmental basis of placenta previa."
+      ]
+    },
+    {
+      "title": "Twinning",
+      "points": [
+        "Subtopics — Dizygotic and monozygotic twinning, timing and chorionicity.",
+        "Related question — Relate placental and amniotic arrangements to the timing of twinning."
+      ]
+    },
+    {
+      "title": "Neurulation and neural crest",
+      "points": [
+        "Subtopics — Neural tube formation and closure, neural crest migration and derivatives.",
+        "Related question — Explain common neural tube defects and list neural crest derivatives."
+      ]
+    },
+    {
+      "title": "Embryonic folding and body cavities",
+      "points": [
+        "Subtopics — Longitudinal and lateral folding, somites, coelom and wall formation.",
+        "Related question — Explain how folding incorporates the gut and shapes the body cavities."
+      ]
+    },
+    {
+      "title": "Development of the heart and great vessels",
+      "points": [
+        "Subtopics — Heart tube, looping, septation, arch arteries and fetal circulation.",
+        "Related question — Explain fetal shunts and the origin of common septal defects."
+      ]
+    },
+    {
+      "title": "Development of the respiratory system and diaphragm",
+      "points": [
+        "Subtopics — Lung bud, branching, stages of lung maturation and diaphragm development.",
+        "Related question — Explain the embryological basis of congenital diaphragmatic hernia."
+      ]
+    },
+    {
+      "title": "Development of the gut",
+      "points": [
+        "Subtopics — Foregut, midgut and hindgut, rotation, cloaca and abdominal wall closure.",
+        "Related question — Explain malrotation and Meckel diverticulum."
+      ]
+    },
+    {
+      "title": "Development of liver, biliary tract and pancreas",
+      "points": [
+        "Subtopics — Hepatic diverticulum, gallbladder, pancreatic buds and duct fusion.",
+        "Related question — Explain the developmental basis of annular pancreas."
+      ]
+    },
+    {
+      "title": "Development of the urinary system",
+      "points": [
+        "Subtopics — Nephric systems, ureteric bud, kidney ascent, bladder and urethra.",
+        "Related question — Explain horseshoe kidney and ureteric duplication."
+      ]
+    },
+    {
+      "title": "Development of the reproductive system",
+      "points": [
+        "Subtopics — Gonads, genital ducts, external genitalia and testicular descent.",
+        "Related question — Explain hypospadias and the embryological basis of undescended testis."
+      ]
+    },
+    {
+      "title": "Development of the pharyngeal apparatus, face and palate",
+      "points": [
+        "Subtopics — Arch, pouch and cleft derivatives, facial prominences and palatal fusion.",
+        "Related question — Map pharyngeal arch derivatives and explain cleft palate and branchial anomalies."
+      ]
+    },
+    {
+      "title": "Limb development",
+      "points": [
+        "Subtopics — Limb buds, patterning, rotation and digital separation.",
+        "Related question — Explain how limb rotation changes extensor compartment position."
+      ]
+    },
+    {
+      "title": "Development of the eye",
+      "points": [
+        "Subtopics — Optic cup, lens vesicle, retina and associated structures.",
+        "Related question — Explain the developmental origin of a typical optic fissure coloboma."
+      ]
+    },
+    {
+      "title": "Development of the ear",
+      "points": [
+        "Subtopics — Otic vesicle, middle-ear development, auricular hillocks and ear canal.",
+        "Related question — Trace the embryological origins of the external, middle and inner ear."
+      ]
+    },
+    {
+      "title": "Chromosomes and karyotyping",
+      "points": [
+        "Subtopics — Chromosome structure, karyotypes, aneuploidy and structural abnormalities.",
+        "Related question — Interpret representative karyotypes for trisomy 21 and Turner syndrome."
+      ]
+    },
+    {
+      "title": "Inheritance and pedigrees",
+      "points": [
+        "Subtopics — Mendelian inheritance, sex linkage, variable expression and pedigree symbols.",
+        "Related question — Distinguish autosomal dominant, recessive and X-linked inheritance on pedigrees."
+      ]
+    },
+    {
+      "title": "Teratogenesis and congenital anomalies",
+      "points": [
+        "Subtopics — Critical periods, environmental exposures, categories of anomalies and developmental timing.",
+        "Related question — Explain how the timing of exposure influences the type of congenital anomaly."
+      ]
+    },
+    {
+      "title": "Epithelium and glands histology",
+      "points": [
+        "Subtopics — Epithelial types, polarity, basement membrane and gland classification.",
+        "Related question — Identify representative epithelial slides and compare endocrine and exocrine gland organization."
+      ]
+    },
+    {
+      "title": "Connective tissue, cartilage and bone histology",
+      "points": [
+        "Subtopics — Cells, fibres, matrix, cartilage types and bone architecture.",
+        "Related question — Differentiate hyaline, elastic and fibrocartilage in sections."
+      ]
+    },
+    {
+      "title": "Muscle and nervous tissue histology",
+      "points": [
+        "Subtopics — Skeletal, cardiac and smooth muscle, neurons, glial cells and peripheral nerves.",
+        "Related question — Distinguish the three muscle types microscopically and identify a peripheral nerve."
+      ]
+    },
+    {
+      "title": "Skin histology",
+      "points": [
+        "Subtopics — Epidermis, dermis, appendages and regional variation.",
+        "Related question — Compare thick and thin skin in histological sections."
+      ]
+    },
+    {
+      "title": "Lymphoid organ histology",
+      "points": [
+        "Subtopics — Lymph node, spleen and thymus.",
+        "Related question — Distinguish the three lymphoid organs using their characteristic architecture."
+      ]
+    },
+    {
+      "title": "Blood vessel histology",
+      "points": [
+        "Subtopics — Elastic and muscular arteries, veins and capillaries.",
+        "Related question — Identify an artery and a vein from their wall layers."
+      ]
+    },
+    {
+      "title": "Respiratory histology",
+      "points": [
+        "Subtopics — Trachea, bronchi, bronchioles and alveoli.",
+        "Related question — Identify a bronchus and distinguish it from a bronchiole."
+      ]
+    },
+    {
+      "title": "Gastrointestinal tract histology",
+      "points": [
+        "Subtopics — Oesophagus, stomach, small intestine and colon.",
+        "Related question — Distinguish duodenum, jejunum and ileum in sections."
+      ]
+    },
+    {
+      "title": "Salivary gland histology",
+      "points": [
+        "Subtopics — Acini, ducts and distinguishing features of major glands.",
+        "Related question — Compare parotid, submandibular and sublingual glands on a slide."
+      ]
+    },
+    {
+      "title": "Hepatobiliary and pancreatic histology",
+      "points": [
+        "Subtopics — Hepatic lobule, portal tract, gallbladder and exocrine pancreas.",
+        "Related question — Draw a hepatic lobule and identify a portal tract."
+      ]
+    },
+    {
+      "title": "Urinary system histology",
+      "points": [
+        "Subtopics — Renal corpuscles, tubules, collecting ducts, ureter and bladder.",
+        "Related question — Identify cortex and medulla in a renal section."
+      ]
+    },
+    {
+      "title": "Endocrine histology",
+      "points": [
+        "Subtopics — Pituitary, thyroid, parathyroids, adrenal and pancreatic islets.",
+        "Related question — Identify the adrenal cortical zones and compare thyroid and parathyroid slides."
+      ]
+    },
+    {
+      "title": "Male reproductive histology",
+      "points": [
+        "Subtopics — Testis, epididymis, ductus deferens and prostate.",
+        "Related question — Distinguish seminiferous tubules from epididymal ducts."
+      ]
+    },
+    {
+      "title": "Female reproductive and placental histology",
+      "points": [
+        "Subtopics — Ovary, uterine tube, endometrium, cervix and placental villi.",
+        "Related question — Compare proliferative and secretory endometrium and identify a chorionic villus."
+      ]
+    }
+  ],
+  "physiology": [
+    {
+      "title": "Cell structure and cell junctions",
+      "points": [
+        "Subtopics — Cell organelles, cytoskeleton, tight and adherens junctions, desmosomes and gap junctions.",
+        "Related question — Compare the roles of tight junctions, desmosomes and gap junctions in an epithelium."
+      ]
+    },
+    {
+      "title": "Cell membranes and transport",
+      "points": [
+        "Subtopics — Diffusion, osmosis, facilitated and active transport, pumps and cotransport.",
+        "Related question — Compare primary and secondary active transport and explain cell responses to tonicity."
+      ]
+    },
+    {
+      "title": "Homeostasis and body fluids",
+      "points": [
+        "Subtopics — Feedback, fluid compartments, osmolality and indicator dilution.",
+        "Related question — Explain negative feedback and how body fluid compartments are measured."
+      ]
+    },
+    {
+      "title": "Acid–base and electrolyte regulation",
+      "points": [
+        "Subtopics — Buffers, ventilation, bicarbonate reclamation and renal acid excretion.",
+        "Related question — Interpret simple acid–base disturbances and explain compensation."
+      ]
+    },
+    {
+      "title": "Plasma proteins, erythropoiesis and haemoglobin",
+      "points": [
+        "Subtopics — Plasma proteins, RBC indices, erythropoietin and haemoglobin function.",
+        "Related question — Explain the regulation of erythropoiesis and interpret basic red-cell indices."
+      ]
+    },
+    {
+      "title": "Erythrocyte sedimentation rate",
+      "points": [
+        "Subtopics — Rouleaux formation, stages of sedimentation, Westergren method and factors affecting ESR.",
+        "Related question — Explain why ESR rises in inflammation and why red-cell shape and haematocrit can affect the result."
+      ]
+    },
+    {
+      "title": "Haemolysis and osmotic fragility of red cells",
+      "points": [
+        "Subtopics — Red-cell membrane stability, intravascular and extravascular haemolysis, osmotic fragility and its interpretation.",
+        "Related question — Explain why spherocytes have increased osmotic fragility and distinguish intravascular from extravascular haemolysis."
+      ]
+    },
+    {
+      "title": "Leucocytes and immune physiology",
+      "points": [
+        "Subtopics — Differential counts, innate and adaptive responses and lymphocyte functions.",
+        "Related question — Compare innate and adaptive responses and explain physiological roles of leucocyte types."
+      ]
+    },
+    {
+      "title": "Haemostasis and fibrinolysis",
+      "points": [
+        "Subtopics — Platelet plug, coagulation, anticoagulant systems and fibrinolysis.",
+        "Related question — Draw the stages of haemostasis and relate PT and aPTT to screening pathways."
+      ]
+    },
+    {
+      "title": "Blood groups and transfusion physiology",
+      "points": [
+        "Subtopics — ABO, Rh, crossmatching and compatibility.",
+        "Related question — Explain ABO incompatibility and Rh haemolytic disease of the newborn."
+      ]
+    },
+    {
+      "title": "Mononuclear phagocyte system and spleen",
+      "points": [
+        "Subtopics — Tissue macrophage populations, splenic red and white pulp, red-cell culling and pitting, iron recycling and immune surveillance.",
+        "Related question — Trace how splenic architecture helps remove abnormal red cells and respond to blood-borne antigens."
+      ]
+    },
+    {
+      "title": "Skeletal, smooth and cardiac muscle",
+      "points": [
+        "Subtopics — Excitation–contraction coupling, sliding filaments, motor units and muscle comparisons.",
+        "Related question — Explain length–tension relationships and compare calcium handling across muscle types."
+      ]
+    },
+    {
+      "title": "Synapses, receptors and the neuromuscular junction",
+      "points": [
+        "Subtopics — Chemical transmission, summation, receptor types and end-plate potentials.",
+        "Related question — Trace neuromuscular transmission and explain the physiological basis of myasthenic weakness."
+      ]
+    },
+    {
+      "title": "Electromyography and skeletal muscle dysfunction",
+      "points": [
+        "Subtopics — Motor unit potentials, recruitment, needle EMG, nerve conduction studies and myopathic versus neurogenic patterns.",
+        "Related question — Compare EMG findings in myopathy and denervation and explain what motor unit recruitment shows."
+      ]
+    },
+    {
+      "title": "Muscle energetics, fatigue and endurance",
+      "points": [
+        "Subtopics — ATP–phosphocreatine, glycolytic and oxidative energy supply, fibre types, central and peripheral fatigue and endurance adaptation.",
+        "Related question — Explain how muscle energy supply changes with the duration and intensity of effort."
+      ]
+    },
+    {
+      "title": "GI secretions and their regulation",
+      "points": [
+        "Subtopics — Saliva, gastric acid, pancreatic juice, bile and gut hormones.",
+        "Related question — Explain regulation of gastric acid and compare secretin and CCK actions."
+      ]
+    },
+    {
+      "title": "GI motility and neural control",
+      "points": [
+        "Subtopics — Enteric system, swallowing, gastric emptying, intestinal motility and defecation.",
+        "Related question — Explain the swallowing reflex and the migrating motor complex."
+      ]
+    },
+    {
+      "title": "Digestion and absorption",
+      "points": [
+        "Subtopics — Carbohydrates, proteins, lipids, water, ions, iron and B₁₂.",
+        "Related question — Trace lipid absorption and explain why ileal disease affects B₁₂ absorption."
+      ]
+    },
+    {
+      "title": "Renal circulation, filtration and clearance",
+      "points": [
+        "Subtopics — Renal blood flow, autoregulation, GFR and clearance.",
+        "Related question — Explain GFR regulation and compare inulin and creatinine clearance."
+      ]
+    },
+    {
+      "title": "Tubular transport and renal endocrine function",
+      "points": [
+        "Subtopics — Segmental reabsorption and secretion, glucose handling, RAAS and endocrine roles.",
+        "Related question — Draw the renal glucose titration curve and explain transport maximum."
+      ]
+    },
+    {
+      "title": "Concentration of urine, water balance and micturition",
+      "points": [
+        "Subtopics — Countercurrent mechanisms, ADH, medullary gradient and bladder reflexes.",
+        "Related question — Explain how concentrated urine is formed and trace the micturition reflex."
+      ]
+    },
+    {
+      "title": "Renal function tests and renal failure",
+      "points": [
+        "Subtopics — Urinalysis, albuminuria, filtration and tubular function tests, functional patterns in acute kidney injury and chronic kidney disease.",
+        "Related question — Compare what serum creatinine, urine output, urine albumin and urine osmolality tell you about kidney function."
+      ]
+    },
+    {
+      "title": "Dialysis and the artificial kidney",
+      "points": [
+        "Subtopics — Semipermeable membranes, diffusion, ultrafiltration, convection, dialysate and haemodialysis versus peritoneal dialysis.",
+        "Related question — Explain how dialysis removes solutes and fluid and how these processes differ."
+      ]
+    },
+    {
+      "title": "Physiology of diuresis and diuretics",
+      "points": [
+        "Subtopics — Water, osmotic and solute diuresis, nephron sites of diuretic action and effects on sodium, potassium and urine concentration.",
+        "Related question — Compare osmotic diuresis with loop diuresis and explain why their effects on urine composition differ."
+      ]
+    },
+    {
+      "title": "Structure, glands and functions of the skin",
+      "points": [
+        "Subtopics — Epidermal barrier, dermis and subcutis, eccrine and apocrine glands, sebaceous glands, cutaneous sensation and vitamin D synthesis.",
+        "Related question — Explain how the epidermis limits water loss and how eccrine secretion contributes to heat loss."
+      ]
+    },
+    {
+      "title": "Hormone signalling and hypothalamic–pituitary axes",
+      "points": [
+        "Subtopics — Receptors, feedback, pituitary hormones, growth and water balance.",
+        "Related question — Compare peptide and steroid signalling and explain regulation of growth hormone."
+      ]
+    },
+    {
+      "title": "Thyroid physiology",
+      "points": [
+        "Subtopics — Synthesis, transport, actions and feedback.",
+        "Related question — Trace thyroid hormone synthesis and predict feedback changes in primary gland dysfunction."
+      ]
+    },
+    {
+      "title": "Calcium and phosphate regulation",
+      "points": [
+        "Subtopics — PTH, vitamin D, calcitonin and bone remodelling.",
+        "Related question — Trace the response to falling plasma calcium."
+      ]
+    },
+    {
+      "title": "Endocrine pancreas and glucose homeostasis",
+      "points": [
+        "Subtopics — Insulin, glucagon, incretins and fed–fasted regulation.",
+        "Related question — Explain glucose-stimulated insulin release and the response to fasting."
+      ]
+    },
+    {
+      "title": "Adrenal physiology",
+      "points": [
+        "Subtopics — Cortical zones, cortisol, aldosterone and medullary catecholamines.",
+        "Related question — Explain regulation of cortisol and aldosterone and their major actions."
+      ]
+    },
+    {
+      "title": "Endocrine functions of non-classical organs",
+      "points": [
+        "Subtopics — Renal erythropoietin and renin, cardiac natriuretic peptides, adipose hormones and endocrine signals from gut and bone.",
+        "Related question — Compare the endocrine responses of heart and kidney to changes in circulating volume."
+      ]
+    },
+    {
+      "title": "Local hormones and paracrine signalling",
+      "points": [
+        "Subtopics — Autocrine and paracrine action, prostaglandins, leukotrienes, histamine, kinins, nitric oxide and endothelin.",
+        "Related question — Contrast endocrine with paracrine signalling and explain how nitric oxide and endothelin influence local blood flow."
+      ]
+    },
+    {
+      "title": "Male reproductive physiology",
+      "points": [
+        "Subtopics — Spermatogenesis, Leydig and Sertoli cells and reproductive axis.",
+        "Related question — Explain hormonal control of spermatogenesis."
+      ]
+    },
+    {
+      "title": "Female reproductive physiology",
+      "points": [
+        "Subtopics — Ovarian and uterine cycles, ovulation and menopause.",
+        "Related question — Correlate hormone curves with endometrial changes."
+      ]
+    },
+    {
+      "title": "Physiological basis of infertility",
+      "points": [
+        "Subtopics — Ovulation and ovarian reserve, sperm production and delivery, tubal transport, implantation and interpretation of basic fertility investigations.",
+        "Related question — Explain how defects in ovulation, sperm function and tubal transport impair fertility through different mechanisms."
+      ]
+    },
+    {
+      "title": "Pregnancy, parturition and lactation",
+      "points": [
+        "Subtopics — Placental hormones, fetal transition, labour and milk production.",
+        "Related question — Distinguish milk synthesis from milk ejection and explain the parturition feedback loop."
+      ]
+    },
+    {
+      "title": "Physiological basis of pregnancy tests",
+      "points": [
+        "Subtopics — Trophoblastic hCG secretion, urinary and serum detection, timing, qualitative versus quantitative tests and causes of misleading results.",
+        "Related question — Explain why a pregnancy test may be negative early and why hCG alone cannot establish pregnancy location."
+      ]
+    },
+    {
+      "title": "Fertility control and contraceptive physiology",
+      "points": [
+        "Subtopics — Ovulation suppression, cervical mucus and endometrial effects, barrier methods, intrauterine methods and lactational amenorrhoea.",
+        "Related question — Compare the physiological mechanisms of combined hormonal contraception, barrier methods and a copper intrauterine device."
+      ]
+    },
+    {
+      "title": "Cardiac cycle and heart sounds",
+      "points": [
+        "Subtopics — Valves, pressures, volumes, pressure–volume loop and sounds.",
+        "Related question — Draw the Wiggers diagram and explain what produces S1 and S2."
+      ]
+    },
+    {
+      "title": "Cardiac muscle, pacemaker and ECG",
+      "points": [
+        "Subtopics — Pacemaker potential, conduction, ECG waves, intervals and axis.",
+        "Related question — Draw the lead II ECG and explain the origin and timing of its components."
+      ]
+    },
+    {
+      "title": "Cardiac arrhythmias and electrolyte effects",
+      "points": [
+        "Subtopics — Abnormal automaticity, triggered activity, re-entry, conduction block and effects of potassium and calcium disturbances on electrical activity.",
+        "Related question — Explain the prerequisites for re-entry and compare how potassium and calcium abnormalities affect the ECG."
+      ]
+    },
+    {
+      "title": "Cardiac output and venous return",
+      "points": [
+        "Subtopics — Stroke volume, Frank–Starling law, preload, afterload and measurement.",
+        "Related question — Explain how cardiac output changes during exercise and how it can be measured."
+      ]
+    },
+    {
+      "title": "Heart–lung preparation and cardiac function curves",
+      "points": [
+        "Subtopics — Classical isolated heart–lung preparation, preload and afterload control, ventricular function curves and shifts with changing contractility.",
+        "Related question — Explain what the heart–lung preparation demonstrates about the Frank–Starling law and how contractility shifts a cardiac function curve."
+      ]
+    },
+    {
+      "title": "Haemodynamics and arterial pressure",
+      "points": [
+        "Subtopics — Flow, resistance, compliance, pulse and pressure regulation.",
+        "Related question — Explain short- and long-term blood pressure regulation and the baroreceptor response to standing."
+      ]
+    },
+    {
+      "title": "Arterial pulse and jugular venous pulse",
+      "points": [
+        "Subtopics — Pulse wave transmission, arterial contour, central venous pressure, jugular a, c and v waves and x and y descents.",
+        "Related question — Relate the normal jugular venous pulse waves and descents to right atrial events and distinguish them from the arterial pulse."
+      ]
+    },
+    {
+      "title": "Microcirculation and regional circulation",
+      "points": [
+        "Subtopics — Capillary exchange, lymphatics, local flow control and coronary and cerebral flow.",
+        "Related question — Explain oedema and compare control of coronary and cerebral blood flow."
+      ]
+    },
+    {
+      "title": "Splanchnic, skeletal muscle and cutaneous circulation",
+      "points": [
+        "Subtopics — Splanchnic vascular capacitance and portal flow, active hyperaemia in muscle and thermoregulatory skin vessels.",
+        "Related question — Compare how gut, muscle and skin blood flow change during exercise and heat exposure."
+      ]
+    },
+    {
+      "title": "Cardiovascular responses and shock",
+      "points": [
+        "Subtopics — Exercise, posture, haemorrhage and compensatory responses.",
+        "Related question — Trace the compensatory response to acute blood loss."
+      ]
+    },
+    {
+      "title": "Physiology of heart failure",
+      "points": [
+        "Subtopics — Reduced output and filling abnormalities, compensatory sympathetic and renal responses, congestion and exercise limitation.",
+        "Related question — Explain why the mechanisms that initially maintain arterial perfusion can worsen congestion in heart failure."
+      ]
+    },
+    {
+      "title": "Ventilation mechanics and pulmonary function",
+      "points": [
+        "Subtopics — Pressure changes, compliance, surfactant, work of breathing, lung volumes and spirometry.",
+        "Related question — Interpret obstructive and restrictive spirometry patterns and explain surfactant function."
+      ]
+    },
+    {
+      "title": "Alveolar ventilation and gas exchange",
+      "points": [
+        "Subtopics — Dead space, diffusion, pulmonary circulation, V/Q and shunt.",
+        "Related question — Explain the difference between V/Q mismatch and a true shunt."
+      ]
+    },
+    {
+      "title": "Oxygen and carbon dioxide transport",
+      "points": [
+        "Subtopics — Oxyhaemoglobin curve, Bohr and Haldane effects and CO₂ carriage.",
+        "Related question — Draw the oxygen dissociation curve and explain shifts and physiological significance."
+      ]
+    },
+    {
+      "title": "Control of breathing and respiratory adaptation",
+      "points": [
+        "Subtopics — Chemoreceptors, exercise, high altitude, hypoxia and diving.",
+        "Related question — Explain acclimatization to altitude and compare the types of hypoxia."
+      ]
+    },
+    {
+      "title": "Disturbances of breathing and respiratory periodicity",
+      "points": [
+        "Subtopics — Dyspnoea, cyanosis, hyperventilation and hypoventilation, respiratory feedback delay and periodic breathing patterns.",
+        "Related question — Distinguish hypoventilation from hyperventilation and explain how delayed feedback can contribute to Cheyne–Stokes breathing."
+      ]
+    },
+    {
+      "title": "Space physiology and microgravity",
+      "points": [
+        "Subtopics — Cephalad fluid redistribution, early volume responses, cardiovascular deconditioning, muscle and bone changes and readaptation to gravity.",
+        "Related question — Trace the response to microgravity and explain orthostatic intolerance after return to gravity."
+      ]
+    },
+    {
+      "title": "Physiological responses to heat and cold",
+      "points": [
+        "Subtopics — Heat gain and loss, sweating, cutaneous vasomotor responses, shivering, non-shivering thermogenesis and acclimatisation.",
+        "Related question — Compare responses to heat and cold and distinguish heat acclimatisation from the acute heat response."
+      ]
+    },
+    {
+      "title": "Principles of artificial respiration and ventilatory support",
+      "points": [
+        "Subtopics — Negative-pressure versus positive-pressure ventilation, tidal volume, alveolar ventilation, oxygenation and effects of airway pressure on venous return.",
+        "Related question — Compare positive-pressure ventilation with spontaneous breathing and explain its effect on alveolar ventilation and circulation."
+      ]
+    },
+    {
+      "title": "Neuron and neuroglia",
+      "points": [
+        "Subtopics — Neuronal polarity, axonal transport, astrocytes, oligodendrocytes, microglia, ependyma and peripheral glial cells.",
+        "Related question — Compare central and peripheral myelinating cells and explain how astrocytes support neuronal function."
+      ]
+    },
+    {
+      "title": "Resting membrane potential and action potential",
+      "points": [
+        "Subtopics — Ion gradients, equilibrium potentials, channel gating and refractory periods.",
+        "Related question — Draw a neuronal action potential and explain saltatory conduction."
+      ]
+    },
+    {
+      "title": "Nerve fibre types, degeneration and regeneration",
+      "points": [
+        "Subtopics — Fibre classifications, diameter and myelination, Wallerian degeneration, Schwann-cell guidance and differences in central and peripheral repair.",
+        "Related question — Compare nerve fibre classes and explain why peripheral axons regenerate more readily than central axons."
+      ]
+    },
+    {
+      "title": "Neurotransmitters and neuromodulators",
+      "points": [
+        "Subtopics — Synthesis, release and removal of major transmitters, ionotropic and metabotropic actions, and examples of transmitter systems.",
+        "Related question — Compare fast glutamatergic and GABAergic transmission and explain how monoamines modulate neural circuits."
+      ]
+    },
+    {
+      "title": "Spinal reflexes and motor pathways",
+      "points": [
+        "Subtopics — Stretch, withdrawal and crossed extensor reflexes, motor units and corticospinal control.",
+        "Related question — Draw the stretch reflex and compare upper and lower motor neuron signs."
+      ]
+    },
+    {
+      "title": "Sensory physiology and pain",
+      "points": [
+        "Subtopics — Receptors, transduction, somatosensory pathways and pain modulation.",
+        "Related question — Explain referred pain and compare fast and slow pain."
+      ]
+    },
+    {
+      "title": "Brainstem and reticular formation",
+      "points": [
+        "Subtopics — Midbrain, pons and medulla, cranial reflex integration, ascending arousal systems, reticulospinal output and cardiorespiratory centres.",
+        "Related question — Explain how brainstem networks coordinate wakefulness, posture and vital reflexes."
+      ]
+    },
+    {
+      "title": "Thalamic organisation and sensory relays",
+      "points": [
+        "Subtopics — Specific relay nuclei, intralaminar and reticular nuclei, corticothalamic loops, sensory gating and arousal.",
+        "Related question — Compare VPL, VPM, lateral geniculate and medial geniculate relays and explain the role of the thalamic reticular nucleus."
+      ]
+    },
+    {
+      "title": "Internal capsule and projection fibres",
+      "points": [
+        "Subtopics — Anterior limb, genu, posterior limb and retrolenticular and sublenticular portions, major fibres and physiological deficits after lesions.",
+        "Related question — Localise a motor or sensory deficit to the major fibre bundles of the internal capsule."
+      ]
+    },
+    {
+      "title": "Posture, tone and movement control",
+      "points": [
+        "Subtopics — Vestibulospinal control, cerebellum, basal ganglia and motor planning.",
+        "Related question — Explain decerebrate rigidity and compare cerebellar and basal ganglia movement disorders."
+      ]
+    },
+    {
+      "title": "Cerebral cortex and functional localisation",
+      "points": [
+        "Subtopics — Primary motor and sensory areas, association cortex, hemispheric specialisation and cortical lesion patterns.",
+        "Related question — Differentiate primary cortical loss from an association-cortex deficit using neglect or apraxia as an example."
+      ]
+    },
+    {
+      "title": "Hypothalamus, sleep and higher functions",
+      "points": [
+        "Subtopics — Thermoregulation, limbic function, EEG, sleep, memory and language.",
+        "Related question — Compare REM and NREM sleep and explain temperature control during fever."
+      ]
+    },
+    {
+      "title": "Experimental preparations in neurophysiology",
+      "points": [
+        "Subtopics — Historical intact, spinal, decerebrate and decorticate preparations and the physiological functions inferred from each.",
+        "Related question — Compare the motor and reflex findings of spinal and decerebrate preparations and explain what they reveal about descending control."
+      ]
+    },
+    {
+      "title": "Neuronal excitability and epilepsy",
+      "points": [
+        "Subtopics — Synchronous firing, excitation–inhibition balance, focal and generalised onset and physiological interpretation of EEG changes.",
+        "Related question — Explain how network synchrony can support a seizure and distinguish focal from generalised onset."
+      ]
+    },
+    {
+      "title": "Cerebrospinal fluid and brain barriers",
+      "points": [
+        "Subtopics — Choroid plexus secretion, ventricular circulation, drainage, blood–brain and blood–CSF barriers, and mechanisms of hydrocephalus.",
+        "Related question — Trace CSF from the lateral ventricles to its drainage routes and explain how different obstructions enlarge different ventricles."
+      ]
+    },
+    {
+      "title": "Autonomic physiology",
+      "points": [
+        "Subtopics — Sympathetic and parasympathetic functions, receptors and autonomic reflexes.",
+        "Related question — Compare receptor-mediated autonomic effects and explain autonomic responses to posture."
+      ]
+    },
+    {
+      "title": "Vision",
+      "points": [
+        "Subtopics — Optics, accommodation, phototransduction, colour vision and visual pathways.",
+        "Related question — Explain the near response and localize basic visual field defects."
+      ]
+    },
+    {
+      "title": "Hearing and vestibular function",
+      "points": [
+        "Subtopics — Sound conduction, cochlear transduction, auditory pathways and balance.",
+        "Related question — Explain the physiological basis of Rinne and Weber tests and the vestibulo-ocular reflex."
+      ]
+    },
+    {
+      "title": "Taste, smell and integrated adaptation",
+      "points": [
+        "Subtopics — Chemoreception, exercise, ageing, stress and circadian integration.",
+        "Related question — Compare taste and olfactory transduction and summarize multisystem changes during exercise."
+      ]
+    }
+  ],
+  "biochemistry": [
+    {
+      "title": "Cellular organelles and metabolic compartmentalization",
+      "points": [
+        "Subtopics — Mitochondria, lysosomes, peroxisomes, endoplasmic reticulum and cytosolic pathways.",
+        "Related question — Explain where major metabolic reactions occur and why compartmentalization matters."
+      ]
+    },
+    {
+      "title": "Biochemical organization of membranes",
+      "points": [
+        "Subtopics — Bilayer, membrane proteins, lipid asymmetry and transport principles.",
+        "Related question — Explain how membrane composition and proteins determine permeability."
+      ]
+    },
+    {
+      "title": "Carbohydrate chemistry",
+      "points": [
+        "Subtopics — Monosaccharides, stereochemistry, reducing sugars and polysaccharides.",
+        "Related question — Compare starch, glycogen and cellulose and explain reducing properties."
+      ]
+    },
+    {
+      "title": "Lipid chemistry",
+      "points": [
+        "Subtopics — Fatty acids, triglycerides, phospholipids, sphingolipids, glycolipids and sterols.",
+        "Related question — Classify biologically important lipids and compare saturated and unsaturated fatty acids."
+      ]
+    },
+    {
+      "title": "Amino acid chemistry",
+      "points": [
+        "Subtopics — Classification, acid–base properties, zwitterions and essential amino acids.",
+        "Related question — Explain the isoelectric point and classify amino acids by side chain."
+      ]
+    },
+    {
+      "title": "Protein structure and folding",
+      "points": [
+        "Subtopics — Peptide bonds, primary through quaternary structure, folding and denaturation.",
+        "Related question — Describe the four levels of protein structure and explain denaturation."
+      ]
+    },
+    {
+      "title": "Enzyme classification, cofactors and regulation",
+      "points": [
+        "Subtopics — Enzyme classes, coenzymes, metal cofactors, allostery and covalent regulation.",
+        "Related question — Compare allosteric and covalent control of enzyme activity."
+      ]
+    },
+    {
+      "title": "Enzyme kinetics and inhibition",
+      "points": [
+        "Subtopics — Michaelis–Menten kinetics, Km, Vmax and types of inhibition.",
+        "Related question — Compare competitive and noncompetitive inhibition using Km and Vmax."
+      ]
+    },
+    {
+      "title": "Clinical enzymology and isoenzymes",
+      "points": [
+        "Subtopics — Tissue distribution, isoenzyme patterns and interpretation of common enzyme markers.",
+        "Related question — Explain why enzyme results must be interpreted in clinical context."
+      ]
+    },
+    {
+      "title": "Nucleotide chemistry",
+      "points": [
+        "Subtopics — Purine and pyrimidine bases, nucleosides, nucleotides and activated intermediates.",
+        "Related question — Distinguish a base, a nucleoside and a nucleotide using examples."
+      ]
+    },
+    {
+      "title": "Porphyrin and haemoprotein chemistry",
+      "points": [
+        "Subtopics — Porphyrin structure, haem, oxygen binding, haemoglobin, myoglobin and structural variants.",
+        "Related question — Compare haemoglobin and myoglobin and explain the biochemical basis of sickling."
+      ]
+    },
+    {
+      "title": "Bioenergetics and biological oxidation",
+      "points": [
+        "Subtopics — Free energy, ATP, high-energy intermediates and redox carriers.",
+        "Related question — Explain how ATP hydrolysis can drive an energetically unfavourable reaction."
+      ]
+    },
+    {
+      "title": "Tricarboxylic acid cycle",
+      "points": [
+        "Subtopics — Reactions, regulation, energy yield, biosynthetic roles and anaplerosis.",
+        "Related question — Explain why the TCA cycle is amphibolic and identify its regulatory steps."
+      ]
+    },
+    {
+      "title": "Electron transport and oxidative phosphorylation",
+      "points": [
+        "Subtopics — Respiratory complexes, proton gradient, ATP synthase, shuttles, inhibitors and uncouplers.",
+        "Related question — Draw the respiratory chain and distinguish inhibitors from uncouplers."
+      ]
+    },
+    {
+      "title": "Carbohydrate and protein digestion",
+      "points": [
+        "Subtopics — Enzymes, hydrolysis products and intestinal transport of sugars, amino acids and peptides.",
+        "Related question — Trace digestion of starch and compare uptake of amino acids and small peptides."
+      ]
+    },
+    {
+      "title": "Lipid digestion and absorption",
+      "points": [
+        "Subtopics — Bile salts, pancreatic lipase, micelles, re-esterification and chylomicrons.",
+        "Related question — Explain why disruption of micelle formation can cause steatorrhoea."
+      ]
+    },
+    {
+      "title": "Glycolysis and anaerobic lactate formation",
+      "points": [
+        "Subtopics — Glycolytic reactions, regulation, net energy, the Cori cycle and red-cell metabolism.",
+        "Related question — Compare aerobic and anaerobic glycolysis and explain lactate formation in red cells."
+      ]
+    },
+    {
+      "title": "Pyruvate dehydrogenase and fates of pyruvate",
+      "points": [
+        "Subtopics — Pyruvate dehydrogenase cofactors, regulation and alternative fates of pyruvate.",
+        "Related question — Trace conversion of pyruvate to acetyl-CoA and explain the role of thiamine."
+      ]
+    },
+    {
+      "title": "Gluconeogenesis",
+      "points": [
+        "Subtopics — Precursors, bypass reactions, hormonal regulation and tissue roles.",
+        "Related question — Explain how gluconeogenesis bypasses irreversible glycolytic reactions."
+      ]
+    },
+    {
+      "title": "Glycogen metabolism and storage disorders",
+      "points": [
+        "Subtopics — Glycogenesis, glycogenolysis, hormonal control and selected storage disorders.",
+        "Related question — Contrast liver and muscle glycogen and explain representative glycogen storage disorders."
+      ]
+    },
+    {
+      "title": "Pentose phosphate pathway and G6PD deficiency",
+      "points": [
+        "Subtopics — Oxidative and nonoxidative phases, NADPH and red-cell antioxidant defence.",
+        "Related question — Explain oxidant haemolysis in G6PD deficiency."
+      ]
+    },
+    {
+      "title": "Fructose, galactose and polyol metabolism",
+      "points": [
+        "Subtopics — Fructose and galactose pathways, their inborn errors and sorbitol accumulation.",
+        "Related question — Distinguish hereditary fructose intolerance from classic galactosaemia."
+      ]
+    },
+    {
+      "title": "Fatty acid oxidation",
+      "points": [
+        "Subtopics — Carnitine shuttle, β-oxidation, energy yield and selected inherited defects.",
+        "Related question — Calculate the principles of β-oxidation yield and explain the significance of carnitine transport."
+      ]
+    },
+    {
+      "title": "Ketone bodies",
+      "points": [
+        "Subtopics — Ketogenesis, extrahepatic utilization, nutritional ketosis and ketoacidosis.",
+        "Related question — Explain ketone production in fasting and uncontrolled diabetes."
+      ]
+    },
+    {
+      "title": "Fatty acid and triglyceride synthesis",
+      "points": [
+        "Subtopics — Acetyl-CoA carboxylase, fatty acid synthase, malonyl-CoA and triglyceride synthesis.",
+        "Related question — Compare fatty acid synthesis with oxidation and explain regulation by malonyl-CoA."
+      ]
+    },
+    {
+      "title": "Complex lipid metabolism",
+      "points": [
+        "Subtopics — Phospholipid and sphingolipid synthesis and degradation, and representative storage disorders.",
+        "Related question — Explain how impaired degradation produces a sphingolipid storage disorder."
+      ]
+    },
+    {
+      "title": "Eicosanoids",
+      "points": [
+        "Subtopics — Arachidonic acid, cyclooxygenase and lipoxygenase products and their biological roles.",
+        "Related question — Compare major prostaglandins, thromboxanes and leukotrienes."
+      ]
+    },
+    {
+      "title": "Cholesterol and bile acid metabolism",
+      "points": [
+        "Subtopics — Cholesterol synthesis, HMG-CoA reductase, bile acid synthesis and enterohepatic cycling.",
+        "Related question — Explain regulation of cholesterol synthesis and its conversion to bile acids."
+      ]
+    },
+    {
+      "title": "Lipoprotein metabolism and dyslipidaemias",
+      "points": [
+        "Subtopics — Chylomicrons, VLDL, LDL, HDL, apolipoproteins and receptor-mediated uptake.",
+        "Related question — Trace the exogenous and endogenous lipoprotein pathways."
+      ]
+    },
+    {
+      "title": "Nitrogen handling and ammonia transport",
+      "points": [
+        "Subtopics — Transamination, deamination, glutamine and the glucose–alanine cycle.",
+        "Related question — Explain how peripheral tissues transport nitrogen to the liver."
+      ]
+    },
+    {
+      "title": "Urea cycle and hyperammonaemia",
+      "points": [
+        "Subtopics — Urea cycle reactions, regulation, energy cost and major defects.",
+        "Related question — Draw the urea cycle and explain hyperammonaemia in a representative enzyme defect."
+      ]
+    },
+    {
+      "title": "Phenylalanine and tyrosine metabolism",
+      "points": [
+        "Subtopics — Phenylalanine hydroxylation, tyrosine degradation and products, PKU and alkaptonuria.",
+        "Related question — Distinguish the biochemical defects in PKU and alkaptonuria."
+      ]
+    },
+    {
+      "title": "Tryptophan metabolism",
+      "points": [
+        "Subtopics — Tryptophan degradation, serotonin, melatonin and niacin synthesis.",
+        "Related question — Trace the formation of serotonin and niacin from tryptophan."
+      ]
+    },
+    {
+      "title": "Sulfur amino acid metabolism",
+      "points": [
+        "Subtopics — Methionine cycle, methyl transfer, cysteine, transsulfuration and homocystinuria.",
+        "Related question — Explain how impaired transsulfuration raises homocysteine."
+      ]
+    },
+    {
+      "title": "Branched-chain amino acid metabolism",
+      "points": [
+        "Subtopics — Leucine, isoleucine and valine catabolism and maple syrup urine disease.",
+        "Related question — Identify the blocked step in maple syrup urine disease."
+      ]
+    },
+    {
+      "title": "Haem synthesis and porphyrias",
+      "points": [
+        "Subtopics — Haem biosynthetic pathway, feedback regulation, lead interference and porphyrias.",
+        "Related question — Localize representative enzyme defects and distinguish acute from cutaneous porphyria patterns."
+      ]
+    },
+    {
+      "title": "Bilirubin metabolism and jaundice",
+      "points": [
+        "Subtopics — Haem breakdown, bilirubin transport, conjugation and excretion.",
+        "Related question — Compare the biochemical patterns of prehepatic, hepatocellular and obstructive jaundice."
+      ]
+    },
+    {
+      "title": "Purine metabolism and urate",
+      "points": [
+        "Subtopics — De novo synthesis, salvage, degradation, hyperuricaemia and Lesch–Nyhan syndrome.",
+        "Related question — Explain how defective purine salvage affects urate production."
+      ]
+    },
+    {
+      "title": "Pyrimidine metabolism and orotic aciduria",
+      "points": [
+        "Subtopics — De novo and salvage pathways, nucleotide interconversion and degradation.",
+        "Related question — Explain the biochemical defect in hereditary orotic aciduria."
+      ]
+    },
+    {
+      "title": "Integration of metabolism in feeding and fasting",
+      "points": [
+        "Subtopics — Fuel selection by liver, muscle, adipose tissue and brain across nutritional states.",
+        "Related question — Compare the fuels used during feeding, short fasting and prolonged starvation."
+      ]
+    },
+    {
+      "title": "Biochemical basis of diabetes and ketoacidosis",
+      "points": [
+        "Subtopics — Insulin deficiency and resistance, altered fuel metabolism and ketone production.",
+        "Related question — Explain the metabolic sequence leading to diabetic ketoacidosis."
+      ]
+    },
+    {
+      "title": "Plasma proteins and electrophoresis",
+      "points": [
+        "Subtopics — Albumin, globulins, protein functions and serum electrophoresis patterns.",
+        "Related question — Interpret basic serum protein electrophoresis patterns."
+      ]
+    },
+    {
+      "title": "Immunochemistry and immunoassays",
+      "points": [
+        "Subtopics — Immunoglobulin structure, antigen binding, ELISA formats and assay interference.",
+        "Related question — Explain the principle of ELISA and compare direct and sandwich formats."
+      ]
+    },
+    {
+      "title": "Liver function tests",
+      "points": [
+        "Subtopics — Bilirubin fractions, aminotransferases, cholestatic markers and synthetic function.",
+        "Related question — Distinguish hepatocellular, cholestatic and synthetic dysfunction patterns."
+      ]
+    },
+    {
+      "title": "Kidney function tests",
+      "points": [
+        "Subtopics — Creatinine, urea, clearance, estimated GFR and urine albumin.",
+        "Related question — Explain how creatinine, estimated GFR and urine albumin contribute different information."
+      ]
+    },
+    {
+      "title": "Thyroid function tests",
+      "points": [
+        "Subtopics — TSH, free thyroid hormones, feedback and common discordant patterns.",
+        "Related question — Interpret representative primary and central thyroid dysfunction profiles."
+      ]
+    },
+    {
+      "title": "Biochemical tests for diabetes",
+      "points": [
+        "Subtopics — Glucose testing, oral glucose tolerance, HbA1c and analytical or clinical limitations.",
+        "Related question — Compare fasting glucose, glucose tolerance testing and HbA1c."
+      ]
+    },
+    {
+      "title": "Lipid profile interpretation",
+      "points": [
+        "Subtopics — Cholesterol fractions, triglycerides, non-HDL cholesterol and interpretation limits.",
+        "Related question — Explain what each major component of a lipid profile measures."
+      ]
+    },
+    {
+      "title": "Cardiac biomarkers",
+      "points": [
+        "Subtopics — Troponins, marker-release kinetics, serial testing and sources of elevation.",
+        "Related question — Explain why serial sampling and clinical context matter when interpreting troponin."
+      ]
+    },
+    {
+      "title": "Water and electrolyte biochemistry",
+      "points": [
+        "Subtopics — Sodium, potassium, osmolality and representative abnormalities.",
+        "Related question — Distinguish measured osmolality from effective tonicity using an example."
+      ]
+    },
+    {
+      "title": "Acid–base biochemistry",
+      "points": [
+        "Subtopics — Buffers, acid–base relationships, anion gap and blood gas patterns.",
+        "Related question — Calculate the anion gap and interpret a simple metabolic acid–base disturbance."
+      ]
+    },
+    {
+      "title": "Hormones and biochemical signalling",
+      "points": [
+        "Subtopics — Receptor classes, second messengers, kinase cascades and endocrine testing.",
+        "Related question — Compare cAMP, IP₃/DAG and receptor tyrosine kinase pathways."
+      ]
+    },
+    {
+      "title": "Energy balance and nutritional assessment",
+      "points": [
+        "Subtopics — Energy requirements, respiratory quotient, dietary balance and assessment.",
+        "Related question — Explain respiratory quotient and compare it for different fuels."
+      ]
+    },
+    {
+      "title": "Protein nutrition and protein–energy malnutrition",
+      "points": [
+        "Subtopics — Protein quality, essential amino acids, nitrogen balance, marasmus and kwashiorkor.",
+        "Related question — Explain nitrogen balance and compare marasmus with kwashiorkor."
+      ]
+    },
+    {
+      "title": "Fat-soluble vitamins",
+      "points": [
+        "Subtopics — Vitamins A, D, E and K, functions, deficiency and toxicity.",
+        "Related question — Explain the biochemical basis of night blindness, rickets and impaired coagulation."
+      ]
+    },
+    {
+      "title": "B-complex vitamins in energy and amino acid metabolism",
+      "points": [
+        "Subtopics — Thiamine, riboflavin, niacin, pantothenate, pyridoxine and biotin.",
+        "Related question — Match vitamins to coenzymes, reactions and characteristic deficiencies."
+      ]
+    },
+    {
+      "title": "Folate and vitamin B₁₂",
+      "points": [
+        "Subtopics — One-carbon transfer, methylmalonyl metabolism and deficiency markers.",
+        "Related question — Distinguish folate from B₁₂ deficiency using biochemical findings."
+      ]
+    },
+    {
+      "title": "Vitamin C",
+      "points": [
+        "Subtopics — Collagen hydroxylation, antioxidant activity, iron absorption and scurvy.",
+        "Related question — Explain the biochemical basis of the connective-tissue findings in scurvy."
+      ]
+    },
+    {
+      "title": "Calcium, phosphate and magnesium",
+      "points": [
+        "Subtopics — Absorption, storage, distribution and biochemical roles.",
+        "Related question — Explain the interaction between calcium and phosphate in mineralized tissues."
+      ]
+    },
+    {
+      "title": "Iron metabolism",
+      "points": [
+        "Subtopics — Absorption, transferrin, ferritin, hepcidin and iron status.",
+        "Related question — Compare biochemical patterns of iron deficiency and overload."
+      ]
+    },
+    {
+      "title": "Iodine, zinc, copper and selenium",
+      "points": [
+        "Subtopics — Biological roles, transport and representative deficiencies or overload states.",
+        "Related question — Match each element to a major biochemical function."
+      ]
+    },
+    {
+      "title": "Oxidative stress and antioxidant defence",
+      "points": [
+        "Subtopics — Reactive oxygen species, glutathione, catalase and superoxide dismutase.",
+        "Related question — Explain how the glutathione system protects cells against peroxides."
+      ]
+    },
+    {
+      "title": "Xenobiotic metabolism and detoxification",
+      "points": [
+        "Subtopics — Phase I reactions, conjugation routes and compartmentalization.",
+        "Related question — Compare phase I modification with phase II conjugation."
+      ]
+    },
+    {
+      "title": "Collagen and extracellular matrix biochemistry",
+      "points": [
+        "Subtopics — Collagen synthesis, hydroxylation, cross-linking and matrix molecules.",
+        "Related question — Explain the biochemical role of vitamin C in collagen maturation."
+      ]
+    },
+    {
+      "title": "DNA structure and chromatin",
+      "points": [
+        "Subtopics — DNA organization, complementarity, nucleosomes and chromatin packing.",
+        "Related question — Explain how DNA is organized into nucleosomes and chromosomes."
+      ]
+    },
+    {
+      "title": "DNA replication",
+      "points": [
+        "Subtopics — Origins, leading and lagging strands, polymerases, proofreading and telomeres.",
+        "Related question — Compare leading and lagging strand synthesis."
+      ]
+    },
+    {
+      "title": "DNA damage, mutation and repair",
+      "points": [
+        "Subtopics — Types of DNA damage, mutation, mismatch repair and excision pathways.",
+        "Related question — Compare mismatch and excision repair and explain consequences of failure."
+      ]
+    },
+    {
+      "title": "Transcription and RNA processing",
+      "points": [
+        "Subtopics — RNA polymerases, promoters, splicing and post-transcriptional changes.",
+        "Related question — Trace the formation of mature eukaryotic mRNA."
+      ]
+    },
+    {
+      "title": "Translation and protein processing",
+      "points": [
+        "Subtopics — Genetic code, tRNA, ribosomes, initiation, elongation and post-translational processing.",
+        "Related question — Trace translation from initiation to release of a polypeptide."
+      ]
+    },
+    {
+      "title": "Regulation of gene expression",
+      "points": [
+        "Subtopics — Operons, transcription factors, chromatin and epigenetic regulation.",
+        "Related question — Compare the lac operon with a representative eukaryotic regulatory mechanism."
+      ]
+    },
+    {
+      "title": "Recombinant DNA and biotechnology",
+      "points": [
+        "Subtopics — Vectors, cloning, expression and biomedical uses.",
+        "Related question — Explain the roles of a vector and host in recombinant protein production."
+      ]
+    },
+    {
+      "title": "Molecular diagnostics",
+      "points": [
+        "Subtopics — PCR, RT-PCR, sequencing, blotting and choosing diagnostic targets.",
+        "Related question — Compare PCR and reverse-transcription PCR and match common methods to their targets."
+      ]
+    },
+    {
+      "title": "Biochemistry of cancer and tumour markers",
+      "points": [
+        "Subtopics — Oncogenes, tumour suppressors, metabolic change and biomarker limitations.",
+        "Related question — Explain why tumour markers are interpreted with other clinical findings."
+      ]
+    },
+    {
+      "title": "Screening for inherited metabolic disorders",
+      "points": [
+        "Subtopics — Newborn screening, test targets, biochemical profiles and confirmation.",
+        "Related question — Distinguish a screening result from confirmation of an inborn metabolic disorder."
+      ]
+    },
+    {
+      "title": "Clinical biochemistry analytical methods",
+      "points": [
+        "Subtopics — Colorimetry, spectrophotometry, chromatography and electrophoresis.",
+        "Related question — Explain Beer–Lambert law and compare chromatographic and electrophoretic separation."
+      ]
+    },
+    {
+      "title": "Specimen handling and laboratory quality",
+      "points": [
+        "Subtopics — Collection, stability, pre-analytical errors, reference intervals and internal quality control.",
+        "Related question — Distinguish pre-analytical and analytical errors using a laboratory example."
+      ]
+    }
+  ],
+  "pathology": [
+    {
+      "title": "Cell injury",
+      "points": [
+        "Causes of cell injury",
+        "Types of antioxidants",
+        "Reversible vs irreversible cell injury"
+      ]
+    },
+    {
+      "title": "Cellular adaptations",
+      "points": [
+        "Hypertrophy and hyperplasia: definitions and causes"
+      ]
+    },
+    {
+      "title": "Steatosis and fatty liver",
+      "points": [
+        "Steatosis (fatty change)",
+        "Fatty liver"
+      ]
+    },
+    {
+      "title": "Cellular pigments",
+      "points": [
+        "Melanin, hemosiderin and other pigments"
+      ]
+    },
+    {
+      "title": "Necrosis",
+      "points": [
+        "Necrosis",
+        "Types of necrosis"
+      ]
+    },
+    {
+      "title": "Gangrene",
+      "points": [
+        "Dry vs wet gangrene"
+      ]
+    },
+    {
+      "title": "Apoptosis",
+      "points": [
+        "Mechanism of apoptosis"
+      ]
+    },
+    {
+      "title": "Pathologic calcification",
+      "points": [
+        "Dystrophic vs metastatic calcification",
+        "Psammoma bodies"
+      ]
+    },
+    {
+      "title": "Acute inflammation",
+      "points": [
+        "Definition of inflammation",
+        "Vascular changes",
+        "Acute vs chronic inflammation",
+        "Transudate vs exudate"
+      ]
+    },
+    {
+      "title": "Inflammatory cells and mediators",
+      "points": [
+        "Cellular events (chemotaxis; Bruton disease as written in source)",
+        "Chemical mediators"
+      ]
+    },
+    {
+      "title": "Chronic inflammation and granulomas",
+      "points": [
+        "Chronic inflammation",
+        "Granulomas",
+        "Giant cells"
+      ]
+    },
+    {
+      "title": "Wound healing",
+      "points": [
+        "Wound healing",
+        "Factors affecting wound healing"
+      ]
+    },
+    {
+      "title": "Hyperemia and congestion",
+      "points": [
+        "Hyperemia",
+        "Congestion",
+        "CVC / congestive splenomegaly"
+      ]
+    },
+    {
+      "title": "Edema",
+      "points": [
+        "Definition, mechanism, morphology and consequences"
+      ]
+    },
+    {
+      "title": "Hemostasis and thrombosis",
+      "points": [
+        "Normal hemostasis",
+        "Thrombosis",
+        "Virchow’s triad",
+        "Arterial vs venous thrombus"
+      ]
+    },
+    {
+      "title": "Embolism",
+      "points": [
+        "Pulmonary embolism"
+      ]
+    },
+    {
+      "title": "Infarction",
+      "points": [
+        "Infarction",
+        "Red vs white infarcts"
+      ]
+    },
+    {
+      "title": "Shock",
+      "points": [
+        "Shock",
+        "Septic shock: pathogenesis"
+      ]
+    },
+    {
+      "title": "Hypersensitivity",
+      "points": [
+        "Type I hypersensitivity"
+      ]
+    },
+    {
+      "title": "Systemic lupus erythematosus",
+      "points": [
+        "LE bodies (SLE)"
+      ]
+    },
+    {
+      "title": "Amyloidosis",
+      "points": [
+        "Definition, classification, pathogenesis and morphology"
+      ]
+    },
+    {
+      "title": "Neoplasia",
+      "points": [
+        "Benign vs malignant tumors",
+        "Pathways of spread",
+        "Metastatic cascade",
+        "Paraneoplastic syndromes"
+      ]
+    },
+    {
+      "title": "Tumour suppressor genes",
+      "points": [
+        "RB gene: function",
+        "P53 gene"
+      ]
+    },
+    {
+      "title": "Carcinogenesis",
+      "points": [
+        "Microbial carcinogenesis"
+      ]
+    },
+    {
+      "title": "Genetics and chromosomal disorders",
+      "points": [
+        "Lyon hypothesis",
+        "Barr body",
+        "Karyotyping",
+        "Down syndrome",
+        "Klinefelter syndrome",
+        "Turner syndrome"
+      ]
+    },
+    {
+      "title": "Anemia",
+      "points": [
+        "Morphological classification of anemia",
+        "Iron deficiency anemia: iron metabolism, laboratory diagnosis and clinical features",
+        "Megaloblastic anemia: B12 and folic acid metabolism, laboratory diagnosis",
+        "Aplastic anemia",
+        "Beta-thalassemia",
+        "Sickle cell anemia"
+      ]
+    },
+    {
+      "title": "Hemophilia and coagulation disorders",
+      "points": [
+        "Hemophilia",
+        "Disseminated intravascular coagulation (DIC)"
+      ]
+    },
+    {
+      "title": "Leukemia",
+      "points": [
+        "Leukemia vs leukemoid reaction",
+        "ALL",
+        "AML",
+        "CML",
+        "CLL"
+      ]
+    },
+    {
+      "title": "Lymphoma",
+      "points": [
+        "Burkitt lymphoma",
+        "Hodgkin lymphoma"
+      ]
+    },
+    {
+      "title": "Plasma cell myeloma",
+      "points": [
+        "Multiple myeloma"
+      ]
+    },
+    {
+      "title": "Splenomegaly",
+      "points": [
+        "Causes of splenomegaly"
+      ]
+    },
+    {
+      "title": "Blood groups and transfusion",
+      "points": [
+        "Bombay blood group",
+        "Cross-matching",
+        "Adverse transfusion reactions"
+      ]
+    },
+    {
+      "title": "Atherosclerosis",
+      "points": [
+        "Definition, risk factors, pathogenesis, morphology and complications"
+      ]
+    },
+    {
+      "title": "Aneurysm and aortic dissection",
+      "points": [
+        "Aneurysm",
+        "Dissection",
+        "Aortic dissection"
+      ]
+    },
+    {
+      "title": "Vasculitis",
+      "points": [
+        "Classification and pathogenesis"
+      ]
+    },
+    {
+      "title": "Ischemic heart disease",
+      "points": [
+        "Angina pectoris"
+      ]
+    },
+    {
+      "title": "Myocardial infarction",
+      "points": [
+        "Definition, etiology, pathogenesis, consequences and morphology",
+        "Laboratory findings in MI",
+        "Complications of MI"
+      ]
+    },
+    {
+      "title": "Infective endocarditis",
+      "points": [
+        "Infective endocarditis",
+        "Modified Duke criteria"
+      ]
+    },
+    {
+      "title": "Rheumatic heart disease",
+      "points": [
+        "Pathogenesis, morphology and Jones criteria"
+      ]
+    },
+    {
+      "title": "Congenital heart disease",
+      "points": [
+        "Tetralogy of Fallot"
+      ]
+    },
+    {
+      "title": "Obstructive airway diseases",
+      "points": [
+        "Emphysema: types, pathogenesis and morphology",
+        "Chronic bronchitis: pathogenesis, morphology and clinical features",
+        "Asthma: types, pathogenesis and morphology",
+        "Bronchiectasis: classification and morphology"
+      ]
+    },
+    {
+      "title": "Pneumonia",
+      "points": [
+        "Lobar pneumonia: stages"
+      ]
+    },
+    {
+      "title": "Pulmonary tuberculosis",
+      "points": [
+        "Primary vs secondary tuberculosis",
+        "Pathogenesis"
+      ]
+    },
+    {
+      "title": "Oral cavity and esophageal pathology",
+      "points": [
+        "SCC of oral cavity",
+        "Barrett esophagus"
+      ]
+    },
+    {
+      "title": "Gastritis",
+      "points": [
+        "Chronic gastritis"
+      ]
+    },
+    {
+      "title": "Peptic ulcer disease",
+      "points": [
+        "Definition, pathogenesis, clinical features and complications",
+        "Zollinger–Ellison syndrome"
+      ]
+    },
+    {
+      "title": "Intestinal disorders",
+      "points": [
+        "Meckel’s diverticulum",
+        "Inflammatory bowel disease: etiology and pathogenesis",
+        "Crohn’s disease",
+        "Ulcerative colitis",
+        "Intussusception"
+      ]
+    },
+    {
+      "title": "Hepatitis and jaundice",
+      "points": [
+        "Jaundice",
+        "Hepatitis B",
+        "Chronic hepatitis"
+      ]
+    },
+    {
+      "title": "Alcoholic liver disease and cirrhosis",
+      "points": [
+        "Ethanol metabolism, risk factors and pathogenesis",
+        "Alcoholic cirrhosis",
+        "Cirrhosis",
+        "Portal hypertension"
+      ]
+    },
+    {
+      "title": "Wilson disease",
+      "points": [
+        "Wilson disease"
+      ]
+    },
+    {
+      "title": "Renal glomerular diseases",
+      "points": [
+        "Poststreptococcal GN",
+        "RPGN",
+        "Goodpasture syndrome"
+      ]
+    },
+    {
+      "title": "Nephrotic syndrome and related disorders",
+      "points": [
+        "Nephrotic syndrome",
+        "Membranous nephropathy",
+        "Minimal change disease"
+      ]
+    },
+    {
+      "title": "Diabetic nephropathy",
+      "points": [
+        "Morphology"
+      ]
+    },
+    {
+      "title": "Pyelonephritis",
+      "points": [
+        "Chronic pyelonephritis"
+      ]
+    },
+    {
+      "title": "Renal tumors",
+      "points": [
+        "Renal cell carcinoma",
+        "Wilms tumor"
+      ]
+    },
+    {
+      "title": "Breast lesions and tumors",
+      "points": [
+        "Paget disease of nipple",
+        "Fibroadenoma",
+        "Phyllodes tumor"
+      ]
+    },
+    {
+      "title": "Skin tumors",
+      "points": [
+        "Melanoma",
+        "Basal cell carcinoma"
+      ]
+    },
+    {
+      "title": "Bone tumors",
+      "points": [
+        "Osteosarcoma",
+        "Giant cell tumor"
+      ]
+    },
+    {
+      "title": "Cytology",
+      "points": [
+        "FNAC",
+        "Exfoliative cytology"
+      ]
+    },
+    {
+      "title": "Hematology laboratory investigations",
+      "points": [
+        "Anticoagulants",
+        "ESR",
+        "Bone marrow examination"
+      ]
+    },
+    {
+      "title": "Body fluid and organ function tests",
+      "points": [
+        "CSF examination",
+        "Semen analysis",
+        "LFT",
+        "RFT",
+        "TFT"
+      ]
+    },
+    {
+      "title": "Penis pathology",
+      "points": [
+        "Congenital anomalies and inflammatory lesions",
+        "Condyloma acuminatum and penile intraepithelial neoplasia",
+        "Penile squamous cell carcinoma"
+      ]
+    },
+    {
+      "title": "Scrotum, testis and epididymis",
+      "points": [
+        "Hydrocele, hematocele, spermatocele and varicocele",
+        "Cryptorchidism, testicular atrophy, torsion and infarction",
+        "Epididymitis and orchitis"
+      ]
+    },
+    {
+      "title": "Testicular and paratesticular tumours",
+      "points": [
+        "Germ cell neoplasia in situ and testicular germ cell tumours",
+        "Tumour morphology and serum markers",
+        "Sex cord–stromal tumours, lymphoma and paratesticular lesions"
+      ]
+    },
+    {
+      "title": "Prostatitis and benign prostatic hyperplasia",
+      "points": [
+        "Acute and chronic prostatitis",
+        "DHT-driven nodular hyperplasia, obstruction and complications"
+      ]
+    },
+    {
+      "title": "Prostate carcinoma",
+      "points": [
+        "High-grade prostatic intraepithelial neoplasia and acinar adenocarcinoma",
+        "Pathogenesis, morphology and Gleason Grade Groups",
+        "PSA, diagnosis, staging and definitive treatment"
+      ]
+    },
+    {
+      "title": "Vulval pathology",
+      "points": [
+        "Bartholin disease and inflammatory vulval disorders",
+        "Condyloma, vulval HSIL and differentiated VIN",
+        "Squamous carcinoma, extramammary Paget disease and melanoma"
+      ]
+    },
+    {
+      "title": "Vaginal pathology",
+      "points": [
+        "Developmental anomalies, vaginitis and vaginal adenosis",
+        "Vaginal intraepithelial neoplasia and carcinoma",
+        "Clear cell carcinoma and sarcoma botryoides"
+      ]
+    },
+    {
+      "title": "Cervical pathology",
+      "points": [
+        "Cervicitis, cervical polyps and the transformation zone",
+        "HPV pathogenesis, CIN and cervical carcinoma",
+        "Screening, biopsy and treatment"
+      ]
+    },
+    {
+      "title": "Non-neoplastic endometrial and uterine disorders",
+      "points": [
+        "Normal cycling endometrium and abnormal uterine bleeding",
+        "Endometritis and endometrial polyps",
+        "Endometriosis versus adenomyosis"
+      ]
+    },
+    {
+      "title": "Endometrial hyperplasia and carcinoma",
+      "points": [
+        "Hyperplasia without atypia and atypical hyperplasia/EIN",
+        "Histological and molecular subtypes of endometrial carcinoma",
+        "Lynch syndrome, postmenopausal bleeding and treatment"
+      ]
+    },
+    {
+      "title": "Myometrial and endometrial stromal tumours",
+      "points": [
+        "Leiomyoma, leiomyosarcoma and STUMP",
+        "Endometrial stromal tumours and adenosarcoma",
+        "Morphological comparison and definitive treatment"
+      ]
+    },
+    {
+      "title": "Fallopian tube pathology and pelvic inflammatory disease",
+      "points": [
+        "Salpingitis, PID and tubal sequelae",
+        "Ectopic pregnancy",
+        "Serous tubal intraepithelial carcinoma (STIC)"
+      ]
+    },
+    {
+      "title": "Non-neoplastic ovarian pathology and epithelial tumours",
+      "points": [
+        "Functional cysts, polycystic ovarian morphology and torsion",
+        "Major epithelial ovarian tumour types",
+        "Benign, borderline and malignant morphology and staging"
+      ]
+    },
+    {
+      "title": "Ovarian germ cell, sex cord–stromal and metastatic tumours",
+      "points": [
+        "Ovarian germ cell tumours",
+        "Sex cord–stromal tumours and hormone effects",
+        "Krukenberg tumour and other ovarian metastases"
+      ]
+    },
+    {
+      "title": "Pregnancy and placental pathology",
+      "points": [
+        "Miscarriage and placental implantation disorders",
+        "Chorioamnionitis and maternal vascular malperfusion",
+        "Preeclampsia, placental findings and fetal growth restriction"
+      ]
+    },
+    {
+      "title": "Gestational trophoblastic disease",
+      "points": [
+        "Complete versus partial hydatidiform mole",
+        "Invasive mole, choriocarcinoma, PSTT and ETT",
+        "β-hCG, p57, diagnosis and treatment"
+      ]
+    },
+    {
+      "title": "Lower urinary tract pathology",
+      "points": [
+        "Ureteral anomalies, obstruction and bladder diverticula",
+        "Cystitis and bladder metaplasia",
+        "Papillary and flat urothelial tumours, invasion and staging"
+      ]
+    }
+  ],
+  "pharmacology": [
+    {
+      "title": "Drug administration and absorption",
+      "points": [
+        "Routes of drug administration",
+        "Factors affecting drug absorption",
+        "Bioavailability"
+      ]
+    },
+    {
+      "title": "Pharmacokinetics",
+      "points": [
+        "Plasma protein binding",
+        "Plasma half-life",
+        "First-order kinetics",
+        "Zero-order kinetics"
+      ]
+    },
+    {
+      "title": "Drug receptors and monitoring",
+      "points": [
+        "G-protein-coupled receptors",
+        "Therapeutic drug monitoring (TDM)"
+      ]
+    },
+    {
+      "title": "Pharmacovigilance and clinical trials",
+      "points": [
+        "Pharmacovigilance and ADR reporting",
+        "Clinical trials",
+        "Pharmacogenomics"
+      ]
+    },
+    {
+      "title": "Cholinergic drugs",
+      "points": [
+        "Cholinergic drugs",
+        "Pilocarpine"
+      ]
+    },
+    {
+      "title": "Cholinesterase inhibitors",
+      "points": [
+        "Cholinesterase inhibitors",
+        "Physostigmine vs neostigmine"
+      ]
+    },
+    {
+      "title": "Myasthenia gravis pharmacotherapy",
+      "points": [
+        "Myasthenia gravis"
+      ]
+    },
+    {
+      "title": "Organophosphorus poisoning",
+      "points": [
+        "Organophosphorus poisoning"
+      ]
+    },
+    {
+      "title": "Antimuscarinic drugs",
+      "points": [
+        "Antimuscarinic drugs",
+        "Atropine poisoning"
+      ]
+    },
+    {
+      "title": "Adrenergic drugs",
+      "points": [
+        "Adrenaline: actions and uses"
+      ]
+    },
+    {
+      "title": "Anaphylactic shock treatment",
+      "points": [
+        "Anaphylactic shock"
+      ]
+    },
+    {
+      "title": "Alpha and beta blockers",
+      "points": [
+        "Alpha blockers: actions and uses",
+        "Beta blockers"
+      ]
+    },
+    {
+      "title": "Drugs used in glaucoma",
+      "points": [
+        "Glaucoma treatment"
+      ]
+    },
+    {
+      "title": "H1 antihistamines",
+      "points": [
+        "H1 blockers"
+      ]
+    },
+    {
+      "title": "Migraine drugs",
+      "points": [
+        "Migraine therapy"
+      ]
+    },
+    {
+      "title": "Prostaglandins",
+      "points": [
+        "Prostaglandins"
+      ]
+    },
+    {
+      "title": "NSAIDs and paracetamol",
+      "points": [
+        "NSAIDs: uses",
+        "Acute paracetamol poisoning"
+      ]
+    },
+    {
+      "title": "Gout and DMARD therapy",
+      "points": [
+        "Gout therapy",
+        "DMARDs"
+      ]
+    },
+    {
+      "title": "Drugs for cough",
+      "points": [
+        "Drugs for cough"
+      ]
+    },
+    {
+      "title": "Antiasthmatic drugs",
+      "points": [
+        "Antiasthmatics",
+        "Bronchodilators",
+        "Methylxanthines",
+        "Inhalation devices",
+        "Asthma treatment protocols"
+      ]
+    },
+    {
+      "title": "Radioactive iodine and thyroid storm",
+      "points": [
+        "Radioactive iodine",
+        "Thyroid storm"
+      ]
+    },
+    {
+      "title": "Insulin and oral antidiabetics",
+      "points": [
+        "Insulin preparations",
+        "Oral antidiabetics",
+        "Sulfonylureas"
+      ]
+    },
+    {
+      "title": "Glucocorticoids",
+      "points": [
+        "Glucocorticoid uses"
+      ]
+    },
+    {
+      "title": "Estrogens and SERMs",
+      "points": [
+        "Uses of estrogens",
+        "SERMs"
+      ]
+    },
+    {
+      "title": "Hormonal contraception",
+      "points": [
+        "Hormonal contraceptives"
+      ]
+    },
+    {
+      "title": "Uterine stimulants and tocolytics",
+      "points": [
+        "Uterine stimulants",
+        "Tocolytics"
+      ]
+    },
+    {
+      "title": "Sedatives and hypnotics",
+      "points": [
+        "Benzodiazepines",
+        "Barbiturates"
+      ]
+    },
+    {
+      "title": "Antiepileptic drugs",
+      "points": [
+        "Antiepileptic drugs including phenytoin",
+        "Newer antiepileptics"
+      ]
+    },
+    {
+      "title": "Status epilepticus",
+      "points": [
+        "Status epilepticus"
+      ]
+    },
+    {
+      "title": "Antiparkinson drugs",
+      "points": [
+        "Anti-Parkinson drugs"
+      ]
+    },
+    {
+      "title": "Antipsychotics",
+      "points": [
+        "Antipsychotics"
+      ]
+    },
+    {
+      "title": "Antidepressants",
+      "points": [
+        "Antidepressants and uses"
+      ]
+    },
+    {
+      "title": "Opioid analgesics",
+      "points": [
+        "Opioid analgesics",
+        "Acute morphine poisoning"
+      ]
+    },
+    {
+      "title": "Alcohol and toxic alcohol poisoning",
+      "points": [
+        "Methanol poisoning",
+        "Ethanol poisoning"
+      ]
+    },
+    {
+      "title": "Drugs for heart failure",
+      "points": [
+        "Drugs for CCF",
+        "Digoxin"
+      ]
+    },
+    {
+      "title": "Antianginal drugs",
+      "points": [
+        "Anti-anginal drugs",
+        "Organic nitrates"
+      ]
+    },
+    {
+      "title": "Calcium channel blockers",
+      "points": [
+        "Calcium channel blockers"
+      ]
+    },
+    {
+      "title": "Antihypertensive drugs",
+      "points": [
+        "ACE inhibitors",
+        "ARBs",
+        "Alpha blockers",
+        "Vasodilators"
+      ]
+    },
+    {
+      "title": "Diuretics",
+      "points": [
+        "Carbonic anhydrase inhibitors",
+        "Osmotic diuretics",
+        "Loop diuretics",
+        "Thiazides",
+        "Potassium-sparing diuretics"
+      ]
+    },
+    {
+      "title": "Drugs for anemia and hematopoiesis",
+      "points": [
+        "Iron preparations and uses",
+        "Folic acid: uses",
+        "Hematopoietic growth factors"
+      ]
+    },
+    {
+      "title": "Anticoagulants and antiplatelet drugs",
+      "points": [
+        "Anticoagulants and uses",
+        "LMWH",
+        "Heparin vs warfarin",
+        "Antiplatelet drugs"
+      ]
+    },
+    {
+      "title": "Hypolipidemic drugs",
+      "points": [
+        "HMG-CoA reductase inhibitors"
+      ]
+    },
+    {
+      "title": "Peptic ulcer drugs",
+      "points": [
+        "Peptic ulcer drugs",
+        "PPIs",
+        "H2 blockers",
+        "Cimetidine vs ranitidine"
+      ]
+    },
+    {
+      "title": "Anti-H. pylori therapy",
+      "points": [
+        "Anti-H. pylori agents"
+      ]
+    },
+    {
+      "title": "Antiemetics",
+      "points": [
+        "Antiemetics",
+        "5-HT3 receptor antagonists"
+      ]
+    },
+    {
+      "title": "Prokinetic drugs",
+      "points": [
+        "Prokinetic agents",
+        "Metoclopramide vs domperidone"
+      ]
+    },
+    {
+      "title": "Antidiarrheal drugs and ORS",
+      "points": [
+        "Antidiarrheals",
+        "ORS"
+      ]
+    },
+    {
+      "title": "Drugs for IBD and constipation",
+      "points": [
+        "IBD drugs",
+        "Laxatives: types and uses"
+      ]
+    },
+    {
+      "title": "Antimicrobial resistance and superinfection",
+      "points": [
+        "Superinfection"
+      ]
+    },
+    {
+      "title": "Sulfonamides and cotrimoxazole",
+      "points": [
+        "Sulfonamides",
+        "Cotrimoxazole"
+      ]
+    },
+    {
+      "title": "Beta-lactam antibiotics",
+      "points": [
+        "Beta-lactam antibiotics",
+        "Penicillin: uses",
+        "Cephalosporins"
+      ]
+    },
+    {
+      "title": "Protein synthesis inhibitor antibiotics",
+      "points": [
+        "Aminoglycosides and uses",
+        "Tetracyclines",
+        "Macrolides"
+      ]
+    },
+    {
+      "title": "Antitubercular drugs",
+      "points": [
+        "Anti-TB drugs"
+      ]
+    },
+    {
+      "title": "Antileprosy drugs",
+      "points": [
+        "Anti-leprosy drugs"
+      ]
+    },
+    {
+      "title": "Antifungal drugs",
+      "points": [
+        "Antifungals",
+        "Amphotericin B vs flucytosine",
+        "Azoles"
+      ]
+    },
+    {
+      "title": "Antiviral drugs",
+      "points": [
+        "Acyclovir",
+        "Antiretrovirals (ART)",
+        "HIV ART regimen and prophylaxis"
+      ]
+    },
+    {
+      "title": "Antimalarial drugs",
+      "points": [
+        "Antimalarial drugs",
+        "Malaria treatment regimens"
+      ]
+    },
+    {
+      "title": "Antiprotozoal and anthelmintic drugs",
+      "points": [
+        "Antiamoebic drugs",
+        "Albendazole"
+      ]
+    }
+  ],
+  "microbiology": [
+    {
+      "title": "Bacterial cell wall and growth",
+      "points": [
+        "Bacterial cell wall",
+        "Bacterial growth and nutrition"
+      ]
+    },
+    {
+      "title": "Bacterial gene transfer",
+      "points": [
+        "Gene transfer",
+        "Conjugation"
+      ]
+    },
+    {
+      "title": "Bacterial toxins",
+      "points": [
+        "Endotoxin vs exotoxin"
+      ]
+    },
+    {
+      "title": "Viral pathogenesis and isolation",
+      "points": [
+        "Pathology of viral infection",
+        "Isolation of viruses"
+      ]
+    },
+    {
+      "title": "Laboratory diagnosis of infections",
+      "points": [
+        "Lab diagnosis of viruses",
+        "Lab diagnosis of parasites",
+        "Lab diagnosis of fungi",
+        "Lab diagnosis of bacteria, fungi and helminths"
+      ]
+    },
+    {
+      "title": "Culture media",
+      "points": [
+        "Classification of culture media by consistency, composition and use",
+        "Basal, enriched, enrichment, selective, differential, reduced and transport media",
+        "Common culture media, characteristic reactions and organisms they help identify",
+        "Mueller–Hinton agar and antimicrobial susceptibility testing"
+      ]
+    },
+    {
+      "title": "Classification of fungi",
+      "points": [
+        "Classification of fungi"
+      ]
+    },
+    {
+      "title": "Innate and acquired immunity",
+      "points": [
+        "Innate vs acquired immunity"
+      ]
+    },
+    {
+      "title": "Immune response and immunity types",
+      "points": [
+        "Primary vs secondary immune response",
+        "Active vs passive immunity"
+      ]
+    },
+    {
+      "title": "Antibodies",
+      "points": [
+        "Antibody types and structure",
+        "Individual structure, location and functions of IgG, IgA, IgM, IgD and IgE"
+      ]
+    },
+    {
+      "title": "Antigen-antibody reactions",
+      "points": [
+        "Precipitation reaction",
+        "Agglutination reaction"
+      ]
+    },
+    {
+      "title": "Immunological tests",
+      "points": [
+        "ELISA",
+        "Immunofluorescence assay"
+      ]
+    },
+    {
+      "title": "Complement and MHC",
+      "points": [
+        "Complement pathway",
+        "MHC complex"
+      ]
+    },
+    {
+      "title": "Hypersensitivity",
+      "points": [
+        "Type I hypersensitivity"
+      ]
+    },
+    {
+      "title": "Transplant immunology",
+      "points": [
+        "Transplant immunology",
+        "Allograft rejection: factors"
+      ]
+    },
+    {
+      "title": "Tumor immunology",
+      "points": [
+        "Tumor antigens"
+      ]
+    },
+    {
+      "title": "Antigens",
+      "points": [
+        "Antigenicity, immunogenicity and hapten-carrier effect",
+        "T-dependent, T-independent, superantigens and heterophile antigens",
+        "Self, sequestered self and foreign antigens"
+      ]
+    },
+    {
+      "title": "Immunodeficiency disorders",
+      "points": [
+        "Humoral, cellular and combined immunodeficiencies",
+        "Phagocyte and complement defects",
+        "Hyper-IgE syndromes"
+      ]
+    },
+    {
+      "title": "Autoimmunity and immunological tolerance",
+      "points": [
+        "Central and peripheral tolerance",
+        "Organ-specific and systemic autoimmunity",
+        "Representative target antigens and autoantibodies"
+      ]
+    },
+    {
+      "title": "Hospital-acquired infections",
+      "points": [
+        "Hospital-acquired infections",
+        "CAUTI",
+        "SSI",
+        "VAP"
+      ]
+    },
+    {
+      "title": "Standard precautions and infection control",
+      "points": [
+        "Standard precautions",
+        "Blood spill management",
+        "Needlestick injury"
+      ]
+    },
+    {
+      "title": "Sterilization",
+      "points": [
+        "Sterilization techniques",
+        "Autoclave",
+        "Plasma sterilization"
+      ]
+    },
+    {
+      "title": "Biomedical waste management",
+      "points": [
+        "Biomedical waste handling"
+      ]
+    },
+    {
+      "title": "Antimicrobial stewardship",
+      "points": [
+        "Antimicrobial stewardship program"
+      ]
+    },
+    {
+      "title": "Fever of unknown origin",
+      "points": [
+        "Fever of unknown origin (FUO)"
+      ]
+    },
+    {
+      "title": "Enteric fever",
+      "points": [
+        "Enteric fever",
+        "Widal test"
+      ]
+    },
+    {
+      "title": "Weil–Felix test and rickettsial infections",
+      "points": [
+        "Weil–Felix test",
+        "Rickettsial infections"
+      ]
+    },
+    {
+      "title": "HIV infection and AIDS",
+      "points": [
+        "HIV/AIDS: pathogenesis, clinical features and lab diagnosis",
+        "NACO strategy for HIV"
+      ]
+    },
+    {
+      "title": "Lymphatic filariasis",
+      "points": ["Lymphatic filariasis"]
+    },
+    {
+      "title": "Visceral leishmaniasis (kala-azar)",
+      "points": ["Visceral leishmaniasis (kala-azar)"]
+    },
+    {
+      "title": "Malaria",
+      "points": ["Malaria"]
+    },
+    {
+      "title": "Systemic candidiasis",
+      "points": [
+        "Systemic candidiasis"
+      ]
+    },
+    {
+      "title": "Infective endocarditis",
+      "points": [
+        "Infective endocarditis"
+      ]
+    },
+    {
+      "title": "Leptospirosis",
+      "points": [
+        "Leptospirosis"
+      ]
+    },
+    {
+      "title": "Gas gangrene",
+      "points": [
+        "Clostridium perfringens / gas gangrene"
+      ]
+    },
+    {
+      "title": "Superficial and subcutaneous fungal infections",
+      "points": [
+        "Dermatophytosis",
+        "Mycetoma"
+      ]
+    },
+    {
+      "title": "Leprosy",
+      "points": [
+        "Leprosy classification"
+      ]
+    },
+    {
+      "title": "Anthrax",
+      "points": [
+        "Anthrax"
+      ]
+    },
+    {
+      "title": "Staphylococcal infections",
+      "points": [
+        "Staphylococcus infections",
+        "MRSA"
+      ]
+    },
+    {
+      "title": "Viral skin infection",
+      "points": [
+        "Varicella-zoster virus (VZV)"
+      ]
+    },
+    {
+      "title": "Acute bacterial meningitis",
+      "points": [
+        "Acute bacterial meningitis"
+      ]
+    },
+    {
+      "title": "Rabies",
+      "points": [
+        "Rabies"
+      ]
+    },
+    {
+      "title": "Neurocysticercosis",
+      "points": [
+        "Neurocysticercosis"
+      ]
+    },
+    {
+      "title": "Poliomyelitis",
+      "points": [
+        "Poliomyelitis"
+      ]
+    },
+    {
+      "title": "Cryptococcal meningitis",
+      "points": [
+        "Cryptococcal meningitis"
+      ]
+    },
+    {
+      "title": "Tetanus",
+      "points": [
+        "Tetanus (handwritten on the source page)"
+      ]
+    },
+    {
+      "title": "Pulmonary tuberculosis",
+      "points": [
+        "Tuberculosis: types and molecular diagnosis"
+      ]
+    },
+    {
+      "title": "Aspergillosis",
+      "points": [
+        "Aspergillosis"
+      ]
+    },
+    {
+      "title": "COVID-19",
+      "points": ["COVID-19"]
+    },
+    {
+      "title": "Diphtheria",
+      "points": ["Diphtheria"]
+    },
+    {
+      "title": "Pertussis",
+      "points": ["Pertussis"]
+    },
+    {
+      "title": "Pneumococcal pneumonia",
+      "points": ["Pneumococcal pneumonia"]
+    },
+    {
+      "title": "Influenza",
+      "points": ["Influenza"]
+    },
+    {
+      "title": "Syphilis",
+      "points": [
+        "Syphilis"
+      ]
+    },
+    {
+      "title": "Plague",
+      "points": [
+        "Plague"
+      ]
+    },
+    {
+      "title": "Urinary and genital parasitic infections",
+      "points": [
+        "Parasitic infections (examples on source page are partly handwritten/unclear)"
+      ]
+    },
+    {
+      "title": "Cholera",
+      "points": ["Cholera"]
+    },
+    {
+      "title": "Hepatitis B",
+      "points": ["Hepatitis B"]
+    },
+    {
+      "title": "Ascariasis",
+      "points": ["Ascariasis"]
+    },
+    {
+      "title": "Giardiasis",
+      "points": ["Giardiasis"]
+    },
+    {
+      "title": "Intestinal amoebiasis",
+      "points": ["Entamoeba histolytica", "Intestinal amoebiasis"]
+    },
+    {
+      "title": "Food poisoning",
+      "points": ["Food poisoning"]
+    },
+    {
+      "title": "Escherichia coli infections",
+      "points": ["E. coli", "Diarrheagenic E. coli"]
+    },
+    {
+      "title": "Hydatid disease (human echinococcosis)",
+      "points": ["Hydatid disease", "Human Echinococcus"]
+    },
+    {
+      "title": "Hookworm infection",
+      "points": ["Hookworm infection"]
+    },
+    {
+      "title": "Amoebic liver abscess",
+      "points": ["Amoebic liver abscess"]
+    },
+    {
+      "title": "Post-transplant and opportunistic infections",
+      "points": [
+        "Post-transplant infections",
+        "Opportunistic infections"
+      ]
+    }
+  ]
+}

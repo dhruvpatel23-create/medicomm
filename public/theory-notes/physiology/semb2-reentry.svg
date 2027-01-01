@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>How re-entry starts</title>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#203347"/>
+</marker>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#175786"/>
+</marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#96344b"/>
+</marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#116557"/>
+</marker>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#64468c"/>
+</marker>
+<marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#4e6377"/>
+</marker>
+</defs>
+<rect x="1" y="1" width="998" height="678" rx="13" fill="#fbfaf6" stroke="#bdcbd2" stroke-width="2"/>
+<text x="500" y="56" text-anchor="middle" fill="#203347" font-size="37" font-weight="750">How re-entry starts</text>
+<text x="500" y="92" text-anchor="middle" fill="#4e6377" font-size="22" font-weight="460">Unidirectional block plus a route that returns to recovered tissue</text>
+<rect x="55" y="133" width="415" height="57" rx="13" fill="#ebf4fb" stroke="#175786" stroke-width="2"/>
+<text x="262.5" y="168.5" text-anchor="middle" fill="#175786" font-size="23" font-weight="740">1. Premature impulse</text>
+<rect x="530" y="133" width="415" height="57" rx="13" fill="#e9f6ef" stroke="#116557" stroke-width="2"/>
+<text x="737.5" y="168.5" text-anchor="middle" fill="#116557" font-size="22" font-weight="740">2. Return through recovered limb</text>
+<path d="M263 213V233H153V469H263M263 233H367V469H263V495" fill="none" stroke="#203347" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M736 213V233H626V469H736M736 233H841V469H736V495" fill="none" stroke="#203347" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M263 207V233H153V304" fill="none" stroke="#175786" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M263 212V233H367V458" fill="none" stroke="#175786" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M137 311L169 339M169 311L137 339" fill="none" stroke="#96344b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="115" y="371" text-anchor="middle" fill="#96344b" font-size="20" font-weight="600">Limb A</text>
+<text x="115" y="396" text-anchor="middle" fill="#96344b" font-size="20" font-weight="600">block</text>
+<text x="415" y="372" text-anchor="middle" fill="#175786" font-size="20" font-weight="600">Limb B</text>
+<text x="415" y="397" text-anchor="middle" fill="#175786" font-size="20" font-weight="600">slow</text>
+<path d="M834 469H626V248" fill="none" stroke="#116557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M635 233H841V420" fill="none" stroke="#116557" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="588" y="381" text-anchor="middle" fill="#116557" font-size="22" font-weight="600">A</text>
+<text x="880" y="381" text-anchor="middle" fill="#116557" font-size="22" font-weight="600">B</text>
+<text x="262" y="541" text-anchor="middle" fill="#203347" font-size="24" font-weight="600">Forward block in A</text>
+<text x="736" y="541" text-anchor="middle" fill="#116557" font-size="23" font-weight="600">Recovered A conducts upward</text>
+<rect x="109" y="580" width="782" height="60" rx="13" fill="#edf2f5" stroke="#203347" stroke-width="2"/>
+<text x="500" y="617" text-anchor="middle" fill="#203347" font-size="22" font-weight="740">If limb B can be activated again, the wave can keep circulating.</text>
+</svg>

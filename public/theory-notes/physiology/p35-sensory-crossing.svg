@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Where sensory pathways cross" font-family="Arial, Helvetica, sans-serif">
+  <title>Where sensory pathways cross</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Where sensory pathways cross</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Example sensory input enters the left spinal cord</text>
+  <rect x="51" y="146" width="898" height="98" rx="13" fill="#edf1f4" stroke="#bfccd6" stroke-width="2"/>
+  <rect x="51" y="253" width="898" height="126" rx="13" fill="#f0eeef" stroke="#cdc1c7" stroke-width="2"/>
+  <rect x="51" y="388" width="898" height="177" rx="13" fill="#eaf1f5" stroke="#bdd0dc" stroke-width="2"/>
+  <text x="167" y="183" fill="#1d3146" font-size="20" font-weight="600" text-anchor="middle">Thalamus</text>
+  <text x="158" y="292" fill="#1d3146" font-size="19" font-weight="600" text-anchor="middle">Caudal medulla</text>
+  <text x="155" y="430" fill="#1d3146" font-size="20" font-weight="600" text-anchor="middle">Spinal cord</text>
+  <path d="M501 146V565" fill="none" stroke="#4d6176" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+  <text x="370" y="131" fill="#1d3146" font-size="22" font-weight="600" text-anchor="middle">Left</text>
+  <text x="642" y="131" fill="#1d3146" font-size="22" font-weight="600" text-anchor="middle">Right</text>
+  <path d="M347 517V357H400Q464 357 502 323T602 287V184" fill="none" stroke="#185882" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <path d="M346 541V479H409Q461 479 502 434T666 394V185" fill="none" stroke="#a33348" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <text x="623" y="315" fill="#185882" font-size="19" font-weight="600" text-anchor="middle">Internal arcuate fibres</text>
+  <text x="625" y="344" fill="#185882" font-size="19" font-weight="600" text-anchor="middle">cross in medulla</text>
+  <text x="710" y="454" fill="#a33348" font-size="19" font-weight="600" text-anchor="middle">Spinothalamic fibres</text>
+  <text x="732" y="483" fill="#a33348" font-size="19" font-weight="600" text-anchor="middle">cross in spinal cord</text>
+  <text x="600" y="174" fill="#185882" font-size="19" font-weight="600" text-anchor="middle">VPL</text>
+  <text x="672" y="174" fill="#a33348" font-size="19" font-weight="600" text-anchor="middle">VPL</text>
+  <text x="211" y="528" fill="#1d3146" font-size="20" font-weight="600" text-anchor="middle">Left-sided input</text>
+  <path d="M84 608H129" fill="none" stroke="#185882" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="144" y="615" fill="#185882" font-size="23" font-weight="600" text-anchor="start">Dorsal column pathway</text>
+  <path d="M564 608H610" fill="none" stroke="#a33348" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="626" y="615" fill="#a33348" font-size="23" font-weight="600" text-anchor="start">Anterolateral pathway</text>
+</svg>

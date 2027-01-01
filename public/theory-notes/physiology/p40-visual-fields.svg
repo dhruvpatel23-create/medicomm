@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Visual field defects by lesion level" font-family="Arial, Helvetica, sans-serif">
+  <title>Visual field defects by lesion level</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Visual field defects by lesion level</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Patient's view. Shading indicates which part of the field is lost.</text>
+  <rect x="25" y="151" width="302" height="401" rx="13" fill="#fff" stroke="#bdcbd3" stroke-width="2"/>
+  <text x="176" y="195" fill="#1d3146" font-size="20" font-weight="600" text-anchor="middle">Left optic nerve</text>
+  <text x="176" y="235" fill="#4d6176" font-size="18" font-weight="600" text-anchor="middle">Monocular field loss</text>
+  <clipPath id="l1">
+  <circle cx="101" cy="350" r="60"/>
+  </clipPath>
+  <circle cx="101" cy="350" r="60" fill="#f8f5ef"/>
+  <g clip-path="url(#l1)">
+  <circle cx="101" cy="350" r="60" fill="#a65c70"/>
+  </g>
+  <circle cx="101" cy="350" r="60" fill="none" stroke="#324c63" stroke-width="3"/>
+  <circle cx="101" cy="350" r="3" fill="#324c63"/>
+  <path d="M101 290V410" fill="none" stroke="#4d6176" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <clipPath id="r1">
+  <circle cx="251" cy="350" r="60"/>
+  </clipPath>
+  <circle cx="251" cy="350" r="60" fill="#f8f5ef"/>
+  <g clip-path="url(#r1)">
+  </g>
+  <circle cx="251" cy="350" r="60" fill="none" stroke="#324c63" stroke-width="3"/>
+  <circle cx="251" cy="350" r="3" fill="#324c63"/>
+  <path d="M251 290V410" fill="none" stroke="#4d6176" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <text x="101" y="448" fill="#1d3146" font-size="19" font-weight="600" text-anchor="middle">Left eye</text>
+  <text x="251" y="448" fill="#1d3146" font-size="19" font-weight="600" text-anchor="middle">Right eye</text>
+  <rect x="349" y="151" width="302" height="401" rx="13" fill="#fff" stroke="#bdcbd3" stroke-width="2"/>
+  <text x="500" y="195" fill="#1d3146" font-size="20" font-weight="600" text-anchor="middle">Central optic chiasm</text>
+  <text x="500" y="235" fill="#4d6176" font-size="18" font-weight="600" text-anchor="middle">Bitemporal hemianopia</text>
+  <clipPath id="l2">
+  <circle cx="425" cy="350" r="60"/>
+  </clipPath>
+  <circle cx="425" cy="350" r="60" fill="#f8f5ef"/>
+  <g clip-path="url(#l2)">
+  <rect x="365" y="289" width="60" height="122" rx="0" fill="#a65c70" stroke="none" stroke-width="2"/>
+  </g>
+  <circle cx="425" cy="350" r="60" fill="none" stroke="#324c63" stroke-width="3"/>
+  <circle cx="425" cy="350" r="3" fill="#324c63"/>
+  <path d="M425 290V410" fill="none" stroke="#4d6176" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <clipPath id="r2">
+  <circle cx="575" cy="350" r="60"/>
+  </clipPath>
+  <circle cx="575" cy="350" r="60" fill="#f8f5ef"/>
+  <g clip-path="url(#r2)">
+  <rect x="575" y="289" width="60" height="122" rx="0" fill="#a65c70" stroke="none" stroke-width="2"/>
+  </g>
+  <circle cx="575" cy="350" r="60" fill="none" stroke="#324c63" stroke-width="3"/>
+  <circle cx="575" cy="350" r="3" fill="#324c63"/>
+  <path d="M575 290V410" fill="none" stroke="#4d6176" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <text x="425" y="448" fill="#1d3146" font-size="19" font-weight="600" text-anchor="middle">Left eye</text>
+  <text x="575" y="448" fill="#1d3146" font-size="19" font-weight="600" text-anchor="middle">Right eye</text>
+  <rect x="673" y="151" width="302" height="401" rx="13" fill="#fff" stroke="#bdcbd3" stroke-width="2"/>
+  <text x="824" y="195" fill="#1d3146" font-size="20" font-weight="600" text-anchor="middle">Left postchiasmal pathway</text>
+  <text x="824" y="235" fill="#4d6176" font-size="18" font-weight="600" text-anchor="middle">Right homonymous hemianopia</text>
+  <clipPath id="l3">
+  <circle cx="749" cy="350" r="60"/>
+  </clipPath>
+  <circle cx="749" cy="350" r="60" fill="#f8f5ef"/>
+  <g clip-path="url(#l3)">
+  <rect x="749" y="289" width="60" height="122" rx="0" fill="#a65c70" stroke="none" stroke-width="2"/>
+  </g>
+  <circle cx="749" cy="350" r="60" fill="none" stroke="#324c63" stroke-width="3"/>
+  <circle cx="749" cy="350" r="3" fill="#324c63"/>
+  <path d="M749 290V410" fill="none" stroke="#4d6176" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <clipPath id="r3">
+  <circle cx="899" cy="350" r="60"/>
+  </clipPath>
+  <circle cx="899" cy="350" r="60" fill="#f8f5ef"/>
+  <g clip-path="url(#r3)">
+  <rect x="899" y="289" width="60" height="122" rx="0" fill="#a65c70" stroke="none" stroke-width="2"/>
+  </g>
+  <circle cx="899" cy="350" r="60" fill="none" stroke="#324c63" stroke-width="3"/>
+  <circle cx="899" cy="350" r="3" fill="#324c63"/>
+  <path d="M899 290V410" fill="none" stroke="#4d6176" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <text x="749" y="448" fill="#1d3146" font-size="19" font-weight="600" text-anchor="middle">Left eye</text>
+  <text x="899" y="448" fill="#1d3146" font-size="19" font-weight="600" text-anchor="middle">Right eye</text>
+  <text x="500" y="602" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">The test is interpreted in visual field coordinates, with nasal and temporal fields on opposite sides.</text>
+  <text x="500" y="632" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Nasal retinal fibres cross. Temporal retinal fibres remain uncrossed.</text>
+</svg>

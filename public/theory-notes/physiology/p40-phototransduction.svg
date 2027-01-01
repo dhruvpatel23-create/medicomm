@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Phototransduction in rods and cones" font-family="Arial, Helvetica, sans-serif">
+  <title>Phototransduction in rods and cones</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Phototransduction in rods and cones</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Light changes the synaptic signal by closing cGMP-gated channels</text>
+  <rect x="41" y="131" width="437" height="65" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="259.5" y="170.5" fill="#654393" font-size="26" font-weight="750" text-anchor="middle">Dark</text>
+  <rect x="522" y="131" width="437" height="65" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="740.5" y="170.5" fill="#185882" font-size="26" font-weight="750" text-anchor="middle">Light</text>
+  <rect x="41" y="216" width="437" height="89" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="259.5" y="252.5" fill="#654393" font-size="23" font-weight="750" text-anchor="middle">cGMP remains relatively high</text>
+  <text x="259.5" y="282.5" fill="#654393" font-size="23" font-weight="510" text-anchor="middle">Cation channels stay open</text>
+  <rect x="522" y="216" width="437" height="89" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="740.5" y="252.5" fill="#185882" font-size="22" font-weight="750" text-anchor="middle">Opsin → transducin → PDE6</text>
+  <text x="740.5" y="282.5" fill="#185882" font-size="22" font-weight="510" text-anchor="middle">cGMP falls. Cation channels close.</text>
+  <path d="M260 305V358" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <path d="M741 305V358" fill="none" stroke="#185882" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <rect x="41" y="359" width="437" height="87" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="259.5" y="394.5" fill="#654393" font-size="21" font-weight="750" text-anchor="middle">Dark current continues</text>
+  <text x="259.5" y="424.5" fill="#654393" font-size="21" font-weight="510" text-anchor="middle">Photoreceptor is relatively depolarised</text>
+  <rect x="522" y="359" width="437" height="87" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="740.5" y="394.5" fill="#185882" font-size="22" font-weight="750" text-anchor="middle">Inward current falls</text>
+  <text x="740.5" y="424.5" fill="#185882" font-size="22" font-weight="510" text-anchor="middle">Photoreceptor hyperpolarises</text>
+  <path d="M260 447V502" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <path d="M741 447V502" fill="none" stroke="#185882" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <rect x="41" y="503" width="437" height="65" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="259.5" y="542.5" fill="#654393" font-size="23" font-weight="750" text-anchor="middle">More glutamate release</text>
+  <rect x="522" y="503" width="437" height="65" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="740.5" y="542.5" fill="#185882" font-size="23" font-weight="750" text-anchor="middle">Less glutamate release</text>
+  <text x="500" y="631" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Reduced glutamate excites ON bipolar cells and reduces OFF bipolar activity.</text>
+</svg>

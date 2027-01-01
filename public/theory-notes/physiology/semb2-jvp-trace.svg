@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Arterial and jugular waveforms</title>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#203347"/>
+</marker>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#175786"/>
+</marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#96344b"/>
+</marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#116557"/>
+</marker>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#64468c"/>
+</marker>
+<marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+<path d="M0 0L10 5 0 10Z" fill="#4e6377"/>
+</marker>
+</defs>
+<rect x="1" y="1" width="998" height="678" rx="13" fill="#fbfaf6" stroke="#bdcbd2" stroke-width="2"/>
+<text x="500" y="56" text-anchor="middle" fill="#203347" font-size="37" font-weight="750">Arterial and jugular waveforms</text>
+<text x="500" y="92" text-anchor="middle" fill="#4e6377" font-size="22" font-weight="460">One schematic heartbeat, with time aligned between traces</text>
+<rect x="101" y="135" width="816" height="173" rx="13" fill="#fbf1f1" stroke="#bdcbd2" stroke-width="2"/>
+<rect x="101" y="340" width="816" height="178" rx="13" fill="#edf5fa" stroke="#bdcbd2" stroke-width="2"/>
+<text x="190" y="166" text-anchor="middle" fill="#96344b" font-size="22" font-weight="740">Central arterial</text>
+<text x="217" y="370" text-anchor="middle" fill="#175786" font-size="22" font-weight="740">Jugular venous</text>
+<path d="M107 281H259C283 281 286 230 309 195S348 153 387 164C464 183 537 198 607 215L620 230L633 220Q650 215 688 240T795 274Q846 280 911 281" fill="none" stroke="#96344b" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107 453H151Q179 452 198 418Q221 375 242 435Q257 457 278 454Q293 438 308 429Q322 429 339 445Q365 465 401 484Q419 492 437 485Q481 442 529 430Q571 421 630 387Q657 374 682 425Q710 483 746 494Q782 481 839 463Q862 455 911 453" fill="none" stroke="#175786" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="620" y="273" text-anchor="middle" fill="#96344b" font-size="18" font-weight="600">Dicrotic notch</text>
+<path d="M620 251V232" fill="none" stroke="#96344b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="213" y="411" text-anchor="middle" fill="#175786" font-size="22" font-weight="600">a</text>
+<text x="308" y="417" text-anchor="middle" fill="#175786" font-size="22" font-weight="600">c</text>
+<text x="429" y="512" text-anchor="middle" fill="#175786" font-size="22" font-weight="600">x</text>
+<text x="654" y="373" text-anchor="middle" fill="#175786" font-size="22" font-weight="600">v</text>
+<text x="756" y="514" text-anchor="middle" fill="#175786" font-size="22" font-weight="600">y</text>
+<path d="M105 552H917" fill="none" stroke="#4e6377" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#slate)"/>
+<text x="519" y="585" text-anchor="middle" fill="#203347" font-size="21" font-weight="600">Time →</text>
+<text x="500" y="625" text-anchor="middle" fill="#4e6377" font-size="21" font-weight="600">a: atrial contraction     v: atrial filling     y: early ventricular filling</text>
+</svg>

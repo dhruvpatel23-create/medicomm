@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Direction of intestinal peristalsis" font-family="Arial, Helvetica, sans-serif">
+  <title>Direction of intestinal peristalsis</title>
+  <defs>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#192d40"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116759"/>
+  </marker>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#155583"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33148"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#663c90"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#d0dbe1" stroke-width="2"/>
+  <text x="500" y="56" fill="#192d40" font-size="36" text-anchor="middle" font-weight="750">Direction of intestinal peristalsis</text>
+  <text x="500" y="91" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">A local enteric reflex propels a bolus from oral to aboral</text>
+  <rect x="75" y="133" width="352" height="89" rx="16" fill="#fbebef" stroke="#a33148" stroke-width="2"/>
+  <text x="251" y="169.5" fill="#a33148" font-size="23" text-anchor="middle" font-weight="750">Behind the bolus</text>
+  <text x="251" y="199.5" fill="#a33148" font-size="23" text-anchor="middle" font-weight="470">ACh and substance P</text>
+  <rect x="573" y="133" width="352" height="89" rx="16" fill="#eaf3fa" stroke="#155583" stroke-width="2"/>
+  <text x="749" y="169.5" fill="#155583" font-size="23" text-anchor="middle" font-weight="750">Ahead of the bolus</text>
+  <text x="749" y="199.5" fill="#155583" font-size="23" text-anchor="middle" font-weight="470">Nitric oxide and VIP</text>
+  <path d="M249 223V317" fill="none" stroke="#a33148" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <path d="M752 224V279" fill="none" stroke="#155583" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <path d="M83 318C230 306 246 358 369 352C482 348 548 275 659 279C770 279 818 319 917 318 L917 419C818 419 770 460 659 460C548 462 482 386 369 384C246 377 230 430 83 419Z" fill="#ffeadf" stroke="#b35546" stroke-width="8"/>
+  <ellipse cx="503" cy="368" rx="65" ry="27" fill="#dfaa61" stroke="#805627" stroke-width="3"/>
+  <path d="M580 367H855" fill="none" stroke="#116759" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <text x="708" y="350" fill="#116759" font-size="23" text-anchor="middle" font-weight="600">Bolus moves</text>
+  <text x="237" y="475" fill="#a33148" font-size="23" text-anchor="middle" font-weight="600">Circular muscle contracts</text>
+  <text x="737" y="497" fill="#155583" font-size="23" text-anchor="middle" font-weight="600">Circular muscle relaxes</text>
+  <rect x="133" y="554" width="734" height="67" rx="16" fill="#e8f6ef" stroke="#116759" stroke-width="2"/>
+  <text x="500" y="594.5" fill="#116759" font-size="26" text-anchor="middle" font-weight="750">Higher pressure behind → lower resistance ahead</text>
+</svg>

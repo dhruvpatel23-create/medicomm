@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Sleep architecture across one night" font-family="Arial, Helvetica, sans-serif">
+  <title>Sleep architecture across one night</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Sleep architecture across one night</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Illustrative hypnogram. The number and length of cycles vary.</text>
+  <rect x="143" y="133" width="769" height="341" rx="4" fill="#fff" stroke="#bdcbd3" stroke-width="2"/>
+  <text x="120" y="168" fill="#1d3146" font-size="22" font-weight="600" text-anchor="end">Wake</text>
+  <path d="M145 161H911" fill="none" stroke="#4d6176" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+  <text x="120" y="225" fill="#1d3146" font-size="22" font-weight="600" text-anchor="end">REM</text>
+  <path d="M145 218H911" fill="none" stroke="#4d6176" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+  <text x="120" y="285" fill="#1d3146" font-size="22" font-weight="600" text-anchor="end">N1</text>
+  <path d="M145 278H911" fill="none" stroke="#4d6176" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+  <text x="120" y="356" fill="#1d3146" font-size="22" font-weight="600" text-anchor="end">N2</text>
+  <path d="M145 349H911" fill="none" stroke="#4d6176" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+  <text x="120" y="432" fill="#1d3146" font-size="22" font-weight="600" text-anchor="end">N3</text>
+  <path d="M145 425H911" fill="none" stroke="#4d6176" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+  <path d="M144 161H153.6V278H167.04V349H193.92000000000002V425H246.72V349H280.32V218H302.4V349H339.84000000000003V425H361.92V349H417.6V218H448.32V161H456.96V278H474.24V349H533.76V425H554.88V349H594.24V218H638.4000000000001V349H712.3199999999999V218H772.8V278H787.2V349H833.28V218H900.48V161H912V161" fill="none" stroke="#185882" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M280.32 218H302.4" fill="none" stroke="#654393" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M417.6 218H448.32" fill="none" stroke="#654393" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M594.24 218H638.4000000000001" fill="none" stroke="#654393" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M712.3199999999999 218H772.8" fill="none" stroke="#654393" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M833.28 218H900.48" fill="none" stroke="#654393" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M144 477v10" fill="none" stroke="#1d3146" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="144" y="518" fill="#1d3146" font-size="22" font-weight="600" text-anchor="middle">0</text>
+  <path d="M336 477v10" fill="none" stroke="#1d3146" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="336" y="518" fill="#1d3146" font-size="22" font-weight="600" text-anchor="middle">2</text>
+  <path d="M528 477v10" fill="none" stroke="#1d3146" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="528" y="518" fill="#1d3146" font-size="22" font-weight="600" text-anchor="middle">4</text>
+  <path d="M720 477v10" fill="none" stroke="#1d3146" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="720" y="518" fill="#1d3146" font-size="22" font-weight="600" text-anchor="middle">6</text>
+  <path d="M912 477v10" fill="none" stroke="#1d3146" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="912" y="518" fill="#1d3146" font-size="22" font-weight="600" text-anchor="middle">8</text>
+  <text x="500" y="557" fill="#4d6176" font-size="22" font-weight="480" text-anchor="middle">Hours after bedtime</text>
+  <text x="500" y="622" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Deep NREM sleep (N3) predominates early. REM periods tend to lengthen later.</text>
+</svg>

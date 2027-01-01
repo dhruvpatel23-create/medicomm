@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Adrenal cortical steroid synthesis" font-family="Arial, Helvetica, sans-serif">
+  <title>Adrenal cortical steroid synthesis</title>
+  <defs>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#192d40"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116759"/>
+  </marker>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#155583"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33148"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#663c90"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#d0dbe1" stroke-width="2"/>
+  <text x="500" y="56" fill="#192d40" font-size="36" text-anchor="middle" font-weight="750">Adrenal cortical steroid synthesis</text>
+  <text x="500" y="91" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">The available enzymes determine the main product in each zone</text>
+  <rect x="210" y="129" width="580" height="78" rx="16" fill="#f1f4f5" stroke="#192d40" stroke-width="2"/>
+  <text x="500" y="160" fill="#192d40" font-size="21" text-anchor="middle" font-weight="750">Cholesterol → pregnenolone</text>
+  <text x="500" y="190" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">StAR delivers substrate. CYP11A1 cleaves the side chain.</text>
+  <path d="M500 208V244H174M500 244H825" fill="none" stroke="#192d40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M174 244V276" fill="none" stroke="#116759" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <path d="M500 245V276" fill="none" stroke="#a33148" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <path d="M825 244V276" fill="none" stroke="#663c90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="25" y="278" width="298" height="94" rx="16" fill="#e8f6ef" stroke="#116759" stroke-width="2"/>
+  <text x="174" y="317" fill="#116759" font-size="20" text-anchor="middle" font-weight="750">Glomerulosa</text>
+  <text x="174" y="347" fill="#116759" font-size="20" text-anchor="middle" font-weight="470">CYP17A1 absent</text>
+  <rect x="351" y="278" width="298" height="94" rx="16" fill="#fbebef" stroke="#a33148" stroke-width="2"/>
+  <text x="500" y="317" fill="#a33148" font-size="20" text-anchor="middle" font-weight="750">Fasciculata</text>
+  <text x="500" y="347" fill="#a33148" font-size="20" text-anchor="middle" font-weight="470">17α-hydroxylation</text>
+  <rect x="677" y="278" width="298" height="94" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="826" y="317" fill="#663c90" font-size="20" text-anchor="middle" font-weight="750">Reticularis</text>
+  <text x="826" y="347" fill="#663c90" font-size="20" text-anchor="middle" font-weight="470">17,20-lyase activity</text>
+  <path d="M174 373V427" fill="none" stroke="#116759" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <path d="M500 373V427" fill="none" stroke="#a33148" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <path d="M825 373V427" fill="none" stroke="#663c90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="25" y="428" width="298" height="111" rx="16" fill="#e8f6ef" stroke="#116759" stroke-width="2"/>
+  <text x="174" y="475.5" fill="#116759" font-size="24" text-anchor="middle" font-weight="750">CYP11B2</text>
+  <text x="174" y="505.5" fill="#116759" font-size="24" text-anchor="middle" font-weight="470">Aldosterone</text>
+  <rect x="351" y="428" width="298" height="111" rx="16" fill="#fbebef" stroke="#a33148" stroke-width="2"/>
+  <text x="500" y="475.5" fill="#a33148" font-size="24" text-anchor="middle" font-weight="750">CYP11B1</text>
+  <text x="500" y="505.5" fill="#a33148" font-size="24" text-anchor="middle" font-weight="470">Cortisol</text>
+  <rect x="677" y="428" width="298" height="111" rx="16" fill="#f2ecfa" stroke="#663c90" stroke-width="2"/>
+  <text x="826" y="475.5" fill="#663c90" font-size="22" text-anchor="middle" font-weight="750">Adrenal androgens</text>
+  <text x="826" y="505.5" fill="#663c90" font-size="22" text-anchor="middle" font-weight="470">DHEA and DHEAS</text>
+  <text x="500" y="607" fill="#192d40" font-size="21" text-anchor="middle" font-weight="470">21-hydroxylase participates in the aldosterone and cortisol pathways.</text>
+</svg>

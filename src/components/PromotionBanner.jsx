@@ -3,12 +3,13 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowUpRight, CalendarDays, Check, CheckCircle2, Clock3, LoaderCircle, Sparkles, X } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import { HOME_PROMOTION } from '../lib/homePromotion.mjs';
 import './promotion-banner.css';
 
 export default function PromotionBanner({ userId, onSignIn, onOpenTest }) {
   const queryClient = useQueryClient();
   const queryKey = ['home-promotion', userId];
-  const { data, isPending, error: loadError, refetch } = useQuery({ queryKey,
+  const { data, error: loadError, refetch } = useQuery({ queryKey,
     queryFn: () => apiRequest('/api/promotions/current'), refetchOnWindowFocus: true, retry: 1 });
   const [clock, setClock] = useState(Date.now);
   const [busy, setBusy] = useState(false);
@@ -25,12 +26,11 @@ export default function PromotionBanner({ userId, onSignIn, onOpenTest }) {
     };
   }, []);
 
-  if (isPending) return <div className="promotion-loading" role="status">Loading upcoming events…</div>;
-  if (loadError) return <div className="promotion-loading">Upcoming events could not be loaded. <button type="button" onClick={() => refetch()}>Try again</button></div>;
-  if (!data?.promotion) return null;
-  const promotion = data.promotion;
+  const promotion = data ? data.promotion : HOME_PROMOTION;
+  if (!promotion?.enabled) return null;
+  const registered = data?.registered;
   const remaining = Math.max(0, Date.parse(promotion.startsAt) - clock);
-  const open = data.registrationOpen && remaining > 0;
+  const open = (data?.registrationOpen ?? true) && remaining > 0;
   const canEnter = Boolean(promotion.testId && onOpenTest && clock >= Date.parse(promotion.waitingRoomOpensAt));
   const live = canEnter && remaining === 0 && clock < Date.parse(promotion.latestStartAt);
   const enter = () => userId ? onOpenTest() : onSignIn();
@@ -46,7 +46,7 @@ export default function PromotionBanner({ userId, onSignIn, onOpenTest }) {
 
   async function register() {
     if (!userId) { onSignIn(); return; }
-    if (pending.current || data.registered || !open) return;
+    if (!data || pending.current || registered || !open) return;
     pending.current = true;
     setBusy(true);
     setError('');
@@ -76,13 +76,14 @@ export default function PromotionBanner({ userId, onSignIn, onOpenTest }) {
         <div className="promotion-countdown" role="timer" aria-label="Time until the grand test" aria-live="off">
           {countdown.map(([value, label]) => <div key={label}><strong>{String(value).padStart(2, '0')}</strong><span>{label}</span></div>)}
         </div>
-        {(open || !canEnter) && <button className="promotion-register" type="button" onClick={register} disabled={busy || data.registered || !open}>
-          {busy ? <><LoaderCircle size={18} className="promotion-spinner" aria-hidden="true" /> Registering…</> : data.registered ? <><Check size={18} aria-hidden="true" /> You're registered</> : open ? <>Register for the grand test <ArrowUpRight size={19} aria-hidden="true" /></> : 'Registration closed'}
+        {(open || !canEnter) && <button className="promotion-register" type="button" onClick={register} disabled={busy || registered || !open || Boolean(userId && !data)}>
+          {busy ? <><LoaderCircle size={18} className="promotion-spinner" aria-hidden="true" /> Registering…</> : registered ? <><Check size={18} aria-hidden="true" /> You're registered</> : open ? <>Register for the grand test <ArrowUpRight size={19} aria-hidden="true" /></> : 'Registration closed'}
         </button>}
         {canEnter && <button className="promotion-register" type="button" onClick={enter}>
           {remaining ? 'Enter waiting room' : live ? 'Open Grand Test' : 'View Grand Test'} <ArrowUpRight size={19} aria-hidden="true" />
         </button>}
-        <p className="promotion-action-note">{live ? 'New attempts can start until 2:30 pm IST.' : data.registered ? 'Your registration is confirmed.' : !userId ? 'Sign in with your Medulla account to take the test.' : 'One official attempt per learner.'}</p>
+        <p className="promotion-action-note">{live ? 'New attempts can start until 2:30 pm IST.' : registered ? 'Your registration is confirmed.' : !userId ? 'Sign in with your Medulla account to take the test.' : 'One official attempt per learner.'}</p>
+        {loadError && <p className="promotion-error" role="alert">Registration status could not be loaded. <button className="promotion-retry" type="button" onClick={() => refetch()}>Try again</button></p>}
         {error && <p className="promotion-error" role="alert">{error}</p>}
       </div>
     </section>

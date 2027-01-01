@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="770" viewBox="0 0 1000 770">
+<rect width="1000" height="770" rx="18" fill="#fffdf7"/>
+<g fill="#263039" font-family="system-ui,Segoe UI,sans-serif"><text x="500" y="45" font-size="33" fill="#263039" text-anchor="middle" font-weight="700">Left heart Wiggers diagram</text>
+<rect x="177" y="139" width="705" height="540" fill="#fbf7ed"/>
+<g stroke="#b9b2a7" stroke-width="2" stroke-dasharray="6 7">
+<path d="M310 139V679 M390 139V679 M605 139V679 M680 139V679"/>
+</g>
+<text x="310" y="87" font-size="20" fill="#263039" text-anchor="middle">Mitral closes</text><text x="390" y="117" font-size="20" fill="#263039" text-anchor="middle">Aortic opens</text><text x="605" y="87" font-size="20" fill="#263039" text-anchor="middle">Aortic closes</text><text x="680" y="117" font-size="20" fill="#263039" text-anchor="middle">Mitral opens</text>
+<text x="21" y="183" font-size="22" fill="#263039" >Pressure</text><text x="21" y="208" font-size="18" fill="#263039" >(mmHg)</text>
+<path d="M174 144V381H882" fill="none" stroke="#9f9384" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="130" y="173" font-size="17" fill="#263039" >120</text><text x="145" y="380" font-size="17" fill="#263039" >0</text>
+<path d="M180 246 C230 259 320 279 390 280 C420 224 442 172 488 164 C538 160 585 199 605 224 L613 233 L621 224 C691 257 785 267 881 282" fill="none" stroke="#9c3542" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180 369 C240 369 260 352 287 356 C301 358 308 365 310 365 C341 349 368 307 390 280 C430 183 459 166 490 166 C540 166 579 201 605 228 C640 317 664 361 680 366 C721 375 802 374 881 367" fill="none" stroke="#136f84" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180 372 C227 373 240 374 256 366 C276 351 296 361 310 364 C327 363 337 352 350 359 C391 370 422 374 483 370 C557 369 614 360 666 353 Q676 352 680 356 C704 372 753 374 881 370" fill="none" stroke="#31744e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M190 405h30" fill="none" stroke="#9c3542" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><text x="228" y="411" font-size="19" fill="#9c3542" >Aortic</text><path d="M360 405h30" fill="none" stroke="#136f84" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><text x="398" y="411" font-size="19" fill="#136f84" >Left ventricular</text><path d="M623 405h30" fill="none" stroke="#31744e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><text x="661" y="411" font-size="19" fill="#31744e" >Left atrial</text>
+<text x="21" y="480" font-size="22" fill="#263039" >LV volume</text><text x="21" y="507" font-size="18" fill="#263039" >(mL)</text>
+<path d="M174 450V561H882" fill="none" stroke="#9f9384" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="132" y="469" font-size="17" fill="#263039" >120</text><text x="145" y="551" font-size="17" fill="#263039" >50</text>
+<path d="M180 487 C240 486 275 463 310 462 H390 C455 470 487 530 555 541 Q578 546 605 546 H680 C725 543 744 514 777 506 Q817 497 881 494" fill="none" stroke="#725287" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="21" y="613" font-size="22" fill="#263039" >ECG</text>
+<path d="M180 613H233 Q248 584 266 613H288 L297 623 L304 578 L311 634 L322 613 H506 Q551 568 585 613H881" fill="none" stroke="#263039" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="246" y="592" font-size="17" fill="#263039" >P</text><text x="313" y="572" font-size="17" fill="#263039" >QRS</text><text x="547" y="584" font-size="17" fill="#263039" >T</text>
+<text x="21" y="675" font-size="22" fill="#263039" >Sounds</text>
+<path d="M180 665H297 L301 652 L306 677 L310 650 L315 675 L320 665H591 L597 655 L601 675 L605 651 L610 676 L615 665H881" fill="none" stroke="#9c3542" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="310" y="710" font-size="22" fill="#9c3542" text-anchor="middle">S1</text><text x="605" y="710" font-size="22" fill="#9c3542" text-anchor="middle">S2</text>
+<text x="889" y="738" font-size="19" fill="#263039" text-anchor="end">Time →</text></g>
+</svg>

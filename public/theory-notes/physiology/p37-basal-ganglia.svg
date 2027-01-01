@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Direct and indirect basal ganglia pathways" font-family="Arial, Helvetica, sans-serif">
+  <title>Direct and indirect basal ganglia pathways</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Direct and indirect basal ganglia pathways</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Classic circuit model for facilitating or restraining movement</text>
+  <rect x="342" y="116" width="316" height="59" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="500" y="152.5" fill="#185882" font-size="23" font-weight="750" text-anchor="middle">Excitatory cortical input (+)</text>
+  <path d="M500 176V198H131V242" fill="none" stroke="#116558" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <text x="500" y="223" fill="#116558" font-size="23" font-weight="600" text-anchor="middle">Direct pathway</text>
+  <rect x="29" y="245" width="207" height="59" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="132.5" y="281.5" fill="#116558" font-size="20" font-weight="750" text-anchor="middle">Striatum (D1)</text>
+  <rect x="268" y="245" width="207" height="59" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="371.5" y="281.5" fill="#116558" font-size="20" font-weight="750" text-anchor="middle">GPi/SNr</text>
+  <rect x="507" y="245" width="207" height="59" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="610.5" y="281.5" fill="#116558" font-size="20" font-weight="750" text-anchor="middle">Thalamus</text>
+  <rect x="746" y="245" width="207" height="59" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="849.5" y="281.5" fill="#116558" font-size="20" font-weight="750" text-anchor="middle">Less restraint</text>
+  <path d="M236 275h30" fill="none" stroke="#116558" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <text x="251" y="260" fill="#116558" font-size="20" font-weight="600" text-anchor="middle">−</text>
+  <path d="M475 275h30" fill="none" stroke="#116558" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <text x="490" y="260" fill="#116558" font-size="20" font-weight="600" text-anchor="middle">−</text>
+  <path d="M714 275h30" fill="none" stroke="#116558" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <text x="500" y="340" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Reduced GPi/SNr output disinhibits the thalamus.</text>
+  <path d="M656 146H982V374H132V414" fill="none" stroke="#a33348" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <text x="500" y="407" fill="#a33348" font-size="23" font-weight="600" text-anchor="middle">Indirect pathway</text>
+  <rect x="29" y="417" width="207" height="59" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="132.5" y="453.5" fill="#a33348" font-size="20" font-weight="750" text-anchor="middle">Striatum (D2)</text>
+  <rect x="268" y="417" width="207" height="59" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="371.5" y="453.5" fill="#a33348" font-size="20" font-weight="750" text-anchor="middle">GPe</text>
+  <rect x="507" y="417" width="207" height="59" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="610.5" y="453.5" fill="#a33348" font-size="20" font-weight="750" text-anchor="middle">STN</text>
+  <rect x="746" y="417" width="207" height="59" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="849.5" y="453.5" fill="#a33348" font-size="20" font-weight="750" text-anchor="middle">GPi/SNr</text>
+  <path d="M236 447h30" fill="none" stroke="#a33348" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <text x="251" y="432" fill="#a33348" font-size="20" font-weight="600" text-anchor="middle">−</text>
+  <path d="M475 447h30" fill="none" stroke="#a33348" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <text x="490" y="432" fill="#a33348" font-size="20" font-weight="600" text-anchor="middle">−</text>
+  <path d="M714 447h30" fill="none" stroke="#a33348" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <text x="729" y="432" fill="#a33348" font-size="20" font-weight="600" text-anchor="middle">+</text>
+  <path d="M851 476V518" fill="none" stroke="#a33348" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+  <text x="876" y="509" fill="#a33348" font-size="22" font-weight="600" text-anchor="middle">−</text>
+  <rect x="746" y="520" width="212" height="58" rx="13" fill="#faebee" stroke="#a33348" stroke-width="2"/>
+  <text x="852" y="556" fill="#a33348" font-size="21" font-weight="750" text-anchor="middle">Thalamus</text>
+  <text x="350" y="558" fill="#a33348" font-size="21" font-weight="600" text-anchor="middle">Increased GPi/SNr output restrains thalamus.</text>
+  <text x="500" y="634" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">+ Excitation    − Inhibition    STN = subthalamic nucleus</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Milk production and milk ejection" font-family="Arial, Helvetica, sans-serif">
+  <title>Milk production and milk ejection</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Milk production and milk ejection</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Suckling recruits two coordinated neuroendocrine pathways</text>
+  <rect x="298" y="130" width="404" height="65" rx="13" fill="#e9f3fa" stroke="#185882" stroke-width="2"/>
+  <text x="500" y="169.5" fill="#185882" font-size="25" font-weight="750" text-anchor="middle">Suckling → hypothalamic input</text>
+  <path d="M500 196V240H257M500 240H741" fill="none" stroke="#185882" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M257 240V275" fill="none" stroke="#116558" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <path d="M741 240V275" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="47" y="276" width="420" height="86" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="257" y="311" fill="#116558" font-size="22" font-weight="750" text-anchor="middle">Reduced dopamine inhibition</text>
+  <text x="257" y="341" fill="#116558" font-size="22" font-weight="510" text-anchor="middle">Anterior pituitary releases prolactin</text>
+  <rect x="531" y="276" width="420" height="86" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="741" y="311" fill="#654393" font-size="22" font-weight="750" text-anchor="middle">Hypothalamic neuron firing</text>
+  <text x="741" y="341" fill="#654393" font-size="22" font-weight="510" text-anchor="middle">Posterior pituitary releases oxytocin</text>
+  <path d="M257 362V417" fill="none" stroke="#116558" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <path d="M741 362V417" fill="none" stroke="#654393" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+  <rect x="47" y="418" width="420" height="95" rx="13" fill="#e8f5ee" stroke="#116558" stroke-width="2"/>
+  <text x="257" y="457.5" fill="#116558" font-size="23" font-weight="750" text-anchor="middle">Alveolar epithelial cells</text>
+  <text x="257" y="487.5" fill="#116558" font-size="23" font-weight="510" text-anchor="middle">Synthesise and secrete milk</text>
+  <rect x="531" y="418" width="420" height="95" rx="13" fill="#f0ebf9" stroke="#654393" stroke-width="2"/>
+  <text x="741" y="457.5" fill="#654393" font-size="23" font-weight="750" text-anchor="middle">Myoepithelial cells contract</text>
+  <text x="741" y="487.5" fill="#654393" font-size="23" font-weight="510" text-anchor="middle">Move existing milk into ducts</text>
+  <rect x="108" y="566" width="784" height="59" rx="13" fill="#edf2f5" stroke="#1d3146" stroke-width="2"/>
+  <text x="500" y="602.5" fill="#1d3146" font-size="21" font-weight="750" text-anchor="middle">Placental delivery lowers progesterone and allows copious secretion.</text>
+</svg>

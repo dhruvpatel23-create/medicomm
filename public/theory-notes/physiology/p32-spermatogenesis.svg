@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Spermatogenesis in the seminiferous epithelium" font-family="Arial, Helvetica, sans-serif">
+  <title>Spermatogenesis in the seminiferous epithelium</title>
+  <defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#185882"/>
+  </marker>
+  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#116558"/>
+  </marker>
+  <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#a33348"/>
+  </marker>
+  <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#654393"/>
+  </marker>
+  <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#1d3146"/>
+  </marker>
+  <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#4d6176"/>
+  </marker>
+  <marker id="white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+  <path d="M0 0L10 5 0 10Z" fill="#fff"/>
+  </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#fbfaf6" stroke="#cfdae0" stroke-width="2"/>
+  <text x="500" y="56" fill="#1d3146" font-size="37" font-weight="750" text-anchor="middle">Spermatogenesis in the seminiferous epithelium</text>
+  <text x="500" y="90" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Cell types are arranged from the basement membrane toward the lumen</text>
+  <rect x="55" y="137" width="615" height="423" rx="13" fill="#fff0e3" stroke="#d5a88c" stroke-width="2"/>
+  <rect x="55" y="137" width="615" height="63" rx="13" fill="#e9f3fa" stroke="#aac5d8" stroke-width="2"/>
+  <text x="351" y="175" fill="#185882" font-size="27" font-weight="600" text-anchor="middle">Lumen → released sperm</text>
+  <path d="M92 530H636" fill="none" stroke="#a33348" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M102 438H670" fill="none" stroke="#654393" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8"/>
+  <path d="M146 525C135 473 171 442 180 394C189 335 160 284 185 239C212 290 218 348 199 393C190 438 217 479 199 526Z" fill="#c7e5d7" stroke="#388a76" stroke-width="3"/>
+  <text x="181" y="593" fill="#116558" font-size="23" font-weight="600" text-anchor="middle">Sertoli cell</text>
+  <path d="M181 572V529" fill="none" stroke="#116558" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="280" cy="500" r="18" fill="#f1a8a8" stroke="#65465e" stroke-width="2"/>
+  <circle cx="324" cy="398" r="24" fill="#cca9e9" stroke="#65465e" stroke-width="2"/>
+  <circle cx="370" cy="338" r="18" fill="#c2b3e9" stroke="#65465e" stroke-width="2"/>
+  <circle cx="423" cy="273" r="14" fill="#9bd0c0" stroke="#65465e" stroke-width="2"/>
+  <circle cx="482" cy="229" r="10" fill="#91b7d9" stroke="#65465e" stroke-width="2"/>
+  <path d="M484 220Q511 216 523 196" fill="none" stroke="#185882" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M246 503V397" fill="none" stroke="#116558" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <path d="M246 386V272" fill="none" stroke="#116558" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <path d="M246 258V205" fill="none" stroke="#116558" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+  <path d="M300 500H685" fill="none" stroke="#a33348" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M349 398H685" fill="none" stroke="#654393" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M390 338H685" fill="none" stroke="#654393" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M438 273H685" fill="none" stroke="#116558" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M492 229H685" fill="none" stroke="#185882" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="693" y="235" fill="#185882" font-size="18" font-weight="600" text-anchor="start">Spermatozoon · n, 1C</text>
+  <text x="693" y="279" fill="#116558" font-size="18" font-weight="600" text-anchor="start">Spermatid · n, 1C</text>
+  <text x="693" y="344" fill="#654393" font-size="18" font-weight="600" text-anchor="start">Secondary spermatocyte · n, 2C</text>
+  <text x="693" y="404" fill="#654393" font-size="18" font-weight="600" text-anchor="start">Primary spermatocyte · 2n, 4C</text>
+  <text x="693" y="506" fill="#a33348" font-size="18" font-weight="600" text-anchor="start">Spermatogonium · 2n, 2C</text>
+  <text x="693" y="445" fill="#654393" font-size="18" font-weight="600" text-anchor="start">Sertoli tight-junction barrier</text>
+  <text x="393" y="552" fill="#a33348" font-size="19" font-weight="600" text-anchor="middle">Basement membrane</text>
+  <text x="500" y="635" fill="#4d6176" font-size="21" font-weight="480" text-anchor="middle">Meiosis I separates homologous chromosomes. Meiosis II separates sister chromatids.</text>
+</svg>

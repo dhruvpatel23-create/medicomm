@@ -35,6 +35,18 @@ test('real HTTP: auth, persistence, origins, limits, uploads and logout', { time
   const call = (route, method = 'GET', payload, extra = {}) => fetch(address + route, { method, headers: { 'Content-Type': 'application/json', Origin: 'http://localhost:5173', ...(cookie ? { Cookie: cookie } : {}), ...extra }, body: payload === undefined ? undefined : JSON.stringify(payload) });
   assert.equal((await call('/health/ready')).status, 200);
   assert.equal((await call('/api/auth/session')).status, 401);
+  const guestResponse = await call('/api/practice');
+  assert.equal(guestResponse.status, 200);
+  const guestLibrary = await guestResponse.json();
+  for (const groups of [guestLibrary.subjects, guestLibrary.aiSubjects]) {
+    const questions = groups.flatMap(group => group.questions);
+    assert.ok(questions.some(question => !question.locked && question.prompt));
+    const locked = questions.filter(question => question.locked);
+    assert.ok(locked.length > 0);
+    assert.ok(locked.every(question => !('prompt' in question) && !('answer' in question) && !('options' in question)));
+  }
+  assert.equal((await call('/api/practice/attempts', 'POST', {})).status, 401);
+  assert.equal((await call('/practice-question-bank.json')).status, 401);
   assert.equal((await call(`/uploads/${savedPage}`)).status, 401);
   const ownPage = await call(`/uploads/${savedPage}`, 'GET', undefined, { Cookie: 'medicomm_session=' + paidToken });
   assert.equal(ownPage.status, 200);
