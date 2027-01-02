@@ -212,6 +212,9 @@ export function createMobileReferenceService({ readDatabase, writeDatabase } = {
     }
     return await writeDatabase.transact((latest) => {
       ensureReferenceDataSeeded(latest);
+      if (latest.referenceCountries.length >= 500) {
+        throw new HttpError(429, "Country catalog limit reached.");
+      }
       const existing = latest.referenceCountries.find(
         (c) => c.name.toLowerCase() === cleanName.toLowerCase() || c.code.toUpperCase() === cleanCode,
       );
@@ -237,6 +240,9 @@ export function createMobileReferenceService({ readDatabase, writeDatabase } = {
     }
     return await writeDatabase.transact((latest) => {
       ensureReferenceDataSeeded(latest);
+      if (latest.referenceStates.length >= 5000) {
+        throw new HttpError(429, "State catalog limit reached.");
+      }
       const existing = latest.referenceStates.find(
         (s) => s.countryCode.toUpperCase() === cleanCountry && s.name.toLowerCase() === cleanName.toLowerCase(),
       );
@@ -265,6 +271,9 @@ export function createMobileReferenceService({ readDatabase, writeDatabase } = {
     }
     return await writeDatabase.transact((latest) => {
       ensureReferenceDataSeeded(latest);
+      if (latest.referenceCities.length >= 15000) {
+        throw new HttpError(429, "City catalog limit reached.");
+      }
       const existing = latest.referenceCities.find(
         (c) =>
           c.countryCode.toUpperCase() === cleanCountry

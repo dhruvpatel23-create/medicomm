@@ -2430,11 +2430,22 @@ const mobileAuthController = createMobileAuthController({
   parseRequestBody,
   sendJson,
 });
+let cachedPracticeQuestionCount = null;
+let cachedPracticeQuestionCountMtime = 0;
+function getCachedPracticeQuestionCount() {
+  const bank = readPracticeQuestionBank();
+  if (cachedPracticeQuestionCount !== null && practiceQuestionBankMtime === cachedPracticeQuestionCountMtime) {
+    return cachedPracticeQuestionCount;
+  }
+  cachedPracticeQuestionCount = getAllPracticeQuestions(buildPracticeLibrary(bank)).length;
+  cachedPracticeQuestionCountMtime = practiceQuestionBankMtime;
+  return cachedPracticeQuestionCount;
+}
 const mobileHomeService = createMobileHomeService({
   readDatabase,
   writeDatabase,
   tokenStatus,
-  getPracticeQuestionCount: () => getAllPracticeQuestions(buildPracticeLibrary(readPracticeQuestionBank())).length,
+  getPracticeQuestionCount: getCachedPracticeQuestionCount,
   shortNoteBank,
 });
 const mobileHomeController = createMobileHomeController({
@@ -4037,7 +4048,11 @@ async function handleRequest(request, response) {
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.setHeader('X-Frame-Options', 'DENY');
   response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  if (production) response.setHeader('Strict-Transport-Security', 'max-age=31536000');
+  response.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  response.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
+  response.setHeader('X-DNS-Prefetch-Control', 'off');
+  response.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  if (production) response.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   const started = Date.now();
   response.once('finish', () => console.log(JSON.stringify({ event: 'request', requestId, method: request.method, path: request.url?.split('?')[0], status: response.statusCode, durationMs: Date.now() - started })));
   response.once('close', () => {
@@ -4124,11 +4139,18 @@ async function handleRequest(request, response) {
         limitRequest('ai:global', 1000, 3600000);
       }
       if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method)) {
-        const imageRoute = url.pathname === '/api/profile' || /\/(?:messages|answers)$/.test(url.pathname) || url.pathname === '/api/short-notes/reviews' || url.pathname === '/api/notepad/draft';
+        const imageRoute = url.pathname === '/api/profile'
+          || url.pathname === '/api/mobile/v1/user/profile/photo'
+          || /\/(?:messages|answers|submit)$/.test(url.pathname)
+          || url.pathname === '/api/short-notes/reviews'
+          || url.pathname === '/api/notepad/draft';
         request.parsedBody = await readJson(request, imageRoute ? 8 * 1024 * 1024 : 256 * 1024);
       }
-      if (['/api/auth/login', '/api/auth/signup', '/api/auth/google', '/api/auth/verify-email', '/api/auth/resend-email', '/api/auth/forgot-password', '/api/auth/reset-password', '/api/auth/firebase/resend-verification', '/api/mobile/v1/auth/login', '/api/mobile/v1/auth/signup'].includes(url.pathname)) {
+      if (['/api/auth/login', '/api/auth/signup', '/api/auth/google', '/api/auth/verify-email', '/api/auth/resend-email', '/api/auth/forgot-password', '/api/auth/reset-password', '/api/auth/firebase/resend-verification', '/api/mobile/v1/auth/login', '/api/mobile/v1/auth/signup', '/api/mobile/v1/auth/register', '/api/mobile/v1/auth/forgot-password', '/api/mobile/v1/auth/reset-password', '/api/mobile/v1/auth/oauth'].includes(url.pathname)) {
         limitAuthentication(limitRequest, peer, url.pathname, request.parsedBody);
+      }
+      if (request.method === 'POST' && /^\/api\/mobile\/v1\/reference\/(?:countries|states|cities)$/.test(url.pathname)) {
+        limitRequest(`ref-add:${peer}`, 20, 60000);
       }
       if (url.pathname.startsWith('/api/mobile/v1/')) {
         return await handleMobileApi(request, response, url);
@@ -4346,7 +4368,16 @@ server.maxRequestsPerSocket = 1000;
 server.on("upgrade", (request, socket) => {
   const url = new URL(request.url ?? "/", "http://localhost");
   if (url.pathname === "/api/mobile/v1/ws") {
-    mobileRealtimeService.handleWebSocketUpgrade(request, socket, url);
+    try {
+      const peer = process.env.TRUST_PROXY === 'true'
+        ? String(request.headers['x-forwarded-for'] || request.socket.remoteAddress).split(',').at(-1).trim()
+        : request.socket.remoteAddress;
+      limitRequest(`ws:${peer}`, 30, 60000);
+      mobileRealtimeService.handleWebSocketUpgrade(request, socket, url);
+    } catch {
+      socket.write("HTTP/1.1 429 Too Many Requests\r\nConnection: close\r\n\r\n");
+      socket.destroy();
+    }
     return;
   }
   socket.destroy();

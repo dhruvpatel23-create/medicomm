@@ -88,6 +88,17 @@ export function createMobileRealtimeService({ readDatabase }) {
       set = new Set();
       map.set(userId, set);
     }
+    // Cap concurrent real-time connections per user to prevent socket-exhaustion DoS.
+    if (set.size >= 5) {
+      const oldest = set.values().next().value;
+      set.delete(oldest);
+      try {
+        oldest.destroy?.();
+        oldest.end?.();
+      } catch {
+        // Ignore close errors on evicted socket.
+      }
+    }
     set.add(client);
   }
 
