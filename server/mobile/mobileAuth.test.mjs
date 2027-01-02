@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { Readable } from "node:stream";
 import { createStateStore } from "../stateStore.mjs";
+import { parseMultipartFormData, bufferToImageDataUrl } from "./middleware/multipartParser.mjs";
 import { subscriptionDetails } from "../subscriptions.mjs";
 import { tokenStatus } from "../tokens.mjs";
 import { createMobileAuthService } from "./services/mobileAuthService.mjs";
@@ -153,4 +155,47 @@ test("mobile auth rejects invalid payloads with 400", async () => {
     ),
     (err) => err.status === 400,
   );
+});
+
+test("mobile auth signup parses multipart/form-data with PNG image", async () => {
+  const { router } = makeFixture();
+  const boundary = "----MedullaTestBoundary123";
+  const pngBytes = Buffer.from(
+    "89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000a49444154789c63000100000500010d0a2db40000000049454e44ae426082",
+    "hex",
+  );
+  const fields = [
+    ["username", "DrMultipart"],
+    ["email", "multipart@example.test"],
+    ["batch", "2022 Batch"],
+    ["phone", "9876543266"],
+    ["state", "Gujarat"],
+    ["city", "Ahmedabad"],
+    ["country", "IN"],
+    ["password", "Password@123"],
+  ];
+  const parts = fields.map(([k, v]) => Buffer.from(
+    `--${boundary}\r\nContent-Disposition: form-data; name="${k}"\r\n\r\n${v}\r\n`,
+  ));
+  parts.push(
+    Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="image"; filename="avatar.png"\r\nContent-Type: image/png\r\n\r\n`),
+    pngBytes,
+    Buffer.from(`\r\n--${boundary}--\r\n`),
+  );
+  const rawBody = Buffer.concat(parts);
+  const req = Readable.from([rawBody]);
+  req.headers = { "content-type": `multipart/form-data; boundary=${boundary}` };
+
+  const parsed = await parseMultipartFormData(req);
+  assert.equal(parsed.files.length, 1);
+  const imageDataUrl = bufferToImageDataUrl(parsed.files[0].buffer);
+  assert.match(imageDataUrl, /^data:image\/png;base64,/);
+
+  const res = await router(
+    { method: "POST", headers: {}, body: { ...parsed.fields, imageDataUrl } },
+    {},
+    new URL("http://localhost/api/mobile/v1/auth/register"),
+  );
+  assert.equal(res.status, 201);
+  assert.match(res.body.profileImageUrl, /^\/uploads\//);
 });

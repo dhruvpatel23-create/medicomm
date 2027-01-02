@@ -35,6 +35,7 @@ import { createHealthController } from './server/controllers/healthController.mj
 import { createCommunityController } from './server/controllers/communityController.mjs';
 import { createMobileAuthService } from './server/mobile/services/mobileAuthService.mjs';
 import { createMobileAuthController } from './server/mobile/controllers/mobileAuthController.mjs';
+import { parseMultipartFormData, bufferToImageDataUrl } from './server/mobile/middleware/multipartParser.mjs';
 import { createMobileHomeService } from './server/mobile/services/mobileHomeService.mjs';
 import { createMobileHomeController } from './server/mobile/controllers/mobileHomeController.mjs';
 import { createMobilePracticeService } from './server/mobile/services/mobilePracticeService.mjs';
@@ -2424,6 +2425,7 @@ const mobileAuthService = createMobileAuthService({
   subscriptionDetails,
   tokenStatus,
   normalizeContactNumber,
+  saveProfileImage: (dataUrl) => uploads.save(dataUrl),
 });
 const mobileAuthController = createMobileAuthController({
   authService: mobileAuthService,
@@ -4139,12 +4141,23 @@ async function handleRequest(request, response) {
         limitRequest('ai:global', 1000, 3600000);
       }
       if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method)) {
-        const imageRoute = url.pathname === '/api/profile'
-          || url.pathname === '/api/mobile/v1/user/profile/photo'
-          || /\/(?:messages|answers|submit)$/.test(url.pathname)
-          || url.pathname === '/api/short-notes/reviews'
-          || url.pathname === '/api/notepad/draft';
-        request.parsedBody = await readJson(request, imageRoute ? 8 * 1024 * 1024 : 256 * 1024);
+        const contentType = String(request.headers['content-type'] ?? '').toLowerCase();
+        if (url.pathname.startsWith('/api/mobile/v1/') && contentType.includes('multipart/form-data')) {
+          const { fields, files } = await parseMultipartFormData(request, 8 * 1024 * 1024);
+          const imageFile = files.find((f) => ['image', 'avatar', 'profilephoto', 'profile_pic', 'photo', 'file'].includes(f.fieldName.toLowerCase())) ?? files[0];
+          request.parsedBody = {
+            ...fields,
+            ...(imageFile ? { imageDataUrl: bufferToImageDataUrl(imageFile.buffer) } : {}),
+          };
+          request.uploadedFiles = files;
+        } else {
+          const imageRoute = url.pathname === '/api/profile'
+            || url.pathname === '/api/mobile/v1/user/profile/photo'
+            || /\/(?:messages|answers|submit)$/.test(url.pathname)
+            || url.pathname === '/api/short-notes/reviews'
+            || url.pathname === '/api/notepad/draft';
+          request.parsedBody = await readJson(request, imageRoute ? 8 * 1024 * 1024 : 256 * 1024);
+        }
       }
       if (['/api/auth/login', '/api/auth/signup', '/api/auth/google', '/api/auth/verify-email', '/api/auth/resend-email', '/api/auth/forgot-password', '/api/auth/reset-password', '/api/auth/firebase/resend-verification', '/api/mobile/v1/auth/login', '/api/mobile/v1/auth/signup', '/api/mobile/v1/auth/register', '/api/mobile/v1/auth/forgot-password', '/api/mobile/v1/auth/reset-password', '/api/mobile/v1/auth/oauth'].includes(url.pathname)) {
         limitAuthentication(limitRequest, peer, url.pathname, request.parsedBody);

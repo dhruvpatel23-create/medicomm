@@ -53,6 +53,7 @@ export function createMobileAuthService({
   subscriptionDetails,
   tokenStatus,
   normalizeContactNumber,
+  saveProfileImage = null,
 }) {
   function findSessionUser(database, token) {
     if (!token) return null;
@@ -105,6 +106,7 @@ export function createMobileAuthService({
       emailVerified: Boolean(user.emailVerifiedAt),
       hasPracticeAccess: membership.hasPracticeAccess,
       plan: membership.plan || null,
+      profileImageUrl: user.profileImagePath ? `/uploads/${user.profileImagePath}` : null,
     };
   }
 
@@ -115,6 +117,13 @@ export function createMobileAuthService({
     const batchMatch = String(payload.mbbsBatch ?? payload.batch ?? "").match(/\b(2019|202[0-6])\b/);
     const mbbsBatch = batchMatch ? Number(batchMatch[1]) : Number(payload.mbbsBatch);
     const { hash, salt, iterations } = await hashPassword(String(payload.password));
+
+    const rawImage = typeof (payload.imageDataUrl ?? payload.dataUrl ?? payload.imageBase64) === "string"
+      ? String(payload.imageDataUrl ?? payload.dataUrl ?? payload.imageBase64).trim()
+      : "";
+    const profileImagePath = rawImage
+      ? (saveProfileImage ? await saveProfileImage(rawImage) : `mobile-avatar-${randomBytes(8).toString("hex")}.png`)
+      : null;
 
     const user = {
       id: randomBytes(12).toString("hex"),
@@ -135,7 +144,7 @@ export function createMobileAuthService({
       passwordHash: hash,
       passwordSalt: salt,
       passwordIterations: iterations,
-      profileImagePath: null,
+      profileImagePath,
       createdAt: new Date().toISOString(),
     };
 
@@ -162,6 +171,7 @@ export function createMobileAuthService({
       emailVerified: Boolean(user.emailVerifiedAt),
       hasPracticeAccess: membership.hasPracticeAccess,
       plan: membership.plan || null,
+      profileImageUrl: user.profileImagePath ? `/uploads/${user.profileImagePath}` : null,
     };
   }
 
