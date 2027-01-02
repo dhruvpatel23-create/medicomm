@@ -244,21 +244,27 @@ export function buildMobileOpenApiSpec({ serverUrl = "" } = {}) {
       "/api/mobile/v1/home/university-subjects": {
         get: {
           tags: ["Home"],
-          summary: "List university prep subjects",
+          summary: "List university prep subjects in UI order",
           security: [{ BearerAuth: [] }],
-          parameters: [{ name: "search", in: "query", schema: { type: "string" } }, ...paginationParams],
+          parameters: [{ name: "search", in: "query", schema: { type: "string" } }],
           responses: {
             200: {
-              description: "Paginated subjects",
+              description: "University subjects fetched successfully",
               content: okJson({
                 type: "object",
                 properties: {
-                  ...paginationProps,
-                  items: {
+                  status: { type: "boolean", example: true },
+                  message: { type: "string", example: "University subjects fetched successfully" },
+                  data: {
                     type: "array",
                     items: {
                       type: "object",
-                      properties: { id: { type: "string" }, questionCount: { type: "integer" }, reviewedCount: { type: "integer" } },
+                      properties: {
+                        id: { type: "integer", example: 1 },
+                        name: { type: "string", example: "Anatomy" },
+                        image: { type: "string", example: "https://medullaprep.com/icons/subjects/anatomy.svg" },
+                        bg_color: { type: "string", example: "#E7F2FF" },
+                      },
                     },
                   },
                 },

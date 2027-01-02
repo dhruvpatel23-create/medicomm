@@ -144,26 +144,34 @@ test("mobile home endpoints return minimal keys, subject stats, grand test regis
   assert.equal(home.body.grandTest.id, HOME_PROMOTION.id);
   assert.equal(home.body.grandTest.registered, false);
 
-  // GET /home/university-subjects with pagination and search
-  const pagedSubjects = await router(
-    { method: "GET", headers: { authorization: `Bearer ${token}` } },
+  // GET /home/university-subjects returns exact 4 fields per subject in UI order
+  const allSubjects = await router(
+    { method: "GET", headers: { authorization: `Bearer ${token}`, host: "medullaprep.com" } },
     {},
-    new URL("http://localhost/api/mobile/v1/home/university-subjects?limit=5&offset=0"),
+    new URL("http://localhost/api/mobile/v1/home/university-subjects"),
   );
-  assert.equal(pagedSubjects.status, 200);
-  assert.equal(pagedSubjects.body.limit, 5);
-  assert.equal(pagedSubjects.body.offset, 0);
-  assert.equal(pagedSubjects.body.items.length, 5);
-  assert.ok(pagedSubjects.body.total >= 5);
+  assert.equal(allSubjects.status, 200);
+  assert.equal(allSubjects.body.status, true);
+  assert.equal(allSubjects.body.message, "University subjects fetched successfully");
+  assert.equal(allSubjects.body.data.length, 19);
+  assert.deepEqual(Object.keys(allSubjects.body.data[0]), ["id", "name", "image", "bg_color"]);
+  assert.equal(allSubjects.body.data[0].id, 1);
+  assert.equal(allSubjects.body.data[0].name, "Anatomy");
+  assert.equal(allSubjects.body.data[0].image, "https://medullaprep.com/icons/subjects/anatomy.svg");
 
   const anatSearch = await router(
-    { method: "GET", headers: { authorization: `Bearer ${token}` } },
+    { method: "GET", headers: { authorization: `Bearer ${token}`, host: "medullaprep.com" } },
     {},
     new URL("http://localhost/api/mobile/v1/home/university-subjects?search=anat"),
   );
   assert.equal(anatSearch.status, 200);
-  assert.deepEqual(anatSearch.body.items, [
-    { id: "anatomy", questionCount: 2, reviewedCount: 1 },
+  assert.deepEqual(anatSearch.body.data, [
+    {
+      id: 1,
+      name: "Anatomy",
+      image: "https://medullaprep.com/icons/subjects/anatomy.svg",
+      bg_color: "#E7F2FF",
+    },
   ]);
 
   // POST /home/grand-test/register (idempotent)

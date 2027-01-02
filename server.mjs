@@ -36,7 +36,7 @@ import { createCommunityController } from './server/controllers/communityControl
 import { createMobileAuthService } from './server/mobile/services/mobileAuthService.mjs';
 import { createMobileAuthController } from './server/mobile/controllers/mobileAuthController.mjs';
 import { parseMultipartFormData, bufferToImageDataUrl } from './server/mobile/middleware/multipartParser.mjs';
-import { createMobileHomeService } from './server/mobile/services/mobileHomeService.mjs';
+import { createMobileHomeService, ensureUniversitySubjectsSeeded } from './server/mobile/services/mobileHomeService.mjs';
 import { createMobileHomeController } from './server/mobile/controllers/mobileHomeController.mjs';
 import { createMobilePracticeService } from './server/mobile/services/mobilePracticeService.mjs';
 import { createMobilePracticeController } from './server/mobile/controllers/mobilePracticeController.mjs';
@@ -4367,7 +4367,10 @@ async function handleRequest(request, response) {
 }
 
 await initializeDatabaseStore();
-await writeDatabase.transact((latest) => { ensureReferenceDataSeeded(latest); });
+await writeDatabase.transact((latest) => {
+  ensureReferenceDataSeeded(latest);
+  ensureUniversitySubjectsSeeded(latest);
+});
 const stopRuntimeMetrics = production ? startRuntimeMetrics() : () => {};
 const pushTimer = pushService.configured ? setInterval(() => { void pushService.tick(); }, 60000) : null;
 pushTimer?.unref();

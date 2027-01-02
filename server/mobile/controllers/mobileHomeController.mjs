@@ -13,9 +13,10 @@ export function createMobileHomeController({ homeService, sendJson }) {
   function universitySubjects(request, response, url) {
     const token = extractBearerToken(request);
     const search = url?.searchParams?.get("search") ?? "";
-    const limit = url?.searchParams?.get("limit") ?? "20";
-    const offset = url?.searchParams?.get("offset") ?? "0";
-    const result = homeService.getUniversitySubjects({ token, search, limit, offset });
+    const host = String(request.headers?.["x-forwarded-host"] ?? request.headers?.host ?? "medullaprep.com").split(",")[0].trim();
+    const proto = String(request.headers?.["x-forwarded-proto"] ?? (host.includes("127.0.0.1") || host.includes("localhost") ? "http" : "https")).split(",")[0].trim();
+    const baseUrl = `${proto}://${host}`;
+    const result = homeService.getUniversitySubjects({ token, search, baseUrl });
     return sendJson(response, 200, result);
   }
 

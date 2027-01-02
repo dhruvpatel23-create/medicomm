@@ -1,6 +1,37 @@
 import { HttpError, sessionHash } from "../../security.mjs";
 import { HOME_PROMOTION } from "../../promotions.mjs";
-import { UNIVERSITY_PREP_SUBJECTS } from "../../../src/data/universityPrep.js";
+
+const DEFAULT_UNIVERSITY_SUBJECTS = [
+  { id: 1, name: "Anatomy", iconPath: "/icons/subjects/anatomy.svg", bg_color: "#E7F2FF" },
+  { id: 2, name: "Physiology", iconPath: "/icons/subjects/physiology.svg", bg_color: "#ECE3FB" },
+  { id: 3, name: "Biochemistry", iconPath: "/icons/subjects/biochemistry.svg", bg_color: "#DCFCE7" },
+  { id: 4, name: "Pathology", iconPath: "/icons/subjects/pathology.svg", bg_color: "#FBEEE3" },
+  { id: 5, name: "Pharmacology", iconPath: "/icons/subjects/pharmacology.svg", bg_color: "#E7F2FF" },
+  { id: 6, name: "Microbiology", iconPath: "/icons/subjects/microbiology.svg", bg_color: "#DCFCE7" },
+  { id: 7, name: "Forensic Medicine", iconPath: "/icons/subjects/forensic-medicine.svg", bg_color: "#F7E0EE" },
+  { id: 8, name: "Community Medicine", iconPath: "/icons/subjects/community-medicine.svg", bg_color: "#D2F9F3" },
+  { id: 9, name: "ENT", iconPath: "/icons/subjects/ent.svg", bg_color: "#E7F2FF" },
+  { id: 10, name: "Ophthalmology", iconPath: "/icons/subjects/ophthalmology.svg", bg_color: "#ECE3FB" },
+  { id: 11, name: "Orthopaedics", iconPath: "/icons/subjects/orthopaedics.svg", bg_color: "#FFF3D8" },
+  { id: 12, name: "General Medicine", iconPath: "/icons/subjects/general-medicine.svg", bg_color: "#E7F2FF" },
+  { id: 13, name: "General Surgery", iconPath: "/icons/subjects/general-surgery.svg", bg_color: "#FBEEE3" },
+  { id: 14, name: "OBGYN", iconPath: "/icons/subjects/obgyn.svg", bg_color: "#F7E0EE" },
+  { id: 15, name: "Pediatrics", iconPath: "/icons/subjects/pediatrics.svg", bg_color: "#DCFCE7" },
+  { id: 16, name: "Psychiatry", iconPath: "/icons/subjects/psychiatry.svg", bg_color: "#ECE3FB" },
+  { id: 17, name: "Dermatology", iconPath: "/icons/subjects/dermatology.svg", bg_color: "#FFF3D8" },
+  { id: 18, name: "Radiology", iconPath: "/icons/subjects/radiology.svg", bg_color: "#CAF5FA" },
+  { id: 19, name: "Anesthesiology", iconPath: "/icons/subjects/anesthesiology.svg", bg_color: "#E7F2FF" },
+];
+
+/**
+ * Mobile App API: Idempotently seed university subjects into the database in UI order.
+ */
+export function ensureUniversitySubjectsSeeded(database) {
+  if (!Array.isArray(database.universitySubjects) || database.universitySubjects.length === 0) {
+    database.universitySubjects = DEFAULT_UNIVERSITY_SUBJECTS.map((entry) => ({ ...entry }));
+  }
+  return database;
+}
 
 /**
  * Mobile App API: Home screen & Grand Test registration service.
@@ -91,40 +122,35 @@ export function createMobileHomeService({
     };
   }
 
-  function getUniversitySubjects({ token, search = "", limit = 20, offset = 0 }) {
+  function getUniversitySubjects({ token, search = "", baseUrl = "" }) {
     const database = readDatabase();
-    const user = requireSessionUser(database, token);
+    requireSessionUser(database, token);
 
-    const safeLimit = Math.min(100, Math.max(1, Number.isFinite(Number(limit)) ? Math.trunc(Number(limit)) : 20));
-    const safeOffset = Math.max(0, Number.isFinite(Number(offset)) ? Math.trunc(Number(offset)) : 0);
     const normalizedSearch = String(search ?? "").trim().toLowerCase();
+    const subjects = Array.isArray(database.universitySubjects) && database.universitySubjects.length > 0
+      ? database.universitySubjects
+      : DEFAULT_UNIVERSITY_SUBJECTS;
 
-    // Pre-index reviewed question IDs for this user to avoid N+1 scans.
-    const reviewedIds = new Set();
-    for (const review of database.shortNoteReviews ?? []) {
-      if (review?.userId === user.id && review.questionId) {
-        reviewedIds.add(review.questionId);
-      }
-    }
-
-    const statsBySubject = buildSubjectStats(reviewedIds);
-    const allItems = UNIVERSITY_PREP_SUBJECTS
+    const cleanBase = String(baseUrl ?? "").replace(/\/+$/, "");
+    const data = subjects
+      .filter((entry) => !normalizedSearch || String(entry.name ?? "").toLowerCase().includes(normalizedSearch))
       .map((entry) => {
-        const id = typeof entry === "string" ? entry : entry.id;
-        const stats = statsBySubject.get(id) ?? { questionCount: 0, reviewedCount: 0 };
+        const iconPath = String(entry.iconPath ?? entry.image ?? "");
+        const image = /^https?:\/\//i.test(iconPath)
+          ? iconPath
+          : (cleanBase ? `${cleanBase}${iconPath}` : iconPath);
         return {
-          id,
-          questionCount: stats.questionCount,
-          reviewedCount: stats.reviewedCount,
+          id: entry.id,
+          name: entry.name,
+          image,
+          bg_color: entry.bg_color,
         };
-      })
-      .filter((item) => !normalizedSearch || item.id.toLowerCase().includes(normalizedSearch));
+      });
 
     return {
-      total: allItems.length,
-      limit: safeLimit,
-      offset: safeOffset,
-      items: allItems.slice(safeOffset, safeOffset + safeLimit),
+      status: true,
+      message: "University subjects fetched successfully",
+      data,
     };
   }
 
