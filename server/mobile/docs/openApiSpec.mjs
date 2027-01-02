@@ -984,6 +984,16 @@ export function buildMobileOpenApiSpec({ serverUrl = "" } = {}) {
         },
       },
       "/api/mobile/v1/theory/short-notes": {
+        get: {
+          tags: ["Theory"],
+          summary: "List user's custom short notes",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "subjectId", in: "query", schema: { type: "string" } }],
+          responses: {
+            200: { description: "Custom short notes", content: okJson({ type: "object", properties: { total: { type: "integer" }, items: { type: "array", items: { type: "object", properties: { id: { type: "string" }, subjectId: { type: "string" }, questionText: { type: "string" }, format: { type: "string" }, createdAt: { type: "string" } } } } } }) },
+            401: errResponses[401],
+          },
+        },
         post: {
           tags: ["Theory"],
           summary: "Create a custom short note",
@@ -1559,6 +1569,16 @@ export function buildMobileOpenApiSpec({ serverUrl = "" } = {}) {
             401: errResponses[401],
           },
         },
+        delete: {
+          tags: ["Chat"],
+          summary: "Clear all 1:1 messages in a friend thread",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "friendId", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            200: { description: "Cleared", content: okJson({ type: "object", properties: { friendId: { type: "string" }, cleared: { type: "boolean" }, deletedCount: { type: "integer" } } }) },
+            401: errResponses[401],
+          },
+        },
       },
       "/api/mobile/v1/chats/friends/{friendId}/messages/{messageId}": {
         delete: {
@@ -1601,6 +1621,16 @@ export function buildMobileOpenApiSpec({ serverUrl = "" } = {}) {
           requestBody: { required: true, content: okJson({ type: "object", properties: { type: { type: "string", enum: ["text", "image", "pdf"] }, text: { type: "string" }, fileUrl: { type: "string" } } }) },
           responses: {
             201: { description: "Sent", content: okJson({ type: "object", properties: { id: { type: "string" }, senderName: { type: "string" }, senderInitials: { type: "string" }, isAdmin: { type: "boolean" }, isMe: { type: "boolean" }, type: { type: "string" }, text: { type: ["string", "null"] }, time: { type: "string" }, status: { type: "string" } } }) },
+            401: errResponses[401],
+          },
+        },
+        delete: {
+          tags: ["Chat"],
+          summary: "Clear all messages in a community chat (admin only)",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "communityId", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            200: { description: "Cleared", content: okJson({ type: "object", properties: { communityId: { type: "string" }, cleared: { type: "boolean" }, deletedCount: { type: "integer" } } }) },
             401: errResponses[401],
           },
         },
@@ -1998,6 +2028,17 @@ export function buildMobileOpenApiSpec({ serverUrl = "" } = {}) {
         get: {
           tags: ["Realtime"],
           summary: "SSE stream for live friend/community messages and duel events (also available via WebSocket at /api/mobile/v1/ws)",
+          security: [{ BearerAuth: [] }],
+          responses: {
+            200: { description: "text/event-stream", content: okJson({ type: "string" }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/compete/live": {
+        get: {
+          tags: ["Realtime"],
+          summary: "SSE stream for live duel & room updates (also available via WebSocket at /api/mobile/v1/ws)",
           security: [{ BearerAuth: [] }],
           responses: {
             200: { description: "text/event-stream", content: okJson({ type: "string" }) },
