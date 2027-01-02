@@ -83,11 +83,20 @@ export function createMobileRouter({
       if (method === "GET" && path === "/api/mobile/v1/reference/countries") {
         return referenceController.countries(request, response, url);
       }
+      if (method === "POST" && path === "/api/mobile/v1/reference/countries") {
+        return await referenceController.addCountry(request, response);
+      }
       if (method === "GET" && path === "/api/mobile/v1/reference/states") {
         return referenceController.states(request, response, url);
       }
+      if (method === "POST" && path === "/api/mobile/v1/reference/states") {
+        return await referenceController.addState(request, response);
+      }
       if (method === "GET" && path === "/api/mobile/v1/reference/cities") {
         return referenceController.cities(request, response, url);
+      }
+      if (method === "POST" && path === "/api/mobile/v1/reference/cities") {
+        return await referenceController.addCity(request, response);
       }
       if (method === "GET" && path === "/api/mobile/v1/reference/batches") {
         return referenceController.batches(request, response);

@@ -45,7 +45,7 @@ import { createMobileCompeteService } from './server/mobile/services/mobileCompe
 import { createMobileCompeteController } from './server/mobile/controllers/mobileCompeteController.mjs';
 import { createMobileSocialAccountService } from './server/mobile/services/mobileSocialAccountService.mjs';
 import { createMobileSocialAccountController } from './server/mobile/controllers/mobileSocialAccountController.mjs';
-import { createMobileReferenceService } from './server/mobile/services/mobileReferenceService.mjs';
+import { createMobileReferenceService, ensureReferenceDataSeeded } from './server/mobile/services/mobileReferenceService.mjs';
 import { createMobileReferenceController } from './server/mobile/controllers/mobileReferenceController.mjs';
 import { createMobileRealtimeService } from './server/mobile/services/mobileRealtimeService.mjs';
 import { createMobileRouter } from './server/mobile/routes/mobileRouter.mjs';
@@ -2502,9 +2502,13 @@ const mobileSocialAccountController = createMobileSocialAccountController({
   parseRequestBody,
   sendJson,
 });
-const mobileReferenceService = createMobileReferenceService();
+const mobileReferenceService = createMobileReferenceService({
+  readDatabase,
+  writeDatabase,
+});
 const mobileReferenceController = createMobileReferenceController({
   referenceService: mobileReferenceService,
+  parseRequestBody,
   sendJson,
 });
 const handleMobileApi = createMobileRouter({
@@ -4328,6 +4332,7 @@ async function handleRequest(request, response) {
 }
 
 await initializeDatabaseStore();
+await writeDatabase.transact((latest) => { ensureReferenceDataSeeded(latest); });
 const stopRuntimeMetrics = production ? startRuntimeMetrics() : () => {};
 const pushTimer = pushService.configured ? setInterval(() => { void pushService.tick(); }, 60000) : null;
 pushTimer?.unref();

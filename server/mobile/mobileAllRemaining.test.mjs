@@ -148,7 +148,11 @@ function makeFixture() {
     learningController: createMobileLearningController({ learningService, parseRequestBody, sendJson }),
     competeController: createMobileCompeteController({ competeService, parseRequestBody, sendJson }),
     socialAccountController: createMobileSocialAccountController({ socialAccountService, parseRequestBody, sendJson }),
-    referenceController: createMobileReferenceController({ referenceService: createMobileReferenceService(), sendJson }),
+    referenceController: createMobileReferenceController({
+      referenceService: createMobileReferenceService({ readDatabase: () => store.read(), writeDatabase }),
+      parseRequestBody,
+      sendJson,
+    }),
     sendJson,
   });
 
@@ -360,6 +364,17 @@ test("remaining mobile APIs: learning, tests, compete, analytics, leaderboard, s
   assert.equal(refCities.body.items[0].name, "Ahmedabad");
   const refBatches = await call("GET", "/api/mobile/v1/reference/batches", null, null);
   assert.ok(refBatches.body.items.some((b) => b.year === 2022 && b.label === "2022 Batch"));
+
+  // Add custom country, state, and city into DB and verify retrieval
+  const addedCountry = await call("POST", "/api/mobile/v1/reference/countries", { code: "ZZ", name: "Zedland" }, null);
+  assert.equal(addedCountry.status, 201);
+  assert.equal(addedCountry.body.created, true);
+  const addedState = await call("POST", "/api/mobile/v1/reference/states", { countryCode: "ZZ", name: "North Zed" }, null);
+  assert.equal(addedState.status, 201);
+  const addedCity = await call("POST", "/api/mobile/v1/reference/cities", { countryCode: "ZZ", state: "North Zed", name: "Zed City" }, null);
+  assert.equal(addedCity.status, 201);
+  const fetchCustomCity = await call("GET", "/api/mobile/v1/reference/cities?country=ZZ&state=North+Zed", null, null);
+  assert.equal(fetchCustomCity.body.items[0].name, "Zed City");
 
   const regAlias = await call("POST", "/api/mobile/v1/auth/register", {
     username: "FlutterDoc",

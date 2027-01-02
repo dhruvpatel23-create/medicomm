@@ -2137,6 +2137,15 @@ export function buildMobileOpenApiSpec({ serverUrl = "" } = {}) {
             200: { description: "Countries", content: okJson({ type: "object", properties: { ...paginationProps, items: { type: "array", items: { type: "object", properties: { code: { type: "string" }, name: { type: "string" } } } } } }) },
           },
         },
+        post: {
+          tags: ["Reference"],
+          summary: "Add a custom country if not found in the database",
+          requestBody: { required: true, content: okJson({ type: "object", required: ["name"], properties: { code: { type: "string" }, name: { type: "string" } } }) },
+          responses: {
+            201: { description: "Country added", content: okJson({ type: "object", properties: { created: { type: "boolean" }, country: { type: "object", properties: { code: { type: "string" }, name: { type: "string" } } } } }) },
+            400: errResponses[400],
+          },
+        },
       },
       "/api/mobile/v1/reference/states": {
         get: {
@@ -2147,6 +2156,15 @@ export function buildMobileOpenApiSpec({ serverUrl = "" } = {}) {
             200: { description: "States", content: okJson({ type: "object", properties: { country: { type: "string" }, ...paginationProps, items: { type: "array", items: { type: "object", properties: { name: { type: "string" }, countryCode: { type: "string" } } } } } }) },
           },
         },
+        post: {
+          tags: ["Reference"],
+          summary: "Add a custom state if not found in the database",
+          requestBody: { required: true, content: okJson({ type: "object", required: ["name"], properties: { countryCode: { type: "string", default: "IN" }, name: { type: "string" } } }) },
+          responses: {
+            201: { description: "State added", content: okJson({ type: "object", properties: { created: { type: "boolean" }, state: { type: "object", properties: { name: { type: "string" }, countryCode: { type: "string" } } } } }) },
+            400: errResponses[400],
+          },
+        },
       },
       "/api/mobile/v1/reference/cities": {
         get: {
@@ -2155,6 +2173,15 @@ export function buildMobileOpenApiSpec({ serverUrl = "" } = {}) {
           parameters: [{ name: "state", in: "query", schema: { type: "string" } }, { name: "country", in: "query", schema: { type: "string", default: "IN" } }, { name: "search", in: "query", schema: { type: "string" } }, ...paginationParams],
           responses: {
             200: { description: "Cities", content: okJson({ type: "object", properties: { state: { type: ["string", "null"] }, country: { type: "string" }, ...paginationProps, items: { type: "array", items: { type: "object", properties: { name: { type: "string" }, state: { type: "string" }, countryCode: { type: "string" } } } } } }) },
+          },
+        },
+        post: {
+          tags: ["Reference"],
+          summary: "Add a custom city if not found in the database",
+          requestBody: { required: true, content: okJson({ type: "object", required: ["state", "name"], properties: { countryCode: { type: "string", default: "IN" }, state: { type: "string" }, name: { type: "string" } } }) },
+          responses: {
+            201: { description: "City added", content: okJson({ type: "object", properties: { created: { type: "boolean" }, city: { type: "object", properties: { name: { type: "string" }, state: { type: "string" }, countryCode: { type: "string" } } } } }) },
+            400: errResponses[400],
           },
         },
       },
