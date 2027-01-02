@@ -12,6 +12,8 @@ import { createMobileCompeteService } from "./services/mobileCompeteService.mjs"
 import { createMobileCompeteController } from "./controllers/mobileCompeteController.mjs";
 import { createMobileSocialAccountService } from "./services/mobileSocialAccountService.mjs";
 import { createMobileSocialAccountController } from "./controllers/mobileSocialAccountController.mjs";
+import { createMobileReferenceService } from "./services/mobileReferenceService.mjs";
+import { createMobileReferenceController } from "./controllers/mobileReferenceController.mjs";
 import { createMobilePracticeService } from "./services/mobilePracticeService.mjs";
 import { createMobilePracticeController } from "./controllers/mobilePracticeController.mjs";
 import { encodeWsTextFrame, decodeWsFrames } from "./services/mobileRealtimeService.mjs";
@@ -146,6 +148,7 @@ function makeFixture() {
     learningController: createMobileLearningController({ learningService, parseRequestBody, sendJson }),
     competeController: createMobileCompeteController({ competeService, parseRequestBody, sendJson }),
     socialAccountController: createMobileSocialAccountController({ socialAccountService, parseRequestBody, sendJson }),
+    referenceController: createMobileReferenceController({ referenceService: createMobileReferenceService(), sendJson }),
     sendJson,
   });
 
@@ -347,6 +350,29 @@ test("remaining mobile APIs: learning, tests, compete, analytics, leaderboard, s
   assert.equal(leaveComm.body.joined, false);
   const clearedDm = await call("DELETE", `/api/mobile/v1/chats/friends/${u2.body.userId}/messages`, null, t1);
   assert.equal(clearedDm.body.cleared, true);
+
+  // Reference APIs (countries, states, cities, batches) + Flutter register alias
+  const refCountries = await call("GET", "/api/mobile/v1/reference/countries?search=India", null, null);
+  assert.ok(refCountries.body.items.some((c) => c.code === "IN"));
+  const refStates = await call("GET", "/api/mobile/v1/reference/states?country=IN&search=Guj", null, null);
+  assert.equal(refStates.body.items[0].name, "Gujarat");
+  const refCities = await call("GET", "/api/mobile/v1/reference/cities?state=Gujarat&search=Ahmed", null, null);
+  assert.equal(refCities.body.items[0].name, "Ahmedabad");
+  const refBatches = await call("GET", "/api/mobile/v1/reference/batches", null, null);
+  assert.ok(refBatches.body.items.some((b) => b.year === 2022 && b.label === "2022 Batch"));
+
+  const regAlias = await call("POST", "/api/mobile/v1/auth/register", {
+    username: "FlutterDoc",
+    email: "flutterdoc@example.test",
+    batch: "2022 Batch",
+    phone: "9876543255",
+    state: "Gujarat",
+    city: "Ahmedabad",
+    country: "IN",
+    password: "Password@123",
+  });
+  assert.equal(regAlias.status, 201);
+  assert.ok(regAlias.body.token && regAlias.body.userId);
 
   // WebSocket frame codec round-trip
   const frame = encodeWsTextFrame(JSON.stringify({ event: "ping" }));

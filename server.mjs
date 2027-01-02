@@ -45,6 +45,8 @@ import { createMobileCompeteService } from './server/mobile/services/mobileCompe
 import { createMobileCompeteController } from './server/mobile/controllers/mobileCompeteController.mjs';
 import { createMobileSocialAccountService } from './server/mobile/services/mobileSocialAccountService.mjs';
 import { createMobileSocialAccountController } from './server/mobile/controllers/mobileSocialAccountController.mjs';
+import { createMobileReferenceService } from './server/mobile/services/mobileReferenceService.mjs';
+import { createMobileReferenceController } from './server/mobile/controllers/mobileReferenceController.mjs';
 import { createMobileRealtimeService } from './server/mobile/services/mobileRealtimeService.mjs';
 import { createMobileRouter } from './server/mobile/routes/mobileRouter.mjs';
 import { createEmailVerification } from './server/emailVerification.mjs';
@@ -2500,6 +2502,11 @@ const mobileSocialAccountController = createMobileSocialAccountController({
   parseRequestBody,
   sendJson,
 });
+const mobileReferenceService = createMobileReferenceService();
+const mobileReferenceController = createMobileReferenceController({
+  referenceService: mobileReferenceService,
+  sendJson,
+});
 const handleMobileApi = createMobileRouter({
   authController: mobileAuthController,
   homeController: mobileHomeController,
@@ -2507,6 +2514,7 @@ const handleMobileApi = createMobileRouter({
   learningController: mobileLearningController,
   competeController: mobileCompeteController,
   socialAccountController: mobileSocialAccountController,
+  referenceController: mobileReferenceController,
   realtimeService: mobileRealtimeService,
   sendJson,
 });

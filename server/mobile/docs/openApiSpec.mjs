@@ -2096,6 +2096,77 @@ export function buildMobileOpenApiSpec({ serverUrl = "" } = {}) {
           },
         },
       },
+      "/api/mobile/v1/auth/register": {
+        post: {
+          tags: ["Auth"],
+          summary: "Register a new student account (alias for /auth/signup supporting Flutter batch/phone/state/city/country keys)",
+          requestBody: {
+            required: true,
+            content: okJson({
+              type: "object",
+              required: ["username", "email", "password"],
+              properties: {
+                username: { type: "string" },
+                email: { type: "string", format: "email" },
+                mbbsBatch: { type: "integer" },
+                batch: { type: "string", example: "2022 Batch" },
+                contactNumber: { type: "string" },
+                phone: { type: "string" },
+                medicalState: { type: "string" },
+                state: { type: "string" },
+                city: { type: "string" },
+                medicalCountry: { type: "string" },
+                country: { type: "string" },
+                medicalCollege: { type: "string" },
+                password: { type: "string" },
+              },
+            }),
+          },
+          responses: {
+            201: { description: "Account created", content: okJson({ $ref: "#/components/schemas/AuthTokenResponse" }) },
+            400: errResponses[400],
+          },
+        },
+      },
+      "/api/mobile/v1/reference/countries": {
+        get: {
+          tags: ["Reference"],
+          summary: "List countries with ISO code and name",
+          parameters: [{ name: "search", in: "query", schema: { type: "string" } }, ...paginationParams],
+          responses: {
+            200: { description: "Countries", content: okJson({ type: "object", properties: { ...paginationProps, items: { type: "array", items: { type: "object", properties: { code: { type: "string" }, name: { type: "string" } } } } } }) },
+          },
+        },
+      },
+      "/api/mobile/v1/reference/states": {
+        get: {
+          tags: ["Reference"],
+          summary: "List states for a country (default IN)",
+          parameters: [{ name: "country", in: "query", schema: { type: "string", default: "IN" } }, { name: "search", in: "query", schema: { type: "string" } }, ...paginationParams],
+          responses: {
+            200: { description: "States", content: okJson({ type: "object", properties: { country: { type: "string" }, ...paginationProps, items: { type: "array", items: { type: "object", properties: { name: { type: "string" }, countryCode: { type: "string" } } } } } }) },
+          },
+        },
+      },
+      "/api/mobile/v1/reference/cities": {
+        get: {
+          tags: ["Reference"],
+          summary: "List cities filtered by state and/or country",
+          parameters: [{ name: "state", in: "query", schema: { type: "string" } }, { name: "country", in: "query", schema: { type: "string", default: "IN" } }, { name: "search", in: "query", schema: { type: "string" } }, ...paginationParams],
+          responses: {
+            200: { description: "Cities", content: okJson({ type: "object", properties: { state: { type: ["string", "null"] }, country: { type: "string" }, ...paginationProps, items: { type: "array", items: { type: "object", properties: { name: { type: "string" }, state: { type: "string" }, countryCode: { type: "string" } } } } } }) },
+          },
+        },
+      },
+      "/api/mobile/v1/reference/batches": {
+        get: {
+          tags: ["Reference"],
+          summary: "List MBBS batches",
+          responses: {
+            200: { description: "Batches", content: okJson({ type: "object", properties: { total: { type: "integer" }, items: { type: "array", items: { type: "object", properties: { year: { type: "integer" }, label: { type: "string" } } } } } }) },
+          },
+        },
+      },
     },
   };
 }

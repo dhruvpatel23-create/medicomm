@@ -36,13 +36,17 @@ export function validateMobileSignup(payload) {
     return "Enter a valid email address.";
   }
   const medicalCollege = typeof payload.medicalCollege === "string" ? payload.medicalCollege.trim() : "";
-  if (!medicalCollege || medicalCollege.length > 254) {
-    return "Medical college is required.";
+  if (medicalCollege.length > 254) {
+    return "Medical college must be 254 characters or fewer.";
   }
-  if (!/^(2019|202[0-6])$/.test(String(payload.mbbsBatch ?? ""))) {
+  const rawBatch = String(payload.mbbsBatch ?? payload.batch ?? "").trim();
+  const batchMatch = rawBatch.match(/\b(2019|202[0-6])\b/);
+  if (!batchMatch) {
     return "Select an MBBS batch from 2019 to 2026.";
   }
-  const contactNumber = typeof payload.contactNumber === "string" ? payload.contactNumber.trim() : "";
+  const contactNumber = typeof (payload.contactNumber ?? payload.phone) === "string"
+    ? String(payload.contactNumber ?? payload.phone).trim()
+    : "";
   if (!isValidSignupPhone(contactNumber)) {
     return "Enter exactly 10 digits for your contact number, without a country code.";
   }

@@ -111,7 +111,9 @@ export function createMobileAuthService({
   async function signup(payload) {
     const name = cleanUsername(payload.username ?? payload.name);
     const email = String(payload.email).trim().toLowerCase();
-    const contactNumber = normalizeContactNumber(payload.contactNumber);
+    const contactNumber = normalizeContactNumber(payload.contactNumber ?? payload.phone);
+    const batchMatch = String(payload.mbbsBatch ?? payload.batch ?? "").match(/\b(2019|202[0-6])\b/);
+    const mbbsBatch = batchMatch ? Number(batchMatch[1]) : Number(payload.mbbsBatch);
     const { hash, salt, iterations } = await hashPassword(String(payload.password));
 
     const user = {
@@ -119,10 +121,11 @@ export function createMobileAuthService({
       name,
       username: name,
       email,
-      medicalCollege: String(payload.medicalCollege).trim(),
-      mbbsBatch: Number(payload.mbbsBatch),
-      medicalState: String(payload.medicalState ?? "").trim(),
-      medicalCountry: String(payload.medicalCountry ?? "").trim(),
+      medicalCollege: String(payload.medicalCollege ?? "").trim(),
+      mbbsBatch,
+      medicalState: String(payload.medicalState ?? payload.state ?? "").trim(),
+      medicalCity: String(payload.city ?? payload.medicalCity ?? "").trim(),
+      medicalCountry: String(payload.medicalCountry ?? payload.country ?? "IN").trim(),
       contactNumber,
       rating: DEFAULT_USER_RATING,
       streak: DEFAULT_USER_STREAK,

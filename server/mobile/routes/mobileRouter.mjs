@@ -17,6 +17,7 @@ export function createMobileRouter({
   learningController,
   competeController,
   socialAccountController,
+  referenceController,
   realtimeService,
   sendJson,
   sendHtml,
@@ -52,7 +53,7 @@ export function createMobileRouter({
     if (method === "POST" && path === "/api/mobile/v1/auth/login") {
       return await authController.login(request, response);
     }
-    if (method === "POST" && path === "/api/mobile/v1/auth/signup") {
+    if (method === "POST" && (path === "/api/mobile/v1/auth/signup" || path === "/api/mobile/v1/auth/register")) {
       return await authController.signup(request, response);
     }
     if (method === "GET" && path === "/api/mobile/v1/auth/session") {
@@ -75,6 +76,22 @@ export function createMobileRouter({
     }
     if (method === "POST" && path === "/api/mobile/v1/auth/oauth") {
       return await authController.oauth(request, response);
+    }
+
+    // Reference Data (Countries, States, Cities, Batches)
+    if (referenceController) {
+      if (method === "GET" && path === "/api/mobile/v1/reference/countries") {
+        return referenceController.countries(request, response, url);
+      }
+      if (method === "GET" && path === "/api/mobile/v1/reference/states") {
+        return referenceController.states(request, response, url);
+      }
+      if (method === "GET" && path === "/api/mobile/v1/reference/cities") {
+        return referenceController.cities(request, response, url);
+      }
+      if (method === "GET" && path === "/api/mobile/v1/reference/batches") {
+        return referenceController.batches(request, response);
+      }
     }
 
     // Home
