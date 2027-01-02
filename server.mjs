@@ -45,6 +45,7 @@ import { createMobileCompeteService } from './server/mobile/services/mobileCompe
 import { createMobileCompeteController } from './server/mobile/controllers/mobileCompeteController.mjs';
 import { createMobileSocialAccountService } from './server/mobile/services/mobileSocialAccountService.mjs';
 import { createMobileSocialAccountController } from './server/mobile/controllers/mobileSocialAccountController.mjs';
+import { createMobileRealtimeService } from './server/mobile/services/mobileRealtimeService.mjs';
 import { createMobileRouter } from './server/mobile/routes/mobileRouter.mjs';
 import { createEmailVerification } from './server/emailVerification.mjs';
 import { createFirebaseEmailAuth } from './server/firebaseEmailAuth.mjs';
@@ -2472,6 +2473,7 @@ const mobileLearningController = createMobileLearningController({
   parseRequestBody,
   sendJson,
 });
+const mobileRealtimeService = createMobileRealtimeService({ readDatabase });
 const mobileCompeteService = createMobileCompeteService({
   readDatabase,
   writeDatabase,
@@ -2479,6 +2481,7 @@ const mobileCompeteService = createMobileCompeteService({
   getDuelQuestionPool,
   pickDuelQuestions,
   analyticsEventsData,
+  realtimeService: mobileRealtimeService,
 });
 const mobileCompeteController = createMobileCompeteController({
   competeService: mobileCompeteService,
@@ -2490,6 +2493,7 @@ const mobileSocialAccountService = createMobileSocialAccountService({
   writeDatabase,
   subscriptionDetails,
   tokenStatus,
+  realtimeService: mobileRealtimeService,
 });
 const mobileSocialAccountController = createMobileSocialAccountController({
   socialAccountService: mobileSocialAccountService,
@@ -2503,6 +2507,7 @@ const handleMobileApi = createMobileRouter({
   learningController: mobileLearningController,
   competeController: mobileCompeteController,
   socialAccountController: mobileSocialAccountController,
+  realtimeService: mobileRealtimeService,
   sendJson,
 });
 
@@ -4325,6 +4330,14 @@ if (mailer.configured) void drainEmails();
 
 const server = createServer({ requestTimeout: 30000, headersTimeout: 15000, keepAliveTimeout: 5000, maxHeaderSize: 16384 }, handleRequest);
 server.maxRequestsPerSocket = 1000;
+server.on("upgrade", (request, socket) => {
+  const url = new URL(request.url ?? "/", "http://localhost");
+  if (url.pathname === "/api/mobile/v1/ws") {
+    mobileRealtimeService.handleWebSocketUpgrade(request, socket, url);
+    return;
+  }
+  socket.destroy();
+});
 server.listen(port, host, () => {
   console.log(`Medulla listening on http://${host}:${server.address().port}`);
 });

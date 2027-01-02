@@ -44,5 +44,24 @@ export function createMobileAuthController({ authService, parseRequestBody, send
     return sendJson(response, 200, result);
   }
 
-  return { login, signup, session, logout, deleteAccount };
+  function metadata(_request, response) {
+    return sendJson(response, 200, authService.getMetadata());
+  }
+
+  async function forgotPassword(request, response) {
+    const payload = await parseRequestBody(request);
+    return sendJson(response, 200, await authService.forgotPassword(payload ?? {}));
+  }
+
+  async function resetPassword(request, response) {
+    const payload = await parseRequestBody(request);
+    return sendJson(response, 200, await authService.resetPassword(payload ?? {}));
+  }
+
+  async function oauth(request, response) {
+    const payload = await parseRequestBody(request);
+    return sendJson(response, 200, await authService.oauthLogin(payload ?? {}));
+  }
+
+  return { login, signup, session, logout, deleteAccount, metadata, forgotPassword, resetPassword, oauth };
 }

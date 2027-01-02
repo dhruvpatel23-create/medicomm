@@ -1784,6 +1784,277 @@ export function buildMobileOpenApiSpec({ serverUrl = "" } = {}) {
           },
         },
       },
+      "/api/mobile/v1/auth/metadata": {
+        get: {
+          tags: ["Auth"],
+          summary: "Get MBBS batches and state list for signup dropdowns",
+          responses: {
+            200: { description: "Metadata", content: okJson({ type: "object", properties: { batches: { type: "array", items: { type: "integer" } }, states: { type: "array", items: { type: "string" } } } }) },
+          },
+        },
+      },
+      "/api/mobile/v1/auth/forgot-password": {
+        post: {
+          tags: ["Auth"],
+          summary: "Request a password reset code",
+          requestBody: { required: true, content: okJson({ type: "object", required: ["email"], properties: { email: { type: "string", format: "email" } } }) },
+          responses: {
+            200: { description: "Reset sent", content: okJson({ type: "object", properties: { sent: { type: "boolean" }, expiresInSeconds: { type: "integer" } } }) },
+          },
+        },
+      },
+      "/api/mobile/v1/auth/reset-password": {
+        post: {
+          tags: ["Auth"],
+          summary: "Reset password using verification code",
+          requestBody: { required: true, content: okJson({ type: "object", required: ["email", "code", "newPassword"], properties: { email: { type: "string" }, code: { type: "string" }, newPassword: { type: "string" } } }) },
+          responses: {
+            200: { description: "Password reset", content: okJson({ type: "object", properties: { reset: { type: "boolean" } } }) },
+            400: errResponses[400],
+          },
+        },
+      },
+      "/api/mobile/v1/auth/oauth": {
+        post: {
+          tags: ["Auth"],
+          summary: "Sign in or sign up via Google or Apple",
+          requestBody: { required: true, content: okJson({ type: "object", required: ["provider", "idToken", "email"], properties: { provider: { type: "string", enum: ["google", "apple"] }, idToken: { type: "string" }, email: { type: "string" }, name: { type: "string" } } }) },
+          responses: {
+            200: { description: "Authenticated", content: okJson({ $ref: "#/components/schemas/AuthTokenResponse" }) },
+            400: errResponses[400],
+          },
+        },
+      },
+      "/api/mobile/v1/practice/subjects/{subjectId}/years": {
+        get: {
+          tags: ["Practice"],
+          summary: "Get year-wise PYQ question and answered counts for a subject",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "subjectId", in: "path", required: true, schema: { type: "string" } }, { name: "mode", in: "query", schema: { type: "string" } }],
+          responses: {
+            200: { description: "Year breakdown", content: okJson({ type: "object", properties: { mode: { type: "string" }, subjectId: { type: "string" }, years: { type: "array", items: { type: "object", properties: { year: { type: "integer" }, questionCount: { type: "integer" }, unlockedCount: { type: "integer" }, answeredCount: { type: "integer" } } } } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/practice/questions/{questionId}": {
+        get: {
+          tags: ["Practice"],
+          summary: "Get single practice question detail (for bookmark review)",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "questionId", in: "path", required: true, schema: { type: "string" } }, { name: "mode", in: "query", schema: { type: "string" } }, { name: "subjectId", in: "query", schema: { type: "string" } }],
+          responses: {
+            200: { description: "Question detail", content: okJson({ type: "object", properties: { id: { type: "string" }, subjectId: { type: "string" }, mode: { type: "string" }, locked: { type: "boolean" }, prompt: { type: "string" }, options: { type: "array", items: { type: "string" } }, answerIndex: { type: "integer" }, explanation: { type: "string" }, bookmarked: { type: "boolean" }, flagged: { type: "boolean" } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/practice/questions/{questionId}/flag": {
+        post: {
+          tags: ["Practice"],
+          summary: "Toggle flag on a practice question",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "questionId", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            200: { description: "Flag updated", content: okJson({ type: "object", properties: { questionId: { type: "string" }, flagged: { type: "boolean" } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/theory/short-notes/questions/{questionId}": {
+        get: {
+          tags: ["Theory"],
+          summary: "Get short-note question detail",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "questionId", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            200: { description: "Detail", content: okJson({ type: "object", properties: { id: { type: "string" }, title: { type: "string" }, type: { type: "string" }, isStarred: { type: "boolean" }, isReviewed: { type: "boolean" }, aiScore: { type: ["integer", "null"] }, pdfUrl: { type: ["string", "null"] } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/theory/short-notes/questions/{questionId}/pdf": {
+        get: {
+          tags: ["Theory"],
+          summary: "Get model answer PDF URL for a short-note question",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "questionId", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            200: { description: "PDF link", content: okJson({ type: "object", properties: { questionId: { type: "string" }, available: { type: "boolean" }, pdfUrl: { type: ["string", "null"] } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/theory/short-notes/questions/{questionId}/star": {
+        post: {
+          tags: ["Theory"],
+          summary: "Toggle star on a short-note question",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "questionId", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            200: { description: "Updated", content: okJson({ type: "object", properties: { questionId: { type: "string" }, isStarred: { type: "boolean" } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/tests/{testId}/leaderboard": {
+        get: {
+          tags: ["Tests"],
+          summary: "Get leaderboard for a specific test",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "testId", in: "path", required: true, schema: { type: "string" } }, ...paginationParams],
+          responses: {
+            200: { description: "Leaderboard", content: okJson({ type: "object", properties: { testId: { type: "string" }, ...paginationProps, items: { type: "array", items: { type: "object", properties: { rank: { type: "integer" }, participant: { type: "string" }, score: { type: "string" }, totalScore: { type: "integer" } } } } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/compete/matchmaking/{matchId}": {
+        get: {
+          tags: ["Compete"],
+          summary: "Poll matchmaking status",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "matchId", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            200: { description: "Matchmaking status", content: okJson({ type: "object", properties: { matchId: { type: "string" }, mode: { type: "string" }, status: { type: "string" }, duelId: { type: ["string", "null"] } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/compete/rooms/{roomId}": {
+        get: {
+          tags: ["Compete"],
+          summary: "Get challenge room status",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "roomId", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            200: { description: "Room status", content: okJson({ type: "object", properties: { roomId: { type: "string" }, status: { type: "string" }, questionCount: { type: "integer" }, participantIds: { type: "array", items: { type: "string" } }, duelId: { type: ["string", "null"] } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/compete/rooms/{roomId}/join": {
+        post: {
+          tags: ["Compete"],
+          summary: "Join a challenge room (auto-starts duel when 2+ players join)",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "roomId", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            200: { description: "Joined room", content: okJson({ type: "object", properties: { roomId: { type: "string" }, status: { type: "string" }, participantIds: { type: "array", items: { type: "string" } }, duelId: { type: ["string", "null"] } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/compete/duels/{duelId}": {
+        get: {
+          tags: ["Compete"],
+          summary: "Get live duel questions and scores",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "duelId", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            200: { description: "Duel state", content: okJson({ type: "object", properties: { duelId: { type: "string" }, status: { type: "string" }, playerIds: { type: "array", items: { type: "string" } }, scores: { type: "object" }, winnerId: { type: ["string", "null"] }, questions: { type: "array", items: { type: "object" } } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/compete/duels/{duelId}/answer": {
+        post: {
+          tags: ["Compete"],
+          summary: "Submit an answer in a live duel",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "duelId", in: "path", required: true, schema: { type: "string" } }],
+          requestBody: { required: true, content: okJson({ type: "object", required: ["questionId", "selectedIndex"], properties: { questionId: { type: "string" }, selectedIndex: { type: "integer" } } }) },
+          responses: {
+            200: { description: "Answer recorded", content: okJson({ type: "object", properties: { duelId: { type: "string" }, questionId: { type: "string" }, correct: { type: "boolean" }, scores: { type: "object" }, status: { type: "string" }, winnerId: { type: ["string", "null"] } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/compete/duels/{duelId}/forfeit": {
+        post: {
+          tags: ["Compete"],
+          summary: "Forfeit an active live duel",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "duelId", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            200: { description: "Forfeited", content: okJson({ type: "object", properties: { duelId: { type: "string" }, status: { type: "string" }, winnerId: { type: ["string", "null"] } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/communities/{communityId}/leave": {
+        post: {
+          tags: ["Community"],
+          summary: "Leave a joined community",
+          security: [{ BearerAuth: [] }],
+          parameters: [{ name: "communityId", in: "path", required: true, schema: { type: "string" } }],
+          responses: {
+            200: { description: "Left community", content: okJson({ type: "object", properties: { communityId: { type: "string" }, joined: { type: "boolean" }, membersCount: { type: "string" } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/chats/live": {
+        get: {
+          tags: ["Realtime"],
+          summary: "SSE stream for live friend/community messages and duel events (also available via WebSocket at /api/mobile/v1/ws)",
+          security: [{ BearerAuth: [] }],
+          responses: {
+            200: { description: "text/event-stream", content: okJson({ type: "string" }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/notifications/device-token": {
+        post: {
+          tags: ["Notifications"],
+          summary: "Register FCM / APNs device token for push notifications",
+          security: [{ BearerAuth: [] }],
+          requestBody: { required: true, content: okJson({ type: "object", required: ["fcmToken"], properties: { fcmToken: { type: "string" }, platform: { type: "string", enum: ["android", "ios"] } } }) },
+          responses: {
+            200: { description: "Registered", content: okJson({ type: "object", properties: { registered: { type: "boolean" }, count: { type: "integer" } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/subscriptions/verify": {
+        post: {
+          tags: ["Subscriptions"],
+          summary: "Verify Razorpay payment and activate subscription plan",
+          security: [{ BearerAuth: [] }],
+          requestBody: { required: true, content: okJson({ type: "object", required: ["orderId", "paymentId"], properties: { orderId: { type: "string" }, paymentId: { type: "string" }, signature: { type: "string" } } }) },
+          responses: {
+            200: { description: "Verified", content: okJson({ type: "object", properties: { verified: { type: "boolean" }, orderId: { type: "string" }, planId: { type: "string" }, hasPracticeAccess: { type: "boolean" }, expiresAt: { type: ["string", "null"] } } }) },
+            400: errResponses[400],
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/subscriptions/validate-coupon": {
+        post: {
+          tags: ["Subscriptions"],
+          summary: "Validate a subscription promo/coupon code",
+          security: [{ BearerAuth: [] }],
+          requestBody: { required: true, content: okJson({ type: "object", required: ["code"], properties: { code: { type: "string" }, planId: { type: "string" } } }) },
+          responses: {
+            200: { description: "Coupon valid", content: okJson({ type: "object", properties: { valid: { type: "boolean" }, code: { type: "string" }, discountPercent: { type: "integer" }, originalPrice: { type: "number" }, finalPrice: { type: "number" } } }) },
+            400: errResponses[400],
+            401: errResponses[401],
+          },
+        },
+      },
+      "/api/mobile/v1/tokens/topup": {
+        post: {
+          tags: ["Subscriptions"],
+          summary: "Top up bonus tokens for the user",
+          security: [{ BearerAuth: [] }],
+          requestBody: { required: false, content: okJson({ type: "object", properties: { packId: { type: "string", enum: ["pack_50", "pack_100", "pack_250"] } } }) },
+          responses: {
+            200: { description: "Topped up", content: okJson({ type: "object", properties: { packId: { type: "string" }, added: { type: "integer" }, tokens: { $ref: "#/components/schemas/TokenStatus" } } }) },
+            401: errResponses[401],
+          },
+        },
+      },
     },
   };
 }

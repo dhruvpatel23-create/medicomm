@@ -69,5 +69,28 @@ export function createMobileCompeteController({ competeService, parseRequestBody
     leaderboardFilters(request, response) {
       return sendJson(response, 200, competeService.getLeaderboardFilters({ token: extractBearerToken(request) }));
     },
+    matchmakingStatus(request, response, matchId) {
+      return sendJson(response, 200, competeService.getMatchmakingStatus({ token: extractBearerToken(request), matchId }));
+    },
+    async joinRoom(request, response, roomId) {
+      return sendJson(response, 200, await competeService.joinRoom({ token: extractBearerToken(request), roomId }));
+    },
+    roomStatus(request, response, roomId) {
+      return sendJson(response, 200, competeService.getRoomStatus({ token: extractBearerToken(request), roomId }));
+    },
+    duelState(request, response, duelId) {
+      return sendJson(response, 200, competeService.getDuelState({ token: extractBearerToken(request), duelId }));
+    },
+    async submitDuelAnswer(request, response, duelId) {
+      const payload = await parseRequestBody(request);
+      return sendJson(response, 200, await competeService.submitDuelAnswer({
+        token: extractBearerToken(request),
+        duelId,
+        payload,
+      }));
+    },
+    async forfeitDuel(request, response, duelId) {
+      return sendJson(response, 200, await competeService.forfeitDuel({ token: extractBearerToken(request), duelId }));
+    },
   };
 }

@@ -66,12 +66,34 @@ export function createMobilePracticeController({ practiceService, parseRequestBo
     return sendJson(response, 200, result);
   }
 
+  function subjectYears(request, response, subjectId, url) {
+    const token = extractBearerToken(request);
+    const mode = url?.searchParams?.get("mode") ?? "pyq";
+    return sendJson(response, 200, practiceService.getSubjectYears({ token, mode, subjectId }));
+  }
+
+  function questionDetail(request, response, questionId, url) {
+    const token = extractBearerToken(request);
+    const mode = url?.searchParams?.get("mode") ?? "pyq";
+    const subjectId = url?.searchParams?.get("subjectId") ?? "";
+    return sendJson(response, 200, practiceService.getQuestionDetail({ token, mode, subjectId, questionId }));
+  }
+
+  async function toggleFlag(request, response, questionId) {
+    const token = extractBearerToken(request);
+    const payload = await parseRequestBody(request).catch(() => ({}));
+    return sendJson(response, 200, await practiceService.toggleQuestionFlag({ token, questionId, active: payload?.active }));
+  }
+
   return {
     overview,
     subjects,
+    subjectYears,
     questions,
+    questionDetail,
     submitAttempt,
     bookmarks,
     updateBookmark,
+    toggleFlag,
   };
 }

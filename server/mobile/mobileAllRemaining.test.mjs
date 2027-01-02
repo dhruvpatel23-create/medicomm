@@ -12,6 +12,9 @@ import { createMobileCompeteService } from "./services/mobileCompeteService.mjs"
 import { createMobileCompeteController } from "./controllers/mobileCompeteController.mjs";
 import { createMobileSocialAccountService } from "./services/mobileSocialAccountService.mjs";
 import { createMobileSocialAccountController } from "./controllers/mobileSocialAccountController.mjs";
+import { createMobilePracticeService } from "./services/mobilePracticeService.mjs";
+import { createMobilePracticeController } from "./controllers/mobilePracticeController.mjs";
+import { encodeWsTextFrame, decodeWsFrames } from "./services/mobileRealtimeService.mjs";
 import { createMobileRouter } from "./routes/mobileRouter.mjs";
 
 const sampleBank = {
@@ -126,9 +129,20 @@ function makeFixture() {
     subscriptionDetails,
     tokenStatus,
   });
+  const practiceService = createMobilePracticeService({
+    readDatabase: () => store.read(),
+    writeDatabase,
+    readPracticeQuestionBank: () => sampleBank,
+    buildPracticeLibrary: (raw) => raw,
+    subscriptionDetails,
+    tokenStatus,
+    practiceProgressData,
+    recordPracticeAttempt,
+  });
 
   const router = createMobileRouter({
     authController: createMobileAuthController({ authService, parseRequestBody, sendJson }),
+    practiceController: createMobilePracticeController({ practiceService, parseRequestBody, sendJson }),
     learningController: createMobileLearningController({ learningService, parseRequestBody, sendJson }),
     competeController: createMobileCompeteController({ competeService, parseRequestBody, sendJson }),
     socialAccountController: createMobileSocialAccountController({ socialAccountService, parseRequestBody, sendJson }),
@@ -281,15 +295,70 @@ test("remaining mobile APIs: learning, tests, compete, analytics, leaderboard, s
 
   const plans = await call("GET", "/api/mobile/v1/subscriptions/plans", null, t1);
   assert.equal(plans.body.plans.length, 3);
+  const coupon = await call("POST", "/api/mobile/v1/subscriptions/validate-coupon", { code: "MEDULLA20", planId: "ultra" }, t1);
+  assert.equal(coupon.body.valid, true);
+  assert.equal(coupon.body.discountPercent, 20);
   const checkout = await call("POST", "/api/mobile/v1/subscriptions/checkout", { planId: "ultra" }, t1);
   assert.equal(checkout.body.planId, "ultra");
   assert.equal(checkout.body.status, "created");
+  const verified = await call("POST", "/api/mobile/v1/subscriptions/verify", { orderId: checkout.body.orderId, paymentId: "pay_123" }, t1);
+  assert.equal(verified.body.verified, true);
+  assert.equal(verified.body.hasPracticeAccess, true);
+  const topup = await call("POST", "/api/mobile/v1/tokens/topup", { packId: "pack_50" }, t1);
+  assert.equal(topup.body.added, 50);
+
+  // Auth metadata, OAuth, Push device token
+  const meta = await call("GET", "/api/mobile/v1/auth/metadata", null, null);
+  assert.ok(meta.body.batches.length > 0 && meta.body.states.includes("Delhi"));
+  const oauthRes = await call("POST", "/api/mobile/v1/auth/oauth", { provider: "google", idToken: "tok_abc", email: "oauth@example.test", name: "OAuth Doc" }, null);
+  assert.ok(oauthRes.body.token && oauthRes.body.isNewUser);
+  const devTok = await call("POST", "/api/mobile/v1/notifications/device-token", { fcmToken: "fcm_xyz", platform: "android" }, t1);
+  assert.equal(devTok.body.registered, true);
+
+  // Practice gap endpoints (subject years, question detail, flag)
+  const subjYears = await call("GET", "/api/mobile/v1/practice/subjects/anatomy/years?mode=pyq", null, t1);
+  assert.equal(subjYears.body.years[0].year, 2020);
+  const qDetail = await call("GET", "/api/mobile/v1/practice/questions/tw-1?mode=pyq&subjectId=anatomy", null, t1);
+  assert.equal(qDetail.body.answerIndex, 0);
+  const qFlag = await call("POST", "/api/mobile/v1/practice/questions/tw-1/flag", { active: true }, t1);
+  assert.equal(qFlag.body.flagged, true);
+
+  // Theory & Test gaps (list custom short notes, star, detail, pdf, test leaderboard)
+  const customNotes = await call("GET", "/api/mobile/v1/theory/short-notes?subjectId=anatomy", null, t1);
+  assert.equal(customNotes.body.total, 1);
+  const snStar = await call("POST", "/api/mobile/v1/theory/short-notes/questions/sn-1/star", {}, t1);
+  assert.equal(snStar.body.isStarred, true);
+  const snDet = await call("GET", "/api/mobile/v1/theory/short-notes/questions/sn-1", null, t1);
+  assert.equal(snDet.body.id, "sn-1");
+  const snPdf = await call("GET", "/api/mobile/v1/theory/short-notes/questions/sn-1/pdf", null, t1);
+  assert.equal(snPdf.body.questionId, "sn-1");
+  const testLb = await call("GET", "/api/mobile/v1/tests/fmge-1/leaderboard", null, t1);
+  assert.equal(testLb.body.items[0].rank, 1);
+
+  // Live Duel Room Join + Answer + Leave Community + Clear Chat
+  const liveRoom = await call("POST", "/api/mobile/v1/compete/rooms", { subjects: ["anatomy"], questionCount: 5 }, t1);
+  const joinedRoom = await call("POST", `/api/mobile/v1/compete/rooms/${liveRoom.body.roomId}/join`, {}, t2);
+  assert.ok(joinedRoom.body.duelId);
+  const duelState = await call("GET", `/api/mobile/v1/compete/duels/${joinedRoom.body.duelId}`, null, t1);
+  assert.equal(duelState.body.status, "active");
+  const duelAns = await call("POST", `/api/mobile/v1/compete/duels/${joinedRoom.body.duelId}/answer`, { questionId: "tw-1", selectedIndex: 0 }, t1);
+  assert.equal(duelAns.body.correct, true);
+  const leaveComm = await call("POST", `/api/mobile/v1/communities/${comm.body.id}/leave`, {}, t2);
+  assert.equal(leaveComm.body.joined, false);
+  const clearedDm = await call("DELETE", `/api/mobile/v1/chats/friends/${u2.body.userId}/messages`, null, t1);
+  assert.equal(clearedDm.body.cleared, true);
+
+  // WebSocket frame codec round-trip
+  const frame = encodeWsTextFrame(JSON.stringify({ event: "ping" }));
+  const decoded = decodeWsFrames(frame);
+  assert.equal(decoded[0].opcode, 0x01);
+  assert.equal(JSON.parse(decoded[0].text).event, "ping");
 
   // OpenAPI spec verifies full response schemas exist for all routes
   const spec = await call("GET", "/api/mobile/v1/openapi.json", null, null);
   assert.equal(spec.status, 200);
   const paths = Object.keys(spec.body.paths);
-  assert.ok(paths.length >= 40, `Expected >=40 documented paths, got ${paths.length}`);
+  assert.ok(paths.length >= 60, `Expected >=60 documented paths, got ${paths.length}`);
   for (const p of paths) {
     for (const [method, op] of Object.entries(spec.body.paths[p])) {
       const okResp = op.responses["200"] || op.responses["201"];

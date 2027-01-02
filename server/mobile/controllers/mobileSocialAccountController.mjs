@@ -178,5 +178,53 @@ export function createMobileSocialAccountController({ socialAccountService, pars
         payload,
       }));
     },
+    async leaveCommunity(request, response, communityId) {
+      return sendJson(response, 200, await socialAccountService.leaveCommunity({
+        token: extractBearerToken(request),
+        communityId,
+      }));
+    },
+    async clearFriendMessages(request, response, friendId) {
+      return sendJson(response, 200, await socialAccountService.clearFriendMessages({
+        token: extractBearerToken(request),
+        friendId,
+      }));
+    },
+    async clearCommunityMessages(request, response, communityId) {
+      return sendJson(response, 200, await socialAccountService.clearCommunityMessages({
+        token: extractBearerToken(request),
+        communityId,
+      }));
+    },
+    async registerDeviceToken(request, response) {
+      const payload = await parseRequestBody(request);
+      return sendJson(response, 200, await socialAccountService.registerDeviceToken({
+        token: extractBearerToken(request),
+        fcmToken: payload?.fcmToken,
+        platform: payload?.platform,
+      }));
+    },
+    async verifySubscription(request, response) {
+      const payload = await parseRequestBody(request);
+      return sendJson(response, 200, await socialAccountService.verifySubscription({
+        token: extractBearerToken(request),
+        payload,
+      }));
+    },
+    async validateCoupon(request, response) {
+      const payload = await parseRequestBody(request);
+      return sendJson(response, 200, socialAccountService.validateCoupon({
+        token: extractBearerToken(request),
+        code: payload?.code,
+        planId: payload?.planId,
+      }));
+    },
+    async topUpTokens(request, response) {
+      const payload = await parseRequestBody(request).catch(() => ({}));
+      return sendJson(response, 200, await socialAccountService.topUpTokens({
+        token: extractBearerToken(request),
+        packId: payload?.packId,
+      }));
+    },
   };
 }

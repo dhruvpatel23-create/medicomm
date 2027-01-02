@@ -216,5 +216,39 @@ export function createMobileLearningController({ learningService, parseRequestBo
         exam: url.searchParams.get("exam") ?? "fmge",
       }));
     },
+    listCustomShortNotes(request, response, url) {
+      return sendJson(response, 200, learningService.listCustomShortNotes({
+        token: extractBearerToken(request),
+        subjectId: url.searchParams.get("subjectId") ?? "",
+      }));
+    },
+    async toggleShortNoteStar(request, response, questionId) {
+      const payload = await parseRequestBody(request).catch(() => ({}));
+      return sendJson(response, 200, await learningService.toggleShortNoteStar({
+        token: extractBearerToken(request),
+        questionId,
+        active: payload?.active,
+      }));
+    },
+    shortNoteDetail(request, response, questionId) {
+      return sendJson(response, 200, learningService.getShortNoteQuestionDetail({
+        token: extractBearerToken(request),
+        questionId,
+      }));
+    },
+    shortNotePdf(request, response, questionId) {
+      return sendJson(response, 200, learningService.getShortNotePdf({
+        token: extractBearerToken(request),
+        questionId,
+      }));
+    },
+    testLeaderboard(request, response, testId, url) {
+      return sendJson(response, 200, learningService.getTestLeaderboard({
+        token: extractBearerToken(request),
+        testId,
+        limit: url.searchParams.get("limit") ?? "20",
+        offset: url.searchParams.get("offset") ?? "0",
+      }));
+    },
   };
 }

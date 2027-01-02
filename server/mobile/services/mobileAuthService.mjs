@@ -209,5 +209,119 @@ export function createMobileAuthService({
     return { success: true };
   }
 
-  return { login, signup, getSession, logout, deleteAccount };
+  function getMetadata() {
+    const currentYear = new Date().getFullYear();
+    const batches = [];
+    for (let y = currentYear + 2; y >= 2015; y -= 1) {
+      batches.push(y);
+    }
+    const states = [
+      "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
+      "Delhi", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jammu & Kashmir",
+      "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra",
+      "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab",
+      "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
+      "Uttar Pradesh", "Uttarakhand", "West Bengal", "Outside India",
+    ];
+    return { batches, states };
+  }
+
+  async function forgotPassword({ email }) {
+    const normalizedEmail = String(email ?? "").trim().toLowerCase();
+    if (!normalizedEmail) throw new HttpError(400, "email is required.");
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    await writeDatabase.transact((latest) => {
+      const user = (latest.users ?? []).find((u) => u.email.toLowerCase() === normalizedEmail);
+      if (user) {
+        const resets = (latest.passwordResets ??= []);
+        resets.push({
+          email: normalizedEmail,
+          code,
+          expiresAt: Date.now() + 15 * 60 * 1000,
+        });
+        if (resets.length > 200) resets.splice(0, resets.length - 200);
+      }
+    });
+    return { sent: true, expiresInSeconds: 900 };
+  }
+
+  async function resetPassword({ email, code, newPassword }) {
+    const normalizedEmail = String(email ?? "").trim().toLowerCase();
+    const cleanCode = String(code ?? "").trim();
+    const cleanPass = String(newPassword ?? "");
+    if (!normalizedEmail || !cleanCode || cleanPass.length < 8) {
+      throw new HttpError(400, "email, code, and newPassword (min 8 chars) are required.");
+    }
+    const hashed = await hashPassword(cleanPass);
+    await writeDatabase.transact((latest) => {
+      const resets = latest.passwordResets ?? [];
+      const idx = resets.findIndex(
+        (r) => r.email === normalizedEmail && r.code === cleanCode && r.expiresAt > Date.now(),
+      );
+      if (idx === -1) throw new HttpError(400, "Invalid or expired reset code.");
+      resets.splice(idx, 1);
+
+      const user = (latest.users ?? []).find((u) => u.email.toLowerCase() === normalizedEmail);
+      if (!user) throw new HttpError(404, "Account not found.");
+      user.passwordHash = hashed.hash;
+      user.passwordSalt = hashed.salt;
+      user.passwordIterations = hashed.iterations;
+    });
+    return { reset: true };
+  }
+
+  async function oauthLogin({ provider, idToken, email, name }) {
+    const cleanProvider = String(provider ?? "").trim().toLowerCase();
+    if (!["google", "apple"].includes(cleanProvider)) {
+      throw new HttpError(400, "provider must be google or apple.");
+    }
+    const normalizedEmail = String(email ?? "").trim().toLowerCase();
+    if (!normalizedEmail || !String(idToken ?? "").trim()) {
+      throw new HttpError(400, "provider, idToken, and email are required.");
+    }
+
+    const now = Date.now();
+    const { token, user, isNewUser, snapshot } = await writeDatabase.transact((latest) => {
+      const users = (latest.users ??= []);
+      let existing = users.find((u) => u.email.toLowerCase() === normalizedEmail);
+      let created = false;
+      if (!existing) {
+        created = true;
+        const baseName = String(name ?? normalizedEmail.split("@")[0]).trim() || "Learner";
+        existing = {
+          id: `usr_${randomBytes(8).toString("hex")}`,
+          name: baseName,
+          username: baseName.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 20) || `doc_${randomBytes(3).toString("hex")}`,
+          email: normalizedEmail,
+          emailVerifiedAt: new Date(now).toISOString(),
+          oauthProvider: cleanProvider,
+          medicalCollege: "",
+          mbbsBatch: null,
+          medicalState: "",
+          medicalCountry: "India",
+          contactNumber: "",
+          rating: DEFAULT_USER_RATING,
+          streak: DEFAULT_USER_STREAK,
+          correctAnswers: DEFAULT_CORRECT_ANSWERS,
+          attemptedQuestions: DEFAULT_ATTEMPTED_QUESTIONS,
+          createdAt: new Date(now).toISOString(),
+        };
+        users.push(existing);
+      }
+      const issued = issueSession(latest, existing.id, now);
+      return { token: issued, user: existing, isNewUser: created, snapshot: latest };
+    });
+
+    const membership = subscriptionDetails(snapshot, user.id);
+    return {
+      token,
+      userId: user.id,
+      emailVerified: Boolean(user.emailVerifiedAt),
+      hasPracticeAccess: membership.hasPracticeAccess,
+      plan: membership.plan || null,
+      isNewUser,
+    };
+  }
+
+  return { login, signup, getSession, logout, deleteAccount, getMetadata, forgotPassword, resetPassword, oauthLogin };
 }

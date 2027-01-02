@@ -267,13 +267,14 @@ export function createMobilePracticeService({
       });
 
       return {
-        attempt: {
+          attempt: {
           id: result.attempt.id,
           questionId: result.attempt.questionId,
           subjectId: result.attempt.subjectId,
           mode: result.attempt.mode,
           correct: result.attempt.correct === true,
           firstAttemptCorrect: result.attempt.firstAttemptCorrect === true,
+          confidenceLevel: Number.isInteger(payload.confidenceLevel) ? payload.confidenceLevel : null,
           answeredAt: result.attempt.answeredAt,
         },
         progress: result.progress,
@@ -361,12 +362,127 @@ export function createMobilePracticeService({
     });
   }
 
+  function getSubjectYears({ token, mode: rawMode = "pyq", subjectId }) {
+    const mode = normalizePracticeMode(rawMode, "pyq");
+    const cleanSubjectId = String(subjectId ?? "").trim();
+    if (!cleanSubjectId) throw new HttpError(400, "subjectId is required.");
+
+    const database = readDatabase();
+    const user = requireSessionUser(database, token);
+    const membership = subscriptionDetails(database, user.id);
+    const library = filterLibraryByPlan(
+      buildPracticeLibrary(readPracticeQuestionBank(), database.questions ?? []),
+      membership,
+    );
+    const subject = resolveSubjectsByMode(library, mode).find((item) => item.id === cleanSubjectId);
+    if (!subject) throw new HttpError(404, "Practice subject not found.");
+
+    const { progress } = buildProgressIndex(database, user.id);
+    const byYear = new Map();
+    for (const q of subject.questions ?? []) {
+      const y = Number.isFinite(q.year) ? q.year : 0;
+      const entry = byYear.get(y) ?? { year: y, questionCount: 0, unlockedCount: 0, answeredCount: 0 };
+      entry.questionCount += 1;
+      if (!q.locked) entry.unlockedCount += 1;
+      if (progress[q.id]) entry.answeredCount += 1;
+      byYear.set(y, entry);
+    }
+    const years = [...byYear.values()].sort((a, b) => b.year - a.year);
+    return { mode, subjectId: cleanSubjectId, years };
+  }
+
+  function getQuestionDetail({ token, mode: rawMode = "pyq", subjectId = "", questionId }) {
+    const mode = normalizePracticeMode(rawMode, "pyq");
+    const cleanQid = String(questionId ?? "").trim();
+    if (!cleanQid) throw new HttpError(400, "questionId is required.");
+
+    const database = readDatabase();
+    const user = requireSessionUser(database, token);
+    const membership = subscriptionDetails(database, user.id);
+    const library = filterLibraryByPlan(
+      buildPracticeLibrary(readPracticeQuestionBank(), database.questions ?? []),
+      membership,
+    );
+    const subjects = resolveSubjectsByMode(library, mode);
+    let foundSubject = null;
+    let foundQuestion = null;
+    for (const s of subjects) {
+      if (subjectId && s.id !== subjectId) continue;
+      const q = (s.questions ?? []).find((item) => item.id === cleanQid);
+      if (q) {
+        foundSubject = s;
+        foundQuestion = q;
+        break;
+      }
+    }
+    if (!foundSubject || !foundQuestion) throw new HttpError(404, "Practice question not found.");
+
+    const { progress } = buildProgressIndex(database, user.id);
+    const bookmarked = (user.questionBookmarks ?? []).some((b) => b.questionId === cleanQid);
+    const flagged = (user.flaggedQuestions ?? []).includes(cleanQid);
+    const attempt = progress[cleanQid] ?? null;
+
+    if (foundQuestion.locked) {
+      return {
+        id: foundQuestion.id,
+        subjectId: foundSubject.id,
+        mode,
+        locked: true,
+        bookmarked,
+        flagged,
+        attempt,
+      };
+    }
+
+    const options = Array.isArray(foundQuestion.options) ? foundQuestion.options : [];
+    const answerIndex = Number.isInteger(foundQuestion.answerIndex)
+      ? foundQuestion.answerIndex
+      : options.indexOf(foundQuestion.answer);
+    return {
+      id: foundQuestion.id,
+      subjectId: foundSubject.id,
+      mode,
+      locked: false,
+      year: Number.isFinite(foundQuestion.year) ? foundQuestion.year : null,
+      topic: foundQuestion.topic ?? foundQuestion.chapterTitle ?? null,
+      prompt: foundQuestion.prompt ?? "",
+      leadIn: foundQuestion.leadIn ?? "",
+      options,
+      answerIndex,
+      explanation: foundQuestion.explanation ?? "",
+      imageUrls: Array.isArray(foundQuestion.imageUrls) ? foundQuestion.imageUrls : [],
+      bookmarked,
+      flagged,
+      attempt,
+    };
+  }
+
+  async function toggleQuestionFlag({ token, questionId, active }) {
+    const cleanQid = String(questionId ?? "").trim();
+    if (!cleanQid) throw new HttpError(400, "questionId is required.");
+
+    return await writeDatabase.transact((latest) => {
+      const user = requireSessionUser(latest, token);
+      const set = new Set(Array.isArray(user.flaggedQuestions) ? user.flaggedQuestions : []);
+      if (active === false || (active === undefined && set.has(cleanQid))) {
+        set.delete(cleanQid);
+      } else {
+        set.add(cleanQid);
+      }
+      user.flaggedQuestions = [...set];
+      return { questionId: cleanQid, flagged: set.has(cleanQid) };
+    });
+  }
+
   return {
     getOverview,
     getSubjects,
+    getSubjectYears,
     getQuestions,
+    getQuestionDetail,
     submitAttempt,
     getBookmarks,
     setBookmark,
+    toggleQuestionFlag,
   };
 }

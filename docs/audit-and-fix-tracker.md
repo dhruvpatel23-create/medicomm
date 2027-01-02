@@ -157,3 +157,4 @@
 - [x] Compete, Analytics & Leaderboard endpoints (`/compete/*`, `/analytics/overview`, `/leaderboard*`)
 - [x] Community, Friends, Chat, Profile, Notifications & Subscriptions endpoints (`/communities*`, `/friends*`, `/users/search`, `/chats/*`, `/user/*`, `/notifications*`, `/subscriptions/*`)
 - [x] Full OpenAPI 3.0.3 response schemas across all `/api/mobile/v1/*` paths (`/api/mobile/v1/openapi.json` & `/api/mobile/v1/docs`)
+- [x] Gap & Real-time endpoints: Auth metadata/forgot/reset/OAuth, FCM device token, Practice subject-years/detail/flag, Theory custom-notes list/star/detail/PDF, Test leaderboard, Live Duel room join/answer/forfeit, Community leave, Clear Chat, Razorpay verify/coupon/token-topup, SSE (`/chats/live`, `/compete/live`), and WebSocket (`/api/mobile/v1/ws`)

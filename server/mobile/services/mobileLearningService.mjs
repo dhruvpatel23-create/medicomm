@@ -794,6 +794,96 @@ export function createMobileLearningService({
     };
   }
 
+  function listCustomShortNotes({ token, subjectId = "" }) {
+    const database = readDatabase();
+    const user = requireSessionUser(database, token);
+    const cleanSubjectId = String(subjectId ?? "").trim();
+    const items = (database.customShortNotes ?? [])
+      .filter((n) => n.userId === user.id && (!cleanSubjectId || n.subjectId === cleanSubjectId))
+      .map((n) => ({
+        id: n.id,
+        subjectId: n.subjectId,
+        questionText: n.questionText,
+        format: n.format,
+        createdAt: n.createdAt,
+      }));
+    return { total: items.length, items };
+  }
+
+  async function toggleShortNoteStar({ token, questionId, active }) {
+    const cleanQid = String(questionId ?? "").trim();
+    if (!cleanQid) throw new HttpError(400, "questionId is required.");
+    return await writeDatabase.transact((latest) => {
+      const user = requireSessionUser(latest, token);
+      const set = new Set(Array.isArray(user.starredShortNotes) ? user.starredShortNotes : []);
+      if (active === false || (active === undefined && set.has(cleanQid))) set.delete(cleanQid);
+      else set.add(cleanQid);
+      user.starredShortNotes = [...set];
+      return { questionId: cleanQid, isStarred: set.has(cleanQid) };
+    });
+  }
+
+  function getShortNoteQuestionDetail({ token, questionId }) {
+    const cleanQid = String(questionId ?? "").trim();
+    if (!cleanQid) throw new HttpError(400, "questionId is required.");
+    const database = readDatabase();
+    const user = requireSessionUser(database, token);
+
+    let found = null;
+    for (const s of shortNoteBank?.subjects ?? []) {
+      for (const t of s.topics ?? []) {
+        const q = (t.questions ?? []).find((item) => item.id === cleanQid);
+        if (q) {
+          found = q;
+          break;
+        }
+      }
+      if (found) break;
+    }
+    if (!found) throw new HttpError(404, "Short note question not found.");
+
+    const review = (database.shortNoteReviews ?? []).find((r) => r.userId === user.id && r.questionId === cleanQid);
+    const starredSet = new Set(Array.isArray(user.starredShortNotes) ? user.starredShortNotes : []);
+
+    return {
+      id: found.id,
+      title: found.title ?? "",
+      type: found.type ?? (found.format === "LAQ" ? "longAnswer" : "shortNote"),
+      isStarred: starredSet.has(found.id) || Boolean(found.isStarred),
+      isReviewed: Boolean(review),
+      aiScore: review?.aiScore ?? null,
+      pageCount: Number(found.pageCount ?? 1),
+      introParagraph: found.introParagraph ?? "",
+      sectionTitle: found.sectionTitle ?? "",
+      bullets: Array.isArray(found.bullets) ? found.bullets : [],
+      pdfUrl: found.pdfPath ? `/theory-answers/${found.pdfPath}` : null,
+    };
+  }
+
+  function getShortNotePdf({ token, questionId }) {
+    const detail = getShortNoteQuestionDetail({ token, questionId });
+    return { questionId: detail.id, available: Boolean(detail.pdfUrl), pdfUrl: detail.pdfUrl };
+  }
+
+  function getTestLeaderboard({ token, testId, limit = 20, offset = 0 }) {
+    const database = readDatabase();
+    requireSessionUser(database, token);
+    const userMap = new Map((database.users ?? []).map((u) => [u.id, u]));
+    const completed = (database.mobileTestAttempts ?? [])
+      .filter((a) => a.testId === testId && a.submittedAt)
+      .sort((a, b) => (Number(b.totalScore ?? 0) - Number(a.totalScore ?? 0)) || String(a.submittedAt).localeCompare(String(b.submittedAt)))
+      .map((a, idx) => {
+        const u = userMap.get(a.userId);
+        return {
+          rank: idx + 1,
+          participant: u?.username ?? u?.name ?? "Learner",
+          score: `${a.totalScore ?? 0}/${a.maxScore ?? 300}`,
+          totalScore: a.totalScore ?? 0,
+        };
+      });
+    return { testId, ...paginate(completed, limit, offset) };
+  }
+
   return {
     getTopicWiseYearsSubjects,
     getTopicWiseChapters,
@@ -810,7 +900,11 @@ export function createMobileLearningService({
     getShortNoteTopics,
     generateShortNotePrompt,
     createCustomShortNote,
+    listCustomShortNotes,
     getShortNoteQuestions,
+    getShortNoteQuestionDetail,
+    getShortNotePdf,
+    toggleShortNoteStar,
     submitShortNoteAnswer,
     saveNotepad,
     listTests,
@@ -820,5 +914,6 @@ export function createMobileLearningService({
     saveExitTest,
     submitTestPart,
     getTestResult,
+    getTestLeaderboard,
   };
 }

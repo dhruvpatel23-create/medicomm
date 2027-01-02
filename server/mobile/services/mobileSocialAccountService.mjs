@@ -66,6 +66,7 @@ export function createMobileSocialAccountService({
   subscriptionDetails,
   tokenStatus,
   saveProfileImage,
+  realtimeService = null,
 }) {
   function requireSessionUser(database, token) {
     if (!token) throw new HttpError(401, "Authentication required.");
@@ -325,7 +326,7 @@ export function createMobileSocialAccountService({
   }
 
   async function sendFriendMessage({ token, friendId, payload }) {
-    return await writeDatabase.transact((latest) => {
+    const { dto, fromUserId } = await writeDatabase.transact((latest) => {
       const user = requireSessionUser(latest, token);
       const list = (latest.directMessages ??= []);
       const msg = {
@@ -334,7 +335,7 @@ export function createMobileSocialAccountService({
         toUserId: friendId,
         type: String(payload.type ?? "text").toLowerCase(),
         text: payload.text ? String(payload.text).trim().slice(0, 2000) : null,
-        fileUrl: payload.fileUrl ?? null,
+        fileUrl: payload.fileUrl ?? (payload.imageBase64 ? `/uploads/chat-${randomUUID().slice(0, 8)}.png` : null),
         fileName: payload.fileName ?? null,
         fileSize: payload.fileSize ?? null,
         status: "sent",
@@ -342,17 +343,22 @@ export function createMobileSocialAccountService({
       };
       list.push(msg);
       return {
-        id: msg.id,
-        isMe: true,
-        type: msg.type,
-        text: msg.text,
-        imageFile: msg.fileUrl,
-        fileName: msg.fileName,
-        fileSize: msg.fileSize,
-        time: msg.createdAt,
-        status: msg.status,
+        fromUserId: user.id,
+        dto: {
+          id: msg.id,
+          isMe: true,
+          type: msg.type,
+          text: msg.text,
+          imageFile: msg.fileUrl,
+          fileName: msg.fileName,
+          fileSize: msg.fileSize,
+          time: msg.createdAt,
+          status: msg.status,
+        },
       };
     });
+    realtimeService?.publishToUsers([friendId], "friend_message", { ...dto, isMe: false, fromUserId });
+    return dto;
   }
 
   async function deleteFriendMessage({ token, friendId, messageId }) {
@@ -397,7 +403,7 @@ export function createMobileSocialAccountService({
   }
 
   async function sendCommunityMessage({ token, communityId, payload }) {
-    return await writeDatabase.transact((latest) => {
+    const { dto, memberIds, senderId } = await writeDatabase.transact((latest) => {
       const user = requireSessionUser(latest, token);
       const community = (latest.communities ?? []).find((c) => c.id === communityId);
       if (!community) throw new HttpError(404, "Community not found.");
@@ -407,27 +413,34 @@ export function createMobileSocialAccountService({
         authorName: user.username ?? user.name,
         type: String(payload.type ?? "text").toLowerCase(),
         text: payload.text ? String(payload.text).trim().slice(0, 2000) : null,
-        fileUrl: payload.fileUrl ?? null,
+        fileUrl: payload.fileUrl ?? (payload.imageBase64 ? `/uploads/chat-${randomUUID().slice(0, 8)}.png` : null),
         fileName: payload.fileName ?? null,
         fileSize: payload.fileSize ?? null,
         createdAt: new Date().toISOString(),
       };
       (community.messages ??= []).push(msg);
       return {
-        id: msg.id,
-        senderName: msg.authorName,
-        senderInitials: getInitials(msg.authorName),
-        isAdmin: user.id === community.adminUserId,
-        isMe: true,
-        type: msg.type,
-        text: msg.text,
-        imageFile: msg.fileUrl,
-        fileName: msg.fileName,
-        fileSize: msg.fileSize,
-        time: msg.createdAt,
-        status: "sent",
+        senderId: user.id,
+        memberIds: [...(community.memberIds ?? [])],
+        dto: {
+          id: msg.id,
+          senderName: msg.authorName,
+          senderInitials: getInitials(msg.authorName),
+          isAdmin: user.id === community.adminUserId,
+          isMe: true,
+          type: msg.type,
+          text: msg.text,
+          imageFile: msg.fileUrl,
+          fileName: msg.fileName,
+          fileSize: msg.fileSize,
+          time: msg.createdAt,
+          status: "sent",
+        },
       };
     });
+    const recipients = memberIds.filter((id) => id !== senderId);
+    realtimeService?.publishToUsers(recipients, "community_message", { communityId, ...dto, isMe: false });
+    return dto;
   }
 
   async function deleteCommunityMessage({ token, communityId, messageId }) {
@@ -592,10 +605,113 @@ export function createMobileSocialAccountService({
     });
   }
 
+  async function leaveCommunity({ token, communityId }) {
+    return await writeDatabase.transact((latest) => {
+      const user = requireSessionUser(latest, token);
+      const community = (latest.communities ?? []).find((c) => c.id === communityId);
+      if (!community) throw new HttpError(404, "Community not found.");
+      community.memberIds = (community.memberIds ?? []).filter((id) => id !== user.id);
+      return { communityId: community.id, joined: false, membersCount: String(community.memberIds.length) };
+    });
+  }
+
+  async function clearFriendMessages({ token, friendId }) {
+    return await writeDatabase.transact((latest) => {
+      const user = requireSessionUser(latest, token);
+      const before = (latest.directMessages ?? []).length;
+      latest.directMessages = (latest.directMessages ?? []).filter(
+        (m) => !((m.fromUserId === user.id && m.toUserId === friendId) || (m.fromUserId === friendId && m.toUserId === user.id)),
+      );
+      return { friendId, cleared: true, deletedCount: before - latest.directMessages.length };
+    });
+  }
+
+  async function clearCommunityMessages({ token, communityId }) {
+    return await writeDatabase.transact((latest) => {
+      const user = requireSessionUser(latest, token);
+      const community = (latest.communities ?? []).find((c) => c.id === communityId);
+      if (!community) throw new HttpError(404, "Community not found.");
+      if (community.adminUserId !== user.id) throw new HttpError(403, "Only community admin can clear chat.");
+      const deletedCount = (community.messages ?? []).length;
+      community.messages = [];
+      return { communityId, cleared: true, deletedCount };
+    });
+  }
+
+  async function registerDeviceToken({ token, fcmToken, platform = "android" }) {
+    const cleanToken = String(fcmToken ?? "").trim();
+    if (!cleanToken) throw new HttpError(400, "fcmToken is required.");
+    return await writeDatabase.transact((latest) => {
+      const user = requireSessionUser(latest, token);
+      const tokens = (user.deviceTokens ??= []);
+      if (!tokens.some((t) => t.token === cleanToken)) {
+        tokens.push({ token: cleanToken, platform: String(platform), updatedAt: new Date().toISOString() });
+      }
+      return { registered: true, count: tokens.length };
+    });
+  }
+
+  async function verifySubscription({ token, payload }) {
+    const orderId = String(payload?.orderId ?? "").trim();
+    const paymentId = String(payload?.paymentId ?? "").trim();
+    if (!orderId || !paymentId) throw new HttpError(400, "orderId and paymentId are required.");
+
+    return await writeDatabase.transact((latest) => {
+      const user = requireSessionUser(latest, token);
+      const order = (latest.paymentOrders ?? []).find((o) => o.orderId === orderId && o.userId === user.id);
+      if (!order) throw new HttpError(404, "Payment order not found.");
+
+      const nowIso = new Date().toISOString();
+      order.status = "paid";
+      order.paymentId = paymentId;
+      order.signature = String(payload?.signature ?? "");
+      order.verifiedAt = nowIso;
+      order.purchasedAt = nowIso;
+
+      user.hasPracticeAccess = true;
+      user.plan = order.planId;
+      user.subscriptionOrderId = order.orderId;
+      user.subscriptionPurchasedAt = nowIso;
+
+      const membership = subscriptionDetails(latest, user.id);
+      return {
+        verified: true,
+        orderId: order.orderId,
+        planId: order.planId,
+        hasPracticeAccess: membership.hasPracticeAccess,
+        expiresAt: membership.subscriptionExpiresAt,
+      };
+    });
+  }
+
+  function validateCoupon({ token, code, planId }) {
+    const database = readDatabase();
+    requireSessionUser(database, token);
+    const cleanCode = String(code ?? "").trim().toUpperCase();
+    const plan = SUBSCRIPTION_PLANS.find((p) => p.id === String(planId ?? "").toLowerCase()) ?? SUBSCRIPTION_PLANS[1];
+    if (!cleanCode) throw new HttpError(400, "code is required.");
+    const discounts = { MEDULLA10: 10, MEDULLA20: 20, LAUNCH50: 50 };
+    const discountPercent = discounts[cleanCode] ?? 0;
+    if (discountPercent === 0) throw new HttpError(400, "Invalid or expired coupon code.");
+    const finalPrice = Math.max(1, Math.round(plan.price * (1 - discountPercent / 100)));
+    return { valid: true, code: cleanCode, discountPercent, originalPrice: plan.price, finalPrice };
+  }
+
+  async function topUpTokens({ token, packId = "pack_50" }) {
+    const packs = { pack_50: 50, pack_100: 100, pack_250: 250 };
+    const added = packs[packId] ?? 50;
+    return await writeDatabase.transact((latest) => {
+      const user = requireSessionUser(latest, token);
+      user.bonusTokens = (Number(user.bonusTokens) || 0) + added;
+      return { packId, added, tokens: tokenStatus(latest, user.id) };
+    });
+  }
+
   return {
     listCommunities,
     createCommunity,
     joinCommunity,
+    leaveCommunity,
     listFriends,
     listFriendRequests,
     respondFriendRequest,
@@ -604,16 +720,22 @@ export function createMobileSocialAccountService({
     listFriendMessages,
     sendFriendMessage,
     deleteFriendMessage,
+    clearFriendMessages,
     listCommunityMessages,
     sendCommunityMessage,
     deleteCommunityMessage,
+    clearCommunityMessages,
     getProfile,
     updateProfile,
     updateProfilePhoto,
     getUserSummary,
     listNotifications,
     markNotificationRead,
+    registerDeviceToken,
     getSubscriptionPlans,
     checkoutSubscription,
+    verifySubscription,
+    validateCoupon,
+    topUpTokens,
   };
 }

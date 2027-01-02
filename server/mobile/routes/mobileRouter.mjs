@@ -1,4 +1,5 @@
 import { HttpError } from "../../security.mjs";
+import { extractBearerToken } from "../middleware/bearerAuth.mjs";
 import { buildMobileOpenApiSpec, renderMobileSwaggerHtml } from "../docs/openApiSpec.mjs";
 
 function matchPath(path, regex) {
@@ -16,6 +17,7 @@ export function createMobileRouter({
   learningController,
   competeController,
   socialAccountController,
+  realtimeService,
   sendJson,
   sendHtml,
 }) {
@@ -62,6 +64,18 @@ export function createMobileRouter({
     if (method === "DELETE" && path === "/api/mobile/v1/auth/account") {
       return await authController.deleteAccount(request, response);
     }
+    if (method === "GET" && path === "/api/mobile/v1/auth/metadata") {
+      return authController.metadata(request, response);
+    }
+    if (method === "POST" && path === "/api/mobile/v1/auth/forgot-password") {
+      return await authController.forgotPassword(request, response);
+    }
+    if (method === "POST" && path === "/api/mobile/v1/auth/reset-password") {
+      return await authController.resetPassword(request, response);
+    }
+    if (method === "POST" && path === "/api/mobile/v1/auth/oauth") {
+      return await authController.oauth(request, response);
+    }
 
     // Home
     if (homeController) {
@@ -96,6 +110,12 @@ export function createMobileRouter({
       if (method === "POST" && path === "/api/mobile/v1/practice/bookmarks") {
         return await practiceController.updateBookmark(request, response);
       }
+      let pm = method === "GET" && matchPath(path, /^\/api\/mobile\/v1\/practice\/subjects\/([^/]+)\/years$/);
+      if (pm) return practiceController.subjectYears(request, response, pm[0], url);
+      pm = method === "GET" && matchPath(path, /^\/api\/mobile\/v1\/practice\/questions\/([^/]+)$/);
+      if (pm) return practiceController.questionDetail(request, response, pm[0], url);
+      pm = method === "POST" && matchPath(path, /^\/api\/mobile\/v1\/practice\/questions\/([^/]+)\/flag$/);
+      if (pm) return await practiceController.toggleFlag(request, response, pm[0]);
     }
 
     // Topic-Wise, Custom Modules, Theory & Mock Tests
@@ -142,12 +162,21 @@ export function createMobileRouter({
       if (method === "POST" && path === "/api/mobile/v1/theory/short-notes/generate-prompt") {
         return await learningController.generateShortNotePrompt(request, response);
       }
+      if (method === "GET" && path === "/api/mobile/v1/theory/short-notes") {
+        return learningController.listCustomShortNotes(request, response, url);
+      }
       if (method === "POST" && path === "/api/mobile/v1/theory/short-notes") {
         return await learningController.createShortNote(request, response);
       }
       if (method === "GET" && path === "/api/mobile/v1/theory/short-notes/questions") {
         return learningController.shortNoteQuestions(request, response, url);
       }
+      m = method === "GET" && matchPath(path, /^\/api\/mobile\/v1\/theory\/short-notes\/questions\/([^/]+)$/);
+      if (m) return learningController.shortNoteDetail(request, response, m[0]);
+      m = method === "GET" && matchPath(path, /^\/api\/mobile\/v1\/theory\/short-notes\/questions\/([^/]+)\/pdf$/);
+      if (m) return learningController.shortNotePdf(request, response, m[0]);
+      m = method === "POST" && matchPath(path, /^\/api\/mobile\/v1\/theory\/short-notes\/questions\/([^/]+)\/star$/);
+      if (m) return await learningController.toggleShortNoteStar(request, response, m[0]);
       m = method === "POST" && matchPath(path, /^\/api\/mobile\/v1\/theory\/short-notes\/questions\/([^/]+)\/submit$/);
       if (m) return await learningController.submitShortNoteAnswer(request, response, m[0]);
       if (method === "POST" && path === "/api/mobile/v1/theory/notepad/save") {
@@ -171,6 +200,8 @@ export function createMobileRouter({
       if (m) return await learningController.submitTestPart(request, response, m[0]);
       m = method === "GET" && matchPath(path, /^\/api\/mobile\/v1\/tests\/([^/]+)\/result$/);
       if (m) return learningController.testResult(request, response, m[0], url);
+      m = method === "GET" && matchPath(path, /^\/api\/mobile\/v1\/tests\/([^/]+)\/leaderboard$/);
+      if (m) return learningController.testLeaderboard(request, response, m[0], url);
     }
 
     // Compete, Analytics & Leaderboard
@@ -181,11 +212,23 @@ export function createMobileRouter({
       if (method === "POST" && path === "/api/mobile/v1/compete/matchmaking") {
         return await competeController.matchmaking(request, response);
       }
+      let cm = method === "GET" && matchPath(path, /^\/api\/mobile\/v1\/compete\/matchmaking\/([^/]+)$/);
+      if (cm) return competeController.matchmakingStatus(request, response, cm[0]);
       if (method === "POST" && path === "/api/mobile/v1/compete/rooms") {
         return await competeController.createRoom(request, response);
       }
+      cm = method === "POST" && matchPath(path, /^\/api\/mobile\/v1\/compete\/rooms\/([^/]+)\/join$/);
+      if (cm) return await competeController.joinRoom(request, response, cm[0]);
+      cm = method === "GET" && matchPath(path, /^\/api\/mobile\/v1\/compete\/rooms\/([^/]+)$/);
+      if (cm) return competeController.roomStatus(request, response, cm[0]);
       const roomMatch = method === "DELETE" && matchPath(path, /^\/api\/mobile\/v1\/compete\/rooms\/([^/]+)$/);
       if (roomMatch) return await competeController.cancelRoom(request, response, roomMatch[0]);
+      cm = method === "GET" && matchPath(path, /^\/api\/mobile\/v1\/compete\/duels\/([^/]+)$/);
+      if (cm) return competeController.duelState(request, response, cm[0]);
+      cm = method === "POST" && matchPath(path, /^\/api\/mobile\/v1\/compete\/duels\/([^/]+)\/answer$/);
+      if (cm) return await competeController.submitDuelAnswer(request, response, cm[0]);
+      cm = method === "POST" && matchPath(path, /^\/api\/mobile\/v1\/compete\/duels\/([^/]+)\/forfeit$/);
+      if (cm) return await competeController.forfeitDuel(request, response, cm[0]);
       if (method === "GET" && path === "/api/mobile/v1/compete/practice-duel/questions") {
         return competeController.practiceDuelQuestions(request, response, url);
       }
@@ -213,6 +256,8 @@ export function createMobileRouter({
       }
       let m = method === "POST" && matchPath(path, /^\/api\/mobile\/v1\/communities\/([^/]+)\/join$/);
       if (m) return await socialAccountController.joinCommunity(request, response, m[0]);
+      m = method === "POST" && matchPath(path, /^\/api\/mobile\/v1\/communities\/([^/]+)\/leave$/);
+      if (m) return await socialAccountController.leaveCommunity(request, response, m[0]);
 
       if (method === "GET" && path === "/api/mobile/v1/friends") {
         return socialAccountController.friends(request, response, url);
@@ -233,6 +278,8 @@ export function createMobileRouter({
       if (m) return socialAccountController.friendMessages(request, response, m[0], url);
       m = method === "POST" && matchPath(path, /^\/api\/mobile\/v1\/chats\/friends\/([^/]+)\/messages$/);
       if (m) return await socialAccountController.sendFriendMessage(request, response, m[0]);
+      m = method === "DELETE" && matchPath(path, /^\/api\/mobile\/v1\/chats\/friends\/([^/]+)\/messages$/);
+      if (m) return await socialAccountController.clearFriendMessages(request, response, m[0]);
       m = method === "DELETE" && matchPath(path, /^\/api\/mobile\/v1\/chats\/friends\/([^/]+)\/messages\/([^/]+)$/);
       if (m) return await socialAccountController.deleteFriendMessage(request, response, m[0], m[1]);
 
@@ -240,6 +287,8 @@ export function createMobileRouter({
       if (m) return socialAccountController.communityMessages(request, response, m[0], url);
       m = method === "POST" && matchPath(path, /^\/api\/mobile\/v1\/chats\/communities\/([^/]+)\/messages$/);
       if (m) return await socialAccountController.sendCommunityMessage(request, response, m[0]);
+      m = method === "DELETE" && matchPath(path, /^\/api\/mobile\/v1\/chats\/communities\/([^/]+)\/messages$/);
+      if (m) return await socialAccountController.clearCommunityMessages(request, response, m[0]);
       m = method === "DELETE" && matchPath(path, /^\/api\/mobile\/v1\/chats\/communities\/([^/]+)\/messages\/([^/]+)$/);
       if (m) return await socialAccountController.deleteCommunityMessage(request, response, m[0], m[1]);
 
@@ -258,6 +307,9 @@ export function createMobileRouter({
       if (method === "GET" && path === "/api/mobile/v1/notifications") {
         return socialAccountController.notifications(request, response, url);
       }
+      if (method === "POST" && path === "/api/mobile/v1/notifications/device-token") {
+        return await socialAccountController.registerDeviceToken(request, response);
+      }
       m = method === "PUT" && matchPath(path, /^\/api\/mobile\/v1\/notifications\/([^/]+)\/read$/);
       if (m) return await socialAccountController.markNotificationRead(request, response, m[0]);
 
@@ -267,6 +319,20 @@ export function createMobileRouter({
       if (method === "POST" && path === "/api/mobile/v1/subscriptions/checkout") {
         return await socialAccountController.checkoutSubscription(request, response);
       }
+      if (method === "POST" && path === "/api/mobile/v1/subscriptions/verify") {
+        return await socialAccountController.verifySubscription(request, response);
+      }
+      if (method === "POST" && path === "/api/mobile/v1/subscriptions/validate-coupon") {
+        return await socialAccountController.validateCoupon(request, response);
+      }
+      if (method === "POST" && path === "/api/mobile/v1/tokens/topup") {
+        return await socialAccountController.topUpTokens(request, response);
+      }
+    }
+
+    if (realtimeService && method === "GET" && (path === "/api/mobile/v1/chats/live" || path === "/api/mobile/v1/compete/live")) {
+      const token = extractBearerToken(request) ?? url.searchParams.get("token");
+      return realtimeService.handleSseConnect(request, response, token);
     }
 
     throw new HttpError(404, "Mobile API route not found.");

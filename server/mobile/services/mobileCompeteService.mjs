@@ -18,6 +18,7 @@ export function createMobileCompeteService({
   getDuelQuestionPool,
   pickDuelQuestions,
   analyticsEventsData,
+  realtimeService = null,
 }) {
   function requireSessionUser(database, token) {
     if (!token) throw new HttpError(401, "Authentication required.");
@@ -323,11 +324,166 @@ export function createMobileCompeteService({
     return { stateList, stateCollegesMap };
   }
 
+  async function joinRoom({ token, roomId }) {
+    const result = await writeDatabase.transact((latest) => {
+      const user = requireSessionUser(latest, token);
+      const room = (latest.mobileChallengeRooms ?? []).find((r) => r.id === roomId);
+      if (!room) throw new HttpError(404, "Challenge room not found.");
+      room.participantIds ??= [room.creatorId];
+      if (!room.participantIds.includes(user.id)) {
+        room.participantIds.push(user.id);
+      }
+      if (room.participantIds.length >= 2 && !room.duelId) {
+        const pool = getDuelQuestionPool?.(latest) ?? [];
+        const picked = pickDuelQuestions ? pickDuelQuestions(pool, room.questionCount) : pool.slice(0, room.questionCount);
+        const duelId = `duel_${randomUUID().replace(/-/g, "").slice(0, 12)}`;
+        const duel = {
+          id: duelId,
+          roomId: room.id,
+          playerIds: [...room.participantIds],
+          questions: picked.map((q) => {
+            const options = Array.isArray(q.options) ? q.options : [];
+            const correctIndex = Number.isInteger(q.answerIndex) ? q.answerIndex : options.indexOf(q.answer);
+            return { id: q.id, question: q.prompt ?? q.question ?? "", options, correctIndex };
+          }),
+          answers: {},
+          scores: Object.fromEntries(room.participantIds.map((id) => [id, 0])),
+          status: "active",
+          createdAt: new Date().toISOString(),
+        };
+        (latest.mobileLiveDuels ??= []).push(duel);
+        room.duelId = duelId;
+        room.status = "started";
+      }
+      return {
+        roomId: room.id,
+        status: room.status,
+        participantIds: room.participantIds,
+        duelId: room.duelId ?? null,
+      };
+    });
+    realtimeService?.publishToUsers(result.participantIds, "room_update", result);
+    return result;
+  }
+
+  function getRoomStatus({ token, roomId }) {
+    const database = readDatabase();
+    requireSessionUser(database, token);
+    const room = (database.mobileChallengeRooms ?? []).find((r) => r.id === roomId);
+    if (!room) throw new HttpError(404, "Challenge room not found.");
+    return {
+      roomId: room.id,
+      status: room.status,
+      questionCount: room.questionCount,
+      participantIds: room.participantIds ?? [room.creatorId],
+      duelId: room.duelId ?? null,
+    };
+  }
+
+  function getMatchmakingStatus({ token, matchId }) {
+    const database = readDatabase();
+    const user = requireSessionUser(database, token);
+    const entry = (database.mobileMatchmaking ?? []).find((m) => m.id === matchId && m.userId === user.id);
+    if (!entry) throw new HttpError(404, "Matchmaking ticket not found.");
+    return {
+      matchId: entry.id,
+      mode: entry.mode,
+      status: entry.duelId ? "matched" : "queued",
+      duelId: entry.duelId ?? null,
+    };
+  }
+
+  function getDuelState({ token, duelId }) {
+    const database = readDatabase();
+    const user = requireSessionUser(database, token);
+    const duel = (database.mobileLiveDuels ?? []).find((d) => d.id === duelId && d.playerIds.includes(user.id));
+    if (!duel) throw new HttpError(404, "Duel not found.");
+    return {
+      duelId: duel.id,
+      status: duel.status,
+      playerIds: duel.playerIds,
+      scores: duel.scores,
+      winnerId: duel.winnerId ?? null,
+      questions: duel.questions,
+    };
+  }
+
+  async function submitDuelAnswer({ token, duelId, payload }) {
+    const result = await writeDatabase.transact((latest) => {
+      const user = requireSessionUser(latest, token);
+      const duel = (latest.mobileLiveDuels ?? []).find((d) => d.id === duelId && d.playerIds.includes(user.id));
+      if (!duel) throw new HttpError(404, "Duel not found.");
+      if (duel.status !== "active") throw new HttpError(400, "Duel is already finished.");
+
+      const qId = String(payload?.questionId ?? "").trim();
+      const selectedIndex = Number(payload?.selectedIndex);
+      const q = duel.questions.find((item) => item.id === qId);
+      if (!q) throw new HttpError(404, "Question not found in duel.");
+
+      duel.answers[user.id] ??= {};
+      const alreadyAnswered = Object.hasOwn(duel.answers[user.id], qId);
+      const isCorrect = selectedIndex === q.correctIndex;
+      if (!alreadyAnswered) {
+        duel.answers[user.id][qId] = { selectedIndex, correct: isCorrect };
+        if (isCorrect) duel.scores[user.id] = (duel.scores[user.id] ?? 0) + 1;
+      }
+
+      const allDone = duel.playerIds.every(
+        (pid) => Object.keys(duel.answers[pid] ?? {}).length >= duel.questions.length,
+      );
+      if (allDone) {
+        duel.status = "completed";
+        const [p1, p2] = duel.playerIds;
+        if ((duel.scores[p1] ?? 0) > (duel.scores[p2] ?? 0)) duel.winnerId = p1;
+        else if ((duel.scores[p2] ?? 0) > (duel.scores[p1] ?? 0)) duel.winnerId = p2;
+        else duel.winnerId = null;
+      }
+
+      return {
+        duelId: duel.id,
+        questionId: qId,
+        correct: isCorrect,
+        scores: duel.scores,
+        status: duel.status,
+        winnerId: duel.winnerId ?? null,
+        playerIds: duel.playerIds,
+      };
+    });
+    realtimeService?.publishToUsers(result.playerIds, "duel_update", result);
+    const { playerIds: _omit, ...publicResult } = result;
+    return publicResult;
+  }
+
+  async function forfeitDuel({ token, duelId }) {
+    const result = await writeDatabase.transact((latest) => {
+      const user = requireSessionUser(latest, token);
+      const duel = (latest.mobileLiveDuels ?? []).find((d) => d.id === duelId && d.playerIds.includes(user.id));
+      if (!duel) throw new HttpError(404, "Duel not found.");
+      duel.status = "forfeited";
+      duel.winnerId = duel.playerIds.find((id) => id !== user.id) ?? null;
+      return {
+        duelId: duel.id,
+        status: duel.status,
+        winnerId: duel.winnerId,
+        playerIds: duel.playerIds,
+      };
+    });
+    realtimeService?.publishToUsers(result.playerIds, "duel_update", result);
+    const { playerIds: _omit, ...publicResult } = result;
+    return publicResult;
+  }
+
   return {
     getCompeteStats,
     startMatchmaking,
+    getMatchmakingStatus,
     createRoom,
+    joinRoom,
+    getRoomStatus,
     cancelRoom,
+    getDuelState,
+    submitDuelAnswer,
+    forfeitDuel,
     getPracticeDuelQuestions,
     submitPracticeDuel,
     getAnalyticsOverview,
