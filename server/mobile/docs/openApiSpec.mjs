@@ -2137,7 +2137,7 @@ export function buildMobileOpenApiSpec({ serverUrl = "" } = {}) {
       "/api/mobile/v1/auth/register": {
         post: {
           tags: ["Auth"],
-          summary: "Register a new student account (alias for /auth/signup supporting multipart/form-data image upload and Flutter keys)",
+          summary: "Register a new student account (multipart/form-data with optional profile image)",
           requestBody: {
             required: true,
             content: {
@@ -2160,27 +2160,6 @@ export function buildMobileOpenApiSpec({ serverUrl = "" } = {}) {
                     medicalCollege: { type: "string" },
                     password: { type: "string" },
                     image: { type: "string", format: "binary", description: "Optional profile photo (PNG, JPEG, WebP, or GIF up to 5 MB)" },
-                  },
-                },
-              },
-              "application/json": {
-                schema: {
-                  type: "object",
-                  required: ["username", "email", "password"],
-                  properties: {
-                    username: { type: "string" },
-                    email: { type: "string", format: "email" },
-                    mbbsBatch: { type: "integer" },
-                    batch: { type: "string", example: "2022 Batch" },
-                    contactNumber: { type: "string" },
-                    phone: { type: "string" },
-                    medicalState: { type: "string" },
-                    state: { type: "string" },
-                    city: { type: "string" },
-                    medicalCountry: { type: "string" },
-                    country: { type: "string" },
-                    medicalCollege: { type: "string" },
-                    password: { type: "string" },
                   },
                 },
               },

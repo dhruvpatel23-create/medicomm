@@ -4147,7 +4147,7 @@ async function handleRequest(request, response) {
           const imageFile = files.find((f) => ['image', 'avatar', 'profilephoto', 'profile_pic', 'photo', 'file'].includes(f.fieldName.toLowerCase())) ?? files[0];
           request.parsedBody = {
             ...fields,
-            ...(imageFile ? { imageDataUrl: bufferToImageDataUrl(imageFile.buffer) } : {}),
+            ...(imageFile?.buffer?.length > 0 ? { imageDataUrl: bufferToImageDataUrl(imageFile.buffer) } : {}),
           };
           request.uploadedFiles = files;
         } else {
