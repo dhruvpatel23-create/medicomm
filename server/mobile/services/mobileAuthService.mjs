@@ -64,36 +64,58 @@ export function createMobileAuthService({
     return (database.users ?? []).find((u) => u.id === session.userId) ?? null;
   }
 
-  async function login({ email, password }) {
-    const normalizedEmail = String(email).trim().toLowerCase();
+  async function login({ email = "", password = "", social_login_type = "", social_login_token = "" }) {
+    const normalizedEmail = String(email ?? "").trim().toLowerCase();
+    const socialType = String(social_login_type ?? "").trim().toLowerCase();
+    const socialToken = String(social_login_token ?? "").trim();
+    const hasSocial = Boolean(socialType && socialToken);
+    const hasPassword = typeof password === "string" && password.length > 0;
+
     const initialDb = readDatabase();
-    const candidate = (initialDb.users ?? []).find((u) => u.email.toLowerCase() === normalizedEmail);
-    if (!candidate || !candidate.passwordHash || !candidate.passwordSalt) {
-      throw new HttpError(401, "Invalid email or password.");
+    let candidate = null;
+    if (hasSocial && !hasPassword) {
+      candidate = (initialDb.users ?? []).find(
+        (u) =>
+          String(u.socialLoginType ?? "").toLowerCase() === socialType
+          && u.socialLoginToken === socialToken
+          && (!normalizedEmail || u.email.toLowerCase() === normalizedEmail),
+      );
+      if (!candidate) {
+        throw new HttpError(401, "Invalid social login credentials.");
+      }
+    } else {
+      candidate = (initialDb.users ?? []).find((u) => u.email.toLowerCase() === normalizedEmail);
+      if (!candidate || !candidate.passwordHash || !candidate.passwordSalt) {
+        throw new HttpError(401, "Invalid email or password.");
+      }
+      const iterations = candidate.passwordIterations ?? LEGACY_PASSWORD_HASH_ITERATIONS;
+      const valid = await verifyPassword(String(password), candidate.passwordSalt, candidate.passwordHash, iterations);
+      if (!valid) {
+        throw new HttpError(401, "Invalid email or password.");
+      }
     }
 
     const iterations = candidate.passwordIterations ?? LEGACY_PASSWORD_HASH_ITERATIONS;
-    const valid = await verifyPassword(String(password), candidate.passwordSalt, candidate.passwordHash, iterations);
-    if (!valid) {
-      throw new HttpError(401, "Invalid email or password.");
-    }
-
-    const upgraded = iterations < PASSWORD_HASH_ITERATIONS
+    const upgraded = hasPassword && iterations < PASSWORD_HASH_ITERATIONS
       ? await hashPassword(String(password))
       : null;
 
     const now = Date.now();
     const { token, user, snapshot } = await writeDatabase.transact((latest) => {
       const idx = (latest.users ?? []).findIndex((u) => u.id === candidate.id);
-      if (idx === -1) throw new HttpError(401, "Invalid email or password.");
-      if (upgraded) {
-        latest.users[idx] = {
-          ...latest.users[idx],
+      if (idx === -1) throw new HttpError(401, "Invalid credentials.");
+      latest.users[idx] = {
+        ...latest.users[idx],
+        ...(upgraded ? {
           passwordHash: upgraded.hash,
           passwordSalt: upgraded.salt,
           passwordIterations: upgraded.iterations,
-        };
-      }
+        } : {}),
+        ...(hasSocial ? {
+          socialLoginType: socialType,
+          socialLoginToken: socialToken,
+        } : {}),
+      };
       const issued = issueSession(latest, latest.users[idx].id, now);
       return { token: issued, user: latest.users[idx], snapshot: latest };
     });
@@ -107,6 +129,7 @@ export function createMobileAuthService({
       hasPracticeAccess: membership.hasPracticeAccess,
       plan: membership.plan || null,
       profileImageUrl: user.profileImagePath ? `/uploads/${user.profileImagePath}` : null,
+      socialLoginType: user.socialLoginType ?? null,
     };
   }
 
@@ -116,7 +139,10 @@ export function createMobileAuthService({
     const contactNumber = normalizeContactNumber(payload.contactNumber ?? payload.phone);
     const batchMatch = String(payload.mbbsBatch ?? payload.batch ?? "").match(/\b(2019|202[0-6])\b/);
     const mbbsBatch = batchMatch ? Number(batchMatch[1]) : Number(payload.mbbsBatch);
-    const { hash, salt, iterations } = await hashPassword(String(payload.password));
+    const socialLoginType = String(payload.social_login_type ?? "").trim().toLowerCase() || null;
+    const socialLoginToken = String(payload.social_login_token ?? "").trim() || null;
+    const rawPassword = typeof payload.password === "string" ? payload.password : "";
+    const hashed = rawPassword ? await hashPassword(rawPassword) : { hash: null, salt: null, iterations: null };
 
     const rawImage = typeof (payload.imageDataUrl ?? payload.dataUrl ?? payload.imageBase64) === "string"
       ? String(payload.imageDataUrl ?? payload.dataUrl ?? payload.imageBase64).trim()
@@ -141,9 +167,11 @@ export function createMobileAuthService({
       correctAnswers: DEFAULT_CORRECT_ANSWERS,
       attemptedQuestions: DEFAULT_ATTEMPTED_QUESTIONS,
       questionBookmarks: [],
-      passwordHash: hash,
-      passwordSalt: salt,
-      passwordIterations: iterations,
+      passwordHash: hashed.hash,
+      passwordSalt: hashed.salt,
+      passwordIterations: hashed.iterations,
+      socialLoginType,
+      socialLoginToken,
       profileImagePath,
       createdAt: new Date().toISOString(),
     };
@@ -172,6 +200,7 @@ export function createMobileAuthService({
       hasPracticeAccess: membership.hasPracticeAccess,
       plan: membership.plan || null,
       profileImageUrl: user.profileImagePath ? `/uploads/${user.profileImagePath}` : null,
+      socialLoginType: user.socialLoginType ?? null,
     };
   }
 
@@ -283,20 +312,25 @@ export function createMobileAuthService({
     return { reset: true };
   }
 
-  async function oauthLogin({ provider, idToken, email, name }) {
-    const cleanProvider = String(provider ?? "").trim().toLowerCase();
-    if (!["google", "apple"].includes(cleanProvider)) {
-      throw new HttpError(400, "provider must be google or apple.");
+  async function oauthLogin({ provider, idToken, email, name, social_login_type, social_login_token }) {
+    const cleanProvider = String(provider ?? social_login_type ?? "").trim().toLowerCase();
+    const cleanToken = String(idToken ?? social_login_token ?? "").trim();
+    if (!/^[a-z0-9_]{2,32}$/.test(cleanProvider)) {
+      throw new HttpError(400, "provider or social_login_type is invalid.");
     }
     const normalizedEmail = String(email ?? "").trim().toLowerCase();
-    if (!normalizedEmail || !String(idToken ?? "").trim()) {
-      throw new HttpError(400, "provider, idToken, and email are required.");
+    if (!normalizedEmail || !cleanToken) {
+      throw new HttpError(400, "provider/social_login_type, idToken/social_login_token, and email are required.");
     }
 
     const now = Date.now();
     const { token, user, isNewUser, snapshot } = await writeDatabase.transact((latest) => {
       const users = (latest.users ??= []);
-      let existing = users.find((u) => u.email.toLowerCase() === normalizedEmail);
+      let existing = users.find(
+        (u) =>
+          (String(u.socialLoginType ?? "").toLowerCase() === cleanProvider && u.socialLoginToken === cleanToken)
+          || u.email.toLowerCase() === normalizedEmail,
+      );
       let created = false;
       if (!existing) {
         created = true;
@@ -308,6 +342,8 @@ export function createMobileAuthService({
           email: normalizedEmail,
           emailVerifiedAt: new Date(now).toISOString(),
           oauthProvider: cleanProvider,
+          socialLoginType: cleanProvider,
+          socialLoginToken: cleanToken,
           medicalCollege: "",
           mbbsBatch: null,
           medicalState: "",
@@ -320,6 +356,10 @@ export function createMobileAuthService({
           createdAt: new Date(now).toISOString(),
         };
         users.push(existing);
+      } else {
+        existing.oauthProvider = cleanProvider;
+        existing.socialLoginType = cleanProvider;
+        existing.socialLoginToken = cleanToken;
       }
       const issued = issueSession(latest, existing.id, now);
       return { token: issued, user: existing, isNewUser: created, snapshot: latest };
@@ -332,6 +372,7 @@ export function createMobileAuthService({
       emailVerified: Boolean(user.emailVerifiedAt),
       hasPracticeAccess: membership.hasPracticeAccess,
       plan: membership.plan || null,
+      socialLoginType: user.socialLoginType ?? null,
       isNewUser,
     };
   }

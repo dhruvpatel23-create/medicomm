@@ -199,3 +199,57 @@ test("mobile auth signup parses multipart/form-data with PNG image", async () =>
   assert.equal(res.status, 201);
   assert.match(res.body.profileImageUrl, /^\/uploads\//);
 });
+
+test("mobile auth handles optional social_login_type and social_login_token on register and login", async () => {
+  const { store, router } = makeFixture();
+  const reg = await router(
+    {
+      method: "POST",
+      headers: {},
+      body: {
+        username: "SocialDoc",
+        email: "social@example.test",
+        batch: "2023 Batch",
+        phone: "9876543277",
+        state: "Delhi",
+        social_login_type: "google",
+        social_login_token: "gtok_123456",
+      },
+    },
+    {},
+    new URL("http://localhost/api/mobile/v1/auth/register"),
+  );
+  assert.equal(reg.status, 201);
+  assert.equal(reg.body.socialLoginType, "google");
+
+  const savedUser = store.read().users.find((u) => u.id === reg.body.userId);
+  assert.equal(savedUser.socialLoginType, "google");
+  assert.equal(savedUser.socialLoginToken, "gtok_123456");
+
+  // Login using social_login_type + social_login_token
+  const loggedIn = await router(
+    {
+      method: "POST",
+      headers: {},
+      body: { social_login_type: "google", social_login_token: "gtok_123456" },
+    },
+    {},
+    new URL("http://localhost/api/mobile/v1/auth/login"),
+  );
+  assert.equal(loggedIn.status, 200);
+  assert.equal(loggedIn.body.userId, reg.body.userId);
+
+  // Wrong social token -> 401
+  await assert.rejects(
+    router(
+      {
+        method: "POST",
+        headers: {},
+        body: { social_login_type: "google", social_login_token: "wrong_tok" },
+      },
+      {},
+      new URL("http://localhost/api/mobile/v1/auth/login"),
+    ),
+    (err) => err.status === 401,
+  );
+});
